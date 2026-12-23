@@ -16,7 +16,7 @@ tags:
   - crm
   - action
 related_nodes:
-  - airtable-action
+  - action-node
   - mysql-action
   - function
 ---
@@ -364,7 +364,7 @@ title: Query and inspect FileMaker records
 <!-- SECTION: related -->
 ## Related Nodes
 
-- [Airtable Action](/docs/airtable-action) - Cloud-based relational spreadsheet and database actions
+- [Airtable Action](/docs/action-node) - Cloud-based relational spreadsheet and database actions
 - [MySQL Action](/docs/mysql-action) - Execute queries against relational MySQL databases
 - [Function](/docs/function) - Transform and manipulate FileMaker record data in JavaScript
 

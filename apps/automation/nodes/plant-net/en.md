@@ -167,6 +167,13 @@ The node does not read workflow input data directly — `imageUrl` must be set i
 
 ## Workflow Integration
 
+### Example Workflow
+
+```fusion-workflow
+src: example.workflow.json
+title: Identify a plant from a photo
+```
+
 ### Sample Workflow: Identify → Function
 
 ```json

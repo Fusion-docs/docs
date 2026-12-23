@@ -1,5 +1,5 @@
 ---
-node_id: "airtable-action"
+node_id: "action-node"
 title: "Airtable Action"
 description: "Create, read, update, delete, and list records in Airtable tables using the official Airtable API"
 category: "data"
@@ -16,7 +16,7 @@ tags:
   - crm
   - action
 related_nodes:
-  - airtable-trigger
+  - trigger-node
   - baserow
   - function
 ---
@@ -353,7 +353,7 @@ Fetch product data from an API every hour and append new records to Airtable.
     },
     {
       "id": "save-to-airtable",
-      "type": "airtable-action",
+      "type": "action-node",
       "position": { "x": 500, "y": 100 },
       "config": {
         "apiKey": "patXXXXXXXXXXXXXX",
@@ -374,7 +374,7 @@ Fetch product data from an API every hour and append new records to Airtable.
 ### Common Patterns
 
 - **Form → Airtable:** Webhook trigger → Airtable Append (log submissions)
-- **Status Update:** [Airtable Trigger](./airtable-trigger.md) detects new record → Airtable Update (set status)
+- **Status Update:** [Airtable Trigger](/docs/trigger-node) detects new record → Airtable Update (set status)
 - **Read → Decision:** Airtable Read → Function (check field value) → Branch
 - **Batch Processing:** Airtable List → Function (loop items) → External API per record
 - **Cleanup:** Cron → Airtable List → Airtable Delete per old record
@@ -435,7 +435,7 @@ Fetch product data from an API every hour and append new records to Airtable.
 <!-- SECTION: related -->
 ## Related
 
-- [Airtable Trigger](/docs/airtable-trigger) - Trigger workflows on Airtable record changes
+- [Airtable Trigger](/docs/trigger-node) - Trigger workflows on Airtable record changes
 - [Baserow Action](/docs/baserow) - Similar operations on self-hosted Baserow instances
 - [Function](/docs/function) - Transform data before appending or updating records
 

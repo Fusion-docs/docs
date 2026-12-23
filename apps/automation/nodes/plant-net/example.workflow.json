@@ -1,0 +1,78 @@
+{
+  "name": "play mt",
+  "nodes": [
+    {
+      "id": "mvx1eqx9q2s94bmtxphkvazr",
+      "position": {
+        "x": 1042,
+        "y": 136.5
+      },
+      "type": "action",
+      "width": 64,
+      "height": 64,
+      "data": {
+        "name": "plant-net",
+        "label": "Pl@ntNet ID",
+        "inputs": {
+          "input": {
+            "label": "Input"
+          }
+        },
+        "outputs": {
+          "success": {
+            "label": "Success"
+          },
+          "error": {
+            "label": "Error"
+          }
+        },
+        "description": "Identify plant species from photos.",
+        "showRunningStatus": true,
+        "parameters": {},
+        "_morphing": false
+      },
+      "selected": true
+    },
+    {
+      "id": "vocrg0p7u5vtjag4bf4njo13",
+      "position": {
+        "x": 849,
+        "y": 141.5
+      },
+      "type": "trigger",
+      "width": 64,
+      "height": 64,
+      "data": {
+        "name": "manual-trigger",
+        "label": "Manual Trigger",
+        "inputs": {},
+        "outputs": {
+          "success": {
+            "label": "Success"
+          },
+          "error": {
+            "label": "Error"
+          }
+        },
+        "description": "Triggers the workflow manually.",
+        "showRunningStatus": false,
+        "parameters": {},
+        "_morphing": false
+      },
+      "selected": false
+    }
+  ],
+  "connections": [
+    {
+      "source": "vocrg0p7u5vtjag4bf4njo13",
+      "sourceHandle": "success",
+      "target": "mvx1eqx9q2s94bmtxphkvazr",
+      "targetHandle": "input",
+      "type": "directed",
+      "id": "xy-edge__vocrg0p7u5vtjag4bf4njo13success-mvx1eqx9q2s94bmtxphkvazrinput",
+      "data": {
+        "isAnimated": false
+      }
+    }
+  ]
+}

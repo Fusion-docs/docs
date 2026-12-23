@@ -377,7 +377,7 @@ title: Real-time STOMP message subscription and logging
 
 - [STOMP Publish](/docs/stomp-publish) — Publish messages to STOMP destinations over WebSockets
 - [NATS Subscribe](/docs/nats-subscribe) — Subscribe to NATS messaging subjects
-- [WebSocket Trigger](/docs/web-socket-trigger) — Ingest generic raw WebSocket streaming events
+- [WebSocket Trigger](/docs/websocket-trigger) — Ingest generic raw WebSocket streaming events
 - [Function](/docs/function) — Transform and parse message payloads with custom JavaScript
 
 <!-- /SECTION: related -->

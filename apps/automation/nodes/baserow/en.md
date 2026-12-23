@@ -15,7 +15,7 @@ tags:
   - rest-api
   - action
 related_nodes:
-  - airtable-action
+  - action-node
   - mongodb-action
   - function
 ---
@@ -455,7 +455,7 @@ Receive a form submission via webhook and save it directly to a Baserow table.
 <!-- SECTION: related -->
 ## Related
 
-- [Airtable Action](/docs/airtable-action) - Similar operations on Airtable bases
+- [Airtable Action](/docs/action-node) - Similar operations on Airtable bases
 - [Function](/docs/function) - Transform data before creating or updating rows
 
 <!-- /SECTION: related -->

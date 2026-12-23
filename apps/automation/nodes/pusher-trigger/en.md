@@ -17,7 +17,7 @@ tags:
   - "events"
 related_nodes:
   - "pusher-action"
-  - "web-socket-trigger"
+  - "websocket-trigger"
   - "mqtt-subscriber"
   - "log"
 ---

@@ -1,5 +1,5 @@
 ---
-node_id: "airtable-trigger"
+node_id: "trigger-node"
 title: "Airtable Trigger"
 description: "Trigger workflow execution when records are created, updated, or deleted in an Airtable table — uses polling with change detection"
 category: "triggers"
@@ -16,7 +16,7 @@ tags:
   - no-code
   - spreadsheet
 related_nodes:
-  - airtable-action
+  - action-node
   - baserow
   - interval
   - cron
@@ -288,7 +288,7 @@ Trigger a welcome email workflow whenever a new lead is added to an Airtable tab
   "nodes": [
     {
       "id": "airtable-watcher",
-      "type": "airtable-trigger",
+      "type": "trigger-node",
       "position": { "x": 100, "y": 100 },
       "config": {
         "apiKey": "patXXXXXXXXXXXXXX",
@@ -310,7 +310,7 @@ Trigger a welcome email workflow whenever a new lead is added to an Airtable tab
     },
     {
       "id": "update-status",
-      "type": "airtable-action",
+      "type": "action-node",
       "position": { "x": 500, "y": 100 },
       "config": {
         "apiKey": "patXXXXXXXXXXXXXX",
@@ -389,7 +389,7 @@ Trigger a welcome email workflow whenever a new lead is added to an Airtable tab
 <!-- SECTION: related -->
 ## Related
 
-- [Airtable Action](/docs/airtable-action) - Perform CRUD operations on Airtable records
+- [Airtable Action](/docs/action-node) - Perform CRUD operations on Airtable records
 - [Baserow Action](/docs/baserow) - Similar operations on self-hosted Baserow instances
 - [Interval](/docs/interval) - Fixed-interval trigger for custom polling workflows
 - [Cron](/docs/cron) - Schedule-based trigger

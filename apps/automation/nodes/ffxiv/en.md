@@ -22,7 +22,7 @@ related_nodes:
   - http-request
   - log
   - manual-trigger
-  - poke-api
+  - pokeapi
   - dn-d5e
 ---
 
@@ -352,7 +352,7 @@ Use an advanced query such as `+Name~"Ring" +LevelItem>=700` on `Item` to list h
 - [Function](/docs/function) – Build the search term or reshape the results
 - [HTTP Request](/docs/http-request) – Fetch the next page or a full row from XIVAPI
 - [Log](/docs/log) – Inspect the search results
-- [PokéAPI](/docs/poke-api) – Look up Pokémon game data
+- [PokéAPI](/docs/pokeapi) – Look up Pokémon game data
 - [D&D 5e API](/docs/dn-d5e) – Look up Dungeons & Dragons 5th Edition reference data
 
 <!-- /SECTION: related -->

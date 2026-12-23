@@ -458,7 +458,7 @@ This documentation intentionally excludes WebM usage as requested.
 
 ```fusion-workflow
 src: example.workflow.json
-title: Use D-ID: Generate Avatar Video in a workflow
+title: "Use D-ID: Generate Avatar Video in a workflow"
 ```
 <!-- /SECTION: examples -->
 

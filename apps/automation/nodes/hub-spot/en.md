@@ -1,5 +1,5 @@
 ---
-node_id: "hubspot"
+node_id: "hub-spot"
 title: "HubSpot"
 description: "Read and manage HubSpot CRM records, associations, properties, and pipelines."
 category: "peer-only"
@@ -138,6 +138,13 @@ The node URL-encodes individual path segments and uses `URLSearchParams` for que
 
 <!-- SECTION: examples -->
 ## Examples
+
+### Example Workflow
+
+```fusion-workflow
+src: example.workflow.json
+title: Call HubSpot and inspect the result
+```
 
 ### List contacts
 
