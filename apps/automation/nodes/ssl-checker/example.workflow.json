@@ -1,0 +1,105 @@
+{
+  "name": "Check the certificate of a website",
+  "nodes": [
+    {
+      "id": "7edc5b7ca429125574308b35",
+      "type": "trigger",
+      "position": {
+        "x": 120,
+        "y": 120
+      },
+      "data": {
+        "name": "manual-trigger",
+        "label": "Manual Trigger",
+        "description": "Triggers the workflow manually.",
+        "showRunningStatus": false,
+        "inputs": {},
+        "outputs": {
+          "success": {
+            "label": "Success"
+          },
+          "error": {
+            "label": "Error"
+          }
+        },
+        "parameters": {}
+      }
+    },
+    {
+      "id": "62a7093516f02093368eab99",
+      "type": "action",
+      "position": {
+        "x": 320,
+        "y": 120
+      },
+      "data": {
+        "name": "ssl-checker",
+        "label": "SSL Certificate Checker",
+        "description": "Check SSL certificate validity, expiration, and details for a domain",
+        "showRunningStatus": true,
+        "inputs": {
+          "input": {
+            "label": "Input"
+          }
+        },
+        "outputs": {
+          "success": {
+            "label": "Success"
+          },
+          "error": {
+            "label": "Error"
+          }
+        },
+        "parameters": {
+          "hostname": "example.com",
+          "port": 443
+        }
+      }
+    },
+    {
+      "id": "d627f43837a8b1b24becf3a0",
+      "type": "display",
+      "position": {
+        "x": 520,
+        "y": 128
+      },
+      "dragHandle": ".drag-handle__custom",
+      "data": {
+        "name": "log",
+        "label": "Log",
+        "description": "Logs the input data to the console.",
+        "showRunningStatus": false,
+        "inputs": {
+          "input": {
+            "label": "Input"
+          }
+        },
+        "outputs": {
+          "success": {
+            "label": "Success",
+            "isConnectable": false
+          }
+        },
+        "parameters": {}
+      }
+    }
+  ],
+  "connections": [
+    {
+      "id": "xy-edge__7edc5b7ca429125574308b35success-62a7093516f02093368eab99input",
+      "type": "directed",
+      "source": "7edc5b7ca429125574308b35",
+      "target": "62a7093516f02093368eab99",
+      "sourceHandle": "success",
+      "targetHandle": "input"
+    },
+    {
+      "id": "xy-edge__62a7093516f02093368eab99success-d627f43837a8b1b24becf3a0input",
+      "type": "directed",
+      "source": "62a7093516f02093368eab99",
+      "target": "d627f43837a8b1b24becf3a0",
+      "sourceHandle": "success",
+      "targetHandle": "input"
+    }
+  ]
+}
