@@ -1,0 +1,65 @@
+{
+  "name": "Webhook Trigger",
+  "nodes": [
+    {
+      "id": "n1",
+      "type": "trigger",
+      "position": {
+        "x": 0,
+        "y": 0
+      },
+      "width": 72,
+      "height": 72,
+      "data": {
+        "name": "webhook",
+        "label": "Webhook Trigger",
+        "inputs": {},
+        "outputs": {
+          "success": {
+            "label": "Success"
+          },
+          "error": {
+            "label": "Error"
+          }
+        }
+      }
+    },
+    {
+      "id": "n2",
+      "type": "action",
+      "position": {
+        "x": 124,
+        "y": 0
+      },
+      "width": 72,
+      "height": 72,
+      "data": {
+        "name": "respond-to-webhook",
+        "label": "Respond to Webhook",
+        "inputs": {
+          "input": {
+            "label": "Input"
+          }
+        },
+        "outputs": {
+          "success": {
+            "label": "Success"
+          },
+          "error": {
+            "label": "Error"
+          }
+        }
+      }
+    }
+  ],
+  "connections": [
+    {
+      "id": "edge-1",
+      "type": "directed",
+      "source": "n1",
+      "target": "n2",
+      "sourceHandle": "success",
+      "targetHandle": "input"
+    }
+  ]
+}
