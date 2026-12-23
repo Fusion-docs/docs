@@ -1,11 +1,11 @@
 {
-  "name": "Answer a question with an agent powered by Google LLM",
+  "name": "Call Google LLM from a Manual Trigger",
   "variables": {},
   "secretNames": [],
   "nodes": [
     {
       "position": {
-        "x": 80,
+        "x": 120,
         "y": 120
       },
       "width": 72,
@@ -40,91 +40,8 @@
     },
     {
       "position": {
-        "x": 240,
+        "x": 320,
         "y": 120
-      },
-      "width": 72,
-      "height": 72,
-      "measured": {
-        "width": 72,
-        "height": 72
-      },
-      "id": "wtoobmzvrerw6z8vbhqlqcg1",
-      "type": "action",
-      "data": {
-        "description": "Executes custom JavaScript code on the input data.",
-        "showRunningStatus": true,
-        "name": "function",
-        "label": "Question",
-        "inputs": {
-          "input": {
-            "label": "Input"
-          }
-        },
-        "outputs": {
-          "success": {
-            "label": "Success",
-            "isConnectable": null
-          },
-          "error": {
-            "label": "Error",
-            "isConnectable": null
-          }
-        },
-        "parameters": {
-          "code": "return \"Summarise the main differences between renewable and non-renewable energy.\";"
-        },
-        "defaultOutput": null
-      },
-      "inputs": null,
-      "outputs": null
-    },
-    {
-      "position": {
-        "x": 420,
-        "y": 108
-      },
-      "width": 96,
-      "height": 96,
-      "measured": {
-        "width": 96,
-        "height": 96
-      },
-      "id": "wu16hymqc1a78mx1evuht6t0",
-      "type": "agent",
-      "data": {
-        "description": "An AI agent that can perform tasks using nodes as tools based on user input.",
-        "showRunningStatus": true,
-        "name": "agent",
-        "label": "Agent",
-        "inputs": {
-          "input": {
-            "label": "Input"
-          }
-        },
-        "outputs": {
-          "success": {
-            "label": "Success",
-            "isConnectable": null
-          },
-          "error": {
-            "label": "Error",
-            "isConnectable": null
-          }
-        },
-        "parameters": {
-          "threadId": "1",
-          "systemPrompt": "You are a helpful assistant. Answer clearly and concisely."
-        },
-        "defaultOutput": null
-      },
-      "inputs": null,
-      "outputs": null
-    },
-    {
-      "position": {
-        "x": 436,
-        "y": 300
       },
       "width": 72,
       "height": 72,
@@ -165,7 +82,7 @@
     },
     {
       "position": {
-        "x": 640,
+        "x": 520,
         "y": 110
       },
       "width": 256,
@@ -203,32 +120,16 @@
   "connections": [
     {
       "type": "directed",
-      "id": "xy-edge__pgw90jpkl0blv0prkgyc4om3success-wtoobmzvrerw6z8vbhqlqcg1input",
+      "id": "xy-edge__pgw90jpkl0blv0prkgyc4om3success-uzs9im0yltz9atsn1u322n64input",
       "source": "pgw90jpkl0blv0prkgyc4om3",
-      "target": "wtoobmzvrerw6z8vbhqlqcg1",
+      "target": "uzs9im0yltz9atsn1u322n64",
       "sourceHandle": "success",
       "targetHandle": "input"
     },
     {
       "type": "directed",
-      "id": "xy-edge__wtoobmzvrerw6z8vbhqlqcg1success-wu16hymqc1a78mx1evuht6t0input",
-      "source": "wtoobmzvrerw6z8vbhqlqcg1",
-      "target": "wu16hymqc1a78mx1evuht6t0",
-      "sourceHandle": "success",
-      "targetHandle": "input"
-    },
-    {
-      "type": "agentConnection",
-      "id": "xy-edge__uzs9im0yltz9atsn1u322n64llm-wu16hymqc1a78mx1evuht6t0llm",
+      "id": "xy-edge__uzs9im0yltz9atsn1u322n64success-kfs6vfptomjbcp4e30my5zpjinput",
       "source": "uzs9im0yltz9atsn1u322n64",
-      "target": "wu16hymqc1a78mx1evuht6t0",
-      "sourceHandle": "llm",
-      "targetHandle": "llm"
-    },
-    {
-      "type": "directed",
-      "id": "xy-edge__wu16hymqc1a78mx1evuht6t0success-kfs6vfptomjbcp4e30my5zpjinput",
-      "source": "wu16hymqc1a78mx1evuht6t0",
       "target": "kfs6vfptomjbcp4e30my5zpj",
       "sourceHandle": "success",
       "targetHandle": "input"
