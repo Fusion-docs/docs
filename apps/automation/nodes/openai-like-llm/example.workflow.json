@@ -1,0 +1,239 @@
+{
+  "name": "Answer a question with an agent powered by OpenAI-like LLM",
+  "variables": {},
+  "secretNames": [],
+  "nodes": [
+    {
+      "position": {
+        "x": 80,
+        "y": 120
+      },
+      "width": 72,
+      "height": 72,
+      "measured": {
+        "width": 72,
+        "height": 72
+      },
+      "id": "t0hicct5hgp8iy3x80j0g50r",
+      "type": "trigger",
+      "data": {
+        "description": "Triggers the workflow manually.",
+        "showRunningStatus": false,
+        "name": "manual-trigger",
+        "label": "Manual Trigger",
+        "inputs": {},
+        "outputs": {
+          "success": {
+            "label": "Success",
+            "isConnectable": null
+          },
+          "error": {
+            "label": "Error",
+            "isConnectable": null
+          }
+        },
+        "parameters": {},
+        "defaultOutput": null
+      },
+      "inputs": null,
+      "outputs": null
+    },
+    {
+      "position": {
+        "x": 240,
+        "y": 120
+      },
+      "width": 72,
+      "height": 72,
+      "measured": {
+        "width": 72,
+        "height": 72
+      },
+      "id": "cxn22pxgx8wdzrmh3fnbdvpi",
+      "type": "action",
+      "data": {
+        "description": "Executes custom JavaScript code on the input data.",
+        "showRunningStatus": true,
+        "name": "function",
+        "label": "Question",
+        "inputs": {
+          "input": {
+            "label": "Input"
+          }
+        },
+        "outputs": {
+          "success": {
+            "label": "Success",
+            "isConnectable": null
+          },
+          "error": {
+            "label": "Error",
+            "isConnectable": null
+          }
+        },
+        "parameters": {
+          "code": "return \"Explain the difference between a process and a thread in two short paragraphs.\";"
+        },
+        "defaultOutput": null
+      },
+      "inputs": null,
+      "outputs": null
+    },
+    {
+      "position": {
+        "x": 420,
+        "y": 108
+      },
+      "width": 96,
+      "height": 96,
+      "measured": {
+        "width": 96,
+        "height": 96
+      },
+      "id": "ne9nnovjarji8qlhbiawpubl",
+      "type": "agent",
+      "data": {
+        "description": "An AI agent that can perform tasks using nodes as tools based on user input.",
+        "showRunningStatus": true,
+        "name": "agent",
+        "label": "Agent",
+        "inputs": {
+          "input": {
+            "label": "Input"
+          }
+        },
+        "outputs": {
+          "success": {
+            "label": "Success",
+            "isConnectable": null
+          },
+          "error": {
+            "label": "Error",
+            "isConnectable": null
+          }
+        },
+        "parameters": {
+          "threadId": "1",
+          "systemPrompt": "You are a helpful assistant. Answer clearly and concisely."
+        },
+        "defaultOutput": null
+      },
+      "inputs": null,
+      "outputs": null
+    },
+    {
+      "position": {
+        "x": 436,
+        "y": 300
+      },
+      "width": 72,
+      "height": 72,
+      "measured": {
+        "width": 72,
+        "height": 72
+      },
+      "id": "qdi07he42x6g26oc7t3bd4z1",
+      "type": "agent-llm",
+      "data": {
+        "description": "A generic node for any OpenAI-compatible chat completion endpoint.",
+        "showRunningStatus": true,
+        "name": "openai-like-llm",
+        "label": "OpenAI-like LLM",
+        "inputs": {
+          "input": {
+            "label": "Input"
+          }
+        },
+        "outputs": {
+          "success": {
+            "label": "Success",
+            "isConnectable": null
+          },
+          "error": {
+            "label": "Error",
+            "isConnectable": null
+          }
+        },
+        "parameters": {
+          "model": "gpt-4.1-mini",
+          "apiKey": "",
+          "baseUrl": "https://api.openai.com/v1"
+        },
+        "defaultOutput": null
+      },
+      "inputs": null,
+      "outputs": null
+    },
+    {
+      "position": {
+        "x": 640,
+        "y": 110
+      },
+      "width": 256,
+      "height": 100,
+      "measured": {
+        "width": 256,
+        "height": 100
+      },
+      "id": "g52efujeir9uy7s361gh9n12",
+      "type": "display",
+      "data": {
+        "description": "Logs the input data to the console.",
+        "showRunningStatus": false,
+        "name": "log",
+        "label": "Log",
+        "inputs": {
+          "input": {
+            "label": "Input"
+          }
+        },
+        "outputs": {
+          "success": {
+            "label": "Success",
+            "isConnectable": false
+          }
+        },
+        "parameters": {},
+        "defaultOutput": null
+      },
+      "inputs": null,
+      "outputs": null,
+      "dragHandle": ".drag-handle__custom"
+    }
+  ],
+  "connections": [
+    {
+      "type": "directed",
+      "id": "xy-edge__t0hicct5hgp8iy3x80j0g50rsuccess-cxn22pxgx8wdzrmh3fnbdvpiinput",
+      "source": "t0hicct5hgp8iy3x80j0g50r",
+      "target": "cxn22pxgx8wdzrmh3fnbdvpi",
+      "sourceHandle": "success",
+      "targetHandle": "input"
+    },
+    {
+      "type": "directed",
+      "id": "xy-edge__cxn22pxgx8wdzrmh3fnbdvpisuccess-ne9nnovjarji8qlhbiawpublinput",
+      "source": "cxn22pxgx8wdzrmh3fnbdvpi",
+      "target": "ne9nnovjarji8qlhbiawpubl",
+      "sourceHandle": "success",
+      "targetHandle": "input"
+    },
+    {
+      "type": "agentConnection",
+      "id": "xy-edge__qdi07he42x6g26oc7t3bd4z1llm-ne9nnovjarji8qlhbiawpublllm",
+      "source": "qdi07he42x6g26oc7t3bd4z1",
+      "target": "ne9nnovjarji8qlhbiawpubl",
+      "sourceHandle": "llm",
+      "targetHandle": "llm"
+    },
+    {
+      "type": "directed",
+      "id": "xy-edge__ne9nnovjarji8qlhbiawpublsuccess-g52efujeir9uy7s361gh9n12input",
+      "source": "ne9nnovjarji8qlhbiawpubl",
+      "target": "g52efujeir9uy7s361gh9n12",
+      "sourceHandle": "success",
+      "targetHandle": "input"
+    }
+  ],
+  "tracingEnabled": true
+}
