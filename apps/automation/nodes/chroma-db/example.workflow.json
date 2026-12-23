@@ -1,0 +1,198 @@
+{
+  "name": "Add three reviews to ChromaDB and search them",
+  "nodes": [
+    {
+      "id": "c2380bc36beca5aafdb8ddf1",
+      "type": "trigger",
+      "position": {
+        "x": 120,
+        "y": 120
+      },
+      "data": {
+        "name": "manual-trigger",
+        "label": "Manual Trigger",
+        "description": "Triggers the workflow manually.",
+        "showRunningStatus": false,
+        "inputs": {},
+        "outputs": {
+          "success": {
+            "label": "Success"
+          },
+          "error": {
+            "label": "Error"
+          }
+        },
+        "parameters": {}
+      }
+    },
+    {
+      "id": "611fdf54a63f38ad514b58c4",
+      "type": "action",
+      "position": {
+        "x": 320,
+        "y": 120
+      },
+      "data": {
+        "name": "chroma-db",
+        "label": "Create Collection",
+        "description": "Manage collections, add documents, and query ChromaDB.",
+        "showRunningStatus": true,
+        "inputs": {
+          "input": {
+            "label": "Input"
+          }
+        },
+        "outputs": {
+          "success": {
+            "label": "Success"
+          },
+          "error": {
+            "label": "Error"
+          }
+        },
+        "parameters": {
+          "baseUrl": "http://localhost:8000",
+          "tenant": "default_tenant",
+          "database": "default_database",
+          "collectionName": "reviews",
+          "operation": "create_collection"
+        }
+      }
+    },
+    {
+      "id": "767a2d8959cf34231da38841",
+      "type": "action",
+      "position": {
+        "x": 520,
+        "y": 120
+      },
+      "data": {
+        "name": "chroma-db",
+        "label": "Add Documents",
+        "description": "Manage collections, add documents, and query ChromaDB.",
+        "showRunningStatus": true,
+        "inputs": {
+          "input": {
+            "label": "Input"
+          }
+        },
+        "outputs": {
+          "success": {
+            "label": "Success"
+          },
+          "error": {
+            "label": "Error"
+          }
+        },
+        "parameters": {
+          "baseUrl": "http://localhost:8000",
+          "tenant": "default_tenant",
+          "database": "default_database",
+          "collectionName": "reviews",
+          "operation": "add_documents",
+          "documents": "[\"Fast delivery\",\"Broken product\",\"Kind support\"]",
+          "embeddings": "[[1,0,0],[0,1,0],[0,0,1]]",
+          "ids": "[\"a\",\"b\",\"c\"]",
+          "metadatas": "[{\"rating\":5},{\"rating\":1},{\"rating\":4}]"
+        }
+      }
+    },
+    {
+      "id": "39122e6022a11cba6f054dbe",
+      "type": "action",
+      "position": {
+        "x": 720,
+        "y": 120
+      },
+      "data": {
+        "name": "chroma-db",
+        "label": "Query",
+        "description": "Manage collections, add documents, and query ChromaDB.",
+        "showRunningStatus": true,
+        "inputs": {
+          "input": {
+            "label": "Input"
+          }
+        },
+        "outputs": {
+          "success": {
+            "label": "Success"
+          },
+          "error": {
+            "label": "Error"
+          }
+        },
+        "parameters": {
+          "baseUrl": "http://localhost:8000",
+          "operation": "query",
+          "tenant": "default_tenant",
+          "database": "default_database",
+          "collectionName": "reviews",
+          "queryEmbeddings": "[[0.9,0.1,0]]",
+          "nResults": 2
+        }
+      }
+    },
+    {
+      "id": "a538b99e8cb11dc31ac6effe",
+      "type": "display",
+      "position": {
+        "x": 920,
+        "y": 128
+      },
+      "dragHandle": ".drag-handle__custom",
+      "data": {
+        "name": "log",
+        "label": "Log",
+        "description": "Logs the input data to the console.",
+        "showRunningStatus": false,
+        "inputs": {
+          "input": {
+            "label": "Input"
+          }
+        },
+        "outputs": {
+          "success": {
+            "label": "Success",
+            "isConnectable": false
+          }
+        },
+        "parameters": {}
+      }
+    }
+  ],
+  "connections": [
+    {
+      "id": "xy-edge__c2380bc36beca5aafdb8ddf1success-611fdf54a63f38ad514b58c4input",
+      "type": "directed",
+      "source": "c2380bc36beca5aafdb8ddf1",
+      "target": "611fdf54a63f38ad514b58c4",
+      "sourceHandle": "success",
+      "targetHandle": "input"
+    },
+    {
+      "id": "xy-edge__611fdf54a63f38ad514b58c4success-767a2d8959cf34231da38841input",
+      "type": "directed",
+      "source": "611fdf54a63f38ad514b58c4",
+      "target": "767a2d8959cf34231da38841",
+      "sourceHandle": "success",
+      "targetHandle": "input"
+    },
+    {
+      "id": "xy-edge__767a2d8959cf34231da38841success-39122e6022a11cba6f054dbeinput",
+      "type": "directed",
+      "source": "767a2d8959cf34231da38841",
+      "target": "39122e6022a11cba6f054dbe",
+      "sourceHandle": "success",
+      "targetHandle": "input"
+    },
+    {
+      "id": "xy-edge__39122e6022a11cba6f054dbesuccess-a538b99e8cb11dc31ac6effeinput",
+      "type": "directed",
+      "source": "39122e6022a11cba6f054dbe",
+      "target": "a538b99e8cb11dc31ac6effe",
+      "sourceHandle": "success",
+      "targetHandle": "input"
+    }
+  ]
+}

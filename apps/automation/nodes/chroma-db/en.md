@@ -1,523 +1,353 @@
 ---
 node_id: "chroma-db"
 title: "ChromaDB Manager"
-description: "Manage collections, add documents, and query ChromaDB."
-category: "Vector Database"
+description: "Store texts with their vectors in ChromaDB, then find the closest ones to a question."
+category: "Databases & Memory"
+subcategory: "Vector Stores & RAG"
 version: "1.0.0"
 language: "en"
-last_updated: "2026-08-12"
+last_updated: "2026-12-23"
 author: "Fusion Team"
 tags:
-
-- chromadb
-- vector-database
-- embeddings
-- rag
-- collections
-- semantic-search
-- vector-search
-- documents
-
+  - chromadb
+  - vector-database
+  - embeddings
+  - rag
+  - semantic-search
 related_nodes:
-- function
-- if
-- http-request
+  - qdrant
+  - function
+  - http-request
+  - if-else
+---
+
+<!-- SECTION: header -->
+# ChromaDB Manager
+
+> **Category:** Databases & Memory | **Subcategory:** Vector Stores & RAG | **Type:** Action Node
+
+Manage a [ChromaDB](https://www.trychroma.com) database: create collections, add texts and search them by meaning.
+
+<!-- /SECTION: header -->
 
 ---
 
-# ChromaDB Manager
+<!-- SECTION: overview -->
+## Overview
 
-> **Category:** vector-database-nodes | **Type:** Action Node
+A vector is a list of numbers that represents the meaning of a text. An AI model creates it. Two texts with a similar meaning have vectors that are close to each other.
 
-Manage **ChromaDB** collections, add documents, and run semantic queries — including a generic cross-collection search — against a ChromaDB instance's REST API (v2).
+ChromaDB keeps the texts and their vectors in collections. You give the vector of a question, and it returns the closest texts. This is how an assistant finds the right documents before it answers.
 
-The **ChromaDB Manager** node exposes an `operation` selector covering collection management, document ingestion, single-collection querying, a multi-collection "search all" mode, and a heartbeat health check.
+The node does not create the vectors. Get them from an embeddings model first, and use the same model for the texts and for the questions.
 
-### Supported Features
+### Key Features
 
-- Create, get, delete, and list collections
-- Get-or-create semantics on collection creation
-- Add documents with auto-generated fallback IDs
-- Query a single collection with metadata filtering (`where`)
-- Search across multiple collections at once, optionally filtered by name prefix
-- Relevance sorting (by distance) and top-N slicing for cross-collection search
-- Optional Bearer token authentication
-- Multi-tenant / multi-database support (`tenant`, `database`)
-- Heartbeat health check
-- JSON input parsing with dedicated error messages per field
+- **Eight operations:** Manage collections, add texts, search and check the server
+- **Search in several collections:** One sorted list from all of them
+- **Filters:** Search only in the texts with some properties
+- **Your own server or a protected one:** The API key is optional
 
 ### Use Cases
 
-- Build and maintain a RAG (Retrieval-Augmented Generation) knowledge base
-- Ingest documents into a ChromaDB collection from a workflow
-- Query a collection for semantically similar documents
-- Search across several related collections at once (e.g. all collections prefixed `avis_`)
-- Health-check a ChromaDB instance before running a pipeline
-- Manage collection lifecycle (create/get/delete) as part of a setup workflow
-- Feed query results into an LLM node for context-augmented generation
+- Give the right documents to an AI assistant
+- Find similar customer reviews or support requests
+- Search in a knowledge base by meaning, not by exact words
+
+<!-- /SECTION: overview -->
 
 ---
 
+<!-- SECTION: configuration -->
 ## Configuration
 
-### Connection Parameters
+1. Start a ChromaDB server. On your computer, with Python:
 
-| Parameter | Type | Required | Default | Description |
-| --------- | ---- | -------- | ------- | ----------- |
-| `baseUrl` | `string` | ❌ No | `"http://localhost:8000"` | ChromaDB base URL. |
-| `apiKey` | `string` | ❌ No | — | ChromaDB API key, sent as a Bearer token if provided. |
-| `tenant` | `string` | ❌ No | `"default_tenant"` | ChromaDB tenant name. |
-| `database` | `string` | ❌ No | `"default_database"` | ChromaDB database name. |
-| `operation` | `enum` | ❌ No | `"query"` | Operation to perform. See [Operations](#operations) below. |
+```bash
+pip install chromadb
+chroma run --path ./chroma-data
+```
 
-### Operation-Specific Parameters
+The server answers on `http://localhost:8000`.
 
-| Parameter | Type | Required For | Default | Description |
-| --------- | ---- | ------------- | ------- | ----------- |
-| `collectionName` | `string` | `create_collection`, `get_collection`, `delete_collection`, `add_documents`, `query` | — | Name of the target collection. |
-| `metadata` | `string` (JSON object) | `create_collection` (optional) | — | JSON metadata to attach to the created collection. |
-| `documents` | `string` (JSON array) | `add_documents` | — | JSON array of text strings to add. |
-| `ids` | `string` (JSON array) | `add_documents` (optional) | — | JSON array of document IDs. Auto-generated if omitted or length mismatch. |
-| `metadatas` | `string` (JSON array) | `add_documents` (optional) | — | JSON array of metadata objects, one per document. |
-| `queryTexts` | `string` (JSON array) | `query`, `search_all` | — | JSON array of query text strings. |
-| `nResults` | `number` | `query`, `search_all` (optional) | `5` | Number of results to return. |
-| `where` | `string` (JSON object) | `query`, `search_all` (optional) | — | Metadata filter, e.g. `{"author": "john"}`. |
-| `collectionPrefix` | `string` | `search_all` (optional) | — | Only search collections whose name starts with this prefix. |
+2. Drag a **Manual Trigger**, a **ChromaDB Manager** node and a **Log** node to the canvas, and connect them in this order. Connect the `success` output to **Log**.
+3. Open the **ChromaDB Manager** node, choose `heartbeat` in **Operation** and save.
+4. Start the workflow, then click the **Manual Trigger**. If the **Log** node shows a number, the connection works.
+
+`localhost` works only when Fusion runs on the same computer. In the other cases, type the public address of your ChromaDB server.
+
+### Connection
+
+| Field in the form | Name | Type | Required | Default | Description |
+|-------------------|------|------|----------|---------|-------------|
+| Base URL | `baseUrl` | `string` | ❌ No | `http://localhost:8000` | The address of the ChromaDB server |
+| API Key | `apiKey` | `string` | ❌ No | — | Only for a protected server. It is sent in the `x-chroma-token` header |
+| Tenant | `tenant` | `string` | ❌ No | `default_tenant` | The tenant that owns the database |
+| Database | `database` | `string` | ❌ No | `default_database` | The name of the database |
+| Operation | `operation` | `string` | ❌ No | `query` | What to do, from the table below |
+
+### Operations
+
+| Operation | What it does | Fields used |
+|-----------|--------------|-------------|
+| `heartbeat` | Checks that the server answers | None |
+| `create_collection` | Creates a collection, or returns it if it already exists | **Collection Name**, **Metadata** |
+| `get_collection` | Returns the information of a collection | **Collection Name** |
+| `list_collections` | Returns all the collections | None |
+| `delete_collection` | Deletes a collection and everything in it. This cannot be undone | **Collection Name** |
+| `add_documents` | Adds texts with their vectors | **Collection Name**, **Documents**, **Embeddings**, **IDs**, **Metadatas** |
+| `query` | Searches in one collection | **Collection Name**, **Query Embeddings**, **Number of Results**, **Where** |
+| `search_all` | Searches in several collections | **Query Embeddings**, **Collection Prefix**, **Number of Results**, **Where** |
+
+### Fields of the Operations
+
+| Field in the form | Name | Type | Required | Default | Description |
+|-------------------|------|------|----------|---------|-------------|
+| Collection Name | `collectionName` | `string` | For most operations | — | From 3 to 512 letters, numbers, `.`, `_` or `-`. It starts and ends with a letter or a number |
+| Metadata | `metadata` | JSON text | ❌ No | — | Information about the collection: `{"team":"support"}` |
+| Documents | `documents` | JSON text | For `add_documents` | — | The list of texts: `["Fast delivery","Broken product"]` |
+| Embeddings | `embeddings` | JSON text | For `add_documents` | — | One vector for each text, in the same order: `[[0.1,0.2],[0.3,0.4]]` |
+| IDs | `ids` | JSON text | ❌ No | Created by the node | One ID for each text: `["review-1","review-2"]` |
+| Metadatas | `metadatas` | JSON text | ❌ No | — | One object for each text: `[{"rating":5},{"rating":1}]` |
+| Query Embeddings | `queryEmbeddings` | JSON text | For `query` and `search_all` | — | The vector of the question: `[[0.1,0.2]]` |
+| Query Texts | `queryTexts` | JSON text | ❌ No | — | The question as a text, only as a reminder. The search uses **Query Embeddings** |
+| Number of Results | `nResults` | `number` | ❌ No | `5` | The maximum number of texts to return |
+| Where | `where` | JSON text | ❌ No | — | A filter on the metadatas, explained below |
+| Collection Prefix | `collectionPrefix` | `string` | ❌ No | All collections | For `search_all`: search only in the collections with a name that starts with this text |
+
+JSON uses double quotes: `{"team":"support"}`, not `{'team':'support'}`.
+
+### Rules for Adding Texts
+
+- All the vectors of a collection have the same length. The first text you add decides it.
+- **IDs** and **Metadatas** must have as many items as **Documents**. Otherwise, new IDs are created and the metadatas are not saved.
+- A text with an ID that already exists is not added, and the old text is kept.
+
+### Filters
+
+| Filter | Keeps the texts where |
+|--------|-----------------------|
+| `{"rating":5}` | `rating` is 5 |
+| `{"rating":{"$gte":4}}` | `rating` is 4 or more |
+| `{"rating":{"$lt":3}}` | `rating` is below 3 |
+| `{"rating":{"$ne":1}}` | `rating` is not 1 |
+| `{"$and":[{"rating":5},{"lang":"en"}]}` | Both are true |
+
+<!-- /SECTION: configuration -->
 
 ---
 
-## Operations
-
-| Operation | HTTP Call | Description |
-| --------- | --------- | ----------- |
-| `list_collections` | `GET /api/v2/tenants/{tenant}/databases/{database}/collections` | List all collections in the tenant/database. |
-| `heartbeat` | `GET /api/v2/heartbeat` | Health-check the ChromaDB instance. |
-| `create_collection` | `POST .../collections` | Create a collection (`get_or_create: true`). Requires `collectionName`. |
-| `get_collection` | `GET .../collections/{name}` | Get a single collection by name. Requires `collectionName`. |
-| `delete_collection` | `DELETE .../collections/{name}` | Delete a collection by name. Requires `collectionName`. |
-| `add_documents` | `POST .../collections/{name}/add` | Add documents to a collection. Requires `collectionName` and `documents`. |
-| `query` | `POST .../collections/{name}/query` | Query a single collection. Requires `collectionName` and `queryTexts`. |
-| `search_all` | Multiple `GET`/`POST` calls | Query across all (or prefix-filtered) collections and merge/rank results. Requires `queryTexts`. |
-
----
-
-## Add Documents Behavior
-
-- `documents` must be a JSON array of strings — the node throws an error if missing or not an array.
-- `ids`: if the provided array's length matches `documents`, it is used as-is. Otherwise, IDs are **auto-generated** as `"<timestamp>-<index>"` for each document.
-- `metadatas`: only sent if its array length matches `documents`; otherwise omitted from the request.
-
----
-
-## Search All Behavior
-
-The `search_all` operation is a **generic, multi-collection search**:
-
-1. Only the **first** entry of `queryTexts` is used (single query per call).
-2. All collections are listed via `list_collections`.
-3. If `collectionPrefix` is set, only collections whose name starts with that prefix are searched.
-4. Each matching collection is queried **concurrently** (`Promise.all`) with the same query text, `nResults`, and `where` filter.
-5. Errors from individual collections are **silently ignored** — a failing collection does not fail the whole operation.
-6. Chroma's per-collection nested arrays (`documents`, `distances`, `metadatas`, `ids`) are **flattened** into a single list of `{ collection, document, distance, metadata, id }` objects.
-7. Results are **sorted by ascending distance** (lower distance = more relevant for L2/cosine metrics).
-8. The final list is **sliced to the top `nResults`** entries across all collections combined.
-
----
-
+<!-- SECTION: inputs-outputs -->
 ## Inputs & Outputs
 
 ### Inputs
 
-The node does not require workflow input. All configuration is provided through the node configuration.
+| Input | Type | Description |
+|-------|------|-------------|
+| `input` | `any` | Starts the node. The values are read from the fields, and a field can use a text from the previous step with **Expression** |
 
 ### Outputs
 
-Output shape depends on the operation:
+| Output | Type | Description |
+|--------|------|-------------|
+| `success` | `any` | The answer, different for each operation |
+| `error` | `Error` | A field is missing or not correct, or the server refused the request |
 
-| Operation | Output |
-| --------- | ------ |
-| `list_collections` | Array of collection objects as returned by ChromaDB. |
-| `heartbeat` | ChromaDB heartbeat response object. |
-| `create_collection` / `get_collection` | Collection object (id, name, metadata, etc). |
-| `delete_collection` | ChromaDB deletion confirmation response. |
-| `add_documents` | ChromaDB add response. |
-| `query` | Raw ChromaDB query response (`documents`, `distances`, `metadatas`, `ids`, nested per query text). |
-| `search_all` | Flattened, distance-sorted array of `{ collection, document, distance, metadata, id }`, limited to `nResults`. |
+### Output Structure
 
----
+| Operation | Result |
+|-----------|--------|
+| `heartbeat` | An object with the time of the server, in `nanosecond heartbeat` |
+| `create_collection`, `get_collection` | The collection: `id`, `name`, `metadata`, `dimension` and its settings |
+| `list_collections` | A list of collections |
+| `add_documents`, `delete_collection` | An empty object, `{}`: the operation succeeded |
+| `query` | The texts found, in the format below |
+| `search_all` | A simple list, in the format below |
 
-## Output Example
-
-### `query`
+#### Result of query
 
 ```json
 {
-  "documents": [["ChromaDB is an open-source vector database."]],
-  "distances": [[0.184]],
-  "metadatas": [[{ "source": "docs" }]],
-  "ids": [["doc-1"]]
+  "ids": [["a", "b"]],
+  "embeddings": null,
+  "documents": [["Fast delivery", "Broken product"]],
+  "uris": null,
+  "metadatas": [[{ "rating": 5 }, { "rating": 1 }]],
+  "distances": [[0.020000005, 1.6199999]],
+  "include": ["documents", "metadatas", "distances"]
 }
 ```
 
-### `search_all`
+Each field has one list for each vector in **Query Embeddings**. With one vector, the texts are in `documents[0]`. The closest text is first, and a small distance means a similar meaning.
+
+#### Result of search_all
 
 ```json
 [
   {
-    "collection": "avis_2026",
-    "document": "Le service client était excellent.",
-    "distance": 0.112,
+    "collection": "reviews_2026",
+    "document": "Fast delivery",
+    "distance": 0,
     "metadata": { "rating": 5 },
-    "id": "1755000000-0"
-  },
-  {
-    "collection": "avis_2025",
-    "document": "Livraison rapide et produit conforme.",
-    "distance": 0.201,
-    "metadata": { "rating": 4 },
-    "id": "1754000000-2"
+    "id": "a"
   }
 ]
 ```
 
----
+The list is sorted, the closest text first. **Number of Results** is the maximum for all the collections together. Only the first vector is used. A collection with vectors of another length is not searched.
 
-## Configuration Examples
-
-### List Collections
-
-```json
-{
-  "operation": "list_collections"
-}
-```
-
-### Create Collection
-
-```json
-{
-  "operation": "create_collection",
-  "collectionName": "avis_2026",
-  "metadata": "{\"description\": \"Customer reviews 2026\"}"
-}
-```
-
-### Add Documents
-
-```json
-{
-  "operation": "add_documents",
-  "collectionName": "avis_2026",
-  "documents": "[\"Great service!\", \"Fast delivery.\"]",
-  "metadatas": "[{\"rating\": 5}, {\"rating\": 4}]"
-}
-```
-
-### Query a Collection
-
-```json
-{
-  "operation": "query",
-  "collectionName": "avis_2026",
-  "queryTexts": "[\"customer complaint about delivery\"]",
-  "nResults": 5,
-  "where": "{\"rating\": {\"$lt\": 3}}"
-}
-```
-
-### Search Across Collections by Prefix
-
-```json
-{
-  "operation": "search_all",
-  "queryTexts": "[\"customer complaint about delivery\"]",
-  "collectionPrefix": "avis_",
-  "nResults": 10
-}
-```
-
-### With Authentication
-
-```json
-{
-  "baseUrl": "https://chroma.example.com",
-  "apiKey": "your-api-key",
-  "operation": "query",
-  "collectionName": "avis_2026",
-  "queryTexts": "[\"delivery delay\"]"
-}
-```
+<!-- /SECTION: inputs-outputs -->
 
 ---
-
-## Workflow Integration
-
-### Sample Workflow: Add Documents → Query
-
-```json
-{
-  "nodes": [
-    {
-      "id": "chroma-add",
-      "type": "chromadb-manager",
-      "config": {
-        "operation": "add_documents",
-        "collectionName": "avis_2026",
-        "documents": "[\"Great service!\"]"
-      }
-    },
-    {
-      "id": "chroma-query",
-      "type": "chromadb-manager",
-      "config": {
-        "operation": "query",
-        "collectionName": "avis_2026",
-        "queryTexts": "[\"service quality\"]"
-      }
-    }
-  ]
-}
-```
-
-### Sample Workflow: RAG Pipeline
-
-```json
-{
-  "nodes": [
-    {
-      "id": "chroma-search-all",
-      "type": "chromadb-manager",
-      "config": {
-        "operation": "search_all",
-        "queryTexts": "[\"customer complaint\"]",
-        "collectionPrefix": "avis_",
-        "nResults": 8
-      }
-    },
-    {
-      "id": "build-context",
-      "type": "function"
-    },
-    {
-      "id": "llm-answer",
-      "type": "llm"
-    }
-  ]
-}
-```
-
-### Sample Workflow: Heartbeat → If → Query
-
-```json
-{
-  "nodes": [
-    {
-      "id": "chroma-heartbeat",
-      "type": "chromadb-manager",
-      "config": {
-        "operation": "heartbeat"
-      }
-    },
-    {
-      "id": "check-alive",
-      "type": "if"
-    },
-    {
-      "id": "chroma-query",
-      "type": "chromadb-manager",
-      "config": {
-        "operation": "query",
-        "collectionName": "avis_2026",
-        "queryTexts": "[\"delivery delay\"]"
-      }
-    }
-  ]
-}
-```
-
-### Common Patterns
-
-- Schedule → ChromaDB (`create_collection`) → ChromaDB (`add_documents`) — ingestion pipeline
-- ChromaDB (`search_all`) → Function (flatten/format) → LLM — RAG context retrieval
-- ChromaDB (`heartbeat`) → If → downstream ChromaDB operations — health-gated pipeline
-- ChromaDB (`query`) → If (distance threshold) → Notification — relevance alerting
-
----
-
-## Error Handling
-
-### Missing Required Parameter
-
-```text
-collectionName is required for create_collection
-collectionName is required
-documents must be a JSON array of strings.
-queryTexts is required for search_all
-```
-
-### Invalid JSON Input
-
-```text
-Invalid JSON for '<fieldName>': <parse error message>
-```
-
-Raised for any malformed JSON string passed to `metadata`, `documents`, `ids`, `metadatas`, `queryTexts`, or `where`.
-
-### ChromaDB API Error
-
-```text
-ChromaDB Error (<status>): <message>
-```
-
-Raised when ChromaDB returns a non-OK HTTP status. The message is taken from the response body's `message` field when present, otherwise the HTTP status text.
-
-### Request Failure
-
-```text
-ChromaDB Request Failed: <error message>
-```
-
-Wraps any network-level failure or the API error above.
-
-### Unimplemented Operation
-
-```text
-Operation <operation> not implemented.
-```
-
----
-
-## Troubleshooting
-
-### "collectionName is required for create_collection" / "collectionName is required"
-
-**Cause**
-
-`collectionName` was left empty for an operation that requires it.
-
-**Solution**
-
-Set `collectionName` to a valid, existing (or intended) collection name.
-
----
-
-### "documents must be a JSON array of strings."
-
-**Cause**
-
-The `documents` parameter for `add_documents` is missing, empty, or not a valid JSON array.
-
-**Solution**
-
-Provide a JSON array string, e.g. `["text one", "text two"]`.
-
----
-
-### "Invalid JSON for '<fieldName>': ..."
-
-**Cause**
-
-One of the JSON-string parameters (`metadata`, `documents`, `ids`, `metadatas`, `queryTexts`, `where`) contains malformed JSON.
-
-**Solution**
-
-Validate the JSON syntax for the named field before submitting.
-
----
-
-### "ChromaDB Error (<status>): ..."
-
-**Cause**
-
-ChromaDB rejected the request — common causes include a non-existent collection (`get_collection`, `delete_collection`, `add_documents`, `query`), an invalid `where` filter, or a permissions/auth issue.
-
-**Solution**
-
-Verify the collection exists (`list_collections`), check the `where` filter syntax, and confirm `apiKey` is set correctly if the instance requires authentication.
-
----
-
-### "ChromaDB Request Failed: ..."
-
-**Cause**
-
-The instance at `baseUrl` is unreachable — wrong URL, ChromaDB not running, or a network/firewall issue.
-
-**Solution**
-
-Confirm `baseUrl` is correct and the ChromaDB server is running and reachable; try the `heartbeat` operation first to verify connectivity.
-
----
-
-### `search_all` Returns Fewer Results Than Expected
-
-**Cause**
-
-Individual collection query failures are **silently skipped** — a collection with an incompatible embedding function, empty data, or an error will simply not contribute results, with no error surfaced.
-
-**Solution**
-
-Run `query` directly against the suspected collection to see the underlying error, or narrow `collectionPrefix` to isolate the problem collection.
-
----
-
-### Auto-Generated IDs Look Unexpected
-
-**Cause**
-
-If `ids` is omitted or its length doesn't match `documents`, IDs are auto-generated as `"<Date.now()>-<index>"`, which can produce **duplicate prefixes** for documents added within the same call in rapid succession from the same tick.
-
-**Solution**
-
-Provide an explicit `ids` array matching the length of `documents` if stable, predictable IDs are required.
-
----
-
-## Security
-
-The node performs outbound HTTP requests to the configured `baseUrl`.
-
-If `apiKey` is set, it is sent as an `Authorization: Bearer <apiKey>` header on every request.
-
-No credentials are required for a ChromaDB instance running without authentication enabled.
-
----
-
-## Notes
-
-The node returns the raw ChromaDB API response for most operations, except `search_all`, which flattens and re-ranks results client-side.
-
-The node does not:
-
-- Generate or manage embeddings itself (delegated to the ChromaDB server/embedding function)
-- Validate `where` filter syntax before sending it
-- Retry failed requests
-- Deduplicate documents across collections in `search_all`
-- Persist or cache query results
-
-It is intended to provide direct, low-level access to ChromaDB collection and query operations, plus a convenience cross-collection search, for downstream RAG and vector-search workflows.
-
----
-
-## Related
-
-- [Function](/docs/function) – Transform, flatten, or format query results
-- [HTTP Request](/docs/http-request) – Make additional custom ChromaDB API calls
----
-
-**---**
 
 <!-- SECTION: examples -->
-## Example Workflow
+## Examples
+
+### Example: Add and Search Reviews
+
+This is the workflow at the end of the page. The vectors have only three numbers, to be easy to read. A real model gives hundreds of them.
+
+1. **ChromaDB Manager** with `create_collection`, and `reviews` in **Collection Name**.
+2. A second **ChromaDB Manager** with `add_documents`:
+
+```json
+{
+  "collectionName": "reviews",
+  "documents": "[\"Fast delivery\",\"Broken product\",\"Kind support\"]",
+  "embeddings": "[[1,0,0],[0,1,0],[0,0,1]]",
+  "ids": "[\"a\",\"b\",\"c\"]",
+  "metadatas": "[{\"rating\":5},{\"rating\":1},{\"rating\":4}]"
+}
+```
+
+3. A third **ChromaDB Manager** with `query`, `[[0.9,0.1,0]]` in **Query Embeddings** and `2` in **Number of Results**.
+
+The result has `Fast delivery` first, then `Broken product`.
+
+---
+
+### Example: Search Only the Good Reviews
+
+In the example before, type `{"rating":{"$gte":4}}` in **Where**. The result has `Fast delivery` and `Kind support`.
+
+---
+
+### Example: Prepare the Texts and the Vectors
+
+The fields need a JSON text. When you have a list, change it in a **Function** node before **ChromaDB Manager**:
+
+```javascript
+const reviews = [
+  { text: "Fast delivery", vector: [1, 0, 0] },
+  { text: "Broken product", vector: [0, 1, 0] },
+];
+return {
+  documents: JSON.stringify(reviews.map((item) => item.text)),
+  embeddings: JSON.stringify(reviews.map((item) => item.vector)),
+};
+```
+
+1. In **ChromaDB Manager**, click **Expression** next to **Documents**, open **Function**, then `success`, and choose `documents`.
+2. Do the same for **Embeddings** with `embeddings`.
+
+---
+
+### Example: Give the Texts to an AI Model
+
+Add a **Function** node after `query` to put the texts found in one text:
+
+```javascript
+return { context: input.documents[0].join("\n") };
+```
+
+Use `context` in the prompt of the AI node, followed by the question.
+
+<!-- /SECTION: examples -->
+
+---
+
+<!-- SECTION: workflow-example -->
+## Workflow Integration
+
+### Example Workflow
 
 ```fusion-workflow
 src: example.workflow.json
-title: Use ChromaDB Manager in a workflow
+title: Add three reviews to ChromaDB and search them
 ```
-<!-- /SECTION: examples -->
 
+Start the workflow, then click the **Manual Trigger**. A ChromaDB server must run on `http://localhost:8000`. The texts found appear in the **Log** node.
+
+### Common Patterns
+
+- **Fill the database:** get the documents → embeddings model → Function → ChromaDB Manager (`add_documents`)
+- **Answer a question:** question → embeddings model → Function → ChromaDB Manager (`query`) → Function → AI model
+- **Check before working:** ChromaDB Manager (`heartbeat`) → the other steps
+
+<!-- /SECTION: workflow-example -->
+
+---
+
+<!-- SECTION: troubleshooting -->
+## Troubleshooting
+
+### Common Issues
+
+#### The results have no relation with the question
+
+**Cause:** The texts and the question do not use the same embeddings model.
+
+**Solution:** Use one model for both, and add the texts again if you change it.
+
+#### The new version of a text is not saved
+
+**Cause:** Its ID already exists.
+
+**Solution:** Use a new ID, or delete the collection and add the texts again.
+
+#### `search_all` returns an empty list
+
+**Cause:** No collection starts with **Collection Prefix**, or the collections are empty.
+
+**Solution:** Check the names with `list_collections`.
+
+### Error Reference
+
+| Message | Cause | Solution |
+|---------|-------|----------|
+| `ChromaDB Request Failed: fetch failed` | The server is stopped, or **Base URL** is not correct | Start ChromaDB, then try `heartbeat` |
+| `ChromaDB Request Failed: ChromaDB Error (404): Collection [reviews] does not exist` | The collection was not created | Run `create_collection` first, or check the name |
+| `Collection expecting embedding with dimension of 3, got 2` | The vector does not have the length used in the collection | Use the same embeddings model for everything |
+| `Expected a name containing 3-512 characters` | **Collection Name** is too short or has a forbidden character | Use at least 3 letters or numbers |
+| `collectionName is required` | **Collection Name** is empty | Type the name of the collection |
+| `documents must be a JSON array of strings.` | **Documents** is empty or is not a list | Type a list: `["text 1","text 2"]` |
+| `embeddings must be a JSON array of number vectors (e.g. [[0.1,0.2]]).` | **Embeddings** is empty or has something other than numbers. The same message exists for **Query Embeddings** | Type a list of vectors |
+| `embeddings must contain one vector per document (3 documents, 1 vectors).` | There are not as many vectors as texts | Give one vector for each text |
+| `Invalid JSON for 'metadata'` | The text is not correct JSON. The name of the field changes | Use double quotes, and check the commas and the brackets |
+| `queryEmbeddings: Invalid string` | The value chosen with **Expression** is a list, not a text | Use `JSON.stringify` in a **Function** node, as in the example |
+| `search_all failed for all collections` | No collection accepts the vector | Check the length of the vector |
+
+<!-- /SECTION: troubleshooting -->
+
+---
+
+<!-- SECTION: related -->
+## Related
+
+- [Qdrant](/docs/qdrant) - Use another vector database
+- [Function](/docs/function) - Change the data with your own code
+- [HTTP Request](/docs/http-request) - Call another service
+- [If-Else](/docs/if-else) - Continue only when a condition is true
+
+<!-- /SECTION: related -->
+
+---
+
+<!-- SECTION: changelog -->
 ## Changelog
 
 | Version | Date | Changes |
-| ------- | ---- | ------- |
+|---------|------|---------|
 | 1.0.0 | 2026-08-12 | Initial release |
+
+<!-- /SECTION: changelog -->
