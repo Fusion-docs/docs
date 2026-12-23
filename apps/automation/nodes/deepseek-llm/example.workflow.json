@@ -1,11 +1,11 @@
 {
-  "name": "Answer a question with an agent powered by DeepSeek LLM",
+  "name": "Call DeepSeek LLM from a Manual Trigger",
   "variables": {},
   "secretNames": [],
   "nodes": [
     {
       "position": {
-        "x": 80,
+        "x": 120,
         "y": 120
       },
       "width": 72,
@@ -40,91 +40,8 @@
     },
     {
       "position": {
-        "x": 240,
+        "x": 320,
         "y": 120
-      },
-      "width": 72,
-      "height": 72,
-      "measured": {
-        "width": 72,
-        "height": 72
-      },
-      "id": "hxtpdpff5e8ii49kq71n8mtz",
-      "type": "action",
-      "data": {
-        "description": "Executes custom JavaScript code on the input data.",
-        "showRunningStatus": true,
-        "name": "function",
-        "label": "Question",
-        "inputs": {
-          "input": {
-            "label": "Input"
-          }
-        },
-        "outputs": {
-          "success": {
-            "label": "Success",
-            "isConnectable": null
-          },
-          "error": {
-            "label": "Error",
-            "isConnectable": null
-          }
-        },
-        "parameters": {
-          "code": "return \"Write a JavaScript function that checks whether a string is a palindrome, and explain it.\";"
-        },
-        "defaultOutput": null
-      },
-      "inputs": null,
-      "outputs": null
-    },
-    {
-      "position": {
-        "x": 420,
-        "y": 108
-      },
-      "width": 96,
-      "height": 96,
-      "measured": {
-        "width": 96,
-        "height": 96
-      },
-      "id": "x272hpoevb9ooaedoecve6pr",
-      "type": "agent",
-      "data": {
-        "description": "An AI agent that can perform tasks using nodes as tools based on user input.",
-        "showRunningStatus": true,
-        "name": "agent",
-        "label": "Agent",
-        "inputs": {
-          "input": {
-            "label": "Input"
-          }
-        },
-        "outputs": {
-          "success": {
-            "label": "Success",
-            "isConnectable": null
-          },
-          "error": {
-            "label": "Error",
-            "isConnectable": null
-          }
-        },
-        "parameters": {
-          "threadId": "1",
-          "systemPrompt": "You are a helpful assistant. Answer clearly and concisely."
-        },
-        "defaultOutput": null
-      },
-      "inputs": null,
-      "outputs": null
-    },
-    {
-      "position": {
-        "x": 436,
-        "y": 300
       },
       "width": 72,
       "height": 72,
@@ -165,7 +82,7 @@
     },
     {
       "position": {
-        "x": 640,
+        "x": 520,
         "y": 110
       },
       "width": 256,
@@ -203,32 +120,16 @@
   "connections": [
     {
       "type": "directed",
-      "id": "xy-edge__vhs1k3aq6l6gt6mjxk87au5bsuccess-hxtpdpff5e8ii49kq71n8mtzinput",
+      "id": "xy-edge__vhs1k3aq6l6gt6mjxk87au5bsuccess-5n8i4p40mgg1w103dgdzvgpminput",
       "source": "vhs1k3aq6l6gt6mjxk87au5b",
-      "target": "hxtpdpff5e8ii49kq71n8mtz",
+      "target": "5n8i4p40mgg1w103dgdzvgpm",
       "sourceHandle": "success",
       "targetHandle": "input"
     },
     {
       "type": "directed",
-      "id": "xy-edge__hxtpdpff5e8ii49kq71n8mtzsuccess-x272hpoevb9ooaedoecve6prinput",
-      "source": "hxtpdpff5e8ii49kq71n8mtz",
-      "target": "x272hpoevb9ooaedoecve6pr",
-      "sourceHandle": "success",
-      "targetHandle": "input"
-    },
-    {
-      "type": "agentConnection",
-      "id": "xy-edge__5n8i4p40mgg1w103dgdzvgpmllm-x272hpoevb9ooaedoecve6prllm",
+      "id": "xy-edge__5n8i4p40mgg1w103dgdzvgpmsuccess-m82i1lr3pe29gd8afpk054nzinput",
       "source": "5n8i4p40mgg1w103dgdzvgpm",
-      "target": "x272hpoevb9ooaedoecve6pr",
-      "sourceHandle": "llm",
-      "targetHandle": "llm"
-    },
-    {
-      "type": "directed",
-      "id": "xy-edge__x272hpoevb9ooaedoecve6prsuccess-m82i1lr3pe29gd8afpk054nzinput",
-      "source": "x272hpoevb9ooaedoecve6pr",
       "target": "m82i1lr3pe29gd8afpk054nz",
       "sourceHandle": "success",
       "targetHandle": "input"
