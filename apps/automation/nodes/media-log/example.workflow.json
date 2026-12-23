@@ -80,6 +80,47 @@
     {
       "position": {
         "x": 520,
+        "y": 120
+      },
+      "width": 72,
+      "height": 72,
+      "measured": {
+        "width": 72,
+        "height": 72
+      },
+      "id": "k3vq8m2xw7rj5tn9pd4hc6ya",
+      "type": "action",
+      "data": {
+        "description": "Executes custom JavaScript code on the input data.",
+        "showRunningStatus": true,
+        "name": "function",
+        "label": "Get Image URL",
+        "inputs": {
+          "input": {
+            "label": "Input"
+          }
+        },
+        "outputs": {
+          "success": {
+            "label": "Success",
+            "isConnectable": null
+          },
+          "error": {
+            "label": "Error",
+            "isConnectable": null
+          }
+        },
+        "parameters": {
+          "code": "// Pass only the image URL to the Media Viewer\nreturn input.url;"
+        },
+        "defaultOutput": null
+      },
+      "inputs": null,
+      "outputs": null
+    },
+    {
+      "position": {
+        "x": 720,
         "y": 110
       },
       "dragHandle": ".drag-handle__custom",
@@ -102,7 +143,9 @@
           }
         },
         "outputs": {},
-        "parameters": {},
+        "parameters": {
+          "mediaType": "photo"
+        },
         "defaultOutput": null
       },
       "inputs": null,
@@ -120,8 +163,16 @@
     },
     {
       "type": "directed",
-      "id": "xy-edge__s6qp5mny4pe90q0gkrffagdasuccess-eiotn5d5zunowc2dryzhhq2tinput",
+      "id": "xy-edge__s6qp5mny4pe90q0gkrffagdasuccess-k3vq8m2xw7rj5tn9pd4hc6yainput",
       "source": "s6qp5mny4pe90q0gkrffagda",
+      "target": "k3vq8m2xw7rj5tn9pd4hc6ya",
+      "sourceHandle": "success",
+      "targetHandle": "input"
+    },
+    {
+      "type": "directed",
+      "id": "xy-edge__k3vq8m2xw7rj5tn9pd4hc6yasuccess-eiotn5d5zunowc2dryzhhq2tinput",
+      "source": "k3vq8m2xw7rj5tn9pd4hc6ya",
       "target": "eiotn5d5zunowc2dryzhhq2t",
       "sourceHandle": "success",
       "targetHandle": "input"

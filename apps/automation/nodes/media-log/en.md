@@ -172,6 +172,8 @@ Connect it after a structure-prediction node that returns PDB data.
 
 ### Sample Workflow
 
+The sample gets a random photo from **Lorem Picsum**, uses a **Function** node to pass on only its `url`, and shows the image with `mediaType` set to `photo`.
+
 ```fusion-workflow
 src: example.workflow.json
 title: Show a Lorem Picsum image in the Media Viewer
