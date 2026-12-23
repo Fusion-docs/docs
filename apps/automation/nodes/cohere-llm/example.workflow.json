@@ -1,11 +1,11 @@
 {
-  "name": "Answer a question with an agent powered by Cohere LLM",
+  "name": "Call Cohere LLM from a Manual Trigger",
   "variables": {},
   "secretNames": [],
   "nodes": [
     {
       "position": {
-        "x": 80,
+        "x": 120,
         "y": 120
       },
       "width": 72,
@@ -40,91 +40,8 @@
     },
     {
       "position": {
-        "x": 240,
+        "x": 320,
         "y": 120
-      },
-      "width": 72,
-      "height": 72,
-      "measured": {
-        "width": 72,
-        "height": 72
-      },
-      "id": "ak1vrjnvgfygwwqc38hyf9sx",
-      "type": "action",
-      "data": {
-        "description": "Executes custom JavaScript code on the input data.",
-        "showRunningStatus": true,
-        "name": "function",
-        "label": "Question",
-        "inputs": {
-          "input": {
-            "label": "Input"
-          }
-        },
-        "outputs": {
-          "success": {
-            "label": "Success",
-            "isConnectable": null
-          },
-          "error": {
-            "label": "Error",
-            "isConnectable": null
-          }
-        },
-        "parameters": {
-          "code": "return \"Explain retrieval-augmented generation (RAG) in three short paragraphs.\";"
-        },
-        "defaultOutput": null
-      },
-      "inputs": null,
-      "outputs": null
-    },
-    {
-      "position": {
-        "x": 420,
-        "y": 108
-      },
-      "width": 96,
-      "height": 96,
-      "measured": {
-        "width": 96,
-        "height": 96
-      },
-      "id": "mecosfogyr3xkxwnrek8pk3y",
-      "type": "agent",
-      "data": {
-        "description": "An AI agent that can perform tasks using nodes as tools based on user input.",
-        "showRunningStatus": true,
-        "name": "agent",
-        "label": "Agent",
-        "inputs": {
-          "input": {
-            "label": "Input"
-          }
-        },
-        "outputs": {
-          "success": {
-            "label": "Success",
-            "isConnectable": null
-          },
-          "error": {
-            "label": "Error",
-            "isConnectable": null
-          }
-        },
-        "parameters": {
-          "threadId": "1",
-          "systemPrompt": "You are a helpful assistant. Answer clearly and concisely."
-        },
-        "defaultOutput": null
-      },
-      "inputs": null,
-      "outputs": null
-    },
-    {
-      "position": {
-        "x": 436,
-        "y": 300
       },
       "width": 72,
       "height": 72,
@@ -165,7 +82,7 @@
     },
     {
       "position": {
-        "x": 640,
+        "x": 520,
         "y": 110
       },
       "width": 256,
@@ -203,32 +120,16 @@
   "connections": [
     {
       "type": "directed",
-      "id": "xy-edge__hbrpoig8f1cbfno6b9m80o2rsuccess-ak1vrjnvgfygwwqc38hyf9sxinput",
+      "id": "xy-edge__hbrpoig8f1cbfno6b9m80o2rsuccess-r9oudocuzrenun5z3jqip98qinput",
       "source": "hbrpoig8f1cbfno6b9m80o2r",
-      "target": "ak1vrjnvgfygwwqc38hyf9sx",
+      "target": "r9oudocuzrenun5z3jqip98q",
       "sourceHandle": "success",
       "targetHandle": "input"
     },
     {
       "type": "directed",
-      "id": "xy-edge__ak1vrjnvgfygwwqc38hyf9sxsuccess-mecosfogyr3xkxwnrek8pk3yinput",
-      "source": "ak1vrjnvgfygwwqc38hyf9sx",
-      "target": "mecosfogyr3xkxwnrek8pk3y",
-      "sourceHandle": "success",
-      "targetHandle": "input"
-    },
-    {
-      "type": "agentConnection",
-      "id": "xy-edge__r9oudocuzrenun5z3jqip98qllm-mecosfogyr3xkxwnrek8pk3yllm",
+      "id": "xy-edge__r9oudocuzrenun5z3jqip98qsuccess-1zxoi65fdhjk1eyy37q9ah8rinput",
       "source": "r9oudocuzrenun5z3jqip98q",
-      "target": "mecosfogyr3xkxwnrek8pk3y",
-      "sourceHandle": "llm",
-      "targetHandle": "llm"
-    },
-    {
-      "type": "directed",
-      "id": "xy-edge__mecosfogyr3xkxwnrek8pk3ysuccess-1zxoi65fdhjk1eyy37q9ah8rinput",
-      "source": "mecosfogyr3xkxwnrek8pk3y",
       "target": "1zxoi65fdhjk1eyy37q9ah8r",
       "sourceHandle": "success",
       "targetHandle": "input"
