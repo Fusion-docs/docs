@@ -1,0 +1,105 @@
+{
+  "name": "Change the format of a date",
+  "nodes": [
+    {
+      "id": "5c3ce5070b9d5c125414a4d8",
+      "type": "trigger",
+      "position": {
+        "x": 120,
+        "y": 120
+      },
+      "data": {
+        "name": "manual-trigger",
+        "label": "Manual Trigger",
+        "description": "Triggers the workflow manually.",
+        "showRunningStatus": false,
+        "inputs": {},
+        "outputs": {
+          "success": {
+            "label": "Success"
+          },
+          "error": {
+            "label": "Error"
+          }
+        },
+        "parameters": {}
+      }
+    },
+    {
+      "id": "343c98fb96e72a4562728f9d",
+      "type": "action",
+      "position": {
+        "x": 320,
+        "y": 120
+      },
+      "data": {
+        "name": "parse-date",
+        "label": "Parse Date",
+        "description": "Parse a date and return it in the selected output format.",
+        "showRunningStatus": false,
+        "inputs": {
+          "input": {
+            "label": "Input"
+          }
+        },
+        "outputs": {
+          "success": {
+            "label": "Success"
+          },
+          "error": {
+            "label": "Error"
+          }
+        },
+        "parameters": {
+          "data": "2026-12-25T14:30:00Z",
+          "outputFormat": "DD/MM/YYYY"
+        }
+      }
+    },
+    {
+      "id": "d5a5dad63f6422c1e172ab5f",
+      "type": "display",
+      "position": {
+        "x": 520,
+        "y": 128
+      },
+      "dragHandle": ".drag-handle__custom",
+      "data": {
+        "name": "log",
+        "label": "Log",
+        "description": "Logs the input data to the console.",
+        "showRunningStatus": false,
+        "inputs": {
+          "input": {
+            "label": "Input"
+          }
+        },
+        "outputs": {
+          "success": {
+            "label": "Success",
+            "isConnectable": false
+          }
+        },
+        "parameters": {}
+      }
+    }
+  ],
+  "connections": [
+    {
+      "id": "xy-edge__5c3ce5070b9d5c125414a4d8success-343c98fb96e72a4562728f9dinput",
+      "type": "directed",
+      "source": "5c3ce5070b9d5c125414a4d8",
+      "target": "343c98fb96e72a4562728f9d",
+      "sourceHandle": "success",
+      "targetHandle": "input"
+    },
+    {
+      "id": "xy-edge__343c98fb96e72a4562728f9dsuccess-d5a5dad63f6422c1e172ab5finput",
+      "type": "directed",
+      "source": "343c98fb96e72a4562728f9d",
+      "target": "d5a5dad63f6422c1e172ab5f",
+      "sourceHandle": "success",
+      "targetHandle": "input"
+    }
+  ]
+}
