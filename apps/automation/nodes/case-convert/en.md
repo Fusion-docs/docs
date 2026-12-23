@@ -96,10 +96,10 @@ These results are for the text `Hello Fusion World`:
 
 ### Tips
 
-- **Separate words with spaces** for `camel` and `pascal`. To convert `hello_fusion_world`, first change `_` to a space with a **Replace** node.
-- **`kebab` and `snake`** also accept words written as `helloFusionWorld`.
+- **Words can be separated** by spaces, `_` or `-`. `hello_fusion_world` becomes `helloFusionWorld` in `camel` mode.
+- **You can go back:** `helloFusionWorld` becomes `hello_fusion_world` in `snake` mode.
 - **Punctuation and accents** are kept. Remove punctuation first if you are creating a URL or a file name.
-- **Spaces at the start or end** become `-` or `_` in `kebab` and `snake`. Remove them first with a **Trim** node.
+- **Spaces at the start or end** are removed in `camel`, `pascal`, `kebab` and `snake`.
 
 <!-- /SECTION: configuration -->
 
@@ -199,8 +199,7 @@ Start the workflow, then click the **Manual Trigger**. The converted text appear
 
 ### Common Patterns
 
-- **Clean URL:** Trim → Regex Replace (remove punctuation) → Case Convert (`kebab`)
-- **From snake_case to camelCase:** Replace (`_` to a space) → Case Convert (`camel`)
+- **Clean URL:** Regex Replace (remove punctuation) → Case Convert (`kebab`)
 
 <!-- /SECTION: workflow-example -->
 
@@ -222,12 +221,6 @@ Start the workflow, then click the **Manual Trigger**. The converted text appear
 **Cause:** The node received a whole object and converted it as one text.
 
 **Solution:** Use **Expression** to choose only the field you need, as shown in [Convert One Field from the Previous Step](#example-convert-one-field-from-the-previous-step).
-
-#### `_` or `-` is still there in `camel` or `pascal`
-
-**Cause:** These modes expect words separated by spaces.
-
-**Solution:** Change `_` or `-` to a space with a **Replace** node first.
 
 ### Error Reference
 

@@ -112,7 +112,7 @@ It returns the API's answer unchanged on the `success` output.
 | Tags | `getTag` | Get one tag | Tag ID |
 | Tags | `createTag` | Create a tag | Tag Name |
 | Tags | `addTagToPerson` | Add a tag to a person | Person ID, Tag ID |
-| Tags | `removeTagFromPerson` | Remove a tag from a person | Person ID, Tagging ID |
+| Tags | `removeTagFromPerson` | Remove a tag from a person | Person ID, Tag ID, Tagging ID |
 
 ### Main Parameters
 
@@ -193,7 +193,7 @@ A filter has the form `field operator 'value'`. The operators are `eq` (equal to
 | Email | `email` | `string` | Email address |
 | Phone | `phone` | `string` | Phone number |
 | Postal Code | `postalCode` | `string` | Postal code |
-| Custom Fields (JSON) | `customFieldsJson` | `string` | Your own fields. See [JSON Fields](#json-fields) |
+| Custom Fields (JSON) | `customFieldsJson` | `object` | Your own fields. See [JSON Fields](#json-fields) |
 
 ### Event Data (`eventData`)
 
@@ -228,7 +228,7 @@ A filter has the form `field operator 'value'`. The operators are `eq` (equal to
 | Title | `title` | `string` | Title. Required for `createPetition` |
 | Description | `description` | `string` | Public description |
 | Petition Text | `petitionText` | `string` | Text of the petition |
-| Targets (JSON Array) | `targetsJson` | `string` | Who the petition is addressed to. See [JSON Fields](#json-fields) |
+| Targets (JSON Array) | `targetsJson` | `array` | Who the petition is addressed to. See [JSON Fields](#json-fields) |
 
 ### Signature Data (`signatureData`)
 
@@ -247,12 +247,12 @@ A filter has the form `field operator 'value'`. The operators are `eq` (equal to
 
 ### JSON Fields
 
-**Custom Fields (JSON)** and **Targets (JSON Array)** take JSON written as text: put the whole value between double quotes, and write `\"` for each quote inside.
+**Custom Fields (JSON)** and **Targets (JSON Array)** take JSON. Put the names and the texts between double quotes.
 
 | Field | Type this in the form |
 |-------|-----------------------|
-| Custom Fields (JSON) | `"{\"source\": \"web\", \"level\": \"activist\"}"` |
-| Targets (JSON Array) | `"[{\"name\": \"Governor Smith\"}]"` |
+| Custom Fields (JSON) | `{"source": "web", "level": "activist"}` |
+| Targets (JSON Array) | `[{"name": "Governor Smith"}]` |
 
 ### Notes
 
@@ -389,7 +389,7 @@ See [Find an ID](#find-an-id) to get the ID.
     "familyName": "Doe",
     "email": "jane@example.com",
     "postalCode": "20009",
-    "customFieldsJson": "{\"source\": \"web\"}"
+    "customFieldsJson": { "source": "web" }
   }
 }
 ```
@@ -474,7 +474,7 @@ Add your API key to the **Action Network** node, start the workflow, then click 
 
 #### My custom fields or petition targets are missing
 
-**Cause:** The value is not written as text.
+**Cause:** The value is not valid JSON.
 
 **Solution:** Enter the value as shown in [JSON Fields](#json-fields).
 

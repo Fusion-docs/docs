@@ -86,9 +86,10 @@ You give the node a list and choose how to compare the items: the whole item, or
 
 In `byKey` mode, choose a field that:
 
-- exists in every item of the list
 - is at the first level of the item. For a field inside another object, see [Compare a Field Inside Another Object](#example-compare-a-field-inside-another-object)
 - holds a text or a number
+
+Items that do not have this field are all kept.
 
 ### How Values Are Compared
 
@@ -290,7 +291,7 @@ Start the workflow, then click the **Manual Trigger**. The list without duplicat
 
 **Solution:** For objects, use `byKey` with the field to compare. For capital letters and spaces, see [Ignore Capital Letters and Spaces](#example-ignore-capital-letters-and-spaces).
 
-#### Too many items are removed in `byKey` mode
+#### No item is removed in `byKey` mode
 
 **Cause:** The name in **Key** is not a field of the items, or the field is inside another object.
 

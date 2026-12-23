@@ -96,6 +96,7 @@ These results are for the object `{"user": {"name": "Jane"}}`:
 | `null` | Kept as `null` |
 | A list | Kept as a list. The objects inside it are not flattened |
 | An object | Replaced by its own keys, with the parent key in front |
+| An empty object `{}` | Kept as `{}` |
 
 ### Which Object Is Flattened
 

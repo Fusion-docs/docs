@@ -234,7 +234,6 @@ Start the workflow, then click the **Manual Trigger**. The hash appears in the *
 | Message | Cause | Solution |
 |---------|-------|----------|
 | `Data is required for hashing` | **Data** is empty and the previous step returned nothing | Type a text in **Data**, or check the previous step |
-| `Hash computation failed: … unsupported` | The server does not support the selected algorithm | Choose an algorithm from [Choose an Algorithm](#choose-an-algorithm) |
 
 <!-- /SECTION: troubleshooting -->
 
