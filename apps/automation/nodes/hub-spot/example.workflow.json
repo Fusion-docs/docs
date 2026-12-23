@@ -1,20 +1,35 @@
 {
-  "name": "HubSpot test",
+  "name": "Use HubSpot in a workflow",
   "nodes": [
     {
+      "id": "trigger",
+      "type": "trigger",
       "position": {
-        "x": 554.5,
-        "y": 248.5
+        "x": 80,
+        "y": 160
       },
-      "width": 72,
-      "height": 72,
-      "selected": true,
-      "id": "pjocds28r1a8wv0ookph8gyq",
-      "type": "action",
       "data": {
-        "description": "HubSpot API - CRM and marketing automation. Manage contacts, companies, deals, tickets, and more.",
-        "showRunningStatus": true,
-        "_morphing": false,
+        "name": "manual-trigger",
+        "label": "Run",
+        "inputs": {},
+        "outputs": {
+          "success": {
+            "label": "Success"
+          },
+          "error": {
+            "label": "Error"
+          }
+        }
+      }
+    },
+    {
+      "id": "integration",
+      "type": "action",
+      "position": {
+        "x": 300,
+        "y": 160
+      },
+      "data": {
         "name": "hub-spot",
         "label": "HubSpot",
         "inputs": {
@@ -24,70 +39,24 @@
         },
         "outputs": {
           "success": {
-            "label": "Success",
-            "isConnectable": null
+            "label": "Success"
           },
           "error": {
-            "label": "Error",
-            "isConnectable": null
+            "label": "Error"
           }
-        },
-        "parameters": {},
-        "defaultOutput": null
-      },
-      "inputs": null,
-      "outputs": null
+        }
+      }
     },
     {
-      "position": {
-        "x": 408.5,
-        "y": 210.5
-      },
-      "width": 72,
-      "height": 72,
-      "selected": false,
-      "id": "xejaexq5o782uvnrx7g0732a",
-      "type": "trigger",
-      "data": {
-        "description": "Triggers the workflow manually.",
-        "showRunningStatus": false,
-        "_morphing": false,
-        "name": "manual-trigger",
-        "label": "Manual Trigger",
-        "inputs": {},
-        "outputs": {
-          "success": {
-            "label": "Success",
-            "isConnectable": null
-          },
-          "error": {
-            "label": "Error",
-            "isConnectable": null
-          }
-        },
-        "parameters": {},
-        "defaultOutput": null
-      },
-      "inputs": null,
-      "outputs": null
-    },
-    {
-      "position": {
-        "x": 654.5,
-        "y": 237.5
-      },
-      "width": 256,
-      "height": 100,
-      "dragHandle": ".drag-handle__custom",
-      "selected": false,
-      "id": "r7j8h2ljw2udvc1fz5jf041a",
+      "id": "output",
       "type": "display",
+      "position": {
+        "x": 520,
+        "y": 160
+      },
       "data": {
-        "description": "Logs the input data to the console.",
-        "showRunningStatus": false,
-        "_morphing": false,
         "name": "log",
-        "label": "Log",
+        "label": "Result",
         "inputs": {
           "input": {
             "label": "Input"
@@ -95,37 +64,26 @@
         },
         "outputs": {
           "success": {
-            "label": "Success",
-            "isConnectable": false
+            "label": "Success"
           }
-        },
-        "parameters": {},
-        "defaultOutput": null
-      },
-      "inputs": null,
-      "outputs": null
+        }
+      }
     }
   ],
   "connections": [
     {
+      "id": "trigger-integration",
       "type": "directed",
-      "id": "xy-edge__xejaexq5o782uvnrx7g0732asuccess-pjocds28r1a8wv0ookph8gyqinput",
-      "data": {
-        "isAnimated": false
-      },
-      "source": "xejaexq5o782uvnrx7g0732a",
-      "target": "pjocds28r1a8wv0ookph8gyq",
+      "source": "trigger",
+      "target": "integration",
       "sourceHandle": "success",
       "targetHandle": "input"
     },
     {
+      "id": "integration-output",
       "type": "directed",
-      "id": "xy-edge__pjocds28r1a8wv0ookph8gyqsuccess-r7j8h2ljw2udvc1fz5jf041ainput",
-      "data": {
-        "isAnimated": false
-      },
-      "source": "pjocds28r1a8wv0ookph8gyq",
-      "target": "r7j8h2ljw2udvc1fz5jf041a",
+      "source": "integration",
+      "target": "output",
       "sourceHandle": "success",
       "targetHandle": "input"
     }

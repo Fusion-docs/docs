@@ -1,25 +1,49 @@
 ---
 node_id: "hub-spot"
 title: "HubSpot"
-description: "Read and manage HubSpot CRM records, associations, properties, and pipelines."
+description: "Read, create, update, search, batch and delete HubSpot CRM records (contacts, companies, deals, tickets, products, line items, quotes, notes, tasks, activities), and manage associations, properties and pipelines."
 category: "peer-only"
 subcategory: "integrations"
-version: "1.0.0"
+version: "1.1.0"
 language: "en"
-last_updated: "2026-10-12"
+last_updated: "2026-12-23"
 author: "Fusion Team"
-tags: [integration, hubspot, crm, contacts, companies, deals, tickets]
-related_nodes: []
+tags:
+  - hubspot
+  - crm
+  - contacts
+  - companies
+  - deals
+  - tickets
+related_nodes:
+  - high-level-action
+  - if-else
+  - slack
 ---
 
 <!-- SECTION: overview -->
 # HubSpot
 
-> **Category:** Peer-only Integrations | **Type:** Action Node
+> **Category:** Peer-Only Integrations &nbsp;&nbsp;|&nbsp;&nbsp;**Type:** Action Node
 
-Use the HubSpot node to send one request to the HubSpot CRM API per execution. It covers contacts, companies, deals, tickets, line items, products, quotes, notes, tasks, engagements, associations, properties, and pipelines. The default operation lists contacts. The node returns the parsed JSON response without reshaping it.
+Work with the **HubSpot CRM** from a workflow, through the **HubSpot CRM API v3** (associations: **v4**). Each run makes one request and returns the HubSpot response as JSON.
 
-This page describes the supplied node code and its generated requests. Availability of a particular CRM endpoint still depends on the HubSpot API and the token's permissions.
+| Area | Operations |
+|------|------------|
+| Contacts, companies, deals, tickets | list, get, create, update, delete, search, batch read / create / update / delete |
+| Line items, products, quotes, notes, tasks | list, get, create, update, delete |
+| Activities (calls, emails, meetings, notes, tasks) | create, update, delete |
+| Associations | get, create (default type), delete |
+| Properties | list, update |
+| Pipelines | list, get |
+
+### Use Cases
+
+- **Lead capture:** Create a contact from a form, then a deal associated with it.
+- **Sync:** Read or search contacts and companies and push them to a sheet, a database or another tool.
+- **Sales automation:** Move a deal to another stage when something happens elsewhere (payment, signature).
+- **Support:** Create a ticket from an email or a chat message, and log a note on it.
+- **Activity logging:** Log calls, emails or meetings made in other tools on the HubSpot timeline.
 
 <!-- /SECTION: overview -->
 
@@ -28,227 +52,489 @@ This page describes the supplied node code and its generated requests. Availabil
 <!-- SECTION: configuration -->
 ## Configuration
 
-`operation` defaults to `getContacts`; the other fields are optional in the schema. The handler applies operation-specific checks at runtime. Fields with `dependsOn` are shown only for the listed operations in the configuration UI, although the handler may use them elsewhere.
+### Authentication
 
-| Parameter | Type | Default | Use |
-|-----------|------|---------|-----|
-| `operation` | enum | `getContacts` | Selects the request. See the operation tables below. |
-| `accessToken` | string | None | OAuth or private app bearer token. Required at runtime for every operation; can also come from input. |
-| `contactId`, `companyId`, `dealId`, `ticketId` | string | None | Source record ID for singular read, update, or delete operations and associations. |
-| `lineItemId`, `productId`, `quoteId`, `noteId`, `taskId`, `engagementId` | string | None | Record ID for the corresponding singular operation. The first five can also identify association sources when `objectType` matches. |
-| `engagementType` | enum | None | `calls`, `emails`, `meetings`, `notes`, or `tasks`. Required for create, update, and delete engagement operations. |
-| `objectType` | string | `contacts` for properties; `deals` for pipelines | Object type in those URL paths. Required explicitly for associations. |
-| `fromObjectId` | string | None | Source record ID for associations. Takes precedence over the ID field selected by `objectType`. |
-| `toObjectType`, `toObjectId` | string | None | Target type and ID for associations. |
-| `propertyName` | string | None | Property name for `updateProperty`. |
-| `pipelineId` | string | None | Pipeline ID for `getPipeline`. |
-| `searchQuery` | string | None | Required for search operations. Sent as the trimmed `query` value in the JSON body. |
-| `objectIds` | string | None | Comma-separated IDs used to build `inputs: [{"id": ...}]` for batch read and batch delete. |
-| `requestBody` | string containing a JSON object | None | Complete payload for create and update operations. Batch reads/deletes and searches construct their own bodies; default association creation has no body. |
-| `limit` | number | None | Query parameter for list and association reads. |
-| `after` | string | None | Paging token for list and association reads. |
-| `properties` | string | None | Comma-separated property names for list, singular read, and batch read requests. |
+| Parameter | Type | Required | Description |
+|-----------|------|----------|-------------|
+| `accessToken` | `string` | Yes | HubSpot access token, sent as `Authorization: Bearer <token>`. Can also come from the input (`accessToken`, `access_token`, `token` or `apiKey`). |
 
-The node sends requests to `https://api.hubapi.com`. It sets `Accept: application/json` and `User-Agent: FusionV2/1.0`, plus `Authorization: Bearer <accessToken>` using the token resolved for the current execution. It adds `Content-Type: application/json` for a POST or PATCH with a nonempty body. Keep the token in private workflow configuration or pass it through a protected input.
+Use one of these tokens:
+
+- **Private app token** (existing legacy private apps): **Development → Legacy apps →** your app **→ Auth → Show token**. HubSpot no longer lets you create new legacy private apps (since October 2026); existing ones keep working.
+- **Service Key**: HubSpot's replacement for private apps for system-to-system integrations.
+- **OAuth access token** of a HubSpot app.
+
+Give the token the **scopes** of the objects you use, e.g. `crm.objects.contacts.read` / `.write`, `crm.objects.companies.*`, `crm.objects.deals.*`, `tickets`, `crm.schemas.*.read` for properties and pipelines.
+
+### Parameters
+
+| Parameter | Type | Used by | Description |
+|-----------|------|---------|-------------|
+| `operation` | `enum` | All | The operation (see below). Default: `getContacts`. |
+| `contactId`, `companyId`, `dealId`, `ticketId` | `string` | get / update / delete of that object | Record ID. |
+| `lineItemId`, `productId`, `quoteId`, `noteId`, `taskId` | `string` | get / update / delete of that object | Record ID. |
+| `engagementType` | `enum` | `createEngagement`, `updateEngagement`, `deleteEngagement` | `calls`, `emails`, `meetings`, `notes` or `tasks`. |
+| `engagementId` | `string` | `updateEngagement`, `deleteEngagement` | Activity ID. |
+| `requestBody` | `string` (JSON) | create / update / batch create / batch update / `updateProperty` | The HubSpot request body as a JSON object (see **Request bodies**). |
+| `searchQuery` | `string` | `searchContacts`, `searchCompanies`, `searchDeals`, `searchTickets` | Text to search in the default searchable properties (e.g. name, email, domain). |
+| `objectIds` | `string` | batch read / batch delete | Comma-separated IDs, e.g. `101,102`. |
+| `limit` | `number` | list operations, `getAssociations` | Results per page (HubSpot default 10, max 100). |
+| `after` | `string` | list operations, `getAssociations` | Paging cursor: `paging.next.after` of the previous response. |
+| `properties` | `string` | list, get, batch read | Comma-separated properties to return, e.g. `email,firstname,lastname`. Without it, HubSpot returns a few default properties. |
+| `objectType` | `string` | associations, properties, pipelines | Object type, e.g. `contacts`, `companies`, `deals`, `tickets`. Default `contacts` for properties, `deals` for pipelines. |
+| `fromObjectId` | `string` | associations | Source record ID. If empty, the ID field of `objectType` is used (e.g. `contactId` for `contacts`). |
+| `toObjectType`, `toObjectId` | `string` | associations | Target object type and record ID. |
+| `propertyName` | `string` | `updateProperty` | Internal name of the property. |
+| `pipelineId` | `string` | `getPipeline` | Pipeline ID (`default` for the default deal pipeline). |
+
+> IDs, the token and the body can also come from the input data with the same names (or `contact_id`, `deal_id`, `body`...). A value set in the node wins over the input.
+
+### Operations
+
+#### Contacts, companies, deals, tickets
+
+`<Object>` is `Contact` / `Contacts`, `Company` / `Companies`, `Deal` / `Deals` or `Ticket` / `Tickets`.
+
+| Operation | Request |
+|-----------|---------|
+| `get<Objects>` (e.g. `getContacts`) | `GET /crm/v3/objects/<type>?limit=&after=&properties=` |
+| `get<Object>` | `GET /crm/v3/objects/<type>/{id}?properties=` |
+| `create<Object>` | `POST /crm/v3/objects/<type>` with `requestBody` |
+| `update<Object>` | `PATCH /crm/v3/objects/<type>/{id}` with `requestBody` |
+| `delete<Object>` | `DELETE /crm/v3/objects/<type>/{id}` (moves it to the recycle bin) |
+| `search<Objects>` | `POST /crm/v3/objects/<type>/search` with `{ "query": "<searchQuery>" }` |
+| `batchRead<Objects>` | `POST /crm/v3/objects/<type>/batch/read` with the `objectIds` (and `properties`) |
+| `batchCreate<Objects>` | `POST /crm/v3/objects/<type>/batch/create` with `requestBody` |
+| `batchUpdate<Objects>` | `POST /crm/v3/objects/<type>/batch/update` with `requestBody` |
+| `batchDelete<Objects>` | `POST /crm/v3/objects/<type>/batch/archive` with the `objectIds` |
+
+#### Line items, products, quotes, notes, tasks
+
+Same pattern with `line_items`, `products`, `quotes`, `notes`, `tasks`: `getLineItems`, `getLineItem`, `createLineItem`, `updateLineItem`, `deleteLineItem`, and the same for `Product`, `Quote`, `Note` and `Task`.
+
+#### Activities
+
+| Operation | Request |
+|-----------|---------|
+| `createEngagement` | `POST /crm/v3/objects/<engagementType>` with `requestBody` |
+| `updateEngagement` | `PATCH /crm/v3/objects/<engagementType>/{engagementId}` with `requestBody` |
+| `deleteEngagement` | `DELETE /crm/v3/objects/<engagementType>/{engagementId}` |
+
+#### Associations (v4)
+
+| Operation | Request |
+|-----------|---------|
+| `getAssociations` | `GET /crm/v4/objects/{objectType}/{fromObjectId}/associations/{toObjectType}` |
+| `createAssociation` | `PUT /crm/v4/objects/{objectType}/{fromObjectId}/associations/default/{toObjectType}/{toObjectId}` (HubSpot's default association, e.g. contact ↔ company) |
+| `deleteAssociation` | `DELETE /crm/v4/objects/{objectType}/{fromObjectId}/associations/{toObjectType}/{toObjectId}` (removes all association labels between the two records) |
+
+#### Properties and pipelines
+
+| Operation | Request |
+|-----------|---------|
+| `getProperties` | `GET /crm/v3/properties/{objectType}` |
+| `updateProperty` | `PATCH /crm/v3/properties/{objectType}/{propertyName}` with `requestBody` (e.g. new label or options) |
+| `getPipelines` | `GET /crm/v3/pipelines/{objectType}` (`deals` or `tickets`) |
+| `getPipeline` | `GET /crm/v3/pipelines/{objectType}/{pipelineId}` |
+
+### Request bodies
+
+`requestBody` is the JSON body HubSpot expects, as text. Property values use the **internal names** of the properties (see `getProperties`).
+
+**Create or update one record:**
+
+```json
+{ "properties": { "email": "sara@example.com", "firstname": "Sara", "lastname": "Alami" } }
+```
+
+**Create a deal already associated with a contact** (association type `3` = deal to contact):
+
+```json
+{
+  "properties": { "dealname": "Website redesign", "amount": "2500", "pipeline": "default", "dealstage": "appointmentscheduled" },
+  "associations": [
+    { "to": { "id": "101" }, "types": [{ "associationCategory": "HUBSPOT_DEFINED", "associationTypeId": 3 }] }
+  ]
+}
+```
+
+**Batch create:**
+
+```json
+{ "inputs": [ { "properties": { "email": "a@example.com" } }, { "properties": { "email": "b@example.com" } } ] }
+```
+
+**Batch update:**
+
+```json
+{ "inputs": [ { "id": "101", "properties": { "lifecyclestage": "customer" } } ] }
+```
+
+**Log a call** (`createEngagement`, `engagementType: calls`):
+
+```json
+{ "properties": { "hs_timestamp": "2026-12-23T10:00:00Z", "hs_call_title": "Discovery call", "hs_call_body": "Discussed the quote", "hs_call_duration": "600000" } }
+```
 
 <!-- /SECTION: configuration -->
-
----
-
-<!-- SECTION: operations -->
-## Operations
-
-The paths below are relative to `https://api.hubapi.com`. `X` represents one of `contacts`, `companies`, `deals`, or `tickets`; `XId` is its corresponding ID field. The same singular and list pattern also applies to the other object groups shown below.
-
-### Contacts, companies, deals, and tickets
-
-| Operation pattern | Method | Path | Notes |
-|-------------------|--------|------|-------|
-| Plural list, such as `getContacts` | GET | `/crm/v3/objects/X` | Adds `limit`, `after`, and `properties` when supplied. |
-| Singular create, such as `createContact` | POST | `/crm/v3/objects/X` | Requires `requestBody`. |
-| Singular read, such as `getContact` | GET | `/crm/v3/objects/X/{XId}` | Requires the ID; can add `properties`. |
-| `updateX` (singular name) | PATCH | `/crm/v3/objects/X/{XId}` | Requires the ID and `requestBody`. |
-| `deleteX` (singular name) | DELETE | `/crm/v3/objects/X/{XId}` | Requires the ID. |
-| `batchReadX` | POST | `/crm/v3/objects/X/batch/read` | Builds an `inputs` array from `objectIds`; includes a `properties` array when supplied. |
-| `batchCreateX` | POST | `/crm/v3/objects/X/batch/create` | Requires `requestBody`. |
-| `batchUpdateX` | POST | `/crm/v3/objects/X/batch/update` | Requires `requestBody`. |
-| `batchDeleteX` | POST | `/crm/v3/objects/X/batch/archive` | Builds an `inputs` array from `objectIds`. |
-| `searchX` | POST | `/crm/v3/objects/X/search` | Sends `{ "query": "<trimmed searchQuery>" }`. |
-
-The exact operation names for each group are:
-
-| Object | Available operations |
-|--------|----------------------|
-| Contacts | `getContacts`, `createContact`, `getContact`, `updateContact`, `deleteContact`, `batchReadContacts`, `batchCreateContacts`, `batchUpdateContacts`, `batchDeleteContacts`, `searchContacts` |
-| Companies | `getCompanies`, `createCompany`, `getCompany`, `updateCompany`, `deleteCompany`, `batchReadCompanies`, `batchCreateCompanies`, `batchUpdateCompanies`, `batchDeleteCompanies`, `searchCompanies` |
-| Deals | `getDeals`, `createDeal`, `getDeal`, `updateDeal`, `deleteDeal`, `batchReadDeals`, `batchCreateDeals`, `batchUpdateDeals`, `batchDeleteDeals`, `searchDeals` |
-| Tickets | `getTickets`, `createTicket`, `getTicket`, `updateTicket`, `deleteTicket`, `batchReadTickets`, `batchCreateTickets`, `batchUpdateTickets`, `batchDeleteTickets`, `searchTickets` |
-
-### Other CRM objects
-
-For each row, the node provides the listed operations. List and singular GET requests accept `properties`; list GET requests also accept `limit` and `after`. Create and update require `requestBody`; singular read, update, and delete require the corresponding ID.
-
-| Object | Operations | Path |
-|--------|------------|------|
-| Line items | `getLineItems`, `createLineItem`, `getLineItem`, `updateLineItem`, `deleteLineItem` | `/crm/v3/objects/line_items[/{lineItemId}]` |
-| Products | `getProducts`, `createProduct`, `getProduct`, `updateProduct`, `deleteProduct` | `/crm/v3/objects/products[/{productId}]` |
-| Quotes | `getQuotes`, `createQuote`, `getQuote`, `updateQuote`, `deleteQuote` | `/crm/v3/objects/quotes[/{quoteId}]` |
-| Notes | `getNotes`, `createNote`, `getNote`, `updateNote`, `deleteNote` | `/crm/v3/objects/notes[/{noteId}]` |
-| Tasks | `getTasks`, `createTask`, `getTask`, `updateTask`, `deleteTask` | `/crm/v3/objects/tasks[/{taskId}]` |
-| Engagements | `getEngagements`, `createEngagement`, `getEngagement`, `updateEngagement`, `deleteEngagement` | See below. |
-
-The HTTP methods for these groups are GET for lists and singular reads, POST for creates, PATCH for updates, and DELETE for deletes. The bracketed ID suffix applies only to singular operations. For engagements, `getEngagements` uses `/crm/v3/objects/engagements` and `getEngagement` uses `/crm/v3/objects/engagements/{engagementId}`. Create, update, and delete instead use `/crm/v3/objects/{engagementType}` or `/crm/v3/objects/{engagementType}/{engagementId}`, with a required `engagementType` from `calls`, `emails`, `meetings`, `notes`, or `tasks`.
-
-### Associations, properties, and pipelines
-
-| Operation | Method | Path | Runtime requirements |
-|-----------|--------|------|----------------------|
-| `getAssociations` | GET | `/crm/v4/objects/{objectType}/{sourceId}/associations/{toObjectType}` | `objectType`, `toObjectType`, and source ID; optional `limit` and `after`. |
-| `createAssociation` | PUT | `/crm/v4/objects/{objectType}/{sourceId}/associations/default/{toObjectType}/{toObjectId}` | Both types, source ID, and target ID; no request body. |
-| `deleteAssociation` | DELETE | `/crm/v4/objects/{objectType}/{sourceId}/associations/{toObjectType}/{toObjectId}` | Both types, source ID, and target ID; no request body. |
-| `getProperties` | GET | `/crm/v3/properties/{objectType}` | No additional runtime validation. |
-| `updateProperty` | PATCH | `/crm/v3/properties/{objectType}/{propertyName}` | `propertyName` and `requestBody`. |
-| `getPipelines` | GET | `/crm/v3/pipelines/{objectType}` | No additional runtime validation. |
-| `getPipeline` | GET | `/crm/v3/pipelines/{objectType}/{pipelineId}` | `pipelineId`. |
-
-For association paths, `sourceId` comes from `fromObjectId` when provided. Otherwise, the node selects the ID field matching `objectType`: `contactId`, `companyId`, `dealId`, `ticketId`, `lineItemId`, `productId`, `quoteId`, `noteId`, or `taskId`. Supply `fromObjectId` for any other source type. The handler rejects missing, blank, and literal `"undefined"` IDs before building these paths.
-
-<!-- /SECTION: operations -->
 
 ---
 
 <!-- SECTION: inputs-outputs -->
 ## Inputs & Outputs
 
-| Port | Direction | Description |
-|------|-----------|-------------|
-| `input` | Input | Triggers one selected operation. An incoming object can fill missing configuration fields. |
-| `success` | Output | Parsed JSON response returned without transformation. |
-| `error` | Output | Error path for validation, request, HTTP, or JSON parsing failures. |
+### Inputs
 
-For an object input, the handler fills unset fields from matching camelCase or snake_case keys. Token aliases are `accessToken`, `access_token`, `token`, and `apiKey`; search aliases are `searchQuery`, `search_query`, `query`, and `q`; batch ID aliases are `objectIds`, `object_ids`, and `ids`. `requestBody` can come from `requestBody`, `body`, or `data`; an object value is JSON-stringified. It also accepts the matching ID aliases and `fromObjectId`/`from_object_id`, `engagementType`/`engagement_type`, association, pipeline, property, and object type aliases. Configured values take precedence.
+| Input | Type | Description |
+|-------|------|-------------|
+| `input` | `object` / `string` | Triggers the node. Can carry the token, IDs, `searchQuery` or the body (see **Parameters**). A plain string is used as the record ID for contact, company, deal and ticket get / update / delete. |
 
-A string input is used as an ID only for selected singular contact, company, deal, and ticket operations. For reliable behavior, use an object input with the named ID field.
+### Outputs
 
-The node URL-encodes individual path segments and uses `URLSearchParams` for query strings. It does not fetch further pages automatically. On a successful HTTP 204 response it returns `{ "status": 204 }`; on any other successful empty response it returns `{ "status": <HTTP status> }`. A nonempty success body must contain valid JSON. Non-2xx errors include status, status text, and response text. The handler prefixes all failures with `HubSpot <operation> failed:`. There is no retry, timeout, or cancellation logic; `stop()` is a no-op.
+| Output | Type | Description |
+|--------|------|-------------|
+| `success` | `object` | The HubSpot response as JSON. A response without body (e.g. a delete) becomes `{ "status": 204 }`. |
+| `error` | `Error` | `HubSpot <operation> failed: <reason>`: a missing field (e.g. `contactId is required for this operation`), invalid JSON, or `HubSpot API Error: <status> <text> - <HubSpot message>`. The token is never shown in errors. |
 
-<!-- /SECTION: inputs-outputs -->
+### Output Examples
 
----
+IDs and dates change on each run.
 
-<!-- SECTION: examples -->
-## Examples
-
-### Example Workflow
-
-```fusion-workflow
-src: example.workflow.json
-title: Call HubSpot and inspect the result
-```
-
-### List contacts
-
-Configure the node with a private token and optional paging and property fields:
+#### `getContacts`
 
 ```json
 {
-  "accessToken": "<your-access-token>",
-  "operation": "getContacts",
-  "limit": 25,
-  "properties": "email,firstname,lastname"
-}
-```
-
-Pass the returned paging token into `after` on a later execution to request another page.
-
-### Create a contact
-
-`requestBody` is a **string** containing JSON, not an object-valued configuration field:
-
-```json
-{
-  "accessToken": "<your-access-token>",
-  "operation": "createContact",
-  "requestBody": "{\"properties\":{\"email\":\"alex@example.com\",\"firstname\":\"Alex\"}}"
-}
-```
-
-Alternatively, configure `operation` and `accessToken` on the node, then send this object into `input`:
-
-```json
-{
-  "data": {
-    "properties": {
-      "email": "alex@example.com",
-      "firstname": "Alex"
+  "results": [
+    {
+      "id": "101",
+      "properties": {
+        "createdate": "2026-12-23T10:12:44.123Z",
+        "email": "sara@example.com",
+        "firstname": "Sara",
+        "lastname": "Alami",
+        "hs_object_id": "101",
+        "lastmodifieddate": "2026-12-23T10:12:44.123Z"
+      },
+      "createdAt": "2026-12-23T10:12:44.123Z",
+      "updatedAt": "2026-12-23T10:12:44.123Z",
+      "archived": false
+    }
+  ],
+  "paging": {
+    "next": {
+      "after": "102",
+      "link": "https://api.hubapi.com/crm/v3/objects/contacts?after=102"
     }
   }
 }
 ```
 
-The handler serializes `data` to `requestBody` when no configured body is present. Each execution sends a new create request.
-
-### Search contacts
+#### `createContact` / `getContact` / `updateContact`
 
 ```json
 {
-  "accessToken": "<your-access-token>",
-  "operation": "searchContacts",
-  "searchQuery": "alex@example.com"
+  "id": "101",
+  "properties": {
+    "createdate": "2026-12-23T10:12:44.123Z",
+    "email": "sara@example.com",
+    "firstname": "Sara",
+    "lastname": "Alami",
+    "hs_object_id": "101",
+    "lastmodifieddate": "2026-12-23T10:12:44.123Z"
+  },
+  "createdAt": "2026-12-23T10:12:44.123Z",
+  "updatedAt": "2026-12-23T10:12:44.123Z",
+  "archived": false
 }
 ```
 
-The node sends `{"query":"alex@example.com"}` as the POST body; `requestBody` is not used for searches.
-
-### Read contacts in a batch
+#### `searchContacts`
 
 ```json
 {
-  "accessToken": "<your-access-token>",
-  "operation": "batchReadContacts",
-  "objectIds": "101,102",
-  "properties": "email,firstname"
+  "total": 1,
+  "results": [
+    {
+      "id": "101",
+      "properties": {
+        "createdate": "2026-12-23T10:12:44.123Z",
+        "email": "sara@example.com",
+        "firstname": "Sara",
+        "lastname": "Alami",
+        "hs_object_id": "101",
+        "lastmodifieddate": "2026-12-23T10:12:44.123Z"
+      },
+      "createdAt": "2026-12-23T10:12:44.123Z",
+      "updatedAt": "2026-12-23T10:12:44.123Z",
+      "archived": false
+    }
+  ]
 }
 ```
 
-This sends a POST body with `inputs: [{"id":"101"},{"id":"102"}]` and `properties: ["email","firstname"]`. Batch deletion uses the same `inputs` structure without `properties`.
-
-### Create a default association
+#### `batchReadContacts` / `batchCreateContacts` / `batchUpdateContacts`
 
 ```json
 {
-  "accessToken": "<your-access-token>",
+  "status": "COMPLETE",
+  "results": [
+    {
+      "id": "101",
+      "properties": {
+        "createdate": "2026-12-23T10:12:44.123Z",
+        "email": "sara@example.com",
+        "firstname": "Sara",
+        "lastname": "Alami",
+        "hs_object_id": "101",
+        "lastmodifieddate": "2026-12-23T10:12:44.123Z"
+      },
+      "createdAt": "2026-12-23T10:12:44.123Z",
+      "updatedAt": "2026-12-23T10:12:44.123Z",
+      "archived": false
+    }
+  ],
+  "startedAt": "2026-12-23T10:12:44.100Z",
+  "completedAt": "2026-12-23T10:12:44.180Z"
+}
+```
+
+#### `deleteContact` / `batchDeleteContacts` / `deleteAssociation`
+
+```json
+{
+  "status": 204
+}
+```
+
+#### `getAssociations` (contact → companies)
+
+```json
+{
+  "results": [
+    {
+      "toObjectId": 2001,
+      "associationTypes": [
+        {
+          "category": "HUBSPOT_DEFINED",
+          "typeId": 279,
+          "label": null
+        },
+        {
+          "category": "HUBSPOT_DEFINED",
+          "typeId": 1,
+          "label": "Primary"
+        }
+      ]
+    }
+  ]
+}
+```
+
+#### `createAssociation`
+
+```json
+{
+  "status": "COMPLETE",
+  "results": [
+    {
+      "from": {
+        "id": "101"
+      },
+      "to": {
+        "id": "2001"
+      },
+      "associationSpec": {
+        "associationCategory": "HUBSPOT_DEFINED",
+        "associationTypeId": 279
+      }
+    }
+  ],
+  "startedAt": "2026-12-23T10:15:02.000Z",
+  "completedAt": "2026-12-23T10:15:02.050Z"
+}
+```
+
+#### `getPipelines` (deals)
+
+```json
+{
+  "results": [
+    {
+      "id": "default",
+      "label": "Sales Pipeline",
+      "displayOrder": 0,
+      "archived": false,
+      "stages": [
+        {
+          "id": "appointmentscheduled",
+          "label": "Appointment Scheduled",
+          "displayOrder": 0,
+          "metadata": {
+            "isClosed": "false",
+            "probability": "0.2"
+          }
+        },
+        {
+          "id": "closedwon",
+          "label": "Closed Won",
+          "displayOrder": 5,
+          "metadata": {
+            "isClosed": "true",
+            "probability": "1.0"
+          }
+        }
+      ]
+    }
+  ]
+}
+```
+
+#### Paging
+
+List operations return up to `limit` records. When `paging.next.after` is present, run the node again with `after` set to that value to get the next page.
+
+<!-- /SECTION: inputs-outputs -->
+
+---
+
+<!-- SECTION: workflow-example -->
+## Workflow Integration
+
+### Example Workflow
+
+```fusion-workflow
+src: example.workflow.json
+title: Use HubSpot in a workflow
+```
+
+### How it flows
+
+1. **Manual Trigger:** Starts the workflow.
+2. **HubSpot Node:** Runs the selected operation.
+3. **Log Node:** Displays the response.
+
+### Example Configurations
+
+#### List contacts with chosen properties
+
+```json
+{
+  "accessToken": "{{ secrets.HUBSPOT_TOKEN }}",
+  "operation": "getContacts",
+  "limit": 50,
+  "properties": "email,firstname,lastname,lifecyclestage"
+}
+```
+
+#### Create a contact from a form
+
+```json
+{
+  "accessToken": "{{ secrets.HUBSPOT_TOKEN }}",
+  "operation": "createContact",
+  "requestBody": "{\"properties\": {\"email\": \"{{ input.email }}\", \"firstname\": \"{{ input.firstName }}\", \"lastname\": \"{{ input.lastName }}\"}}"
+}
+```
+
+#### Search companies
+
+```json
+{
+  "accessToken": "{{ secrets.HUBSPOT_TOKEN }}",
+  "operation": "searchCompanies",
+  "searchQuery": "acme"
+}
+```
+
+#### Move a deal to Closed Won
+
+```json
+{
+  "accessToken": "{{ secrets.HUBSPOT_TOKEN }}",
+  "operation": "updateDeal",
+  "dealId": "{{ input.dealId }}",
+  "requestBody": "{\"properties\": {\"dealstage\": \"closedwon\"}}"
+}
+```
+
+#### Associate a contact with a company
+
+```json
+{
+  "accessToken": "{{ secrets.HUBSPOT_TOKEN }}",
   "operation": "createAssociation",
   "objectType": "contacts",
   "fromObjectId": "101",
   "toObjectType": "companies",
-  "toObjectId": "202"
+  "toObjectId": "2001"
 }
 ```
 
-This sends PUT to `/crm/v4/objects/contacts/101/associations/default/companies/202` with no body.
+#### Read several contacts at once
 
-<!-- /SECTION: examples -->
+```json
+{
+  "accessToken": "{{ secrets.HUBSPOT_TOKEN }}",
+  "operation": "batchReadContacts",
+  "objectIds": "101,102,103",
+  "properties": "email,firstname"
+}
+```
+
+<!-- /SECTION: workflow-example -->
+
+---
+
+<!-- SECTION: security -->
+## Security
+
+> Store the access token in Fusion's **Secrets** vault. Do not commit it into version control or exported workflows.
+
+- Give the token only the scopes the workflow needs (read-only scopes for read-only workflows).
+- Delete and batch delete operations move records to the HubSpot recycle bin; check IDs before running them.
+- CRM records hold personal data: only sync them to systems allowed to store it.
+- The node never follows HTTP redirects and removes the token from error messages.
+
+<!-- /SECTION: security -->
 
 ---
 
 <!-- SECTION: troubleshooting -->
 ## Troubleshooting
 
-| Symptom | Explanation and action |
-|---------|------------------------|
-| `accessToken is required` | Supply a token in configuration or input. The resolved token is used in the bearer header. |
-| `requestBody is required` or `Invalid JSON in requestBody` | Supply a nonempty JSON object string for create and update operations that require it. JSON arrays and scalar values are rejected. |
-| `searchQuery is required` | Supply a nonblank search string. The node trims it and sends it in a `query` body field. |
-| Authentication, permission, or rate-limit error | Check the supplied token, its granted permissions, and the service's rate limits. HTTP errors include the status and response text. |
-| `objectIds is required` | Supply a comma-separated list without blank entries for batch read or delete. The node builds a POST `inputs` body. |
-| `fromObjectId is required for this objectType` | Supply `fromObjectId` or the source ID field matching `objectType`. |
-| `engagementType must be...` | Choose one of `calls`, `emails`, `meetings`, `notes`, or `tasks` for create, update, or delete engagement. |
-| Pagination stops after one page | Read the API response's paging information and pass its next token as `after` in another execution. |
+### Common Issues
 
-### Implementation limitations
+#### `HubSpot API Error: 401 Unauthorized - ...`
+- **Cause:** The token is wrong, expired (OAuth tokens last 30 minutes) or was rotated.
+- **Solution:** Paste a valid token without the `Bearer` prefix.
 
-The schema only displays `limit`, `after`, and `properties` for the core contact, company, deal, and ticket operations, although the handler also uses them for additional object lists, reads, and association reads. `getEngagements` and `getEngagement` still use the generic `engagements` path, while engagement writes use a concrete activity type path. Check the service API and scopes for these endpoints before relying on them.
+#### `HubSpot API Error: 403 Forbidden - ... MISSING_SCOPES ...`
+- **Cause:** The token does not have the scope of the object (e.g. `crm.objects.deals.write`).
+- **Solution:** Add the scope to the app or Service Key and use the new token.
+
+#### `HubSpot API Error: 404 Not Found - ...`
+- **Cause:** The record ID does not exist (or was deleted), or the `objectType` is wrong.
+- **Solution:** Check the ID with a list or search operation and use the plural object names (`contacts`, `companies`...).
+
+#### `HubSpot API Error: 400 Bad Request - ... PROPERTY_DOESNT_EXIST ...` / `INVALID_OPTION`
+- **Cause:** A property in `requestBody` is not an internal property name, or a value is not one of its options (e.g. a `dealstage` ID).
+- **Solution:** Get the internal names and options with `getProperties`, and stage IDs with `getPipelines`.
+
+#### `HubSpot API Error: 409 Conflict - Contact already exists ...`
+- **Cause:** A contact with this email already exists.
+- **Solution:** Search it first and use `updateContact`.
+
+#### `Invalid JSON in requestBody: ...` / `requestBody must be a JSON object`
+- **Cause:** `requestBody` is not valid JSON (single quotes, trailing comma, unescaped quotes from an expression) or is an array.
+- **Solution:** Use a JSON object with double quotes, e.g. `{ "properties": { ... } }`.
+
+#### `<field> is required for this operation` / `searchQuery is required for search operations` / `objectType and toObjectType are required for association operations`
+- **Cause:** A field the operation needs is empty.
+- **Solution:** Fill in the field named in the message (in the node or in the input).
+
+#### `HubSpot API Error: 429 Too Many Requests`
+- **Cause:** HubSpot rate limit reached.
+- **Solution:** Space out the runs, and use batch operations for many records.
 
 <!-- /SECTION: troubleshooting -->
 
@@ -259,6 +545,7 @@ The schema only displays `limit`, `after`, and `properties` for the core contact
 
 | Version | Date | Changes |
 |---------|------|---------|
-| 1.0.0 | 2026-10-12 | Regenerated for the revised implementation: batch bodies, search queries, resolved bearer tokens, default associations, activity types, and empty response handling. |
+| 1.1.0 | 2026-12-23 | Rewritten: all operations with their requests, request bodies, output examples, authentication (private apps, Service Keys, OAuth), security and troubleshooting |
+| 1.0.0 | 2026-10-12 | Initial page |
 
 <!-- /SECTION: changelog -->
