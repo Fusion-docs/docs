@@ -115,6 +115,16 @@ This is a trigger node — it has no data inputs.
 - **Weekly cleanup:** `weekly`, `sun` at `03:00` → find old records → delete → Log
 - **Business hours only:** `cron` `0 9-17 * * 1-5` → …
 
+
+### Example: Log a scheduled tick
+
+Start the example. With the sample settings, Schedule Trigger sends an event to Log about every five seconds. Log shows when it fired and when the next run is due. Stop the workflow after the check.
+
+```fusion-workflow
+src: example.workflow.json
+title: Log a scheduled tick
+```
+
 <!-- /SECTION: workflow-example -->
 
 ---

@@ -1,0 +1,99 @@
+[
+  {
+    "name": "Schedule Trigger",
+    "variables": {},
+    "secretNames": [],
+    "nodes": [
+      {
+        "position": {
+          "x": 0,
+          "y": 124
+        },
+        "width": 72,
+        "height": 72,
+        "measured": {
+          "width": 72,
+          "height": 72
+        },
+        "selected": false,
+        "draggable": true,
+        "id": "az8nfrg90rfii3jdgczb95ip",
+        "type": "trigger",
+        "data": {
+          "description": "Send events on a short interval. Stop the demo once you see one.",
+          "showRunningStatus": true,
+          "name": "schedule-trigger",
+          "label": "Schedule Trigger",
+          "inputs": {},
+          "outputs": {
+            "success": {
+              "label": "Success",
+              "isConnectable": null
+            },
+            "error": {
+              "label": "Error",
+              "isConnectable": null
+            }
+          },
+          "parameters": {
+            "mode": "interval",
+            "unit": "seconds"
+          },
+          "defaultOutput": null
+        },
+        "inputs": null,
+        "outputs": null
+      },
+      {
+        "position": {
+          "x": 127,
+          "y": 132
+        },
+        "dragHandle": ".drag-handle__custom",
+        "measured": {
+          "width": 352,
+          "height": 87
+        },
+        "selected": false,
+        "draggable": true,
+        "id": "j4qcj9n1oce1hfj9gt9jougx",
+        "type": "display",
+        "data": {
+          "description": "Logs the input data to the console.",
+          "showRunningStatus": false,
+          "name": "log",
+          "label": "Log",
+          "inputs": {
+            "input": {
+              "label": "Input"
+            }
+          },
+          "outputs": {
+            "success": {
+              "label": "Success",
+              "isConnectable": false
+            }
+          },
+          "parameters": {},
+          "defaultOutput": null
+        },
+        "inputs": null,
+        "outputs": null
+      }
+    ],
+    "connections": [
+      {
+        "type": "directed",
+        "id": "xy-edge__az8nfrg90rfii3jdgczb95ipsuccess-j4qcj9n1oce1hfj9gt9jougxinput",
+        "data": {
+          "isAnimated": false
+        },
+        "source": "az8nfrg90rfii3jdgczb95ip",
+        "target": "j4qcj9n1oce1hfj9gt9jougx",
+        "sourceHandle": "success",
+        "targetHandle": "input"
+      }
+    ],
+    "tracingEnabled": false
+  }
+]
