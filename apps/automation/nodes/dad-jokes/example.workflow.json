@@ -1,0 +1,102 @@
+{
+  "name": "Get a random joke",
+  "nodes": [
+    {
+      "id": "d51a87105322ce0868ffa2aa",
+      "type": "trigger",
+      "position": {
+        "x": 120,
+        "y": 120
+      },
+      "data": {
+        "name": "manual-trigger",
+        "label": "Manual Trigger",
+        "description": "Triggers the workflow manually.",
+        "showRunningStatus": false,
+        "inputs": {},
+        "outputs": {
+          "success": {
+            "label": "Success"
+          },
+          "error": {
+            "label": "Error"
+          }
+        },
+        "parameters": {}
+      }
+    },
+    {
+      "id": "baeea4da227abc4cf6726e84",
+      "type": "action",
+      "position": {
+        "x": 320,
+        "y": 120
+      },
+      "data": {
+        "name": "dad-jokes",
+        "label": "Dad Jokes",
+        "description": "Get a random dad joke from icanhazdadjoke.com.",
+        "showRunningStatus": true,
+        "inputs": {
+          "input": {
+            "label": "Input"
+          }
+        },
+        "outputs": {
+          "success": {
+            "label": "Success"
+          },
+          "error": {
+            "label": "Error"
+          }
+        },
+        "parameters": {}
+      }
+    },
+    {
+      "id": "1c594b8b4de2e9f05860c7f1",
+      "type": "display",
+      "position": {
+        "x": 520,
+        "y": 128
+      },
+      "dragHandle": ".drag-handle__custom",
+      "data": {
+        "name": "log",
+        "label": "Log",
+        "description": "Logs the input data to the console.",
+        "showRunningStatus": false,
+        "inputs": {
+          "input": {
+            "label": "Input"
+          }
+        },
+        "outputs": {
+          "success": {
+            "label": "Success",
+            "isConnectable": false
+          }
+        },
+        "parameters": {}
+      }
+    }
+  ],
+  "connections": [
+    {
+      "id": "xy-edge__d51a87105322ce0868ffa2aasuccess-baeea4da227abc4cf6726e84input",
+      "type": "directed",
+      "source": "d51a87105322ce0868ffa2aa",
+      "target": "baeea4da227abc4cf6726e84",
+      "sourceHandle": "success",
+      "targetHandle": "input"
+    },
+    {
+      "id": "xy-edge__baeea4da227abc4cf6726e84success-1c594b8b4de2e9f05860c7f1input",
+      "type": "directed",
+      "source": "baeea4da227abc4cf6726e84",
+      "target": "1c594b8b4de2e9f05860c7f1",
+      "sourceHandle": "success",
+      "targetHandle": "input"
+    }
+  ]
+}
