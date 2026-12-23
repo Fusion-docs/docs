@@ -1,0 +1,112 @@
+{
+  "name": "Check whether an investment is profitable",
+  "nodes": [
+    {
+      "id": "cce841e6c454964a91c7a2c3",
+      "type": "trigger",
+      "position": {
+        "x": 120,
+        "y": 120
+      },
+      "data": {
+        "name": "manual-trigger",
+        "label": "Manual Trigger",
+        "description": "Triggers the workflow manually.",
+        "showRunningStatus": false,
+        "inputs": {},
+        "outputs": {
+          "success": {
+            "label": "Success"
+          },
+          "error": {
+            "label": "Error"
+          }
+        },
+        "parameters": {}
+      }
+    },
+    {
+      "id": "5e5a213ef44c20c27c23d921",
+      "type": "action",
+      "position": {
+        "x": 320,
+        "y": 120
+      },
+      "data": {
+        "name": "npvirr-calculator",
+        "label": "NPV & IRR Calculator",
+        "description": "Calculate Net Present Value, Internal Rate of Return, and payback period",
+        "showRunningStatus": true,
+        "inputs": {
+          "input": {
+            "label": "Input"
+          }
+        },
+        "outputs": {
+          "success": {
+            "label": "Success"
+          },
+          "error": {
+            "label": "Error"
+          }
+        },
+        "parameters": {
+          "initialInvestment": -100000,
+          "cashFlows": [
+            30000,
+            30000,
+            30000,
+            30000,
+            30000
+          ],
+          "discountRate": 10
+        }
+      }
+    },
+    {
+      "id": "167aafe990db206fffb54afb",
+      "type": "display",
+      "position": {
+        "x": 520,
+        "y": 128
+      },
+      "dragHandle": ".drag-handle__custom",
+      "data": {
+        "name": "log",
+        "label": "Log",
+        "description": "Logs the input data to the console.",
+        "showRunningStatus": false,
+        "inputs": {
+          "input": {
+            "label": "Input"
+          }
+        },
+        "outputs": {
+          "success": {
+            "label": "Success",
+            "isConnectable": false
+          }
+        },
+        "parameters": {}
+      }
+    }
+  ],
+  "connections": [
+    {
+      "id": "xy-edge__cce841e6c454964a91c7a2c3success-5e5a213ef44c20c27c23d921input",
+      "type": "directed",
+      "source": "cce841e6c454964a91c7a2c3",
+      "target": "5e5a213ef44c20c27c23d921",
+      "sourceHandle": "success",
+      "targetHandle": "input"
+    },
+    {
+      "id": "xy-edge__5e5a213ef44c20c27c23d921success-167aafe990db206fffb54afbinput",
+      "type": "directed",
+      "source": "5e5a213ef44c20c27c23d921",
+      "target": "167aafe990db206fffb54afb",
+      "sourceHandle": "success",
+      "targetHandle": "input"
+    }
+  ]
+}
