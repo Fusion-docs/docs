@@ -1,0 +1,105 @@
+{
+  "name": "Keep the adults of a list",
+  "nodes": [
+    {
+      "id": "b413ae64b5e6eddec9d38481",
+      "type": "trigger",
+      "position": {
+        "x": 120,
+        "y": 120
+      },
+      "data": {
+        "name": "manual-trigger",
+        "label": "Manual Trigger",
+        "description": "Triggers the workflow manually.",
+        "showRunningStatus": false,
+        "inputs": {},
+        "outputs": {
+          "success": {
+            "label": "Success"
+          },
+          "error": {
+            "label": "Error"
+          }
+        },
+        "parameters": {}
+      }
+    },
+    {
+      "id": "31a0e0c733791139dc57bb6e",
+      "type": "action",
+      "position": {
+        "x": 320,
+        "y": 120
+      },
+      "data": {
+        "name": "filter-array",
+        "label": "Filter Array",
+        "description": "Keep array items where condition expression is true. Use item.field to define properties of predicate expression. Example: item.age > 18",
+        "showRunningStatus": false,
+        "inputs": {
+          "input": {
+            "label": "Input"
+          }
+        },
+        "outputs": {
+          "success": {
+            "label": "Success"
+          },
+          "error": {
+            "label": "Error"
+          }
+        },
+        "parameters": {
+          "data": "[{\"name\": \"Jane\", \"age\": 30}, {\"name\": \"Omar\", \"age\": 15}, {\"name\": \"Sara\", \"age\": 22}]",
+          "predicateExpr": "age >= 18"
+        }
+      }
+    },
+    {
+      "id": "5393a8d48b4835925007cec7",
+      "type": "display",
+      "position": {
+        "x": 520,
+        "y": 128
+      },
+      "dragHandle": ".drag-handle__custom",
+      "data": {
+        "name": "log",
+        "label": "Log",
+        "description": "Logs the input data to the console.",
+        "showRunningStatus": false,
+        "inputs": {
+          "input": {
+            "label": "Input"
+          }
+        },
+        "outputs": {
+          "success": {
+            "label": "Success",
+            "isConnectable": false
+          }
+        },
+        "parameters": {}
+      }
+    }
+  ],
+  "connections": [
+    {
+      "id": "xy-edge__b413ae64b5e6eddec9d38481success-31a0e0c733791139dc57bb6einput",
+      "type": "directed",
+      "source": "b413ae64b5e6eddec9d38481",
+      "target": "31a0e0c733791139dc57bb6e",
+      "sourceHandle": "success",
+      "targetHandle": "input"
+    },
+    {
+      "id": "xy-edge__31a0e0c733791139dc57bb6esuccess-5393a8d48b4835925007cec7input",
+      "type": "directed",
+      "source": "31a0e0c733791139dc57bb6e",
+      "target": "5393a8d48b4835925007cec7",
+      "sourceHandle": "success",
+      "targetHandle": "input"
+    }
+  ]
+}
