@@ -1,0 +1,141 @@
+{
+  "name": "Remove spaces around a text",
+  "nodes": [
+    {
+      "position": {
+        "x": 120,
+        "y": 120
+      },
+      "width": 72,
+      "height": 72,
+      "measured": {
+        "width": 72,
+        "height": 72
+      },
+      "id": "jjljfdfwub172m8v0jvt5l26",
+      "type": "trigger",
+      "data": {
+        "description": "Triggers the workflow manually.",
+        "showRunningStatus": false,
+        "name": "manual-trigger",
+        "label": "Manual Trigger",
+        "inputs": {},
+        "outputs": {
+          "success": {
+            "label": "Success",
+            "isConnectable": null
+          },
+          "error": {
+            "label": "Error",
+            "isConnectable": null
+          }
+        },
+        "parameters": {},
+        "defaultOutput": null
+      },
+      "inputs": null,
+      "outputs": null
+    },
+    {
+      "position": {
+        "x": 320,
+        "y": 120
+      },
+      "width": 72,
+      "height": 72,
+      "measured": {
+        "width": 72,
+        "height": 72
+      },
+      "id": "mcb475bm2bl70bnhlgjxe00j",
+      "type": "action",
+      "data": {
+        "description": "Trim whitespace from string.",
+        "showRunningStatus": false,
+        "name": "trim",
+        "label": "Trim",
+        "inputs": {
+          "input": {
+            "label": "Input"
+          }
+        },
+        "outputs": {
+          "success": {
+            "label": "Success",
+            "isConnectable": null
+          },
+          "error": {
+            "label": "Error",
+            "isConnectable": null
+          }
+        },
+        "parameters": {
+          "data": "   Hello Fusion   ",
+          "mode": "both"
+        },
+        "defaultOutput": null
+      },
+      "inputs": null,
+      "outputs": null
+    },
+    {
+      "position": {
+        "x": 520,
+        "y": 128
+      },
+      "dragHandle": ".drag-handle__custom",
+      "measured": {
+        "width": 352,
+        "height": 90
+      },
+      "id": "cyodc0itrou0m9slet0u89xe",
+      "type": "display",
+      "data": {
+        "description": "Logs the input data to the console.",
+        "showRunningStatus": false,
+        "name": "log",
+        "label": "Log",
+        "inputs": {
+          "input": {
+            "label": "Input"
+          }
+        },
+        "outputs": {
+          "success": {
+            "label": "Success",
+            "isConnectable": false
+          }
+        },
+        "parameters": {},
+        "defaultOutput": null
+      },
+      "inputs": null,
+      "outputs": null
+    }
+  ],
+  "connections": [
+    {
+      "type": "directed",
+      "id": "xy-edge__jjljfdfwub172m8v0jvt5l26success-mcb475bm2bl70bnhlgjxe00jinput",
+      "data": {
+        "isAnimated": false
+      },
+      "source": "jjljfdfwub172m8v0jvt5l26",
+      "target": "mcb475bm2bl70bnhlgjxe00j",
+      "sourceHandle": "success",
+      "targetHandle": "input"
+    },
+    {
+      "type": "directed",
+      "id": "xy-edge__mcb475bm2bl70bnhlgjxe00jsuccess-cyodc0itrou0m9slet0u89xeinput",
+      "data": {
+        "isAnimated": false
+      },
+      "source": "mcb475bm2bl70bnhlgjxe00j",
+      "target": "cyodc0itrou0m9slet0u89xe",
+      "sourceHandle": "success",
+      "targetHandle": "input"
+    }
+  ],
+  "tracingEnabled": true
+}
