@@ -1,11 +1,11 @@
 {
-  "name": "Answer a question with an agent powered by Ollama LLM",
+  "name": "Call Ollama LLM from a Manual Trigger",
   "variables": {},
   "secretNames": [],
   "nodes": [
     {
       "position": {
-        "x": 80,
+        "x": 120,
         "y": 120
       },
       "width": 72,
@@ -40,91 +40,8 @@
     },
     {
       "position": {
-        "x": 240,
+        "x": 320,
         "y": 120
-      },
-      "width": 72,
-      "height": 72,
-      "measured": {
-        "width": 72,
-        "height": 72
-      },
-      "id": "yp5jo3q3qa3s8ke2wt1q3tmy",
-      "type": "action",
-      "data": {
-        "description": "Executes custom JavaScript code on the input data.",
-        "showRunningStatus": true,
-        "name": "function",
-        "label": "Question",
-        "inputs": {
-          "input": {
-            "label": "Input"
-          }
-        },
-        "outputs": {
-          "success": {
-            "label": "Success",
-            "isConnectable": null
-          },
-          "error": {
-            "label": "Error",
-            "isConnectable": null
-          }
-        },
-        "parameters": {
-          "code": "return \"Give a one-paragraph explanation of what Docker containers are.\";"
-        },
-        "defaultOutput": null
-      },
-      "inputs": null,
-      "outputs": null
-    },
-    {
-      "position": {
-        "x": 420,
-        "y": 108
-      },
-      "width": 96,
-      "height": 96,
-      "measured": {
-        "width": 96,
-        "height": 96
-      },
-      "id": "4gpywssbzrad5sowomqigct2",
-      "type": "agent",
-      "data": {
-        "description": "An AI agent that can perform tasks using nodes as tools based on user input.",
-        "showRunningStatus": true,
-        "name": "agent",
-        "label": "Agent",
-        "inputs": {
-          "input": {
-            "label": "Input"
-          }
-        },
-        "outputs": {
-          "success": {
-            "label": "Success",
-            "isConnectable": null
-          },
-          "error": {
-            "label": "Error",
-            "isConnectable": null
-          }
-        },
-        "parameters": {
-          "threadId": "1",
-          "systemPrompt": "You are a helpful assistant. Answer clearly and concisely."
-        },
-        "defaultOutput": null
-      },
-      "inputs": null,
-      "outputs": null
-    },
-    {
-      "position": {
-        "x": 436,
-        "y": 300
       },
       "width": 72,
       "height": 72,
@@ -165,7 +82,7 @@
     },
     {
       "position": {
-        "x": 640,
+        "x": 520,
         "y": 110
       },
       "width": 256,
@@ -203,32 +120,16 @@
   "connections": [
     {
       "type": "directed",
-      "id": "xy-edge__of1gg2ktbcudswx1jp70lklfsuccess-yp5jo3q3qa3s8ke2wt1q3tmyinput",
+      "id": "xy-edge__of1gg2ktbcudswx1jp70lklfsuccess-cxifsu0lmi8x76rkq4svh3ejinput",
       "source": "of1gg2ktbcudswx1jp70lklf",
-      "target": "yp5jo3q3qa3s8ke2wt1q3tmy",
+      "target": "cxifsu0lmi8x76rkq4svh3ej",
       "sourceHandle": "success",
       "targetHandle": "input"
     },
     {
       "type": "directed",
-      "id": "xy-edge__yp5jo3q3qa3s8ke2wt1q3tmysuccess-4gpywssbzrad5sowomqigct2input",
-      "source": "yp5jo3q3qa3s8ke2wt1q3tmy",
-      "target": "4gpywssbzrad5sowomqigct2",
-      "sourceHandle": "success",
-      "targetHandle": "input"
-    },
-    {
-      "type": "agentConnection",
-      "id": "xy-edge__cxifsu0lmi8x76rkq4svh3ejllm-4gpywssbzrad5sowomqigct2llm",
+      "id": "xy-edge__cxifsu0lmi8x76rkq4svh3ejsuccess-oz9xfzaq8h3xqyxgo4b9uoe3input",
       "source": "cxifsu0lmi8x76rkq4svh3ej",
-      "target": "4gpywssbzrad5sowomqigct2",
-      "sourceHandle": "llm",
-      "targetHandle": "llm"
-    },
-    {
-      "type": "directed",
-      "id": "xy-edge__4gpywssbzrad5sowomqigct2success-oz9xfzaq8h3xqyxgo4b9uoe3input",
-      "source": "4gpywssbzrad5sowomqigct2",
       "target": "oz9xfzaq8h3xqyxgo4b9uoe3",
       "sourceHandle": "success",
       "targetHandle": "input"
