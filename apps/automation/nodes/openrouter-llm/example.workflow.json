@@ -1,0 +1,139 @@
+{
+  "name": "Call OpenRouter LLM from a Manual Trigger",
+  "variables": {},
+  "secretNames": [],
+  "nodes": [
+    {
+      "position": {
+        "x": 120,
+        "y": 120
+      },
+      "width": 72,
+      "height": 72,
+      "measured": {
+        "width": 72,
+        "height": 72
+      },
+      "id": "ujzde8gxd6ncf10epf91dhod",
+      "type": "trigger",
+      "data": {
+        "description": "Triggers the workflow manually.",
+        "showRunningStatus": false,
+        "name": "manual-trigger",
+        "label": "Manual Trigger",
+        "inputs": {},
+        "outputs": {
+          "success": {
+            "label": "Success",
+            "isConnectable": null
+          },
+          "error": {
+            "label": "Error",
+            "isConnectable": null
+          }
+        },
+        "parameters": {},
+        "defaultOutput": null
+      },
+      "inputs": null,
+      "outputs": null
+    },
+    {
+      "position": {
+        "x": 320,
+        "y": 120
+      },
+      "width": 72,
+      "height": 72,
+      "measured": {
+        "width": 72,
+        "height": 72
+      },
+      "id": "0ce9uvw53efr4edt2sywb3wk",
+      "type": "agent-llm",
+      "data": {
+        "description": "A node that uses OpenRouter LLM models.",
+        "showRunningStatus": true,
+        "name": "openrouter-llm",
+        "label": "OpenRouter LLM",
+        "inputs": {
+          "input": {
+            "label": "Input"
+          }
+        },
+        "outputs": {
+          "success": {
+            "label": "Success",
+            "isConnectable": null
+          },
+          "error": {
+            "label": "Error",
+            "isConnectable": null
+          }
+        },
+        "parameters": {
+          "model": "meta-llama/llama-3.3-70b-instruct",
+          "apiKey": ""
+        },
+        "defaultOutput": null
+      },
+      "inputs": null,
+      "outputs": null
+    },
+    {
+      "position": {
+        "x": 520,
+        "y": 110
+      },
+      "width": 256,
+      "height": 100,
+      "measured": {
+        "width": 256,
+        "height": 100
+      },
+      "id": "h5dnsipzz5fk2z9ri19r0wyo",
+      "type": "display",
+      "data": {
+        "description": "Logs the input data to the console.",
+        "showRunningStatus": false,
+        "name": "log",
+        "label": "Log",
+        "inputs": {
+          "input": {
+            "label": "Input"
+          }
+        },
+        "outputs": {
+          "success": {
+            "label": "Success",
+            "isConnectable": false
+          }
+        },
+        "parameters": {},
+        "defaultOutput": null
+      },
+      "inputs": null,
+      "outputs": null,
+      "dragHandle": ".drag-handle__custom"
+    }
+  ],
+  "connections": [
+    {
+      "type": "directed",
+      "id": "xy-edge__ujzde8gxd6ncf10epf91dhodsuccess-0ce9uvw53efr4edt2sywb3wkinput",
+      "source": "ujzde8gxd6ncf10epf91dhod",
+      "target": "0ce9uvw53efr4edt2sywb3wk",
+      "sourceHandle": "success",
+      "targetHandle": "input"
+    },
+    {
+      "type": "directed",
+      "id": "xy-edge__0ce9uvw53efr4edt2sywb3wksuccess-h5dnsipzz5fk2z9ri19r0wyoinput",
+      "source": "0ce9uvw53efr4edt2sywb3wk",
+      "target": "h5dnsipzz5fk2z9ri19r0wyo",
+      "sourceHandle": "success",
+      "targetHandle": "input"
+    }
+  ],
+  "tracingEnabled": true
+}
