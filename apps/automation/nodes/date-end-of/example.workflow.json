@@ -1,0 +1,105 @@
+{
+  "name": "Get the end of the month",
+  "nodes": [
+    {
+      "id": "f5808549b711d7fa5b52fa23",
+      "type": "trigger",
+      "position": {
+        "x": 120,
+        "y": 120
+      },
+      "data": {
+        "name": "manual-trigger",
+        "label": "Manual Trigger",
+        "description": "Triggers the workflow manually.",
+        "showRunningStatus": false,
+        "inputs": {},
+        "outputs": {
+          "success": {
+            "label": "Success"
+          },
+          "error": {
+            "label": "Error"
+          }
+        },
+        "parameters": {}
+      }
+    },
+    {
+      "id": "1a6128002cb272defff19d82",
+      "type": "action",
+      "position": {
+        "x": 320,
+        "y": 120
+      },
+      "data": {
+        "name": "date-end-of",
+        "label": "Date End Of",
+        "description": "Get end of day/week/month/year.",
+        "showRunningStatus": false,
+        "inputs": {
+          "input": {
+            "label": "Input"
+          }
+        },
+        "outputs": {
+          "success": {
+            "label": "Success"
+          },
+          "error": {
+            "label": "Error"
+          }
+        },
+        "parameters": {
+          "data": "2026-12-23T14:30:00Z",
+          "unit": "month"
+        }
+      }
+    },
+    {
+      "id": "2f590df761013caf9ae20b8c",
+      "type": "display",
+      "position": {
+        "x": 520,
+        "y": 128
+      },
+      "dragHandle": ".drag-handle__custom",
+      "data": {
+        "name": "log",
+        "label": "Log",
+        "description": "Logs the input data to the console.",
+        "showRunningStatus": false,
+        "inputs": {
+          "input": {
+            "label": "Input"
+          }
+        },
+        "outputs": {
+          "success": {
+            "label": "Success",
+            "isConnectable": false
+          }
+        },
+        "parameters": {}
+      }
+    }
+  ],
+  "connections": [
+    {
+      "id": "xy-edge__f5808549b711d7fa5b52fa23success-1a6128002cb272defff19d82input",
+      "type": "directed",
+      "source": "f5808549b711d7fa5b52fa23",
+      "target": "1a6128002cb272defff19d82",
+      "sourceHandle": "success",
+      "targetHandle": "input"
+    },
+    {
+      "id": "xy-edge__1a6128002cb272defff19d82success-2f590df761013caf9ae20b8cinput",
+      "type": "directed",
+      "source": "1a6128002cb272defff19d82",
+      "target": "2f590df761013caf9ae20b8c",
+      "sourceHandle": "success",
+      "targetHandle": "input"
+    }
+  ]
+}
