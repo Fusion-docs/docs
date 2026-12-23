@@ -92,7 +92,8 @@ This is a trigger node and does not accept upstream inputs.
 
 | Output   | Type    | Description                                 |
 | -------- | ------- | ------------------------------------------- |
-| `output` | `array` | Array of newly discovered S3 object entries |
+| `success` | `array` | Array of newly discovered S3 object entries |
+| `error` | `Error` | Emitted when polling fails |
 
 ### Output Example
 
