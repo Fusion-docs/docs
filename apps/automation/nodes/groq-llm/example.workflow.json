@@ -1,11 +1,11 @@
 {
-  "name": "Answer a question with an agent powered by Groq LLM",
+  "name": "Call Groq LLM from a Manual Trigger",
   "variables": {},
   "secretNames": [],
   "nodes": [
     {
       "position": {
-        "x": 80,
+        "x": 120,
         "y": 120
       },
       "width": 72,
@@ -40,91 +40,8 @@
     },
     {
       "position": {
-        "x": 240,
+        "x": 320,
         "y": 120
-      },
-      "width": 72,
-      "height": 72,
-      "measured": {
-        "width": 72,
-        "height": 72
-      },
-      "id": "2qpr75pr2esprvu8fijoyjne",
-      "type": "action",
-      "data": {
-        "description": "Executes custom JavaScript code on the input data.",
-        "showRunningStatus": true,
-        "name": "function",
-        "label": "Question",
-        "inputs": {
-          "input": {
-            "label": "Input"
-          }
-        },
-        "outputs": {
-          "success": {
-            "label": "Success",
-            "isConnectable": null
-          },
-          "error": {
-            "label": "Error",
-            "isConnectable": null
-          }
-        },
-        "parameters": {
-          "code": "return \"Give three ideas for a weekend project with a Raspberry Pi.\";"
-        },
-        "defaultOutput": null
-      },
-      "inputs": null,
-      "outputs": null
-    },
-    {
-      "position": {
-        "x": 420,
-        "y": 108
-      },
-      "width": 96,
-      "height": 96,
-      "measured": {
-        "width": 96,
-        "height": 96
-      },
-      "id": "00v830dn0yby4awty088o5or",
-      "type": "agent",
-      "data": {
-        "description": "An AI agent that can perform tasks using nodes as tools based on user input.",
-        "showRunningStatus": true,
-        "name": "agent",
-        "label": "Agent",
-        "inputs": {
-          "input": {
-            "label": "Input"
-          }
-        },
-        "outputs": {
-          "success": {
-            "label": "Success",
-            "isConnectable": null
-          },
-          "error": {
-            "label": "Error",
-            "isConnectable": null
-          }
-        },
-        "parameters": {
-          "threadId": "1",
-          "systemPrompt": "You are a helpful assistant. Answer clearly and concisely."
-        },
-        "defaultOutput": null
-      },
-      "inputs": null,
-      "outputs": null
-    },
-    {
-      "position": {
-        "x": 436,
-        "y": 300
       },
       "width": 72,
       "height": 72,
@@ -165,7 +82,7 @@
     },
     {
       "position": {
-        "x": 640,
+        "x": 520,
         "y": 110
       },
       "width": 256,
@@ -203,32 +120,16 @@
   "connections": [
     {
       "type": "directed",
-      "id": "xy-edge__ag1ol73d9ph3i379u26192k4success-2qpr75pr2esprvu8fijoyjneinput",
+      "id": "xy-edge__ag1ol73d9ph3i379u26192k4success-15byvzk3i8bzbf1i3ldqyun3input",
       "source": "ag1ol73d9ph3i379u26192k4",
-      "target": "2qpr75pr2esprvu8fijoyjne",
+      "target": "15byvzk3i8bzbf1i3ldqyun3",
       "sourceHandle": "success",
       "targetHandle": "input"
     },
     {
       "type": "directed",
-      "id": "xy-edge__2qpr75pr2esprvu8fijoyjnesuccess-00v830dn0yby4awty088o5orinput",
-      "source": "2qpr75pr2esprvu8fijoyjne",
-      "target": "00v830dn0yby4awty088o5or",
-      "sourceHandle": "success",
-      "targetHandle": "input"
-    },
-    {
-      "type": "agentConnection",
-      "id": "xy-edge__15byvzk3i8bzbf1i3ldqyun3llm-00v830dn0yby4awty088o5orllm",
+      "id": "xy-edge__15byvzk3i8bzbf1i3ldqyun3success-uvyr0qf4b8dwoecbpmbjpi4hinput",
       "source": "15byvzk3i8bzbf1i3ldqyun3",
-      "target": "00v830dn0yby4awty088o5or",
-      "sourceHandle": "llm",
-      "targetHandle": "llm"
-    },
-    {
-      "type": "directed",
-      "id": "xy-edge__00v830dn0yby4awty088o5orsuccess-uvyr0qf4b8dwoecbpmbjpi4hinput",
-      "source": "00v830dn0yby4awty088o5or",
       "target": "uvyr0qf4b8dwoecbpmbjpi4h",
       "sourceHandle": "success",
       "targetHandle": "input"
