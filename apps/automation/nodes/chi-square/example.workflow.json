@@ -1,0 +1,114 @@
+{
+  "name": "Compare two versions of a page",
+  "nodes": [
+    {
+      "id": "439adeeebc1fdf4d5979c350",
+      "type": "trigger",
+      "position": {
+        "x": 120,
+        "y": 120
+      },
+      "data": {
+        "name": "manual-trigger",
+        "label": "Manual Trigger",
+        "description": "Triggers the workflow manually.",
+        "showRunningStatus": false,
+        "inputs": {},
+        "outputs": {
+          "success": {
+            "label": "Success"
+          },
+          "error": {
+            "label": "Error"
+          }
+        },
+        "parameters": {}
+      }
+    },
+    {
+      "id": "028a1cd3116f04c25386efc0",
+      "type": "action",
+      "position": {
+        "x": 320,
+        "y": 120
+      },
+      "data": {
+        "name": "chi-square",
+        "label": "Chi-square",
+        "description": "Performs chi-square tests for independence (2D table) or goodness-of-fit (1D observed vs expected).",
+        "showRunningStatus": true,
+        "inputs": {
+          "input": {
+            "label": "Input"
+          }
+        },
+        "outputs": {
+          "success": {
+            "label": "Success"
+          },
+          "error": {
+            "label": "Error"
+          }
+        },
+        "parameters": {
+          "kind": "independence",
+          "table": [
+            [
+              30,
+              10
+            ],
+            [
+              20,
+              40
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "id": "6aa7438b9ce6a9c7188e4f32",
+      "type": "display",
+      "position": {
+        "x": 520,
+        "y": 128
+      },
+      "dragHandle": ".drag-handle__custom",
+      "data": {
+        "name": "log",
+        "label": "Log",
+        "description": "Logs the input data to the console.",
+        "showRunningStatus": false,
+        "inputs": {
+          "input": {
+            "label": "Input"
+          }
+        },
+        "outputs": {
+          "success": {
+            "label": "Success",
+            "isConnectable": false
+          }
+        },
+        "parameters": {}
+      }
+    }
+  ],
+  "connections": [
+    {
+      "id": "xy-edge__439adeeebc1fdf4d5979c350success-028a1cd3116f04c25386efc0input",
+      "type": "directed",
+      "source": "439adeeebc1fdf4d5979c350",
+      "target": "028a1cd3116f04c25386efc0",
+      "sourceHandle": "success",
+      "targetHandle": "input"
+    },
+    {
+      "id": "xy-edge__028a1cd3116f04c25386efc0success-6aa7438b9ce6a9c7188e4f32input",
+      "type": "directed",
+      "source": "028a1cd3116f04c25386efc0",
+      "target": "6aa7438b9ce6a9c7188e4f32",
+      "sourceHandle": "success",
+      "targetHandle": "input"
+    }
+  ]
+}
