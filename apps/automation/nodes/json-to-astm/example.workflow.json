@@ -1,0 +1,133 @@
+{
+  "name": "Make an ASTM message for one patient",
+  "nodes": [
+    {
+      "id": "596bfb0d2bb6d1f2bcfae4a1",
+      "type": "trigger",
+      "position": {
+        "x": 120,
+        "y": 120
+      },
+      "data": {
+        "name": "manual-trigger",
+        "label": "Manual Trigger",
+        "description": "Triggers the workflow manually.",
+        "showRunningStatus": false,
+        "inputs": {},
+        "outputs": {
+          "success": {
+            "label": "Success"
+          },
+          "error": {
+            "label": "Error"
+          }
+        },
+        "parameters": {}
+      }
+    },
+    {
+      "id": "0cc4c27ad5bc4e1d0eb4ce12",
+      "type": "action",
+      "position": {
+        "x": 320,
+        "y": 120
+      },
+      "data": {
+        "name": "json-to-astm",
+        "label": "JSON to ASTM",
+        "description": "Converts JSON object structure to ASTM E1394/E1381 format (Laboratory Information Systems protocol).",
+        "showRunningStatus": true,
+        "inputs": {
+          "input": {
+            "label": "Input"
+          }
+        },
+        "outputs": {
+          "success": {
+            "label": "Success"
+          },
+          "error": {
+            "label": "Error"
+          }
+        },
+        "parameters": {
+          "header": {
+            "senderId": "LAB01",
+            "receiverId": "LIS01",
+            "processingId": "P",
+            "version": "H2.2",
+            "timestamp": "20261223101500"
+          },
+          "patient": {
+            "sequence": 1,
+            "id": "P100",
+            "lastName": "Doe",
+            "firstName": "Jane",
+            "birthDate": "19900514",
+            "sex": "F"
+          },
+          "order": {
+            "sequence": 1,
+            "sampleId": "S001",
+            "actionCode": "A",
+            "tests": [
+              "GLU",
+              "CHOL"
+            ]
+          },
+          "result": {
+            "sequence": 1,
+            "valueId": "GLU",
+            "unitOfMeasurement": "mg/dL",
+            "result": 105
+          }
+        }
+      }
+    },
+    {
+      "id": "706c1476d5ce7484630bac29",
+      "type": "display",
+      "position": {
+        "x": 520,
+        "y": 128
+      },
+      "dragHandle": ".drag-handle__custom",
+      "data": {
+        "name": "log",
+        "label": "Log",
+        "description": "Logs the input data to the console.",
+        "showRunningStatus": false,
+        "inputs": {
+          "input": {
+            "label": "Input"
+          }
+        },
+        "outputs": {
+          "success": {
+            "label": "Success",
+            "isConnectable": false
+          }
+        },
+        "parameters": {}
+      }
+    }
+  ],
+  "connections": [
+    {
+      "id": "xy-edge__596bfb0d2bb6d1f2bcfae4a1success-0cc4c27ad5bc4e1d0eb4ce12input",
+      "type": "directed",
+      "source": "596bfb0d2bb6d1f2bcfae4a1",
+      "target": "0cc4c27ad5bc4e1d0eb4ce12",
+      "sourceHandle": "success",
+      "targetHandle": "input"
+    },
+    {
+      "id": "xy-edge__0cc4c27ad5bc4e1d0eb4ce12success-706c1476d5ce7484630bac29input",
+      "type": "directed",
+      "source": "0cc4c27ad5bc4e1d0eb4ce12",
+      "target": "706c1476d5ce7484630bac29",
+      "sourceHandle": "success",
+      "targetHandle": "input"
+    }
+  ]
+}
