@@ -105,6 +105,16 @@ Chat Trigger  →  Agent / LLM  →  Chat Response
 3. Wire that node into a **Chat Response**.
 4. **Start the workflow**, then open the chat box from the toolbar and type.
 
+
+### Example: Start a workflow from chat
+
+Start the workflow and send `Hello, this is a test.` in the test chat. Chat Trigger starts the run, and Chat Response echoes the message.
+
+```fusion-workflow
+src: example.workflow.json
+title: Start a workflow from chat
+```
+
 <!-- /SECTION: workflow-example -->
 
 ---

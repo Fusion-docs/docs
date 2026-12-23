@@ -1,0 +1,101 @@
+[
+  {
+    "name": "Chat Trigger",
+    "variables": {},
+    "secretNames": [],
+    "nodes": [
+      {
+        "position": {
+          "x": 0,
+          "y": 0
+        },
+        "width": 72,
+        "height": 72,
+        "measured": {
+          "width": 72,
+          "height": 72
+        },
+        "selected": false,
+        "draggable": true,
+        "id": "o3y4e4y8nm9hwjiq42myu8le",
+        "type": "trigger",
+        "data": {
+          "description": "Start the demo when you send a message in the test chat.",
+          "showRunningStatus": false,
+          "name": "chat-trigger",
+          "label": "Chat Trigger",
+          "inputs": {},
+          "outputs": {
+            "success": {
+              "label": "Success",
+              "isConnectable": null
+            },
+            "error": {
+              "label": "Error",
+              "isConnectable": null
+            }
+          },
+          "parameters": {},
+          "defaultOutput": null
+        },
+        "inputs": null,
+        "outputs": null
+      },
+      {
+        "position": {
+          "x": 124,
+          "y": 0
+        },
+        "width": 72,
+        "height": 72,
+        "measured": {
+          "width": 72,
+          "height": 72
+        },
+        "selected": false,
+        "draggable": true,
+        "id": "azw2wvqza0evyg2fy71juxj6",
+        "type": "action",
+        "data": {
+          "description": "Sends a reply back to the chat box.",
+          "showRunningStatus": false,
+          "name": "chat-respond",
+          "label": "Chat Response",
+          "inputs": {
+            "input": {
+              "label": "Input"
+            }
+          },
+          "outputs": {
+            "success": {
+              "label": "Success",
+              "isConnectable": null
+            },
+            "error": {
+              "label": "Error",
+              "isConnectable": null
+            }
+          },
+          "parameters": {},
+          "defaultOutput": null
+        },
+        "inputs": null,
+        "outputs": null
+      }
+    ],
+    "connections": [
+      {
+        "type": "directed",
+        "id": "xy-edge__o3y4e4y8nm9hwjiq42myu8lesuccess-azw2wvqza0evyg2fy71juxj6input",
+        "data": {
+          "isAnimated": false
+        },
+        "source": "o3y4e4y8nm9hwjiq42myu8le",
+        "target": "azw2wvqza0evyg2fy71juxj6",
+        "sourceHandle": "success",
+        "targetHandle": "input"
+      }
+    ],
+    "tracingEnabled": false
+  }
+]
