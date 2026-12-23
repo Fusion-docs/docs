@@ -1,0 +1,106 @@
+{
+  "name": "Check whether a date is before another",
+  "nodes": [
+    {
+      "id": "8bd96a1087f0bb073a207349",
+      "type": "trigger",
+      "position": {
+        "x": 120,
+        "y": 120
+      },
+      "data": {
+        "name": "manual-trigger",
+        "label": "Manual Trigger",
+        "description": "Triggers the workflow manually.",
+        "showRunningStatus": false,
+        "inputs": {},
+        "outputs": {
+          "success": {
+            "label": "Success"
+          },
+          "error": {
+            "label": "Error"
+          }
+        },
+        "parameters": {}
+      }
+    },
+    {
+      "id": "1fd9b92a1c227d59406d310a",
+      "type": "action",
+      "position": {
+        "x": 320,
+        "y": 120
+      },
+      "data": {
+        "name": "date-compare",
+        "label": "Date Compare",
+        "description": "Compare dates (before, after, same, between).",
+        "showRunningStatus": false,
+        "inputs": {
+          "input": {
+            "label": "Input"
+          }
+        },
+        "outputs": {
+          "success": {
+            "label": "Success"
+          },
+          "error": {
+            "label": "Error"
+          }
+        },
+        "parameters": {
+          "date1": "2026-01-15",
+          "date2": "2026-02-01",
+          "operation": "before"
+        }
+      }
+    },
+    {
+      "id": "aece47d3750a6051f48b4607",
+      "type": "display",
+      "position": {
+        "x": 520,
+        "y": 128
+      },
+      "dragHandle": ".drag-handle__custom",
+      "data": {
+        "name": "log",
+        "label": "Log",
+        "description": "Logs the input data to the console.",
+        "showRunningStatus": false,
+        "inputs": {
+          "input": {
+            "label": "Input"
+          }
+        },
+        "outputs": {
+          "success": {
+            "label": "Success",
+            "isConnectable": false
+          }
+        },
+        "parameters": {}
+      }
+    }
+  ],
+  "connections": [
+    {
+      "id": "xy-edge__8bd96a1087f0bb073a207349success-1fd9b92a1c227d59406d310ainput",
+      "type": "directed",
+      "source": "8bd96a1087f0bb073a207349",
+      "target": "1fd9b92a1c227d59406d310a",
+      "sourceHandle": "success",
+      "targetHandle": "input"
+    },
+    {
+      "id": "xy-edge__1fd9b92a1c227d59406d310asuccess-aece47d3750a6051f48b4607input",
+      "type": "directed",
+      "source": "1fd9b92a1c227d59406d310a",
+      "target": "aece47d3750a6051f48b4607",
+      "sourceHandle": "success",
+      "targetHandle": "input"
+    }
+  ]
+}
