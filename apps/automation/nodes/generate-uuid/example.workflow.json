@@ -1,0 +1,140 @@
+{
+  "name": "Generate a unique ID",
+  "nodes": [
+    {
+      "position": {
+        "x": 120,
+        "y": 120
+      },
+      "width": 72,
+      "height": 72,
+      "measured": {
+        "width": 72,
+        "height": 72
+      },
+      "id": "jjljfdfwub172m8v0jvt5l26",
+      "type": "trigger",
+      "data": {
+        "description": "Triggers the workflow manually.",
+        "showRunningStatus": false,
+        "name": "manual-trigger",
+        "label": "Manual Trigger",
+        "inputs": {},
+        "outputs": {
+          "success": {
+            "label": "Success",
+            "isConnectable": null
+          },
+          "error": {
+            "label": "Error",
+            "isConnectable": null
+          }
+        },
+        "parameters": {},
+        "defaultOutput": null
+      },
+      "inputs": null,
+      "outputs": null
+    },
+    {
+      "position": {
+        "x": 320,
+        "y": 120
+      },
+      "width": 72,
+      "height": 72,
+      "measured": {
+        "width": 72,
+        "height": 72
+      },
+      "id": "nwebe4gwunc0tkdn228cy3cv",
+      "type": "action",
+      "data": {
+        "description": "Generate UUID v4 (Universally Unique Identifier).",
+        "showRunningStatus": false,
+        "name": "generate-uuid",
+        "label": "Generate UUID",
+        "inputs": {
+          "input": {
+            "label": "Input"
+          }
+        },
+        "outputs": {
+          "success": {
+            "label": "Success",
+            "isConnectable": null
+          },
+          "error": {
+            "label": "Error",
+            "isConnectable": null
+          }
+        },
+        "parameters": {
+          "count": 1
+        },
+        "defaultOutput": null
+      },
+      "inputs": null,
+      "outputs": null
+    },
+    {
+      "position": {
+        "x": 520,
+        "y": 128
+      },
+      "dragHandle": ".drag-handle__custom",
+      "measured": {
+        "width": 352,
+        "height": 218
+      },
+      "id": "cyodc0itrou0m9slet0u89xe",
+      "type": "display",
+      "data": {
+        "description": "Logs the input data to the console.",
+        "showRunningStatus": false,
+        "name": "log",
+        "label": "Log",
+        "inputs": {
+          "input": {
+            "label": "Input"
+          }
+        },
+        "outputs": {
+          "success": {
+            "label": "Success",
+            "isConnectable": false
+          }
+        },
+        "parameters": {},
+        "defaultOutput": null
+      },
+      "inputs": null,
+      "outputs": null
+    }
+  ],
+  "connections": [
+    {
+      "type": "directed",
+      "id": "xy-edge__jjljfdfwub172m8v0jvt5l26success-nwebe4gwunc0tkdn228cy3cvinput",
+      "data": {
+        "isAnimated": false
+      },
+      "source": "jjljfdfwub172m8v0jvt5l26",
+      "target": "nwebe4gwunc0tkdn228cy3cv",
+      "sourceHandle": "success",
+      "targetHandle": "input"
+    },
+    {
+      "type": "directed",
+      "id": "xy-edge__nwebe4gwunc0tkdn228cy3cvsuccess-cyodc0itrou0m9slet0u89xeinput",
+      "data": {
+        "isAnimated": false
+      },
+      "source": "nwebe4gwunc0tkdn228cy3cv",
+      "target": "cyodc0itrou0m9slet0u89xe",
+      "sourceHandle": "success",
+      "targetHandle": "input"
+    }
+  ],
+  "tracingEnabled": true
+}
