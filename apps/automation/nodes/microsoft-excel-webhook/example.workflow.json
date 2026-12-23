@@ -1,0 +1,58 @@
+{
+  "name": "Run a workflow when an Excel file changes",
+  "nodes": [
+    {
+      "id": "trigger",
+      "type": "trigger",
+      "position": {
+        "x": 80,
+        "y": 160
+      },
+      "data": {
+        "name": "microsoft-excel-webhook",
+        "label": "Microsoft Excel Webhook",
+        "inputs": {},
+        "outputs": {
+          "success": {
+            "label": "Success"
+          },
+          "error": {
+            "label": "Error"
+          }
+        }
+      }
+    },
+    {
+      "id": "output",
+      "type": "display",
+      "position": {
+        "x": 300,
+        "y": 160
+      },
+      "data": {
+        "name": "log",
+        "label": "Result",
+        "inputs": {
+          "input": {
+            "label": "Input"
+          }
+        },
+        "outputs": {
+          "success": {
+            "label": "Success"
+          }
+        }
+      }
+    }
+  ],
+  "connections": [
+    {
+      "id": "trigger-output",
+      "type": "directed",
+      "source": "trigger",
+      "target": "output",
+      "sourceHandle": "success",
+      "targetHandle": "input"
+    }
+  ]
+}
