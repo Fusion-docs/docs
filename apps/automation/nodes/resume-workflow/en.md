@@ -78,6 +78,16 @@ The workflow is picked from a searchable list of the workflows you can access. W
 
 - **Maintenance:** Schedule (06:00) → Resume Workflow (sync)
 
+
+### Example: Resume a paused demo
+
+Run **Pause Workflow** first so the target is paused. Select that local workflow in Resume Workflow, then start this example. The target changes from **Paused** to **Running**. Stop both demos afterward.
+
+```fusion-workflow
+src: example.workflow.json
+title: Resume a paused demo
+```
+
 <!-- /SECTION: workflow-example -->
 
 ---
