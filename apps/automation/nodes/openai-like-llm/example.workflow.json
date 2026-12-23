@@ -1,11 +1,11 @@
 {
-  "name": "Answer a question with an agent powered by OpenAI-like LLM",
+  "name": "Call OpenAI-like LLM from a Manual Trigger",
   "variables": {},
   "secretNames": [],
   "nodes": [
     {
       "position": {
-        "x": 80,
+        "x": 120,
         "y": 120
       },
       "width": 72,
@@ -40,91 +40,8 @@
     },
     {
       "position": {
-        "x": 240,
+        "x": 320,
         "y": 120
-      },
-      "width": 72,
-      "height": 72,
-      "measured": {
-        "width": 72,
-        "height": 72
-      },
-      "id": "cxn22pxgx8wdzrmh3fnbdvpi",
-      "type": "action",
-      "data": {
-        "description": "Executes custom JavaScript code on the input data.",
-        "showRunningStatus": true,
-        "name": "function",
-        "label": "Question",
-        "inputs": {
-          "input": {
-            "label": "Input"
-          }
-        },
-        "outputs": {
-          "success": {
-            "label": "Success",
-            "isConnectable": null
-          },
-          "error": {
-            "label": "Error",
-            "isConnectable": null
-          }
-        },
-        "parameters": {
-          "code": "return \"Explain the difference between a process and a thread in two short paragraphs.\";"
-        },
-        "defaultOutput": null
-      },
-      "inputs": null,
-      "outputs": null
-    },
-    {
-      "position": {
-        "x": 420,
-        "y": 108
-      },
-      "width": 96,
-      "height": 96,
-      "measured": {
-        "width": 96,
-        "height": 96
-      },
-      "id": "ne9nnovjarji8qlhbiawpubl",
-      "type": "agent",
-      "data": {
-        "description": "An AI agent that can perform tasks using nodes as tools based on user input.",
-        "showRunningStatus": true,
-        "name": "agent",
-        "label": "Agent",
-        "inputs": {
-          "input": {
-            "label": "Input"
-          }
-        },
-        "outputs": {
-          "success": {
-            "label": "Success",
-            "isConnectable": null
-          },
-          "error": {
-            "label": "Error",
-            "isConnectable": null
-          }
-        },
-        "parameters": {
-          "threadId": "1",
-          "systemPrompt": "You are a helpful assistant. Answer clearly and concisely."
-        },
-        "defaultOutput": null
-      },
-      "inputs": null,
-      "outputs": null
-    },
-    {
-      "position": {
-        "x": 436,
-        "y": 300
       },
       "width": 72,
       "height": 72,
@@ -166,7 +83,7 @@
     },
     {
       "position": {
-        "x": 640,
+        "x": 520,
         "y": 110
       },
       "width": 256,
@@ -204,32 +121,16 @@
   "connections": [
     {
       "type": "directed",
-      "id": "xy-edge__t0hicct5hgp8iy3x80j0g50rsuccess-cxn22pxgx8wdzrmh3fnbdvpiinput",
+      "id": "xy-edge__t0hicct5hgp8iy3x80j0g50rsuccess-qdi07he42x6g26oc7t3bd4z1input",
       "source": "t0hicct5hgp8iy3x80j0g50r",
-      "target": "cxn22pxgx8wdzrmh3fnbdvpi",
+      "target": "qdi07he42x6g26oc7t3bd4z1",
       "sourceHandle": "success",
       "targetHandle": "input"
     },
     {
       "type": "directed",
-      "id": "xy-edge__cxn22pxgx8wdzrmh3fnbdvpisuccess-ne9nnovjarji8qlhbiawpublinput",
-      "source": "cxn22pxgx8wdzrmh3fnbdvpi",
-      "target": "ne9nnovjarji8qlhbiawpubl",
-      "sourceHandle": "success",
-      "targetHandle": "input"
-    },
-    {
-      "type": "agentConnection",
-      "id": "xy-edge__qdi07he42x6g26oc7t3bd4z1llm-ne9nnovjarji8qlhbiawpublllm",
+      "id": "xy-edge__qdi07he42x6g26oc7t3bd4z1success-g52efujeir9uy7s361gh9n12input",
       "source": "qdi07he42x6g26oc7t3bd4z1",
-      "target": "ne9nnovjarji8qlhbiawpubl",
-      "sourceHandle": "llm",
-      "targetHandle": "llm"
-    },
-    {
-      "type": "directed",
-      "id": "xy-edge__ne9nnovjarji8qlhbiawpublsuccess-g52efujeir9uy7s361gh9n12input",
-      "source": "ne9nnovjarji8qlhbiawpubl",
       "target": "g52efujeir9uy7s361gh9n12",
       "sourceHandle": "success",
       "targetHandle": "input"

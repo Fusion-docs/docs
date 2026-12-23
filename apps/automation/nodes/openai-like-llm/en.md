@@ -222,19 +222,20 @@ thinking: "on"
 
 ### Example Workflow
 
-A Function node provides the question, the Agent answers it with OpenAI-like LLM, and the Log node shows the answer.
+Manual Trigger starts the workflow, OpenAI-like LLM sends the data it receives to the model, and Log shows the model's answer.
 
 ```fusion-workflow
 src: example.workflow.json
-title: Answer a question with an agent powered by OpenAI-like LLM
+title: Call OpenAI-like LLM from a Manual Trigger
 ```
 
 ### How It Flows
 
 1. **Manual Trigger** starts the workflow.
-2. **Function** returns the question as a string.
-3. **Agent** receives the question on `input` and uses OpenAI-like LLM, connected to its `llm` port, to answer.
-4. **Log** shows the answer.
+2. **OpenAI-like LLM** sends its input to the model (see [Direct Use](#direct-use)).
+3. **Log** shows the answer from the `success` output.
+
+To use the model inside an agent instead, connect the node's `llm` port to the `llm` port of an **Agent** node.
 
 ### Common Patterns
 
