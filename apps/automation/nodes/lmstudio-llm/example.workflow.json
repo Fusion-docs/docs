@@ -1,11 +1,11 @@
 {
-  "name": "Answer a question with an agent powered by LM Studio LLM",
+  "name": "Call LM Studio LLM from a Manual Trigger",
   "variables": {},
   "secretNames": [],
   "nodes": [
     {
       "position": {
-        "x": 80,
+        "x": 120,
         "y": 120
       },
       "width": 72,
@@ -40,91 +40,8 @@
     },
     {
       "position": {
-        "x": 240,
+        "x": 320,
         "y": 120
-      },
-      "width": 72,
-      "height": 72,
-      "measured": {
-        "width": 72,
-        "height": 72
-      },
-      "id": "is25hbpkt9a90foh3hj5s6r0",
-      "type": "action",
-      "data": {
-        "description": "Executes custom JavaScript code on the input data.",
-        "showRunningStatus": true,
-        "name": "function",
-        "label": "Question",
-        "inputs": {
-          "input": {
-            "label": "Input"
-          }
-        },
-        "outputs": {
-          "success": {
-            "label": "Success",
-            "isConnectable": null
-          },
-          "error": {
-            "label": "Error",
-            "isConnectable": null
-          }
-        },
-        "parameters": {
-          "code": "return \"Rewrite this sentence in a more formal tone: 'hey, can u send me the report asap?'\";"
-        },
-        "defaultOutput": null
-      },
-      "inputs": null,
-      "outputs": null
-    },
-    {
-      "position": {
-        "x": 420,
-        "y": 108
-      },
-      "width": 96,
-      "height": 96,
-      "measured": {
-        "width": 96,
-        "height": 96
-      },
-      "id": "44p39jym6ier0v6rast5j284",
-      "type": "agent",
-      "data": {
-        "description": "An AI agent that can perform tasks using nodes as tools based on user input.",
-        "showRunningStatus": true,
-        "name": "agent",
-        "label": "Agent",
-        "inputs": {
-          "input": {
-            "label": "Input"
-          }
-        },
-        "outputs": {
-          "success": {
-            "label": "Success",
-            "isConnectable": null
-          },
-          "error": {
-            "label": "Error",
-            "isConnectable": null
-          }
-        },
-        "parameters": {
-          "threadId": "1",
-          "systemPrompt": "You are a helpful assistant. Answer clearly and concisely."
-        },
-        "defaultOutput": null
-      },
-      "inputs": null,
-      "outputs": null
-    },
-    {
-      "position": {
-        "x": 436,
-        "y": 300
       },
       "width": 72,
       "height": 72,
@@ -166,7 +83,7 @@
     },
     {
       "position": {
-        "x": 640,
+        "x": 520,
         "y": 110
       },
       "width": 256,
@@ -204,32 +121,16 @@
   "connections": [
     {
       "type": "directed",
-      "id": "xy-edge__9c3fuquhz6a830dm7x52dnr9success-is25hbpkt9a90foh3hj5s6r0input",
+      "id": "xy-edge__9c3fuquhz6a830dm7x52dnr9success-wv98y3umpyo0cu4yyj5ci6vginput",
       "source": "9c3fuquhz6a830dm7x52dnr9",
-      "target": "is25hbpkt9a90foh3hj5s6r0",
+      "target": "wv98y3umpyo0cu4yyj5ci6vg",
       "sourceHandle": "success",
       "targetHandle": "input"
     },
     {
       "type": "directed",
-      "id": "xy-edge__is25hbpkt9a90foh3hj5s6r0success-44p39jym6ier0v6rast5j284input",
-      "source": "is25hbpkt9a90foh3hj5s6r0",
-      "target": "44p39jym6ier0v6rast5j284",
-      "sourceHandle": "success",
-      "targetHandle": "input"
-    },
-    {
-      "type": "agentConnection",
-      "id": "xy-edge__wv98y3umpyo0cu4yyj5ci6vgllm-44p39jym6ier0v6rast5j284llm",
+      "id": "xy-edge__wv98y3umpyo0cu4yyj5ci6vgsuccess-2g73aj0je4qvzfv8yu58cepsinput",
       "source": "wv98y3umpyo0cu4yyj5ci6vg",
-      "target": "44p39jym6ier0v6rast5j284",
-      "sourceHandle": "llm",
-      "targetHandle": "llm"
-    },
-    {
-      "type": "directed",
-      "id": "xy-edge__44p39jym6ier0v6rast5j284success-2g73aj0je4qvzfv8yu58cepsinput",
-      "source": "44p39jym6ier0v6rast5j284",
       "target": "2g73aj0je4qvzfv8yu58ceps",
       "sourceHandle": "success",
       "targetHandle": "input"
