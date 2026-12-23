@@ -1,11 +1,11 @@
 {
-  "name": "Answer a question with an agent powered by Hyperbolic LLM",
+  "name": "Call Hyperbolic LLM from a Manual Trigger",
   "variables": {},
   "secretNames": [],
   "nodes": [
     {
       "position": {
-        "x": 80,
+        "x": 120,
         "y": 120
       },
       "width": 72,
@@ -40,91 +40,8 @@
     },
     {
       "position": {
-        "x": 240,
+        "x": 320,
         "y": 120
-      },
-      "width": 72,
-      "height": 72,
-      "measured": {
-        "width": 72,
-        "height": 72
-      },
-      "id": "jjtfph90o7y22t1tdgnnqfkp",
-      "type": "action",
-      "data": {
-        "description": "Executes custom JavaScript code on the input data.",
-        "showRunningStatus": true,
-        "name": "function",
-        "label": "Question",
-        "inputs": {
-          "input": {
-            "label": "Input"
-          }
-        },
-        "outputs": {
-          "success": {
-            "label": "Success",
-            "isConnectable": null
-          },
-          "error": {
-            "label": "Error",
-            "isConnectable": null
-          }
-        },
-        "parameters": {
-          "code": "return \"Write a short product description for a reusable water bottle.\";"
-        },
-        "defaultOutput": null
-      },
-      "inputs": null,
-      "outputs": null
-    },
-    {
-      "position": {
-        "x": 420,
-        "y": 108
-      },
-      "width": 96,
-      "height": 96,
-      "measured": {
-        "width": 96,
-        "height": 96
-      },
-      "id": "l9eka024scoss3eoqm1h8ojr",
-      "type": "agent",
-      "data": {
-        "description": "An AI agent that can perform tasks using nodes as tools based on user input.",
-        "showRunningStatus": true,
-        "name": "agent",
-        "label": "Agent",
-        "inputs": {
-          "input": {
-            "label": "Input"
-          }
-        },
-        "outputs": {
-          "success": {
-            "label": "Success",
-            "isConnectable": null
-          },
-          "error": {
-            "label": "Error",
-            "isConnectable": null
-          }
-        },
-        "parameters": {
-          "threadId": "1",
-          "systemPrompt": "You are a helpful assistant. Answer clearly and concisely."
-        },
-        "defaultOutput": null
-      },
-      "inputs": null,
-      "outputs": null
-    },
-    {
-      "position": {
-        "x": 436,
-        "y": 300
       },
       "width": 72,
       "height": 72,
@@ -165,7 +82,7 @@
     },
     {
       "position": {
-        "x": 640,
+        "x": 520,
         "y": 110
       },
       "width": 256,
@@ -203,32 +120,16 @@
   "connections": [
     {
       "type": "directed",
-      "id": "xy-edge__rcd9si5gas442vldq4hez5edsuccess-jjtfph90o7y22t1tdgnnqfkpinput",
+      "id": "xy-edge__rcd9si5gas442vldq4hez5edsuccess-jedkts2h3tzr6852fc1uqbfoinput",
       "source": "rcd9si5gas442vldq4hez5ed",
-      "target": "jjtfph90o7y22t1tdgnnqfkp",
+      "target": "jedkts2h3tzr6852fc1uqbfo",
       "sourceHandle": "success",
       "targetHandle": "input"
     },
     {
       "type": "directed",
-      "id": "xy-edge__jjtfph90o7y22t1tdgnnqfkpsuccess-l9eka024scoss3eoqm1h8ojrinput",
-      "source": "jjtfph90o7y22t1tdgnnqfkp",
-      "target": "l9eka024scoss3eoqm1h8ojr",
-      "sourceHandle": "success",
-      "targetHandle": "input"
-    },
-    {
-      "type": "agentConnection",
-      "id": "xy-edge__jedkts2h3tzr6852fc1uqbfollm-l9eka024scoss3eoqm1h8ojrllm",
+      "id": "xy-edge__jedkts2h3tzr6852fc1uqbfosuccess-brcl472rl15f4w0vugkv05szinput",
       "source": "jedkts2h3tzr6852fc1uqbfo",
-      "target": "l9eka024scoss3eoqm1h8ojr",
-      "sourceHandle": "llm",
-      "targetHandle": "llm"
-    },
-    {
-      "type": "directed",
-      "id": "xy-edge__l9eka024scoss3eoqm1h8ojrsuccess-brcl472rl15f4w0vugkv05szinput",
-      "source": "l9eka024scoss3eoqm1h8ojr",
       "target": "brcl472rl15f4w0vugkv05sz",
       "sourceHandle": "success",
       "targetHandle": "input"
