@@ -2374,7 +2374,6 @@
         "nodes": [
           "performance-prompt",
           "log",
-          "test-node",
           "numbers-api",
           "test",
           "yourls",

@@ -532,7 +532,7 @@
         "lorem-generator",
         "loripsum-api",
         "lorem-picsum",
-        "test-node"
+        "test"
       ]
     }
   },
