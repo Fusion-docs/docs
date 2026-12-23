@@ -81,6 +81,16 @@ The workflow is picked from a searchable list of the workflows you can access. W
 
 - **Maintenance:** Schedule (22:00) → Pause Workflow (sync); Schedule (06:00) → Resume Workflow (sync)
 
+
+### Example: Pause the current workflow
+
+Start the example. Once sends one event to Pause Workflow, which pauses this workflow. The **Resume Workflow** control becomes available.
+
+```fusion-workflow
+src: example.workflow.json
+title: Pause the current workflow
+```
+
 <!-- /SECTION: workflow-example -->
 
 ---
