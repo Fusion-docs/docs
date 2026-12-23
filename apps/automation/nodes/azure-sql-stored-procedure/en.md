@@ -43,3 +43,10 @@ Output:
 `{ recordsets, recordset, rowsAffected, output, returnValue }`
 
 Procedure names are restricted to valid qualified SQL Server object names. Input and output parameter names are validated, and values are transmitted as RPC parameters rather than SQL text.
+
+## Example Workflow
+
+```fusion-workflow
+src: example.workflow.json
+title: Run a stored procedure on Azure SQL
+```
