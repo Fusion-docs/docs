@@ -118,6 +118,20 @@ This query searches within 1000 metres:
 
 ---
 
+<!-- SECTION: workflow-example -->
+## Workflow Integration
+
+### Example Workflow
+
+```fusion-workflow
+src: example.workflow.json
+title: Query OpenStreetMap with Overpass
+```
+
+<!-- /SECTION: workflow-example -->
+
+---
+
 <!-- SECTION: troubleshooting -->
 ## Troubleshooting
 
