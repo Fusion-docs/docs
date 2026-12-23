@@ -1,73 +1,71 @@
-[
-  {
-    "name": "example aws-s3-trigger",
-    "variables": {},
-    "secrets": {},
-    "nodes": [
-      {
-        "id": "aws-s3-trigger-1",
-        "position": {
-          "x": 120,
-          "y": 180
-        },
-        "type": "trigger",
-        "width": 64,
-        "height": 64,
-        "data": {
-          "name": "aws-s3-trigger",
-          "label": "AWS S3 - New Object Trigger",
-          "inputs": {},
-          "outputs": {
-            "success": {
-              "label": "Success"
-            },
-            "error": {
-              "label": "Error"
-            }
-          },
-          "description": "Polls an S3 bucket/prefix and emits newly seen objects.",
-          "showRunningStatus": false,
-          "parameters": {}
-        }
+{
+  "name": "example aws-s3-trigger",
+  "variables": {},
+  "secrets": {},
+  "nodes": [
+    {
+      "id": "aws-s3-trigger-1",
+      "position": {
+        "x": 120,
+        "y": 180
       },
-      {
-        "id": "log-1",
-        "position": {
-          "x": 340,
-          "y": 180
+      "type": "trigger",
+      "width": 64,
+      "height": 64,
+      "data": {
+        "name": "aws-s3-trigger",
+        "label": "AWS S3 - New Object Trigger",
+        "inputs": {},
+        "outputs": {
+          "success": {
+            "label": "Success"
+          },
+          "error": {
+            "label": "Error"
+          }
         },
-        "type": "display",
-        "width": 64,
-        "height": 64,
-        "data": {
-          "name": "log",
-          "label": "Log",
-          "inputs": {
-            "input": {
-              "label": "Input"
-            }
-          },
-          "outputs": {
-            "success": {
-              "label": "Success"
-            }
-          },
-          "description": "Logs the input data to the console.",
-          "showRunningStatus": false,
-          "parameters": {}
-        }
+        "description": "Polls an S3 bucket/prefix and emits newly seen objects.",
+        "showRunningStatus": false,
+        "parameters": {}
       }
-    ],
-    "connections": [
-      {
-        "id": "edge-aws-s3-trigger-1-log-1",
-        "type": "directed",
-        "source": "aws-s3-trigger-1",
-        "sourceHandle": "success",
-        "target": "log-1",
-        "targetHandle": "input"
+    },
+    {
+      "id": "log-1",
+      "position": {
+        "x": 340,
+        "y": 180
+      },
+      "type": "display",
+      "width": 64,
+      "height": 64,
+      "data": {
+        "name": "log",
+        "label": "Log",
+        "inputs": {
+          "input": {
+            "label": "Input"
+          }
+        },
+        "outputs": {
+          "success": {
+            "label": "Success"
+          }
+        },
+        "description": "Logs the input data to the console.",
+        "showRunningStatus": false,
+        "parameters": {}
       }
-    ],
-    "tracingEnabled": true
-  }
-]
+    }
+  ],
+  "connections": [
+    {
+      "id": "edge-aws-s3-trigger-1-log-1",
+      "type": "directed",
+      "source": "aws-s3-trigger-1",
+      "sourceHandle": "success",
+      "target": "log-1",
+      "targetHandle": "input"
+    }
+  ],
+  "tracingEnabled": true
+}
