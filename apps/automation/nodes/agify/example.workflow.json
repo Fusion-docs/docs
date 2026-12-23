@@ -1,0 +1,104 @@
+{
+  "name": "Estimate the age for a first name",
+  "nodes": [
+    {
+      "id": "5605b20c7681c545711abb89",
+      "type": "trigger",
+      "position": {
+        "x": 120,
+        "y": 120
+      },
+      "data": {
+        "name": "manual-trigger",
+        "label": "Manual Trigger",
+        "description": "Triggers the workflow manually.",
+        "showRunningStatus": false,
+        "inputs": {},
+        "outputs": {
+          "success": {
+            "label": "Success"
+          },
+          "error": {
+            "label": "Error"
+          }
+        },
+        "parameters": {}
+      }
+    },
+    {
+      "id": "b76cf8656cdf80a22c5759ed",
+      "type": "action",
+      "position": {
+        "x": 320,
+        "y": 120
+      },
+      "data": {
+        "name": "agify",
+        "label": "Agify.io",
+        "description": "Predict age based on a name using the Agify.io API.",
+        "showRunningStatus": true,
+        "inputs": {
+          "input": {
+            "label": "Input"
+          }
+        },
+        "outputs": {
+          "success": {
+            "label": "Success"
+          },
+          "error": {
+            "label": "Error"
+          }
+        },
+        "parameters": {
+          "name": "Sara"
+        }
+      }
+    },
+    {
+      "id": "fffbe45ff342f0c8f24a1674",
+      "type": "display",
+      "position": {
+        "x": 520,
+        "y": 128
+      },
+      "dragHandle": ".drag-handle__custom",
+      "data": {
+        "name": "log",
+        "label": "Log",
+        "description": "Logs the input data to the console.",
+        "showRunningStatus": false,
+        "inputs": {
+          "input": {
+            "label": "Input"
+          }
+        },
+        "outputs": {
+          "success": {
+            "label": "Success",
+            "isConnectable": false
+          }
+        },
+        "parameters": {}
+      }
+    }
+  ],
+  "connections": [
+    {
+      "id": "xy-edge__5605b20c7681c545711abb89success-b76cf8656cdf80a22c5759edinput",
+      "type": "directed",
+      "source": "5605b20c7681c545711abb89",
+      "target": "b76cf8656cdf80a22c5759ed",
+      "sourceHandle": "success",
+      "targetHandle": "input"
+    },
+    {
+      "id": "xy-edge__b76cf8656cdf80a22c5759edsuccess-fffbe45ff342f0c8f24a1674input",
+      "type": "directed",
+      "source": "b76cf8656cdf80a22c5759ed",
+      "target": "fffbe45ff342f0c8f24a1674",
+      "sourceHandle": "success",
+      "targetHandle": "input"
+    }
+  ]
+}
