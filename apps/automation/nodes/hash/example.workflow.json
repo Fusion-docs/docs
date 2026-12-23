@@ -1,0 +1,141 @@
+{
+  "name": "Create a SHA-256 hash of a text",
+  "nodes": [
+    {
+      "position": {
+        "x": 120,
+        "y": 120
+      },
+      "width": 72,
+      "height": 72,
+      "measured": {
+        "width": 72,
+        "height": 72
+      },
+      "id": "jjljfdfwub172m8v0jvt5l26",
+      "type": "trigger",
+      "data": {
+        "description": "Triggers the workflow manually.",
+        "showRunningStatus": false,
+        "name": "manual-trigger",
+        "label": "Manual Trigger",
+        "inputs": {},
+        "outputs": {
+          "success": {
+            "label": "Success",
+            "isConnectable": null
+          },
+          "error": {
+            "label": "Error",
+            "isConnectable": null
+          }
+        },
+        "parameters": {},
+        "defaultOutput": null
+      },
+      "inputs": null,
+      "outputs": null
+    },
+    {
+      "position": {
+        "x": 320,
+        "y": 120
+      },
+      "width": 72,
+      "height": 72,
+      "measured": {
+        "width": 72,
+        "height": 72
+      },
+      "id": "cssp6jy1dv5fkl7g8ufrltlt",
+      "type": "action",
+      "data": {
+        "description": "Compute hash using various algorithms (SHA-256, SHA-512, SHA-3, MD5, Blake2, RIPEMD, and more).",
+        "showRunningStatus": false,
+        "name": "hash",
+        "label": "Hash",
+        "inputs": {
+          "input": {
+            "label": "Input"
+          }
+        },
+        "outputs": {
+          "success": {
+            "label": "Success",
+            "isConnectable": null
+          },
+          "error": {
+            "label": "Error",
+            "isConnectable": null
+          }
+        },
+        "parameters": {
+          "data": "Hello Fusion",
+          "algorithm": "sha256"
+        },
+        "defaultOutput": null
+      },
+      "inputs": null,
+      "outputs": null
+    },
+    {
+      "position": {
+        "x": 520,
+        "y": 128
+      },
+      "dragHandle": ".drag-handle__custom",
+      "measured": {
+        "width": 352,
+        "height": 86
+      },
+      "id": "cyodc0itrou0m9slet0u89xe",
+      "type": "display",
+      "data": {
+        "description": "Logs the input data to the console.",
+        "showRunningStatus": false,
+        "name": "log",
+        "label": "Log",
+        "inputs": {
+          "input": {
+            "label": "Input"
+          }
+        },
+        "outputs": {
+          "success": {
+            "label": "Success",
+            "isConnectable": false
+          }
+        },
+        "parameters": {},
+        "defaultOutput": null
+      },
+      "inputs": null,
+      "outputs": null
+    }
+  ],
+  "connections": [
+    {
+      "type": "directed",
+      "id": "xy-edge__jjljfdfwub172m8v0jvt5l26success-cssp6jy1dv5fkl7g8ufrltltinput",
+      "data": {
+        "isAnimated": false
+      },
+      "source": "jjljfdfwub172m8v0jvt5l26",
+      "target": "cssp6jy1dv5fkl7g8ufrltlt",
+      "sourceHandle": "success",
+      "targetHandle": "input"
+    },
+    {
+      "type": "directed",
+      "id": "xy-edge__cssp6jy1dv5fkl7g8ufrltltsuccess-cyodc0itrou0m9slet0u89xeinput",
+      "data": {
+        "isAnimated": false
+      },
+      "source": "cssp6jy1dv5fkl7g8ufrltlt",
+      "target": "cyodc0itrou0m9slet0u89xe",
+      "sourceHandle": "success",
+      "targetHandle": "input"
+    }
+  ],
+  "tracingEnabled": true
+}
