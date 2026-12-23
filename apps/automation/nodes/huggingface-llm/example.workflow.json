@@ -1,0 +1,238 @@
+{
+  "name": "Answer a question with an agent powered by HuggingFace LLM",
+  "variables": {},
+  "secretNames": [],
+  "nodes": [
+    {
+      "position": {
+        "x": 80,
+        "y": 120
+      },
+      "width": 72,
+      "height": 72,
+      "measured": {
+        "width": 72,
+        "height": 72
+      },
+      "id": "n3qxkhktgbtyzmepgthcw81x",
+      "type": "trigger",
+      "data": {
+        "description": "Triggers the workflow manually.",
+        "showRunningStatus": false,
+        "name": "manual-trigger",
+        "label": "Manual Trigger",
+        "inputs": {},
+        "outputs": {
+          "success": {
+            "label": "Success",
+            "isConnectable": null
+          },
+          "error": {
+            "label": "Error",
+            "isConnectable": null
+          }
+        },
+        "parameters": {},
+        "defaultOutput": null
+      },
+      "inputs": null,
+      "outputs": null
+    },
+    {
+      "position": {
+        "x": 240,
+        "y": 120
+      },
+      "width": 72,
+      "height": 72,
+      "measured": {
+        "width": 72,
+        "height": 72
+      },
+      "id": "e6va05g1x3j1l7r8431rupfr",
+      "type": "action",
+      "data": {
+        "description": "Executes custom JavaScript code on the input data.",
+        "showRunningStatus": true,
+        "name": "function",
+        "label": "Question",
+        "inputs": {
+          "input": {
+            "label": "Input"
+          }
+        },
+        "outputs": {
+          "success": {
+            "label": "Success",
+            "isConnectable": null
+          },
+          "error": {
+            "label": "Error",
+            "isConnectable": null
+          }
+        },
+        "parameters": {
+          "code": "return \"Explain what a transformer model is to a high-school student.\";"
+        },
+        "defaultOutput": null
+      },
+      "inputs": null,
+      "outputs": null
+    },
+    {
+      "position": {
+        "x": 420,
+        "y": 108
+      },
+      "width": 96,
+      "height": 96,
+      "measured": {
+        "width": 96,
+        "height": 96
+      },
+      "id": "2p3yvb5ul5nwqvrr9a7mfp05",
+      "type": "agent",
+      "data": {
+        "description": "An AI agent that can perform tasks using nodes as tools based on user input.",
+        "showRunningStatus": true,
+        "name": "agent",
+        "label": "Agent",
+        "inputs": {
+          "input": {
+            "label": "Input"
+          }
+        },
+        "outputs": {
+          "success": {
+            "label": "Success",
+            "isConnectable": null
+          },
+          "error": {
+            "label": "Error",
+            "isConnectable": null
+          }
+        },
+        "parameters": {
+          "threadId": "1",
+          "systemPrompt": "You are a helpful assistant. Answer clearly and concisely."
+        },
+        "defaultOutput": null
+      },
+      "inputs": null,
+      "outputs": null
+    },
+    {
+      "position": {
+        "x": 436,
+        "y": 300
+      },
+      "width": 72,
+      "height": 72,
+      "measured": {
+        "width": 72,
+        "height": 72
+      },
+      "id": "9p452bfsozptx497w19vw3rt",
+      "type": "agent-llm",
+      "data": {
+        "description": "A node that uses Hugging Face LLM models.",
+        "showRunningStatus": true,
+        "name": "huggingface-llm",
+        "label": "HuggingFace LLM",
+        "inputs": {
+          "input": {
+            "label": "Input"
+          }
+        },
+        "outputs": {
+          "success": {
+            "label": "Success",
+            "isConnectable": null
+          },
+          "error": {
+            "label": "Error",
+            "isConnectable": null
+          }
+        },
+        "parameters": {
+          "model": "meta-llama/Llama-3.3-70B-Instruct",
+          "apiKey": ""
+        },
+        "defaultOutput": null
+      },
+      "inputs": null,
+      "outputs": null
+    },
+    {
+      "position": {
+        "x": 640,
+        "y": 110
+      },
+      "width": 256,
+      "height": 100,
+      "measured": {
+        "width": 256,
+        "height": 100
+      },
+      "id": "qohmuh8lmn4r7sgmsoxlta8i",
+      "type": "display",
+      "data": {
+        "description": "Logs the input data to the console.",
+        "showRunningStatus": false,
+        "name": "log",
+        "label": "Log",
+        "inputs": {
+          "input": {
+            "label": "Input"
+          }
+        },
+        "outputs": {
+          "success": {
+            "label": "Success",
+            "isConnectable": false
+          }
+        },
+        "parameters": {},
+        "defaultOutput": null
+      },
+      "inputs": null,
+      "outputs": null,
+      "dragHandle": ".drag-handle__custom"
+    }
+  ],
+  "connections": [
+    {
+      "type": "directed",
+      "id": "xy-edge__n3qxkhktgbtyzmepgthcw81xsuccess-e6va05g1x3j1l7r8431rupfrinput",
+      "source": "n3qxkhktgbtyzmepgthcw81x",
+      "target": "e6va05g1x3j1l7r8431rupfr",
+      "sourceHandle": "success",
+      "targetHandle": "input"
+    },
+    {
+      "type": "directed",
+      "id": "xy-edge__e6va05g1x3j1l7r8431rupfrsuccess-2p3yvb5ul5nwqvrr9a7mfp05input",
+      "source": "e6va05g1x3j1l7r8431rupfr",
+      "target": "2p3yvb5ul5nwqvrr9a7mfp05",
+      "sourceHandle": "success",
+      "targetHandle": "input"
+    },
+    {
+      "type": "agentConnection",
+      "id": "xy-edge__9p452bfsozptx497w19vw3rtllm-2p3yvb5ul5nwqvrr9a7mfp05llm",
+      "source": "9p452bfsozptx497w19vw3rt",
+      "target": "2p3yvb5ul5nwqvrr9a7mfp05",
+      "sourceHandle": "llm",
+      "targetHandle": "llm"
+    },
+    {
+      "type": "directed",
+      "id": "xy-edge__2p3yvb5ul5nwqvrr9a7mfp05success-qohmuh8lmn4r7sgmsoxlta8iinput",
+      "source": "2p3yvb5ul5nwqvrr9a7mfp05",
+      "target": "qohmuh8lmn4r7sgmsoxlta8i",
+      "sourceHandle": "success",
+      "targetHandle": "input"
+    }
+  ],
+  "tracingEnabled": true
+}
