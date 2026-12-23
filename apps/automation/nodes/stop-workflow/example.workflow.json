@@ -1,0 +1,101 @@
+[
+  {
+    "name": "Stop Workflow",
+    "variables": {},
+    "secretNames": [],
+    "nodes": [
+      {
+        "position": {
+          "x": 124,
+          "y": 0
+        },
+        "width": 72,
+        "height": 72,
+        "measured": {
+          "width": 72,
+          "height": 72
+        },
+        "selected": false,
+        "draggable": true,
+        "id": "pchlnkgt51zasdp7mmkzy7ju",
+        "type": "action",
+        "data": {
+          "description": "Stop this demo workflow.",
+          "showRunningStatus": false,
+          "name": "stop-workflow",
+          "label": "Stop Workflow",
+          "inputs": {
+            "input": {
+              "label": "Input"
+            }
+          },
+          "outputs": {
+            "success": {
+              "label": "Success",
+              "isConnectable": null
+            },
+            "error": {
+              "label": "Error",
+              "isConnectable": null
+            }
+          },
+          "parameters": {},
+          "defaultOutput": null
+        },
+        "inputs": null,
+        "outputs": null
+      },
+      {
+        "position": {
+          "x": 0,
+          "y": 0
+        },
+        "width": 72,
+        "height": 72,
+        "measured": {
+          "width": 72,
+          "height": 72
+        },
+        "selected": false,
+        "draggable": true,
+        "id": "gfey3et2f7xg2amai95tx3gl",
+        "type": "trigger",
+        "data": {
+          "description": "Starts the workflow exactly once, then stops.",
+          "showRunningStatus": true,
+          "name": "once",
+          "label": "Once",
+          "inputs": {},
+          "outputs": {
+            "success": {
+              "label": "Success",
+              "isConnectable": null
+            },
+            "error": {
+              "label": "Error",
+              "isConnectable": null
+            }
+          },
+          "parameters": {},
+          "defaultOutput": null
+        },
+        "inputs": null,
+        "outputs": null
+      }
+    ],
+    "connections": [
+      {
+        "type": "directed",
+        "id": "xy-edge__gfey3et2f7xg2amai95tx3glsuccess-pchlnkgt51zasdp7mmkzy7juinput",
+        "data": {
+          "isAnimated": false
+        },
+        "source": "gfey3et2f7xg2amai95tx3gl",
+        "target": "pchlnkgt51zasdp7mmkzy7ju",
+        "sourceHandle": "success",
+        "targetHandle": "input"
+      }
+    ],
+    "tracingEnabled": false
+  }
+]

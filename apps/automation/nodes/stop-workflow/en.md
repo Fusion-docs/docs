@@ -86,6 +86,16 @@ The workflow is picked from a searchable list of the workflows you can access. W
 - **Stop when done:** Trigger → … → Stop Workflow (this)
 - **Stop another:** Schedule → Workflow Info (other) → If/Else (too many errors) → Stop Workflow (other)
 
+
+### Example: Stop the current workflow
+
+Start the example. Once sends one event to Stop Workflow, which stops this workflow without an error. It stays stopped until you start it again.
+
+```fusion-workflow
+src: example.workflow.json
+title: Stop the current workflow
+```
+
 <!-- /SECTION: workflow-example -->
 
 ---
