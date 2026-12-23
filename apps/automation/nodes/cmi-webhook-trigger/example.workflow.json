@@ -1,0 +1,72 @@
+{
+  "name": "Receive the result of a CMI payment",
+  "nodes": [
+    {
+      "id": "e42613944ba0604a2b04fbb2",
+      "type": "trigger",
+      "position": {
+        "x": 320,
+        "y": 120
+      },
+      "data": {
+        "name": "cmi-webhook-trigger",
+        "label": "CMI Webhook Trigger",
+        "description": "Triggers workflow on CMI payment callback/webhook events",
+        "showRunningStatus": false,
+        "inputs": {},
+        "outputs": {
+          "success": {
+            "label": "Success"
+          },
+          "error": {
+            "label": "Error"
+          }
+        },
+        "parameters": {
+          "storekey": "YOUR_STORE_KEY",
+          "path": "cmi-webhook",
+          "baseUrl": "https://api.fusion-ai.com/orch/webhook",
+          "hashAlgorithm": "SHA512",
+          "capture": false
+        }
+      }
+    },
+    {
+      "id": "99724c77cf4ce6c87e583f4e",
+      "type": "display",
+      "position": {
+        "x": 520,
+        "y": 128
+      },
+      "dragHandle": ".drag-handle__custom",
+      "data": {
+        "name": "log",
+        "label": "Log",
+        "description": "Logs the input data to the console.",
+        "showRunningStatus": false,
+        "inputs": {
+          "input": {
+            "label": "Input"
+          }
+        },
+        "outputs": {
+          "success": {
+            "label": "Success",
+            "isConnectable": false
+          }
+        },
+        "parameters": {}
+      }
+    }
+  ],
+  "connections": [
+    {
+      "id": "xy-edge__e42613944ba0604a2b04fbb2success-99724c77cf4ce6c87e583f4einput",
+      "type": "directed",
+      "source": "e42613944ba0604a2b04fbb2",
+      "target": "99724c77cf4ce6c87e583f4e",
+      "sourceHandle": "success",
+      "targetHandle": "input"
+    }
+  ]
+}
