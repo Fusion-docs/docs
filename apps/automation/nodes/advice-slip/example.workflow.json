@@ -1,0 +1,102 @@
+{
+  "name": "Get a random piece of advice",
+  "nodes": [
+    {
+      "id": "cc53334d0a6a3210e682efa1",
+      "type": "trigger",
+      "position": {
+        "x": 120,
+        "y": 120
+      },
+      "data": {
+        "name": "manual-trigger",
+        "label": "Manual Trigger",
+        "description": "Triggers the workflow manually.",
+        "showRunningStatus": false,
+        "inputs": {},
+        "outputs": {
+          "success": {
+            "label": "Success"
+          },
+          "error": {
+            "label": "Error"
+          }
+        },
+        "parameters": {}
+      }
+    },
+    {
+      "id": "c11aaf2a2adc8b6341973aba",
+      "type": "action",
+      "position": {
+        "x": 320,
+        "y": 120
+      },
+      "data": {
+        "name": "advice-slip",
+        "label": "Advice Slip",
+        "description": "Get random advice from the Advice Slip API.",
+        "showRunningStatus": true,
+        "inputs": {
+          "input": {
+            "label": "Input"
+          }
+        },
+        "outputs": {
+          "success": {
+            "label": "Success"
+          },
+          "error": {
+            "label": "Error"
+          }
+        },
+        "parameters": {}
+      }
+    },
+    {
+      "id": "b9a499a554d7fb3da7c76bb3",
+      "type": "display",
+      "position": {
+        "x": 520,
+        "y": 128
+      },
+      "dragHandle": ".drag-handle__custom",
+      "data": {
+        "name": "log",
+        "label": "Log",
+        "description": "Logs the input data to the console.",
+        "showRunningStatus": false,
+        "inputs": {
+          "input": {
+            "label": "Input"
+          }
+        },
+        "outputs": {
+          "success": {
+            "label": "Success",
+            "isConnectable": false
+          }
+        },
+        "parameters": {}
+      }
+    }
+  ],
+  "connections": [
+    {
+      "id": "xy-edge__cc53334d0a6a3210e682efa1success-c11aaf2a2adc8b6341973abainput",
+      "type": "directed",
+      "source": "cc53334d0a6a3210e682efa1",
+      "target": "c11aaf2a2adc8b6341973aba",
+      "sourceHandle": "success",
+      "targetHandle": "input"
+    },
+    {
+      "id": "xy-edge__c11aaf2a2adc8b6341973abasuccess-b9a499a554d7fb3da7c76bb3input",
+      "type": "directed",
+      "source": "c11aaf2a2adc8b6341973aba",
+      "target": "b9a499a554d7fb3da7c76bb3",
+      "sourceHandle": "success",
+      "targetHandle": "input"
+    }
+  ]
+}
