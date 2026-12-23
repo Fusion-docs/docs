@@ -1,0 +1,105 @@
+{
+  "name": "Split a text into a list of colors",
+  "nodes": [
+    {
+      "id": "b221d3f8a1851cfebfe70f9b",
+      "type": "trigger",
+      "position": {
+        "x": 120,
+        "y": 120
+      },
+      "data": {
+        "name": "manual-trigger",
+        "label": "Manual Trigger",
+        "description": "Triggers the workflow manually.",
+        "showRunningStatus": false,
+        "inputs": {},
+        "outputs": {
+          "success": {
+            "label": "Success"
+          },
+          "error": {
+            "label": "Error"
+          }
+        },
+        "parameters": {}
+      }
+    },
+    {
+      "id": "174c49bc1d202e3552cf9fb7",
+      "type": "action",
+      "position": {
+        "x": 320,
+        "y": 120
+      },
+      "data": {
+        "name": "split",
+        "label": "Split",
+        "description": "Split string into array by separator.",
+        "showRunningStatus": false,
+        "inputs": {
+          "input": {
+            "label": "Input"
+          }
+        },
+        "outputs": {
+          "success": {
+            "label": "Success"
+          },
+          "error": {
+            "label": "Error"
+          }
+        },
+        "parameters": {
+          "data": "red,green,blue",
+          "separator": ","
+        }
+      }
+    },
+    {
+      "id": "a718a1b5cf4fc97dff287b1a",
+      "type": "display",
+      "position": {
+        "x": 520,
+        "y": 128
+      },
+      "dragHandle": ".drag-handle__custom",
+      "data": {
+        "name": "log",
+        "label": "Log",
+        "description": "Logs the input data to the console.",
+        "showRunningStatus": false,
+        "inputs": {
+          "input": {
+            "label": "Input"
+          }
+        },
+        "outputs": {
+          "success": {
+            "label": "Success",
+            "isConnectable": false
+          }
+        },
+        "parameters": {}
+      }
+    }
+  ],
+  "connections": [
+    {
+      "id": "xy-edge__b221d3f8a1851cfebfe70f9bsuccess-174c49bc1d202e3552cf9fb7input",
+      "type": "directed",
+      "source": "b221d3f8a1851cfebfe70f9b",
+      "target": "174c49bc1d202e3552cf9fb7",
+      "sourceHandle": "success",
+      "targetHandle": "input"
+    },
+    {
+      "id": "xy-edge__174c49bc1d202e3552cf9fb7success-a718a1b5cf4fc97dff287b1ainput",
+      "type": "directed",
+      "source": "174c49bc1d202e3552cf9fb7",
+      "target": "a718a1b5cf4fc97dff287b1a",
+      "sourceHandle": "success",
+      "targetHandle": "input"
+    }
+  ]
+}
