@@ -1,0 +1,97 @@
+{
+  "name": "Log",
+  "nodes": [
+    {
+      "id": "n3",
+      "type": "display",
+      "position": {
+        "x": 243,
+        "y": 11
+      },
+      "width": 72,
+      "height": 72,
+      "data": {
+        "name": "log",
+        "label": "Log",
+        "inputs": {
+          "input": {
+            "label": "Input"
+          }
+        },
+        "outputs": {
+          "success": {
+            "label": "Success"
+          }
+        }
+      }
+    },
+    {
+      "id": "n2",
+      "type": "action",
+      "position": {
+        "x": 121,
+        "y": 0
+      },
+      "width": 72,
+      "height": 72,
+      "data": {
+        "name": "function",
+        "label": "Function",
+        "inputs": {
+          "input": {
+            "label": "Input"
+          }
+        },
+        "outputs": {
+          "success": {
+            "label": "Success"
+          },
+          "error": {
+            "label": "Error"
+          }
+        }
+      }
+    },
+    {
+      "id": "n1",
+      "type": "trigger",
+      "position": {
+        "x": 0,
+        "y": 0
+      },
+      "width": 72,
+      "height": 72,
+      "data": {
+        "name": "once",
+        "label": "Once",
+        "inputs": {},
+        "outputs": {
+          "success": {
+            "label": "Success"
+          },
+          "error": {
+            "label": "Error"
+          }
+        }
+      }
+    }
+  ],
+  "connections": [
+    {
+      "id": "edge-1",
+      "type": "directed",
+      "source": "n2",
+      "target": "n3",
+      "sourceHandle": "success",
+      "targetHandle": "input"
+    },
+    {
+      "id": "edge-2",
+      "type": "directed",
+      "source": "n1",
+      "target": "n2",
+      "sourceHandle": "success",
+      "targetHandle": "input"
+    }
+  ]
+}
