@@ -1,12 +1,12 @@
 ---
 node_id: "slack-action"
 title: "Slack Action"
-description: "Perform Slack operations — send messages, manage channels, upload files, add reactions, and retrieve user information"
+description: "Perform Slack operations: send and manage messages, manage channels, upload files, add reactions and read users"
 category: "integrations"
 subcategory: "communication"
 version: "1.0.0"
 language: "en"
-last_updated: "2026-03-10"
+last_updated: "2026-12-23"
 author: "Fusion Team"
 tags:
   - slack
@@ -16,8 +16,8 @@ tags:
   - action
 related_nodes:
   - slack-trigger
+  - slack
   - function
-  - cron
 ---
 
 <!-- SECTION: header -->
@@ -25,7 +25,7 @@ related_nodes:
 
 > **Category:** Integrations | **Type:** Action Node
 
-Connect to the Slack Web API and perform operations across five resource categories — messages, channels, files, reactions, and users.
+Work with [Slack](https://slack.com) from a workflow: send, reply to and manage messages, manage channels, upload files, add reactions and read users.
 
 <!-- /SECTION: header -->
 
@@ -34,25 +34,35 @@ Connect to the Slack Web API and perform operations across five resource categor
 <!-- SECTION: overview -->
 ## Overview
 
-The **Slack Action** node authenticates using a Slack Bot Token and interacts with the Slack Web API. It supports 20 distinct sub-operations across five resource categories, covering the most common Slack automation scenarios — from sending and threading messages to managing channel membership, uploading files, and reacting to messages.
+The **Slack Action** node connects to the Slack Web API with a bot token. Pick a resource in `operation`, then the action in the matching sub-operation field:
+
+| `operation` | Sub-operation field | Actions |
+|-------------|---------------------|---------|
+| `channel` | `channelOperation` | `create`, `rename`, `get`, `list`, `members`, `invite` |
+| `message` | `messageOperation` | `send`, `update`, `delete`, `get`, `reply`, `list` |
+| `file` | `fileOperation` | `upload`, `info`, `list`, `delete` |
+| `reaction` | `reactionOperation` | `add`, `remove`, `list` |
+| `user` | `userOperation` | `get`, `list`, `getStatus` |
+
+When the workflow starts, the node checks the token with Slack. Each time it receives input, it runs the configured action and sends Slack's response on `success`.
 
 ### Key Features
 
-- **5 Resource Categories:** channel, message, file, reaction, user
-- **20 Sub-Operations:** covering the full lifecycle of Slack interactions
-- **Thread Support:** Reply to existing messages using a `thread_ts`
-- **File Uploads:** Upload files via URL directly to a channel
-- **Emoji Reactions:** Add or remove reactions from a curated set of 40+ emojis
-- **Expression Support:** Channel IDs, message text, user IDs, timestamps, and file names accept dynamic expressions
+- **Messages:** Send, edit, delete and read messages, and reply in threads
+- **Channels:** Create public or private channels, rename them, read their details and members, invite people
+- **Files:** Upload a file from a URL and share it in a channel, read file details, list and delete files
+- **Reactions:** Add or remove one of 42 emoji reactions on a message
+- **Users:** Read a user's profile, list workspace members, read a user's presence
+- **Expressions:** Channel IDs, text, timestamps, file and user fields accept expressions such as `{{input.ts}}`
 
 ### Use Cases
 
-- Send notifications or alerts to a Slack channel from any workflow
-- Post threaded replies to keep related messages grouped
-- Create channels and invite users as part of an onboarding workflow
-- Upload generated reports or files to a Slack channel
-- React to messages to signal workflow status (✅ done, 🔥 urgent)
-- Look up user information for routing or enrichment
+- Send alerts and notifications to a channel
+- Reply in a thread to keep related updates together
+- Create a channel and invite the team when a project starts
+- Share a generated report as a file
+- Mark a message with ✅ when a task is done
+- Look up a user before routing a request
 
 <!-- /SECTION: overview -->
 
@@ -61,75 +71,119 @@ The **Slack Action** node authenticates using a Slack Bot Token and interacts wi
 <!-- SECTION: configuration -->
 ## Configuration
 
-### Connection Parameters
+### Main Parameters
 
 | Parameter | Type | Required | Description |
 |-----------|------|----------|-------------|
-| `token` | `string` | ✅ Yes | Slack Bot Token — starts with `xoxb-`. Generate in **api.slack.com → OAuth & Permissions** |
+| `token` | `string` | ✅ Yes | Slack bot token (`xoxb-...`) of your Slack app |
+| `operation` | `enum` | ✅ Yes | `channel`, `message`, `file`, `reaction` or `user` |
 
-### Operation Structure
+### Token
 
-| Parameter | Type | Required | Description |
-|-----------|------|----------|-------------|
-| `operation` | `enum` | ✅ Yes | Resource category: `channel`, `message`, `file`, `reaction`, or `user` |
-| `channelOperation` | `enum` | Conditional | Sub-operation when `operation` is `channel` |
-| `messageOperation` | `enum` | Conditional | Sub-operation when `operation` is `message` |
-| `fileOperation` | `enum` | Conditional | Sub-operation when `operation` is `file` |
-| `reactionOperation` | `enum` | Conditional | Sub-operation when `operation` is `reaction` |
-| `userOperation` | `enum` | Conditional | Sub-operation when `operation` is `user` |
+1. Create an app at [api.slack.com/apps](https://api.slack.com/apps).
+2. Under **OAuth & Permissions**, add the bot scopes your actions need (see the table below).
+3. Install the app in your workspace and copy the **Bot User OAuth Token** (`xoxb-...`).
+4. Invite the bot to each channel it works in: `/invite @YourBot`.
 
----
+| Actions | Bot scopes |
+|---------|-----------|
+| `message` → `send`, `reply`, `update`, `delete` | `chat:write` |
+| `message` → `get`, `list` | `channels:history` (`groups:history` for private channels) |
+| `channel` → `get`, `list`, `members` | `channels:read` (`groups:read` for private channels) |
+| `channel` → `create`, `rename`, `invite` | `channels:manage` (`groups:write` for private channels) |
+| `file` → `upload`, `delete` | `files:write` |
+| `file` → `info`, `list` | `files:read` |
+| `reaction` → `add`, `remove` | `reactions:write` |
+| `reaction` → `list` | `reactions:read` |
+| `user` → `get`, `list`, `getStatus` | `users:read` |
 
-### Resource: channel
+### Channel Settings (`operation: channel`)
 
-| Sub-operation | Parameters | Description |
-|---------------|------------|-------------|
-| `list` | — | List all public channels in the workspace |
-| `get` | `channelId` | Get details of a specific channel |
-| `create` | `channelName`, `isPrivate` | Create a new channel |
-| `rename` | `channelId`, `newName` | Rename a channel |
-| `members` | `channelId` | List all member user IDs of a channel |
-| `invite` | `channelId`, `inviteUserIds` | Invite one or more users to a channel (comma-separated user IDs) |
+| Field | Type | Description |
+|-------|------|-------------|
+| `channelOperation` | `enum` | `create`, `rename`, `get`, `list`, `members` or `invite` |
+| `channelId` | `string` | ID of the channel, e.g. `C012AB3CD` |
+| `channelName` | `string` | Name of the new channel: lowercase, no spaces, e.g. `project-updates` |
+| `isPrivate` | `boolean` | Create a private channel instead of a public one |
+| `newName` | `string` | New name of the channel: lowercase, no spaces |
+| `inviteUserIds` | `string` | User IDs to invite, separated by commas, e.g. `U012AB3CD,U045EF6GH` |
 
-### Resource: message
+| Action | Slack method | Fields used |
+|--------|--------------|-------------|
+| `create` | `conversations.create` | `channelName`, `isPrivate` |
+| `rename` | `conversations.rename` | `channelId`, `newName` |
+| `get` | `conversations.info` | `channelId` |
+| `list` | `conversations.list` | — (first page of public channels) |
+| `members` | `conversations.members` | `channelId` |
+| `invite` | `conversations.invite` | `channelId`, `inviteUserIds` |
 
-| Sub-operation | Parameters | Description |
-|---------------|------------|-------------|
-| `send` | `messageChannelId`, `text` | Send a new message to a channel |
-| `list` | `messageChannelId` | List recent messages in a channel |
-| `get` | `messageChannelId`, `messageMessageTs` | Retrieve a specific message by timestamp |
-| `update` | `messageChannelId`, `messageMessageTs`, `text` | Edit an existing message |
-| `delete` | `messageChannelId`, `messageMessageTs` | Delete a message |
-| `reply` | `messageChannelId`, `threadTs`, `text` | Post a reply in a thread |
+### Message Settings (`operation: message`)
 
-### Resource: file
+| Field | Type | Description |
+|-------|------|-------------|
+| `messageOperation` | `enum` | `send`, `update`, `delete`, `get`, `reply` or `list` |
+| `messageChannelId` | `string` | ID of the channel or conversation that holds the message, e.g. `C012AB3CD` |
+| `text` | `string` | Text of the message. Slack formatting such as `*bold*` and `<@U012AB3CD>` mentions works |
+| `messageMessageTs` | `string` | Timestamp (`ts`) of the message, its ID in Slack, e.g. `1712345678.123456` |
+| `threadTs` | `string` | Timestamp (`ts`) of the message to reply to |
 
-| Sub-operation | Parameters | Description |
-|---------------|------------|-------------|
-| `upload` | `fileUrl`, `fileName`, `fileChannelId` | Upload a file from a URL to a channel |
-| `list` | `fileChannelId` | List files shared in a channel |
-| `info` | `fileId` | Get metadata for a specific file |
-| `delete` | `fileId` | Delete a file |
+| Action | Slack method | Fields used |
+|--------|--------------|-------------|
+| `send` | `chat.postMessage` | `messageChannelId`, `text` |
+| `reply` | `chat.postMessage` (in thread) | `messageChannelId`, `threadTs`, `text` |
+| `update` | `chat.update` | `messageChannelId`, `messageMessageTs`, `text` |
+| `delete` | `chat.delete` | `messageChannelId`, `messageMessageTs` |
+| `get` | `conversations.history` | `messageChannelId`, `messageMessageTs` (returns that one message in `messages`) |
+| `list` | `conversations.history` | `messageChannelId` (latest messages first) |
 
-### Resource: reaction
+The `ts` of a sent message comes back in the response of `send` and `reply`. Use it to update, delete, react to or reply to that message later.
 
-| Sub-operation | Parameters | Description |
-|---------------|------------|-------------|
-| `add` | `reactionChannelId`, `reactionMessageTs`, `reaction` | Add an emoji reaction to a message |
-| `remove` | `reactionChannelId`, `reactionMessageTs`, `reaction` | Remove an emoji reaction from a message |
-| `list` | — | List all reactions made by the authenticated bot |
+### File Settings (`operation: file`)
 
-### Resource: user
+| Field | Type | Description |
+|-------|------|-------------|
+| `fileOperation` | `enum` | `upload`, `info`, `list` or `delete` |
+| `fileUrl` | `string` | `http(s)` address of the file to upload. The node downloads it, then uploads it to Slack |
+| `fileName` | `string` | Name the file gets in Slack, e.g. `report.pdf` |
+| `fileChannelId` | `string` | Channel to share the uploaded file in, or to list the files of |
+| `fileId` | `string` | ID of the file in Slack, e.g. `F012AB3CD` |
 
-| Sub-operation | Parameters | Description |
-|---------------|------------|-------------|
-| `get` | `userUserId` | Get full profile for a user |
-| `list` | — | List all users in the workspace |
-| `getStatus` | `userUserId` | Get the current status of a user |
+| Action | Slack method | Fields used |
+|--------|--------------|-------------|
+| `upload` | `files.uploadV2` | `fileUrl`, `fileName`, `fileChannelId` |
+| `info` | `files.info` | `fileId` |
+| `list` | `files.list` | `fileChannelId` (files uploaded by the bot) |
+| `delete` | `files.delete` | `fileId` |
 
-### Supported Emoji Reactions
+### Reaction Settings (`operation: reaction`)
 
-`thumbsup` · `thumbsdown` · `heart` · `fire` · `star` · `eyes` · `tada` · `rocket` · `white_check_mark` · `heavy_check_mark` · `x` · `warning` · `bulb` · `clap` · `pray` · `raised_hands` · `muscle` · `100` · `ok_hand` · `point_right` · `point_left` · `point_up` · `point_down` · `plus_one` · `minus_one` · `smile` · `joy` · `laughing` · `heart_eyes` · `thinking_face` · `face_with_monocle` · `confused` · `disappointed` · `cry` · `rage` · `boom` · `zap` · `hourglass_flowing_sand` · `clock` · `alarm_clock`
+| Field | Type | Description |
+|-------|------|-------------|
+| `reactionOperation` | `enum` | `add`, `remove` or `list` |
+| `reactionChannelId` | `string` | ID of the channel that holds the message |
+| `reactionMessageTs` | `string` | Timestamp (`ts`) of the message to react to |
+| `reaction` | `enum` | Emoji to add or remove (list below) |
+
+| Action | Slack method | Fields used |
+|--------|--------------|-------------|
+| `add` | `reactions.add` | `reactionChannelId`, `reactionMessageTs`, `reaction` |
+| `remove` | `reactions.remove` | `reactionChannelId`, `reactionMessageTs`, `reaction` |
+| `list` | `reactions.list` | — (items the bot reacted to) |
+
+Available emojis: `thumbsup` · `thumbsdown` · `heart` · `fire` · `star` · `eyes` · `tada` · `rocket` · `white_check_mark` · `heavy_check_mark` · `x` · `warning` · `bulb` · `clap` · `pray` · `raised_hands` · `muscle` · `100` · `ok_hand` · `point_right` · `point_left` · `point_up` · `point_down` · `plus_one` · `minus_one` · `smile` · `joy` · `laughing` · `heart_eyes` · `thinking_face` · `face_with_monocle` · `confused` · `disappointed` · `slightly_frowning_face` · `cry` · `rage` · `scream` · `boom` · `zap` · `hourglass_flowing_sand` · `clock` · `alarm_clock`
+
+### User Settings (`operation: user`)
+
+| Field | Type | Description |
+|-------|------|-------------|
+| `userOperation` | `enum` | `get`, `list` or `getStatus` |
+| `userUserId` | `string` | ID of the Slack user, e.g. `U012AB3CD` |
+
+| Action | Slack method | Fields used |
+|--------|--------------|-------------|
+| `get` | `users.info` | `userUserId` |
+| `list` | `users.list` | — |
+| `getStatus` | `users.getPresence` | `userUserId` (returns `presence`: `active` or `away`) |
 
 <!-- /SECTION: configuration -->
 
@@ -142,96 +196,42 @@ The **Slack Action** node authenticates using a Slack Bot Token and interacts wi
 
 | Input | Type | Description |
 |-------|------|-------------|
-| `input` | `any` | Incoming workflow data — available via expressions in channel IDs, message text, user IDs, etc. |
+| `input` | `any` | Starts the action. Its values can be used in fields through expressions, e.g. `{{input.ts}}` |
 
 ### Outputs
 
 | Output | Type | Description |
 |--------|------|-------------|
-| `output` | `object` | Result from the Slack Web API |
-| `error` | `Error` | Emitted if the API call fails |
+| `success` | `object` | Slack's response to the action |
+| `error` | `object` | Emitted when Slack returns an error |
 
-### Output Schemas by Sub-operation
+### Output Example (`message` → `send`)
 
-**`message → send`**
 ```json
 {
   "ok": true,
-  "channel": "C08XXXXXXXX",
-  "ts": "1741600000.000100",
+  "channel": "C012AB3CD",
+  "ts": "1712345678.123456",
   "message": {
-    "text": "Deployment completed successfully ✅",
-    "user": "U08XXXXXXXX",
-    "ts": "1741600000.000100"
+    "type": "message",
+    "text": "Hello from Fusion! :wave:",
+    "user": "U045EF6GH",
+    "bot_id": "B067GH8IJ",
+    "ts": "1712345678.123456"
   }
 }
 ```
 
-**`message → reply`**
+### Output Example (`user` → `getStatus`)
+
 ```json
 {
   "ok": true,
-  "channel": "C08XXXXXXXX",
-  "ts": "1741600010.000200",
-  "message": { "text": "All tests passed.", "thread_ts": "1741600000.000100" }
+  "presence": "active"
 }
 ```
 
-**`channel → get`**
-```json
-{
-  "ok": true,
-  "channel": {
-    "id": "C08XXXXXXXX",
-    "name": "deployments",
-    "is_private": false,
-    "num_members": 12
-  }
-}
-```
-
-**`channel → members`**
-```json
-{
-  "ok": true,
-  "members": ["U08XXXXXXXX", "U09YYYYYYYY", "U07ZZZZZZZZ"]
-}
-```
-
-**`user → get`**
-```json
-{
-  "ok": true,
-  "user": {
-    "id": "U08XXXXXXXX",
-    "name": "alice",
-    "real_name": "Alice Dupont",
-    "profile": {
-      "email": "alice@example.com",
-      "title": "Engineering Manager"
-    }
-  }
-}
-```
-
-**`reaction → add`**
-```json
-{
-  "ok": true
-}
-```
-
-**`file → upload`**
-```json
-{
-  "ok": true,
-  "file": {
-    "id": "F08XXXXXXXX",
-    "name": "report.pdf",
-    "permalink": "https://files.slack.com/files/..."
-  }
-}
-```
+See [Slack API methods](https://api.slack.com/methods) for the full response of each method.
 
 <!-- /SECTION: inputs-outputs -->
 
@@ -242,44 +242,32 @@ The **Slack Action** node authenticates using a Slack Bot Token and interacts wi
 
 ### Example: Send a Message
 
-Post a notification to a Slack channel.
-
-**Configuration:**
 ```json
 {
   "token": "xoxb-your-bot-token",
   "operation": "message",
   "messageOperation": "send",
-  "messageChannelId": "C08XXXXXXXX",
-  "text": "✅ Deployment to production completed successfully."
+  "messageChannelId": "C012AB3CD",
+  "text": "✅ Deployment to production completed."
 }
 ```
 
----
-
 ### Example: Reply in a Thread
 
-Post a reply to an existing message thread.
-
-**Configuration:**
 ```json
 {
   "token": "xoxb-your-bot-token",
   "operation": "message",
   "messageOperation": "reply",
-  "messageChannelId": "C08XXXXXXXX",
+  "messageChannelId": "C012AB3CD",
   "threadTs": "{{input.ts}}",
-  "text": "All {{input.testCount}} tests passed."
+  "text": "All tests passed."
 }
 ```
 
----
+### Example: Create a Private Channel and Invite People
 
-### Example: Create a Channel and Invite Users
-
-Provision a new private channel and add team members.
-
-**Step 1 — Create the channel:**
+**Step 1, create the channel:**
 ```json
 {
   "token": "xoxb-your-bot-token",
@@ -290,66 +278,40 @@ Provision a new private channel and add team members.
 }
 ```
 
-**Step 2 — Invite users:**
+**Step 2, invite people (the channel ID comes from step 1):**
 ```json
 {
   "token": "xoxb-your-bot-token",
   "operation": "channel",
   "channelOperation": "invite",
   "channelId": "{{input.channel.id}}",
-  "inviteUserIds": "U08XXXXXXXX,U09YYYYYYYY"
+  "inviteUserIds": "U012AB3CD,U045EF6GH"
 }
 ```
 
----
+### Example: Add a Reaction
 
-### Example: Add a Reaction to Signal Status
-
-React to a message to indicate workflow completion.
-
-**Configuration:**
 ```json
 {
   "token": "xoxb-your-bot-token",
   "operation": "reaction",
   "reactionOperation": "add",
-  "reactionChannelId": "C08XXXXXXXX",
+  "reactionChannelId": "C012AB3CD",
   "reactionMessageTs": "{{input.ts}}",
   "reaction": "white_check_mark"
 }
 ```
 
----
+### Example: Upload a Report
 
-### Example: Upload a Report File
-
-Share a generated PDF to a channel.
-
-**Configuration:**
 ```json
 {
   "token": "xoxb-your-bot-token",
   "operation": "file",
   "fileOperation": "upload",
   "fileUrl": "{{input.reportUrl}}",
-  "fileName": "weekly-report-{{input.week}}.pdf",
-  "fileChannelId": "C08XXXXXXXX"
-}
-```
-
----
-
-### Example: Get User Status
-
-Look up the current status of a Slack user.
-
-**Configuration:**
-```json
-{
-  "token": "xoxb-your-bot-token",
-  "operation": "user",
-  "userOperation": "getStatus",
-  "userUserId": "U08XXXXXXXX"
+  "fileName": "weekly-report.pdf",
+  "fileChannelId": "C012AB3CD"
 }
 ```
 
@@ -360,63 +322,27 @@ Look up the current status of a Slack user.
 <!-- SECTION: workflow-example -->
 ## Workflow Integration
 
-### Sample Workflow: CI/CD Deployment Notification
+### Example Workflow
 
-Notify the team on deployment start, then update the message with the result.
-
-```json
-{
-  "nodes": [
-    {
-      "id": "trigger-deploy",
-      "type": "webhook-trigger",
-      "position": { "x": 100, "y": 100 }
-    },
-    {
-      "id": "notify-start",
-      "type": "slack-action",
-      "position": { "x": 300, "y": 100 },
-      "config": {
-        "token": "xoxb-your-bot-token",
-        "operation": "message",
-        "messageOperation": "send",
-        "messageChannelId": "C08XXXXXXXX",
-        "text": "🚀 Deploying *{{input.service}}* to production..."
-      }
-    },
-    {
-      "id": "run-deploy",
-      "type": "jenkins",
-      "position": { "x": 500, "y": 100 },
-      "config": {
-        "operation": "triggerBuild",
-        "jobName": "{{input.service}}"
-      }
-    },
-    {
-      "id": "notify-result",
-      "type": "slack-action",
-      "position": { "x": 700, "y": 100 },
-      "config": {
-        "token": "xoxb-your-bot-token",
-        "operation": "message",
-        "messageOperation": "reply",
-        "messageChannelId": "C08XXXXXXXX",
-        "threadTs": "{{input.ts}}",
-        "text": "✅ Build #{{input.buildNumber}} completed."
-      }
-    }
-  ]
-}
+```fusion-workflow
+src: example.workflow.json
+title: Send a message with Slack Action
 ```
+
+### How It Flows
+
+1. **Manual Trigger** starts the workflow.
+2. **Slack Action** sends a message to a channel (`message` → `send`).
+3. **Log** shows Slack's response, including the message `ts`.
+
+Set `token` and `messageChannelId` before running it.
 
 ### Common Patterns
 
-- **Alert on Error:** Workflow error output → Slack send (post alert to #incidents)
-- **Daily Digest:** Cron → Fetch data → Slack send (formatted report)
-- **Approval Loop:** Slack send → [Slack Trigger](./slack-trigger.md) (wait for reaction) → Continue workflow
-- **Onboarding:** New user webhook → Slack channel create → Slack invite
-- **Build Status:** Jenkins trigger build → Slack reply with result in thread
+- **Alerts:** Schedule or monitoring → Function (build the text) → Slack Action (`send`)
+- **Follow-up in thread:** Slack Action (`send`) → … → Slack Action (`reply` with `threadTs` = the first message's `ts`)
+- **Bot replies:** [Slack Trigger](/docs/slack-trigger) (`message`) → Slack Action (`reply`)
+- **Project setup:** Slack Action (`channel` → `create`) → Slack Action (`channel` → `invite`)
 
 <!-- /SECTION: workflow-example -->
 
@@ -427,45 +353,41 @@ Notify the team on deployment start, then update the message with the result.
 
 ### Common Issues
 
-#### `not_authed` or `invalid_auth`
+#### `Failed to initialize Slack client: ...`
 
-**Cause:** The `token` is invalid, expired, or missing required scopes.
+**Cause:** Slack refused the token when the workflow started.
 
-**Solution:** Verify the token starts with `xoxb-`. In **api.slack.com → OAuth & Permissions**, add the required scopes for your operations (see table below) and reinstall the app.
+**Solution:** Use the bot token (`xoxb-...`) from **OAuth & Permissions**, and reinstall the app after changing its scopes.
 
-#### `channel_not_found`
+#### `not_in_channel` or `channel_not_found`
 
-**Cause:** The `channelId` or `messageChannelId` is incorrect, or the bot is not a member of the channel.
+**Cause:** The channel ID is wrong, or the bot is not a member of the channel.
 
-**Solution:** Invite the bot to the channel: `/invite @YourBot`. Use `channel → list` to retrieve the correct channel ID.
+**Solution:** Invite the bot with `/invite @YourBot`. Use `channel` → `list` to find channel IDs.
+
+#### `missing_scope`
+
+**Cause:** The bot lacks a scope the action needs.
+
+**Solution:** Add the scope from the table in **Token** above, then reinstall the app.
 
 #### `message_not_found`
 
-**Cause:** The `messageMessageTs` or `threadTs` does not match any message in the channel.
+**Cause:** The timestamp does not match a message in that channel.
 
-**Solution:** Use `message → list` to retrieve recent message timestamps, or capture the `ts` from a prior `message → send` output.
+**Solution:** Take the `ts` from the response of `send` or `reply`, or from `message` → `list`.
 
-#### `cant_invite_self`
+#### `Channel ID is required`, `Message timestamp is required`, ...
 
-**Cause:** The bot token's user was included in `inviteUserIds`.
+**Cause:** A field the action needs is empty.
 
-**Solution:** Remove the bot's own user ID from the invite list.
+**Solution:** Fill in the fields listed for the action in **Configuration**.
 
-### Required Bot Scopes by Operation
+#### `File upload failed: ...`
 
-| Operation | Required Scopes |
-|-----------|----------------|
-| `message → send` | `chat:write` |
-| `message → update` / `delete` | `chat:write` |
-| `channel → list` | `channels:read` |
-| `channel → create` | `channels:manage` |
-| `channel → invite` | `channels:manage` |
-| `channel → members` | `channels:read` |
-| `file → upload` | `files:write` |
-| `file → list` / `info` / `delete` | `files:read`, `files:write` |
-| `reaction → add` / `remove` | `reactions:write` |
-| `reaction → list` | `reactions:read` |
-| `user → get` / `list` / `getStatus` | `users:read`, `users:read.email` |
+**Cause:** The file could not be downloaded from `fileUrl`, or Slack refused the upload.
+
+**Solution:** Check that the URL is reachable and the bot has `files:write`.
 
 <!-- /SECTION: troubleshooting -->
 
@@ -474,9 +396,10 @@ Notify the team on deployment start, then update the message with the result.
 <!-- SECTION: related -->
 ## Related
 
-- [Slack Trigger](/docs/slack-trigger) - Trigger workflows on incoming Slack events
-- [Jenkins Action](/docs/jenkins) - Trigger builds and post results to Slack
-- [Jira Action](/docs/jira) - Create Jira issues and notify teams on Slack
+- [Slack Trigger](/docs/slack-trigger) - Start a workflow from Slack events
+- [Slack](/docs/slack) - Slack node with more actions (direct messages, user groups, Block Kit)
+- [Function](/docs/function) - Build message text from workflow data
+- [Slack API methods](https://api.slack.com/methods) - Full reference of each method's response
 
 <!-- /SECTION: related -->
 
@@ -488,5 +411,6 @@ Notify the team on deployment start, then update the message with the result.
 | Version | Date | Changes |
 |---------|------|---------|
 | 1.0.0 | 2026-03-10 | Initial release |
+| 1.0.1 | 2026-12-23 | Aligned with the node code, added example workflow |
 
 <!-- /SECTION: changelog -->
