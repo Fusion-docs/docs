@@ -1,0 +1,106 @@
+{
+  "name": "Keep one contact per email",
+  "nodes": [
+    {
+      "id": "fff3dee7fe31ca8a16a4cb08",
+      "type": "trigger",
+      "position": {
+        "x": 120,
+        "y": 120
+      },
+      "data": {
+        "name": "manual-trigger",
+        "label": "Manual Trigger",
+        "description": "Triggers the workflow manually.",
+        "showRunningStatus": false,
+        "inputs": {},
+        "outputs": {
+          "success": {
+            "label": "Success"
+          },
+          "error": {
+            "label": "Error"
+          }
+        },
+        "parameters": {}
+      }
+    },
+    {
+      "id": "c5de7e7f70e9258b4bd55d26",
+      "type": "action",
+      "position": {
+        "x": 320,
+        "y": 120
+      },
+      "data": {
+        "name": "deduplicate",
+        "label": "Deduplicate",
+        "description": "Remove duplicates by key or whole record comparison.",
+        "showRunningStatus": false,
+        "inputs": {
+          "input": {
+            "label": "Input"
+          }
+        },
+        "outputs": {
+          "success": {
+            "label": "Success"
+          },
+          "error": {
+            "label": "Error"
+          }
+        },
+        "parameters": {
+          "data": "[{\"id\": 1, \"email\": \"jane@example.com\"}, {\"id\": 2, \"email\": \"omar@example.com\"}, {\"id\": 3, \"email\": \"jane@example.com\"}]",
+          "mode": "byKey",
+          "key": "email"
+        }
+      }
+    },
+    {
+      "id": "8dfa34d3c5404bbad677d949",
+      "type": "display",
+      "position": {
+        "x": 520,
+        "y": 128
+      },
+      "dragHandle": ".drag-handle__custom",
+      "data": {
+        "name": "log",
+        "label": "Log",
+        "description": "Logs the input data to the console.",
+        "showRunningStatus": false,
+        "inputs": {
+          "input": {
+            "label": "Input"
+          }
+        },
+        "outputs": {
+          "success": {
+            "label": "Success",
+            "isConnectable": false
+          }
+        },
+        "parameters": {}
+      }
+    }
+  ],
+  "connections": [
+    {
+      "id": "xy-edge__fff3dee7fe31ca8a16a4cb08success-c5de7e7f70e9258b4bd55d26input",
+      "type": "directed",
+      "source": "fff3dee7fe31ca8a16a4cb08",
+      "target": "c5de7e7f70e9258b4bd55d26",
+      "sourceHandle": "success",
+      "targetHandle": "input"
+    },
+    {
+      "id": "xy-edge__c5de7e7f70e9258b4bd55d26success-8dfa34d3c5404bbad677d949input",
+      "type": "directed",
+      "source": "c5de7e7f70e9258b4bd55d26",
+      "target": "8dfa34d3c5404bbad677d949",
+      "sourceHandle": "success",
+      "targetHandle": "input"
+    }
+  ]
+}
