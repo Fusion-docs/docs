@@ -220,6 +220,7 @@
           "filter-array",
           "filter",
           "flatten",
+          "split-items",
           "generate-uuid",
           "group-by",
           "header-validation",
