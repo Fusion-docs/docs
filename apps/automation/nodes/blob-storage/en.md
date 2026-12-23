@@ -166,6 +166,20 @@ The result depends on the operation. Connect a **Log** node the first time to se
 
 ---
 
+<!-- SECTION: workflow-example -->
+## Workflow Integration
+
+### Example Workflow
+
+```fusion-workflow
+src: example.workflow.json
+title: List the blobs of a container
+```
+
+<!-- /SECTION: workflow-example -->
+
+---
+
 <!-- SECTION: troubleshooting -->
 ## Troubleshooting
 

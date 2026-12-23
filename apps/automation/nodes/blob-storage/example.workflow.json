@@ -1,0 +1,111 @@
+[
+  {
+    "name": "example blob-storage",
+    "variables": {},
+    "secrets": {},
+    "nodes": [
+      {
+        "id": "manual-trigger-1",
+        "position": {
+          "x": 120,
+          "y": 180
+        },
+        "type": "trigger",
+        "width": 64,
+        "height": 64,
+        "data": {
+          "name": "manual-trigger",
+          "label": "Manual Trigger",
+          "inputs": {},
+          "outputs": {
+            "success": {
+              "label": "Success"
+            },
+            "error": {
+              "label": "Error"
+            }
+          },
+          "description": "Triggers the workflow manually.",
+          "showRunningStatus": false,
+          "parameters": {}
+        }
+      },
+      {
+        "id": "blob-storage-1",
+        "position": {
+          "x": 340,
+          "y": 180
+        },
+        "type": "action",
+        "width": 64,
+        "height": 64,
+        "data": {
+          "name": "blob-storage",
+          "label": "Azure Blob Storage",
+          "inputs": {
+            "input": {
+              "label": "Input"
+            }
+          },
+          "outputs": {
+            "success": {
+              "label": "Success"
+            },
+            "error": {
+              "label": "Error"
+            }
+          },
+          "description": "Comprehensive Azure Blob Storage operations: upload, download, list, delete, copy, move, metadata, tags, SAS URLs, and container management",
+          "showRunningStatus": true,
+          "parameters": {}
+        }
+      },
+      {
+        "id": "log-1",
+        "position": {
+          "x": 560,
+          "y": 180
+        },
+        "type": "display",
+        "width": 64,
+        "height": 64,
+        "data": {
+          "name": "log",
+          "label": "Log",
+          "inputs": {
+            "input": {
+              "label": "Input"
+            }
+          },
+          "outputs": {
+            "success": {
+              "label": "Success"
+            }
+          },
+          "description": "Logs the input data to the console.",
+          "showRunningStatus": false,
+          "parameters": {}
+        }
+      }
+    ],
+    "connections": [
+      {
+        "id": "edge-manual-trigger-1-blob-storage-1",
+        "type": "directed",
+        "source": "manual-trigger-1",
+        "sourceHandle": "success",
+        "target": "blob-storage-1",
+        "targetHandle": "input"
+      },
+      {
+        "id": "edge-blob-storage-1-log-1",
+        "type": "directed",
+        "source": "blob-storage-1",
+        "sourceHandle": "success",
+        "target": "log-1",
+        "targetHandle": "input"
+      }
+    ],
+    "tracingEnabled": true
+  }
+]
