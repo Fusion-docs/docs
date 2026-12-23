@@ -1,0 +1,107 @@
+{
+  "name": "Get the last two floods",
+  "nodes": [
+    {
+      "id": "4cb35c236e134b34b3bdeed8",
+      "type": "trigger",
+      "position": {
+        "x": 120,
+        "y": 120
+      },
+      "data": {
+        "name": "manual-trigger",
+        "label": "Manual Trigger",
+        "description": "Triggers the workflow manually.",
+        "showRunningStatus": false,
+        "inputs": {},
+        "outputs": {
+          "success": {
+            "label": "Success"
+          },
+          "error": {
+            "label": "Error"
+          }
+        },
+        "parameters": {}
+      }
+    },
+    {
+      "id": "1276bfac17760dec871c8d93",
+      "type": "action",
+      "position": {
+        "x": 320,
+        "y": 120
+      },
+      "data": {
+        "name": "copernicus-ems",
+        "label": "Copernicus EMS",
+        "description": "Get emergency activations from Copernicus Emergency Management Service (EMS).",
+        "showRunningStatus": true,
+        "inputs": {
+          "input": {
+            "label": "Input"
+          }
+        },
+        "outputs": {
+          "success": {
+            "label": "Success"
+          },
+          "error": {
+            "label": "Error"
+          }
+        },
+        "parameters": {
+          "category": "flood",
+          "status": "closed",
+          "limit": 2,
+          "offset": 0
+        }
+      }
+    },
+    {
+      "id": "7f874cf52ba56ec0d4c851ed",
+      "type": "display",
+      "position": {
+        "x": 520,
+        "y": 128
+      },
+      "dragHandle": ".drag-handle__custom",
+      "data": {
+        "name": "log",
+        "label": "Log",
+        "description": "Logs the input data to the console.",
+        "showRunningStatus": false,
+        "inputs": {
+          "input": {
+            "label": "Input"
+          }
+        },
+        "outputs": {
+          "success": {
+            "label": "Success",
+            "isConnectable": false
+          }
+        },
+        "parameters": {}
+      }
+    }
+  ],
+  "connections": [
+    {
+      "id": "xy-edge__4cb35c236e134b34b3bdeed8success-1276bfac17760dec871c8d93input",
+      "type": "directed",
+      "source": "4cb35c236e134b34b3bdeed8",
+      "target": "1276bfac17760dec871c8d93",
+      "sourceHandle": "success",
+      "targetHandle": "input"
+    },
+    {
+      "id": "xy-edge__1276bfac17760dec871c8d93success-7f874cf52ba56ec0d4c851edinput",
+      "type": "directed",
+      "source": "1276bfac17760dec871c8d93",
+      "target": "7f874cf52ba56ec0d4c851ed",
+      "sourceHandle": "success",
+      "targetHandle": "input"
+    }
+  ]
+}
