@@ -1,0 +1,148 @@
+[
+  {
+    "name": "Workflow Info",
+    "variables": {},
+    "secretNames": [],
+    "nodes": [
+      {
+        "position": {
+          "x": 124,
+          "y": 124
+        },
+        "width": 72,
+        "height": 72,
+        "measured": {
+          "width": 72,
+          "height": 72
+        },
+        "selected": false,
+        "draggable": true,
+        "id": "wnld6az43zdotxewglhrfp8c",
+        "type": "action",
+        "data": {
+          "description": "Show the name and status of the workflow that is running.",
+          "showRunningStatus": true,
+          "name": "workflow-info",
+          "label": "Workflow Info",
+          "inputs": {
+            "input": {
+              "label": "Input"
+            }
+          },
+          "outputs": {
+            "success": {
+              "label": "Success",
+              "isConnectable": null
+            },
+            "error": {
+              "label": "Error",
+              "isConnectable": null
+            }
+          },
+          "parameters": {},
+          "defaultOutput": null
+        },
+        "inputs": null,
+        "outputs": null
+      },
+      {
+        "position": {
+          "x": 248,
+          "y": 134
+        },
+        "dragHandle": ".drag-handle__custom",
+        "measured": {
+          "width": 352,
+          "height": 87
+        },
+        "selected": false,
+        "draggable": true,
+        "id": "hvd6gcngli5rqbevp3h26n8g",
+        "type": "display",
+        "data": {
+          "description": "Logs the input data to the console.",
+          "showRunningStatus": false,
+          "name": "log",
+          "label": "Log",
+          "inputs": {
+            "input": {
+              "label": "Input"
+            }
+          },
+          "outputs": {
+            "success": {
+              "label": "Success",
+              "isConnectable": false
+            }
+          },
+          "parameters": {},
+          "defaultOutput": null
+        },
+        "inputs": null,
+        "outputs": null
+      },
+      {
+        "position": {
+          "x": 0,
+          "y": 124
+        },
+        "width": 72,
+        "height": 72,
+        "measured": {
+          "width": 72,
+          "height": 72
+        },
+        "selected": false,
+        "draggable": true,
+        "id": "qpdmdq4i3dchob44j1a44y94",
+        "type": "trigger",
+        "data": {
+          "description": "Starts the workflow exactly once, then stops.",
+          "showRunningStatus": true,
+          "name": "once",
+          "label": "Once",
+          "inputs": {},
+          "outputs": {
+            "success": {
+              "label": "Success",
+              "isConnectable": null
+            },
+            "error": {
+              "label": "Error",
+              "isConnectable": null
+            }
+          },
+          "parameters": {},
+          "defaultOutput": null
+        },
+        "inputs": null,
+        "outputs": null
+      }
+    ],
+    "connections": [
+      {
+        "type": "directed",
+        "id": "xy-edge__qpdmdq4i3dchob44j1a44y94success-wnld6az43zdotxewglhrfp8cinput",
+        "data": {
+          "isAnimated": false
+        },
+        "source": "qpdmdq4i3dchob44j1a44y94",
+        "target": "wnld6az43zdotxewglhrfp8c",
+        "sourceHandle": "success",
+        "targetHandle": "input"
+      },
+      {
+        "type": "directed",
+        "id": "xy-edge__wnld6az43zdotxewglhrfp8csuccess-hvd6gcngli5rqbevp3h26n8ginput",
+        "data": {
+          "isAnimated": false
+        },
+        "source": "wnld6az43zdotxewglhrfp8c",
+        "target": "hvd6gcngli5rqbevp3h26n8g",
+        "sourceHandle": "success",
+        "targetHandle": "input"
+      }
+    ],
+    "tracingEnabled": false
+  }
+]
