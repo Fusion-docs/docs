@@ -1,0 +1,111 @@
+[
+  {
+    "name": "example open-trivia",
+    "variables": {},
+    "secrets": {},
+    "nodes": [
+      {
+        "id": "manual-trigger-1",
+        "position": {
+          "x": 120,
+          "y": 180
+        },
+        "type": "trigger",
+        "width": 64,
+        "height": 64,
+        "data": {
+          "name": "manual-trigger",
+          "label": "Manual Trigger",
+          "inputs": {},
+          "outputs": {
+            "success": {
+              "label": "Success"
+            },
+            "error": {
+              "label": "Error"
+            }
+          },
+          "description": "Triggers the workflow manually.",
+          "showRunningStatus": false,
+          "parameters": {}
+        }
+      },
+      {
+        "id": "open-trivia-1",
+        "position": {
+          "x": 340,
+          "y": 180
+        },
+        "type": "action",
+        "width": 64,
+        "height": 64,
+        "data": {
+          "name": "open-trivia",
+          "label": "Open Trivia",
+          "inputs": {
+            "input": {
+              "label": "Input"
+            }
+          },
+          "outputs": {
+            "success": {
+              "label": "Success"
+            },
+            "error": {
+              "label": "Error"
+            }
+          },
+          "description": "Get trivia questions from the Open Trivia Database API.",
+          "showRunningStatus": true,
+          "parameters": {}
+        }
+      },
+      {
+        "id": "log-1",
+        "position": {
+          "x": 560,
+          "y": 180
+        },
+        "type": "display",
+        "width": 64,
+        "height": 64,
+        "data": {
+          "name": "log",
+          "label": "Log",
+          "inputs": {
+            "input": {
+              "label": "Input"
+            }
+          },
+          "outputs": {
+            "success": {
+              "label": "Success"
+            }
+          },
+          "description": "Logs the input data to the console.",
+          "showRunningStatus": false,
+          "parameters": {}
+        }
+      }
+    ],
+    "connections": [
+      {
+        "id": "edge-manual-trigger-1-open-trivia-1",
+        "type": "directed",
+        "source": "manual-trigger-1",
+        "sourceHandle": "success",
+        "target": "open-trivia-1",
+        "targetHandle": "input"
+      },
+      {
+        "id": "edge-open-trivia-1-log-1",
+        "type": "directed",
+        "source": "open-trivia-1",
+        "sourceHandle": "success",
+        "target": "log-1",
+        "targetHandle": "input"
+      }
+    ],
+    "tracingEnabled": true
+  }
+]
