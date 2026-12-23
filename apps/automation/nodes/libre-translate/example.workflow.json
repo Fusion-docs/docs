@@ -1,0 +1,134 @@
+{
+  "name": "Translate text with LibreTranslate",
+  "variables": {},
+  "secretNames": [],
+  "nodes": [
+    {
+      "position": {
+        "x": 120,
+        "y": 120
+      },
+      "width": 72,
+      "height": 72,
+      "measured": {
+        "width": 72,
+        "height": 72
+      },
+      "id": "ps5tlmy8tyxpi3601ldn5iva",
+      "type": "trigger",
+      "data": {
+        "description": "Triggers the workflow manually.",
+        "showRunningStatus": false,
+        "name": "manual-trigger",
+        "label": "Manual Trigger",
+        "inputs": {},
+        "outputs": {
+          "success": {
+            "label": "Success",
+            "isConnectable": null
+          },
+          "error": {
+            "label": "Error",
+            "isConnectable": null
+          }
+        },
+        "parameters": {},
+        "defaultOutput": null
+      },
+      "inputs": null,
+      "outputs": null
+    },
+    {
+      "position": {
+        "x": 320,
+        "y": 120
+      },
+      "width": 72,
+      "height": 72,
+      "measured": {
+        "width": 72,
+        "height": 72
+      },
+      "id": "0qt48q6uquz9br9aashxh2eo",
+      "type": "action",
+      "data": {
+        "description": "Translate text using LibreTranslate API (open-source translation service).",
+        "showRunningStatus": true,
+        "name": "libre-translate",
+        "label": "LibreTranslate",
+        "inputs": {
+          "input": {
+            "label": "Input"
+          }
+        },
+        "outputs": {
+          "success": {
+            "label": "Success",
+            "isConnectable": null
+          },
+          "error": {
+            "label": "Error",
+            "isConnectable": null
+          }
+        },
+        "parameters": {},
+        "defaultOutput": null
+      },
+      "inputs": null,
+      "outputs": null
+    },
+    {
+      "position": {
+        "x": 520,
+        "y": 128
+      },
+      "dragHandle": ".drag-handle__custom",
+      "measured": {
+        "width": 352,
+        "height": 87
+      },
+      "id": "s2v660h75v84c0k3l8zujida",
+      "type": "display",
+      "data": {
+        "description": "Logs the input data to the console.",
+        "showRunningStatus": false,
+        "name": "log",
+        "label": "Log",
+        "inputs": {
+          "input": {
+            "label": "Input"
+          }
+        },
+        "outputs": {
+          "success": {
+            "label": "Success",
+            "isConnectable": false
+          }
+        },
+        "parameters": {},
+        "defaultOutput": null
+      },
+      "inputs": null,
+      "outputs": null
+    }
+  ],
+  "connections": [
+    {
+      "type": "directed",
+      "id": "xy-edge__ps5tlmy8tyxpi3601ldn5ivasuccess-0qt48q6uquz9br9aashxh2eoinput",
+      "source": "ps5tlmy8tyxpi3601ldn5iva",
+      "target": "0qt48q6uquz9br9aashxh2eo",
+      "sourceHandle": "success",
+      "targetHandle": "input"
+    },
+    {
+      "type": "directed",
+      "id": "xy-edge__0qt48q6uquz9br9aashxh2eosuccess-s2v660h75v84c0k3l8zujidainput",
+      "source": "0qt48q6uquz9br9aashxh2eo",
+      "target": "s2v660h75v84c0k3l8zujida",
+      "sourceHandle": "success",
+      "targetHandle": "input"
+    }
+  ],
+  "tracingEnabled": true
+}

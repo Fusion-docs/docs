@@ -1,0 +1,131 @@
+{
+  "name": "Show a Lorem Picsum image in the Media Viewer",
+  "variables": {},
+  "secretNames": [],
+  "nodes": [
+    {
+      "position": {
+        "x": 120,
+        "y": 120
+      },
+      "width": 72,
+      "height": 72,
+      "measured": {
+        "width": 72,
+        "height": 72
+      },
+      "id": "znt1dzansn9ddp8ywmyqcc0m",
+      "type": "trigger",
+      "data": {
+        "description": "Triggers the workflow manually.",
+        "showRunningStatus": false,
+        "name": "manual-trigger",
+        "label": "Manual Trigger",
+        "inputs": {},
+        "outputs": {
+          "success": {
+            "label": "Success",
+            "isConnectable": null
+          },
+          "error": {
+            "label": "Error",
+            "isConnectable": null
+          }
+        },
+        "parameters": {},
+        "defaultOutput": null
+      },
+      "inputs": null,
+      "outputs": null
+    },
+    {
+      "position": {
+        "x": 320,
+        "y": 120
+      },
+      "width": 72,
+      "height": 72,
+      "measured": {
+        "width": 72,
+        "height": 72
+      },
+      "id": "s6qp5mny4pe90q0gkrffagda",
+      "type": "action",
+      "data": {
+        "description": "Get placeholder images from Lorem Picsum (follows redirects to get actual image URL).",
+        "showRunningStatus": true,
+        "name": "lorem-picsum",
+        "label": "Lorem Picsum",
+        "inputs": {
+          "input": {
+            "label": "Input"
+          }
+        },
+        "outputs": {
+          "success": {
+            "label": "Success",
+            "isConnectable": null
+          },
+          "error": {
+            "label": "Error",
+            "isConnectable": null
+          }
+        },
+        "parameters": {},
+        "defaultOutput": null
+      },
+      "inputs": null,
+      "outputs": null
+    },
+    {
+      "position": {
+        "x": 520,
+        "y": 110
+      },
+      "dragHandle": ".drag-handle__custom",
+      "width": 256,
+      "height": 100,
+      "measured": {
+        "width": 256,
+        "height": 100
+      },
+      "id": "eiotn5d5zunowc2dryzhhq2t",
+      "type": "display",
+      "data": {
+        "description": "Renders rich media content based on the selected type.",
+        "showRunningStatus": true,
+        "name": "media-log",
+        "label": "Media Viewer",
+        "inputs": {
+          "input": {
+            "label": "Media Data"
+          }
+        },
+        "outputs": {},
+        "parameters": {},
+        "defaultOutput": null
+      },
+      "inputs": null,
+      "outputs": null
+    }
+  ],
+  "connections": [
+    {
+      "type": "directed",
+      "id": "xy-edge__znt1dzansn9ddp8ywmyqcc0msuccess-s6qp5mny4pe90q0gkrffagdainput",
+      "source": "znt1dzansn9ddp8ywmyqcc0m",
+      "target": "s6qp5mny4pe90q0gkrffagda",
+      "sourceHandle": "success",
+      "targetHandle": "input"
+    },
+    {
+      "type": "directed",
+      "id": "xy-edge__s6qp5mny4pe90q0gkrffagdasuccess-eiotn5d5zunowc2dryzhhq2tinput",
+      "source": "s6qp5mny4pe90q0gkrffagda",
+      "target": "eiotn5d5zunowc2dryzhhq2t",
+      "sourceHandle": "success",
+      "targetHandle": "input"
+    }
+  ],
+  "tracingEnabled": true
+}
