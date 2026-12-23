@@ -78,6 +78,16 @@ The workflow is picked from a searchable list of the workflows you can access. W
 
 - **Fallback:** Error Trigger (main) → Start Workflow (backup)
 
+
+### Example: Start the Once demo
+
+Select your local **Once** demo as the target and leave it stopped. Start this example, then open the target to check that it is running. Stop both workflows afterward.
+
+```fusion-workflow
+src: example.workflow.json
+title: Start the Once demo
+```
+
 <!-- /SECTION: workflow-example -->
 
 ---

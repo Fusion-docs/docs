@@ -1,0 +1,103 @@
+[
+  {
+    "name": "Start Workflow",
+    "variables": {},
+    "secretNames": [],
+    "nodes": [
+      {
+        "position": {
+          "x": 124,
+          "y": 0
+        },
+        "width": 72,
+        "height": 72,
+        "measured": {
+          "width": 72,
+          "height": 72
+        },
+        "selected": false,
+        "draggable": true,
+        "id": "z14ozetyi0wezmn9n7zit7u3",
+        "type": "action",
+        "data": {
+          "description": "Select your local Once demo as the target before running this example.",
+          "showRunningStatus": true,
+          "name": "start-workflow",
+          "label": "Start Workflow",
+          "inputs": {
+            "input": {
+              "label": "Input"
+            }
+          },
+          "outputs": {
+            "success": {
+              "label": "Success",
+              "isConnectable": null
+            },
+            "error": {
+              "label": "Error",
+              "isConnectable": null
+            }
+          },
+          "parameters": {
+            "reason": "Start the Once demo"
+          },
+          "defaultOutput": null
+        },
+        "inputs": null,
+        "outputs": null
+      },
+      {
+        "position": {
+          "x": 0,
+          "y": 0
+        },
+        "width": 72,
+        "height": 72,
+        "measured": {
+          "width": 72,
+          "height": 72
+        },
+        "selected": false,
+        "draggable": true,
+        "id": "behevfb1annandd9fp8ckydp",
+        "type": "trigger",
+        "data": {
+          "description": "Starts the workflow exactly once, then stops.",
+          "showRunningStatus": true,
+          "name": "once",
+          "label": "Once",
+          "inputs": {},
+          "outputs": {
+            "success": {
+              "label": "Success",
+              "isConnectable": null
+            },
+            "error": {
+              "label": "Error",
+              "isConnectable": null
+            }
+          },
+          "parameters": {},
+          "defaultOutput": null
+        },
+        "inputs": null,
+        "outputs": null
+      }
+    ],
+    "connections": [
+      {
+        "type": "directed",
+        "id": "xy-edge__behevfb1annandd9fp8ckydpsuccess-z14ozetyi0wezmn9n7zit7u3input",
+        "data": {
+          "isAnimated": false
+        },
+        "source": "behevfb1annandd9fp8ckydp",
+        "target": "z14ozetyi0wezmn9n7zit7u3",
+        "sourceHandle": "success",
+        "targetHandle": "input"
+      }
+    ],
+    "tracingEnabled": false
+  }
+]
