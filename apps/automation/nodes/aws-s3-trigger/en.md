@@ -155,6 +155,20 @@ This is a trigger node and does not accept upstream inputs.
 
 ---
 
+<!-- SECTION: workflow-example -->
+## Workflow Integration
+
+### Example Workflow
+
+```fusion-workflow
+src: example.workflow.json
+title: React to a new file in an S3 bucket
+```
+
+<!-- /SECTION: workflow-example -->
+
+---
+
 <!-- SECTION: troubleshooting -->
 
 ## Troubleshooting
