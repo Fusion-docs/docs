@@ -1,0 +1,238 @@
+{
+  "name": "Answer a question with an agent powered by GitHub Models LLM",
+  "variables": {},
+  "secretNames": [],
+  "nodes": [
+    {
+      "position": {
+        "x": 80,
+        "y": 120
+      },
+      "width": 72,
+      "height": 72,
+      "measured": {
+        "width": 72,
+        "height": 72
+      },
+      "id": "dkyayq3s195jmsnd8dudd467",
+      "type": "trigger",
+      "data": {
+        "description": "Triggers the workflow manually.",
+        "showRunningStatus": false,
+        "name": "manual-trigger",
+        "label": "Manual Trigger",
+        "inputs": {},
+        "outputs": {
+          "success": {
+            "label": "Success",
+            "isConnectable": null
+          },
+          "error": {
+            "label": "Error",
+            "isConnectable": null
+          }
+        },
+        "parameters": {},
+        "defaultOutput": null
+      },
+      "inputs": null,
+      "outputs": null
+    },
+    {
+      "position": {
+        "x": 240,
+        "y": 120
+      },
+      "width": 72,
+      "height": 72,
+      "measured": {
+        "width": 72,
+        "height": 72
+      },
+      "id": "kd6fleepzhpcf07uqnupqzit",
+      "type": "action",
+      "data": {
+        "description": "Executes custom JavaScript code on the input data.",
+        "showRunningStatus": true,
+        "name": "function",
+        "label": "Question",
+        "inputs": {
+          "input": {
+            "label": "Input"
+          }
+        },
+        "outputs": {
+          "success": {
+            "label": "Success",
+            "isConnectable": null
+          },
+          "error": {
+            "label": "Error",
+            "isConnectable": null
+          }
+        },
+        "parameters": {
+          "code": "return \"List five good practices for writing clear Git commit messages.\";"
+        },
+        "defaultOutput": null
+      },
+      "inputs": null,
+      "outputs": null
+    },
+    {
+      "position": {
+        "x": 420,
+        "y": 108
+      },
+      "width": 96,
+      "height": 96,
+      "measured": {
+        "width": 96,
+        "height": 96
+      },
+      "id": "3uea3ge8n6qiwepxsk28t7a9",
+      "type": "agent",
+      "data": {
+        "description": "An AI agent that can perform tasks using nodes as tools based on user input.",
+        "showRunningStatus": true,
+        "name": "agent",
+        "label": "Agent",
+        "inputs": {
+          "input": {
+            "label": "Input"
+          }
+        },
+        "outputs": {
+          "success": {
+            "label": "Success",
+            "isConnectable": null
+          },
+          "error": {
+            "label": "Error",
+            "isConnectable": null
+          }
+        },
+        "parameters": {
+          "threadId": "1",
+          "systemPrompt": "You are a helpful assistant. Answer clearly and concisely."
+        },
+        "defaultOutput": null
+      },
+      "inputs": null,
+      "outputs": null
+    },
+    {
+      "position": {
+        "x": 436,
+        "y": 300
+      },
+      "width": 72,
+      "height": 72,
+      "measured": {
+        "width": 72,
+        "height": 72
+      },
+      "id": "tgiqhg9jrsnvnq65qdf1rcav",
+      "type": "agent-llm",
+      "data": {
+        "description": "A node that uses GitHub Models LLM models.",
+        "showRunningStatus": true,
+        "name": "github-llm",
+        "label": "GitHub Models LLM",
+        "inputs": {
+          "input": {
+            "label": "Input"
+          }
+        },
+        "outputs": {
+          "success": {
+            "label": "Success",
+            "isConnectable": null
+          },
+          "error": {
+            "label": "Error",
+            "isConnectable": null
+          }
+        },
+        "parameters": {
+          "model": "gpt-4o",
+          "apiKey": ""
+        },
+        "defaultOutput": null
+      },
+      "inputs": null,
+      "outputs": null
+    },
+    {
+      "position": {
+        "x": 640,
+        "y": 110
+      },
+      "width": 256,
+      "height": 100,
+      "measured": {
+        "width": 256,
+        "height": 100
+      },
+      "id": "iqk2919ahej8cx9j1ictxcwn",
+      "type": "display",
+      "data": {
+        "description": "Logs the input data to the console.",
+        "showRunningStatus": false,
+        "name": "log",
+        "label": "Log",
+        "inputs": {
+          "input": {
+            "label": "Input"
+          }
+        },
+        "outputs": {
+          "success": {
+            "label": "Success",
+            "isConnectable": false
+          }
+        },
+        "parameters": {},
+        "defaultOutput": null
+      },
+      "inputs": null,
+      "outputs": null,
+      "dragHandle": ".drag-handle__custom"
+    }
+  ],
+  "connections": [
+    {
+      "type": "directed",
+      "id": "xy-edge__dkyayq3s195jmsnd8dudd467success-kd6fleepzhpcf07uqnupqzitinput",
+      "source": "dkyayq3s195jmsnd8dudd467",
+      "target": "kd6fleepzhpcf07uqnupqzit",
+      "sourceHandle": "success",
+      "targetHandle": "input"
+    },
+    {
+      "type": "directed",
+      "id": "xy-edge__kd6fleepzhpcf07uqnupqzitsuccess-3uea3ge8n6qiwepxsk28t7a9input",
+      "source": "kd6fleepzhpcf07uqnupqzit",
+      "target": "3uea3ge8n6qiwepxsk28t7a9",
+      "sourceHandle": "success",
+      "targetHandle": "input"
+    },
+    {
+      "type": "agentConnection",
+      "id": "xy-edge__tgiqhg9jrsnvnq65qdf1rcavllm-3uea3ge8n6qiwepxsk28t7a9llm",
+      "source": "tgiqhg9jrsnvnq65qdf1rcav",
+      "target": "3uea3ge8n6qiwepxsk28t7a9",
+      "sourceHandle": "llm",
+      "targetHandle": "llm"
+    },
+    {
+      "type": "directed",
+      "id": "xy-edge__3uea3ge8n6qiwepxsk28t7a9success-iqk2919ahej8cx9j1ictxcwninput",
+      "source": "3uea3ge8n6qiwepxsk28t7a9",
+      "target": "iqk2919ahej8cx9j1ictxcwn",
+      "sourceHandle": "success",
+      "targetHandle": "input"
+    }
+  ],
+  "tracingEnabled": true
+}
