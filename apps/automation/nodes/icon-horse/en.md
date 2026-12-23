@@ -85,10 +85,30 @@ domain: "github.com"
 
 | Output | Type | Description |
 |--------|------|-------------|
-| `success` | `object` | Favicon or icon response from the API |
-| `error` | `object` | Error information if the lookup fails |
+| `success` | `object` | `domain`, `favicon_url`, `favicon_base64`, `content_type` and a `note` (see the example below). |
+| `error` | `Error` | `IconHorse request failed: IconHorse API error: <status>` when IconHorse cannot return an icon. |
 
 <!-- /SECTION: inputs-outputs -->
+
+---
+
+<!-- SECTION: workflow-example -->
+## Workflow Integration
+
+### Example Workflow
+
+```fusion-workflow
+src: example.workflow.json
+title: Get a website favicon
+```
+
+### How it flows
+
+1. **Manual Trigger:** Starts the workflow.
+2. **IconHorse Node:** Fetches the favicon of the domain.
+3. **Log Node:** Displays the favicon URL and the image as base64.
+
+<!-- /SECTION: workflow-example -->
 
 ---
 
@@ -105,10 +125,21 @@ domain: "github.com"
 
 ```json
 {
+  "success": true,
   "domain": "github.com",
-  "icon": "https://..."
+  "favicon_url": "https://icon.horse/icon/github.com",
+  "favicon_base64": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAA...",
+  "content_type": "image/png",
+  "note": "Use favicon_base64 for embedding in HTML or favicon_url for direct image link"
 }
 ```
+
+| Field | Description |
+|-------|-------------|
+| `domain` | The domain checked, without `http(s)://` or path (`https://github.com/about` becomes `github.com`). |
+| `favicon_url` | Link to the icon image. |
+| `favicon_base64` | The icon as a data URL, ready for an `<img src>` or to save as a file. Missing if the image could not be downloaded. |
+| `content_type` | Image type, e.g. `image/png` or `image/x-icon`. |
 
 ### Example: Use in a Web Enrichment Workflow
 
