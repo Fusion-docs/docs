@@ -1,111 +1,109 @@
-[
-  {
-    "name": "example esc-pos-builder",
-    "variables": {},
-    "secrets": {},
-    "nodes": [
-      {
-        "id": "manual-trigger-1",
-        "position": {
-          "x": 120,
-          "y": 180
-        },
-        "type": "trigger",
-        "width": 64,
-        "height": 64,
-        "data": {
-          "name": "manual-trigger",
-          "label": "Manual Trigger",
-          "inputs": {},
-          "outputs": {
-            "success": {
-              "label": "Success"
-            },
-            "error": {
-              "label": "Error"
-            }
-          },
-          "description": "Triggers the workflow manually.",
-          "showRunningStatus": false,
-          "parameters": {}
-        }
+{
+  "name": "example esc-pos-builder",
+  "variables": {},
+  "secrets": {},
+  "nodes": [
+    {
+      "id": "manual-trigger-1",
+      "position": {
+        "x": 120,
+        "y": 180
       },
-      {
-        "id": "esc-pos-builder-1",
-        "position": {
-          "x": 340,
-          "y": 180
+      "type": "trigger",
+      "width": 64,
+      "height": 64,
+      "data": {
+        "name": "manual-trigger",
+        "label": "Manual Trigger",
+        "inputs": {},
+        "outputs": {
+          "success": {
+            "label": "Success"
+          },
+          "error": {
+            "label": "Error"
+          }
         },
-        "type": "action",
-        "width": 64,
-        "height": 64,
-        "data": {
-          "name": "esc-pos-builder",
-          "label": "ESC/POS Builder",
-          "inputs": {
-            "input": {
-              "label": "Input"
-            }
-          },
-          "outputs": {
-            "success": {
-              "label": "Success"
-            },
-            "error": {
-              "label": "Error"
-            }
-          },
-          "description": "Generates ESC/POS (Epson/Thermal) raw commands for receipt printing.",
-          "showRunningStatus": true,
-          "parameters": {}
-        }
-      },
-      {
-        "id": "log-1",
-        "position": {
-          "x": 560,
-          "y": 180
-        },
-        "type": "display",
-        "width": 64,
-        "height": 64,
-        "data": {
-          "name": "log",
-          "label": "Log",
-          "inputs": {
-            "input": {
-              "label": "Input"
-            }
-          },
-          "outputs": {
-            "success": {
-              "label": "Success"
-            }
-          },
-          "description": "Logs the input data to the console.",
-          "showRunningStatus": false,
-          "parameters": {}
-        }
+        "description": "Triggers the workflow manually.",
+        "showRunningStatus": false,
+        "parameters": {}
       }
-    ],
-    "connections": [
-      {
-        "id": "edge-manual-trigger-1-esc-pos-builder-1",
-        "type": "directed",
-        "source": "manual-trigger-1",
-        "sourceHandle": "success",
-        "target": "esc-pos-builder-1",
-        "targetHandle": "input"
+    },
+    {
+      "id": "esc-pos-builder-1",
+      "position": {
+        "x": 340,
+        "y": 180
       },
-      {
-        "id": "edge-esc-pos-builder-1-log-1",
-        "type": "directed",
-        "source": "esc-pos-builder-1",
-        "sourceHandle": "success",
-        "target": "log-1",
-        "targetHandle": "input"
+      "type": "action",
+      "width": 64,
+      "height": 64,
+      "data": {
+        "name": "esc-pos-builder",
+        "label": "ESC/POS Builder",
+        "inputs": {
+          "input": {
+            "label": "Input"
+          }
+        },
+        "outputs": {
+          "success": {
+            "label": "Success"
+          },
+          "error": {
+            "label": "Error"
+          }
+        },
+        "description": "Generates ESC/POS (Epson/Thermal) raw commands for receipt printing.",
+        "showRunningStatus": true,
+        "parameters": {}
       }
-    ],
-    "tracingEnabled": true
-  }
-]
+    },
+    {
+      "id": "log-1",
+      "position": {
+        "x": 560,
+        "y": 180
+      },
+      "type": "display",
+      "width": 64,
+      "height": 64,
+      "data": {
+        "name": "log",
+        "label": "Log",
+        "inputs": {
+          "input": {
+            "label": "Input"
+          }
+        },
+        "outputs": {
+          "success": {
+            "label": "Success"
+          }
+        },
+        "description": "Logs the input data to the console.",
+        "showRunningStatus": false,
+        "parameters": {}
+      }
+    }
+  ],
+  "connections": [
+    {
+      "id": "edge-manual-trigger-1-esc-pos-builder-1",
+      "type": "directed",
+      "source": "manual-trigger-1",
+      "sourceHandle": "success",
+      "target": "esc-pos-builder-1",
+      "targetHandle": "input"
+    },
+    {
+      "id": "edge-esc-pos-builder-1-log-1",
+      "type": "directed",
+      "source": "esc-pos-builder-1",
+      "sourceHandle": "success",
+      "target": "log-1",
+      "targetHandle": "input"
+    }
+  ],
+  "tracingEnabled": true
+}
