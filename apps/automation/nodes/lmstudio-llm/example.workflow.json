@@ -1,0 +1,239 @@
+{
+  "name": "Answer a question with an agent powered by LM Studio LLM",
+  "variables": {},
+  "secretNames": [],
+  "nodes": [
+    {
+      "position": {
+        "x": 80,
+        "y": 120
+      },
+      "width": 72,
+      "height": 72,
+      "measured": {
+        "width": 72,
+        "height": 72
+      },
+      "id": "9c3fuquhz6a830dm7x52dnr9",
+      "type": "trigger",
+      "data": {
+        "description": "Triggers the workflow manually.",
+        "showRunningStatus": false,
+        "name": "manual-trigger",
+        "label": "Manual Trigger",
+        "inputs": {},
+        "outputs": {
+          "success": {
+            "label": "Success",
+            "isConnectable": null
+          },
+          "error": {
+            "label": "Error",
+            "isConnectable": null
+          }
+        },
+        "parameters": {},
+        "defaultOutput": null
+      },
+      "inputs": null,
+      "outputs": null
+    },
+    {
+      "position": {
+        "x": 240,
+        "y": 120
+      },
+      "width": 72,
+      "height": 72,
+      "measured": {
+        "width": 72,
+        "height": 72
+      },
+      "id": "is25hbpkt9a90foh3hj5s6r0",
+      "type": "action",
+      "data": {
+        "description": "Executes custom JavaScript code on the input data.",
+        "showRunningStatus": true,
+        "name": "function",
+        "label": "Question",
+        "inputs": {
+          "input": {
+            "label": "Input"
+          }
+        },
+        "outputs": {
+          "success": {
+            "label": "Success",
+            "isConnectable": null
+          },
+          "error": {
+            "label": "Error",
+            "isConnectable": null
+          }
+        },
+        "parameters": {
+          "code": "return \"Rewrite this sentence in a more formal tone: 'hey, can u send me the report asap?'\";"
+        },
+        "defaultOutput": null
+      },
+      "inputs": null,
+      "outputs": null
+    },
+    {
+      "position": {
+        "x": 420,
+        "y": 108
+      },
+      "width": 96,
+      "height": 96,
+      "measured": {
+        "width": 96,
+        "height": 96
+      },
+      "id": "44p39jym6ier0v6rast5j284",
+      "type": "agent",
+      "data": {
+        "description": "An AI agent that can perform tasks using nodes as tools based on user input.",
+        "showRunningStatus": true,
+        "name": "agent",
+        "label": "Agent",
+        "inputs": {
+          "input": {
+            "label": "Input"
+          }
+        },
+        "outputs": {
+          "success": {
+            "label": "Success",
+            "isConnectable": null
+          },
+          "error": {
+            "label": "Error",
+            "isConnectable": null
+          }
+        },
+        "parameters": {
+          "threadId": "1",
+          "systemPrompt": "You are a helpful assistant. Answer clearly and concisely."
+        },
+        "defaultOutput": null
+      },
+      "inputs": null,
+      "outputs": null
+    },
+    {
+      "position": {
+        "x": 436,
+        "y": 300
+      },
+      "width": 72,
+      "height": 72,
+      "measured": {
+        "width": 72,
+        "height": 72
+      },
+      "id": "wv98y3umpyo0cu4yyj5ci6vg",
+      "type": "agent-llm",
+      "data": {
+        "description": "A node that uses LM Studio LLM models.",
+        "showRunningStatus": true,
+        "name": "lmstudio-llm",
+        "label": "LM Studio LLM",
+        "inputs": {
+          "input": {
+            "label": "Input"
+          }
+        },
+        "outputs": {
+          "success": {
+            "label": "Success",
+            "isConnectable": null
+          },
+          "error": {
+            "label": "Error",
+            "isConnectable": null
+          }
+        },
+        "parameters": {
+          "model": "llama3",
+          "apiKey": "lm-studio",
+          "baseUrl": "http://localhost:1234/v1"
+        },
+        "defaultOutput": null
+      },
+      "inputs": null,
+      "outputs": null
+    },
+    {
+      "position": {
+        "x": 640,
+        "y": 110
+      },
+      "width": 256,
+      "height": 100,
+      "measured": {
+        "width": 256,
+        "height": 100
+      },
+      "id": "2g73aj0je4qvzfv8yu58ceps",
+      "type": "display",
+      "data": {
+        "description": "Logs the input data to the console.",
+        "showRunningStatus": false,
+        "name": "log",
+        "label": "Log",
+        "inputs": {
+          "input": {
+            "label": "Input"
+          }
+        },
+        "outputs": {
+          "success": {
+            "label": "Success",
+            "isConnectable": false
+          }
+        },
+        "parameters": {},
+        "defaultOutput": null
+      },
+      "inputs": null,
+      "outputs": null,
+      "dragHandle": ".drag-handle__custom"
+    }
+  ],
+  "connections": [
+    {
+      "type": "directed",
+      "id": "xy-edge__9c3fuquhz6a830dm7x52dnr9success-is25hbpkt9a90foh3hj5s6r0input",
+      "source": "9c3fuquhz6a830dm7x52dnr9",
+      "target": "is25hbpkt9a90foh3hj5s6r0",
+      "sourceHandle": "success",
+      "targetHandle": "input"
+    },
+    {
+      "type": "directed",
+      "id": "xy-edge__is25hbpkt9a90foh3hj5s6r0success-44p39jym6ier0v6rast5j284input",
+      "source": "is25hbpkt9a90foh3hj5s6r0",
+      "target": "44p39jym6ier0v6rast5j284",
+      "sourceHandle": "success",
+      "targetHandle": "input"
+    },
+    {
+      "type": "agentConnection",
+      "id": "xy-edge__wv98y3umpyo0cu4yyj5ci6vgllm-44p39jym6ier0v6rast5j284llm",
+      "source": "wv98y3umpyo0cu4yyj5ci6vg",
+      "target": "44p39jym6ier0v6rast5j284",
+      "sourceHandle": "llm",
+      "targetHandle": "llm"
+    },
+    {
+      "type": "directed",
+      "id": "xy-edge__44p39jym6ier0v6rast5j284success-2g73aj0je4qvzfv8yu58cepsinput",
+      "source": "44p39jym6ier0v6rast5j284",
+      "target": "2g73aj0je4qvzfv8yu58ceps",
+      "sourceHandle": "success",
+      "targetHandle": "input"
+    }
+  ],
+  "tracingEnabled": true
+}
