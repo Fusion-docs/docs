@@ -1,0 +1,70 @@
+{
+  "name": "Receive the messages of Binga",
+  "nodes": [
+    {
+      "id": "dee79d7d8f5600f03ad088f0",
+      "type": "trigger",
+      "position": {
+        "x": 320,
+        "y": 120
+      },
+      "data": {
+        "name": "binga-webhook-trigger",
+        "label": "Binga Webhook Trigger",
+        "description": "Triggers workflow on Binga.ma payment callback/webhook events",
+        "showRunningStatus": false,
+        "inputs": {},
+        "outputs": {
+          "success": {
+            "label": "Success"
+          },
+          "error": {
+            "label": "Error"
+          }
+        },
+        "parameters": {
+          "privateKey": "YOUR_PRIVATE_KEY",
+          "path": "binga-webhook",
+          "baseUrl": "https://api.fusion-ai.com/orch/webhook"
+        }
+      }
+    },
+    {
+      "id": "fa2988e5ef36fb0b38efb402",
+      "type": "display",
+      "position": {
+        "x": 520,
+        "y": 128
+      },
+      "dragHandle": ".drag-handle__custom",
+      "data": {
+        "name": "log",
+        "label": "Log",
+        "description": "Logs the input data to the console.",
+        "showRunningStatus": false,
+        "inputs": {
+          "input": {
+            "label": "Input"
+          }
+        },
+        "outputs": {
+          "success": {
+            "label": "Success",
+            "isConnectable": false
+          }
+        },
+        "parameters": {}
+      }
+    }
+  ],
+  "connections": [
+    {
+      "id": "xy-edge__dee79d7d8f5600f03ad088f0success-fa2988e5ef36fb0b38efb402input",
+      "type": "directed",
+      "source": "dee79d7d8f5600f03ad088f0",
+      "target": "fa2988e5ef36fb0b38efb402",
+      "sourceHandle": "success",
+      "targetHandle": "input"
+    }
+  ]
+}
