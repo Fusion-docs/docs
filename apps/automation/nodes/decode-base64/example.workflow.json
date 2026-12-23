@@ -1,0 +1,132 @@
+{
+  "name": "Decode Base64",
+  "nodes": [
+    {
+      "id": "n3",
+      "type": "action",
+      "position": {
+        "x": 253,
+        "y": 0
+      },
+      "width": 72,
+      "height": 72,
+      "data": {
+        "name": "decode-base64",
+        "label": "Decode Base64",
+        "inputs": {
+          "input": {
+            "label": "Input"
+          }
+        },
+        "outputs": {
+          "success": {
+            "label": "Success"
+          },
+          "error": {
+            "label": "Error"
+          }
+        }
+      }
+    },
+    {
+      "id": "n4",
+      "type": "display",
+      "position": {
+        "x": 380,
+        "y": 11
+      },
+      "width": 72,
+      "height": 72,
+      "data": {
+        "name": "log",
+        "label": "Log",
+        "inputs": {
+          "input": {
+            "label": "Input"
+          }
+        },
+        "outputs": {
+          "success": {
+            "label": "Success"
+          }
+        }
+      }
+    },
+    {
+      "id": "n2",
+      "type": "action",
+      "position": {
+        "x": 127,
+        "y": 0
+      },
+      "width": 72,
+      "height": 72,
+      "data": {
+        "name": "function",
+        "label": "Function",
+        "inputs": {
+          "input": {
+            "label": "Input"
+          }
+        },
+        "outputs": {
+          "success": {
+            "label": "Success"
+          },
+          "error": {
+            "label": "Error"
+          }
+        }
+      }
+    },
+    {
+      "id": "n1",
+      "type": "trigger",
+      "position": {
+        "x": 0,
+        "y": 0
+      },
+      "width": 72,
+      "height": 72,
+      "data": {
+        "name": "once",
+        "label": "Once",
+        "inputs": {},
+        "outputs": {
+          "success": {
+            "label": "Success"
+          },
+          "error": {
+            "label": "Error"
+          }
+        }
+      }
+    }
+  ],
+  "connections": [
+    {
+      "id": "edge-1",
+      "type": "directed",
+      "source": "n2",
+      "target": "n3",
+      "sourceHandle": "success",
+      "targetHandle": "input"
+    },
+    {
+      "id": "edge-2",
+      "type": "directed",
+      "source": "n1",
+      "target": "n2",
+      "sourceHandle": "success",
+      "targetHandle": "input"
+    },
+    {
+      "id": "edge-3",
+      "type": "directed",
+      "source": "n3",
+      "target": "n4",
+      "sourceHandle": "success",
+      "targetHandle": "input"
+    }
+  ]
+}
