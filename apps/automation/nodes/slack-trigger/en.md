@@ -6,7 +6,7 @@ category: "triggers"
 subcategory: "communication"
 version: "1.0.0"
 language: "en"
-last_updated: "2026-03-10"
+last_updated: "2026-12-23"
 author: "Fusion Team"
 tags:
   - slack
@@ -74,7 +74,7 @@ Bot messages are automatically filtered out to prevent feedback loops. An option
 
 | Parameter | Type | Required | Default | Description |
 |-----------|------|----------|---------|-------------|
-| `channelId` | `string` | ❌ No | — | If set, only events from this channel will trigger the workflow |
+| `channelId` | `string` | ❌ No | — | If set, only message, reaction and member events from this channel trigger the workflow. `channel_created` and `channel_deleted` fire for every channel |
 
 ### Setting Up Slack Socket Mode
 
@@ -89,6 +89,8 @@ Bot messages are automatically filtered out to prevent feedback loops. An option
 | Event | Required Bot Scope |
 |-------|--------------------|
 | `message.channels` | `channels:history` |
+| `message.groups` (private channels) | `groups:history` |
+| `message.im` (direct messages) | `im:history` |
 | `reaction_added` / `reaction_removed` | `reactions:read` |
 | `channel_created` | `channels:read` |
 | `channel_deleted` | `channels:read` |
@@ -283,65 +285,26 @@ return { approved: true, messageTs: input.message_ts, approver: input.user };
 <!-- SECTION: workflow-example -->
 ## Workflow Integration
 
-### Sample Workflow: Reaction-Based Approval Gate
+### Example Workflow
 
-A team lead reacts with ✅ to approve a deployment request posted by a bot.
-
-```json
-{
-  "nodes": [
-    {
-      "id": "wait-for-approval",
-      "type": "slack-trigger",
-      "position": { "x": 100, "y": 100 },
-      "config": {
-        "token": "xoxb-your-bot-token",
-        "signingSecret": "your-signing-secret",
-        "appToken": "xapp-your-app-token",
-        "channelId": "C08XXXXXXXX"
-      }
-    },
-    {
-      "id": "check-approval",
-      "type": "function",
-      "position": { "x": 300, "y": 100 },
-      "config": {
-        "code": "if (input.operation !== 'reaction_added' || input.reaction !== 'white_check_mark') return null; return input;"
-      }
-    },
-    {
-      "id": "trigger-build",
-      "type": "jenkins",
-      "position": { "x": 500, "y": 100 },
-      "config": {
-        "operation": "triggerBuild",
-        "jobName": "deploy-production"
-      }
-    },
-    {
-      "id": "notify-result",
-      "type": "slack-action",
-      "position": { "x": 700, "y": 100 },
-      "config": {
-        "token": "xoxb-your-bot-token",
-        "operation": "message",
-        "messageOperation": "reply",
-        "messageChannelId": "C08XXXXXXXX",
-        "threadTs": "{{input.message_ts}}",
-        "text": "🚀 Deployment triggered by <@{{input.user}}>."
-      }
-    }
-  ]
-}
+```fusion-workflow
+src: example.workflow.json
+title: Log Slack events
 ```
+
+### How It Flows
+
+1. **Slack Trigger** listens to Slack in Socket Mode and fires for each event (message, reaction, channel or member event).
+2. **Log** shows the event payload, e.g. `operation`, `channel`, `user` and `text`.
+
+Set `token`, `signingSecret` and `appToken`, start the workflow, then post a message in a channel the bot is in.
 
 ### Common Patterns
 
-- **Bot Reply:** Slack Trigger (`message`) → Function (parse command) → [Slack Action](./slack-action.md) (reply in thread)
-- **Approval Gate:** [Slack Action](./slack-action.md) post request → Slack Trigger (`reaction_added`) → Continue workflow
-- **Member Onboarding:** Slack Trigger (`member_joined_channel`) → Send welcome DM
-- **Audit Log:** Slack Trigger (`any event`) → PostgreSQL insert
-- **Command Handler:** Slack Trigger (`message`) → Function (check `text.startsWith('/deploy')`) → Jenkins trigger build
+- **Bot reply:** Slack Trigger (`message`) → Function (parse the text) → [Slack Action](/docs/slack-action) (`reply` with `threadTs` = `ts`)
+- **Approval gate:** [Slack Action](/docs/slack-action) (post a request) → Slack Trigger (`reaction_added`) → Function (keep `reaction` = `white_check_mark`) → continue
+- **Welcome message:** Slack Trigger (`member_joined_channel`) → [Slack Action](/docs/slack-action) (`send`)
+- **Audit log:** Slack Trigger (any event) → database insert
 
 <!-- /SECTION: workflow-example -->
 
@@ -370,17 +333,17 @@ A team lead reacts with ✅ to approve a deployment request posted by a bot.
 
 **Solution:** Copy the signing secret from **api.slack.com → Basic Information → App Credentials**.
 
-#### Bot messages trigger the workflow
+#### Messages from some apps still trigger the workflow
 
-**Cause:** This should not happen — bot messages are automatically filtered by checking `msg.bot_id`.
+**Cause:** The trigger skips messages that carry a `bot_id`. Messages from Slackbot or from some workflow apps carry a user ID instead.
 
-**Solution:** If you are seeing bot-originated triggers, verify that the message does not have a missing `bot_id` (e.g. some workflow bots may not set this field). Add a guard in a Function node: `if (input.user === 'USLACKBOT') return null;`.
+**Solution:** Filter them after the trigger, for example with a Function node on `user` (Slackbot is `USLACKBOT`).
 
 #### `channelId` filter not working
 
 **Cause:** The channel ID format may be wrong (e.g. using a channel name instead of ID).
 
-**Solution:** Channel IDs start with `C` (e.g. `C08XXXXXXXX`). Use the [Slack Action](./slack-action.md) `channel → list` to retrieve the correct ID.
+**Solution:** Channel IDs start with `C` (e.g. `C08XXXXXXXX`). Use the [Slack Action](/docs/slack-action) `channel → list` to retrieve the correct ID.
 
 ### Error Codes
 
@@ -412,5 +375,6 @@ A team lead reacts with ✅ to approve a deployment request posted by a bot.
 | Version | Date | Changes |
 |---------|------|---------|
 | 1.0.0 | 2026-03-10 | Initial release |
+| 1.0.1 | 2026-12-23 | Added example workflow, clarified the channel filter |
 
 <!-- /SECTION: changelog -->
