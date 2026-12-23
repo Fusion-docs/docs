@@ -214,7 +214,7 @@ After **Lorem Picsum**, this keeps the full result and adds `imageUrl`.
 
 ### Sample Workflow
 
-The sample takes the output of **Lorem Picsum** and maps its fields (for example `url` → `imageUrl`, `image_id` → `id`) before logging them.
+The sample takes the output of **Lorem Picsum** and maps four of its fields — `url` → `imageUrl`, `image_id` → `id`, `width` → `imageWidth`, `height` → `imageHeight` — before logging them. `loose` is off, so only these four keys are kept.
 
 ```fusion-workflow
 src: example.workflow.json

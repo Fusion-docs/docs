@@ -110,7 +110,27 @@
             "isConnectable": null
           }
         },
-        "parameters": {},
+        "parameters": {
+          "mappings": [
+            {
+              "path": "url",
+              "newKey": "imageUrl"
+            },
+            {
+              "path": "image_id",
+              "newKey": "id"
+            },
+            {
+              "path": "width",
+              "newKey": "imageWidth"
+            },
+            {
+              "path": "height",
+              "newKey": "imageHeight"
+            }
+          ],
+          "loose": false
+        },
         "defaultOutput": null
       },
       "inputs": null,
