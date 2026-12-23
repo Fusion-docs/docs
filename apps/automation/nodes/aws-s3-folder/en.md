@@ -138,6 +138,20 @@ The **AWS S3 - Folder** node treats S3 prefixes as folders. It can list objects 
 
 ---
 
+<!-- SECTION: workflow-example -->
+## Workflow Integration
+
+### Example Workflow
+
+```fusion-workflow
+src: example.workflow.json
+title: List a folder in an S3 bucket
+```
+
+<!-- /SECTION: workflow-example -->
+
+---
+
 <!-- SECTION: troubleshooting -->
 
 ## Troubleshooting
