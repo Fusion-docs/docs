@@ -1,0 +1,181 @@
+{
+  "name": "Rename Lorem Picsum fields with Map Keys",
+  "variables": {},
+  "secretNames": [],
+  "nodes": [
+    {
+      "position": {
+        "x": 120,
+        "y": 120
+      },
+      "width": 72,
+      "height": 72,
+      "measured": {
+        "width": 72,
+        "height": 72
+      },
+      "id": "e9csshcv7gv32n9wt5ulp5n3",
+      "type": "trigger",
+      "data": {
+        "description": "Triggers the workflow manually.",
+        "showRunningStatus": false,
+        "name": "manual-trigger",
+        "label": "Manual Trigger",
+        "inputs": {},
+        "outputs": {
+          "success": {
+            "label": "Success",
+            "isConnectable": null
+          },
+          "error": {
+            "label": "Error",
+            "isConnectable": null
+          }
+        },
+        "parameters": {},
+        "defaultOutput": null
+      },
+      "inputs": null,
+      "outputs": null
+    },
+    {
+      "position": {
+        "x": 300,
+        "y": 120
+      },
+      "width": 72,
+      "height": 72,
+      "measured": {
+        "width": 72,
+        "height": 72
+      },
+      "id": "xprmhiu4gt6mhie9r66wyrzn",
+      "type": "action",
+      "data": {
+        "description": "Get placeholder images from Lorem Picsum (follows redirects to get actual image URL).",
+        "showRunningStatus": true,
+        "name": "lorem-picsum",
+        "label": "Lorem Picsum",
+        "inputs": {
+          "input": {
+            "label": "Input"
+          }
+        },
+        "outputs": {
+          "success": {
+            "label": "Success",
+            "isConnectable": null
+          },
+          "error": {
+            "label": "Error",
+            "isConnectable": null
+          }
+        },
+        "parameters": {},
+        "defaultOutput": null
+      },
+      "inputs": null,
+      "outputs": null
+    },
+    {
+      "position": {
+        "x": 480,
+        "y": 120
+      },
+      "width": 72,
+      "height": 72,
+      "measured": {
+        "width": 72,
+        "height": 72
+      },
+      "id": "tz86iyeoz9komod1wuz5zviz",
+      "type": "utility",
+      "data": {
+        "description": "Maps keys from the input object to new keys based on specified mappings.",
+        "showRunningStatus": false,
+        "name": "map-keys",
+        "label": "Map Keys",
+        "inputs": {
+          "input": {
+            "label": "Input"
+          }
+        },
+        "outputs": {
+          "success": {
+            "label": "Success",
+            "isConnectable": null
+          },
+          "error": {
+            "label": "Error",
+            "isConnectable": null
+          }
+        },
+        "parameters": {},
+        "defaultOutput": null
+      },
+      "inputs": null,
+      "outputs": null
+    },
+    {
+      "position": {
+        "x": 660,
+        "y": 128
+      },
+      "dragHandle": ".drag-handle__custom",
+      "measured": {
+        "width": 352,
+        "height": 87
+      },
+      "id": "8i5bax3bkvzvwzicmlw4hhle",
+      "type": "display",
+      "data": {
+        "description": "Logs the input data to the console.",
+        "showRunningStatus": false,
+        "name": "log",
+        "label": "Log",
+        "inputs": {
+          "input": {
+            "label": "Input"
+          }
+        },
+        "outputs": {
+          "success": {
+            "label": "Success",
+            "isConnectable": false
+          }
+        },
+        "parameters": {},
+        "defaultOutput": null
+      },
+      "inputs": null,
+      "outputs": null
+    }
+  ],
+  "connections": [
+    {
+      "type": "directed",
+      "id": "xy-edge__e9csshcv7gv32n9wt5ulp5n3success-xprmhiu4gt6mhie9r66wyrzninput",
+      "source": "e9csshcv7gv32n9wt5ulp5n3",
+      "target": "xprmhiu4gt6mhie9r66wyrzn",
+      "sourceHandle": "success",
+      "targetHandle": "input"
+    },
+    {
+      "type": "directed",
+      "id": "xy-edge__xprmhiu4gt6mhie9r66wyrznsuccess-tz86iyeoz9komod1wuz5zvizinput",
+      "source": "xprmhiu4gt6mhie9r66wyrzn",
+      "target": "tz86iyeoz9komod1wuz5zviz",
+      "sourceHandle": "success",
+      "targetHandle": "input"
+    },
+    {
+      "type": "directed",
+      "id": "xy-edge__tz86iyeoz9komod1wuz5zvizsuccess-8i5bax3bkvzvwzicmlw4hhleinput",
+      "source": "tz86iyeoz9komod1wuz5zviz",
+      "target": "8i5bax3bkvzvwzicmlw4hhle",
+      "sourceHandle": "success",
+      "targetHandle": "input"
+    }
+  ],
+  "tracingEnabled": true
+}
