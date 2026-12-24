@@ -1,0 +1,93 @@
+{
+  "name": "Log new Teams chats",
+  "variables": {},
+  "secretNames": [],
+  "nodes": [
+    {
+      "position": {
+        "x": 120,
+        "y": 120
+      },
+      "width": 72,
+      "height": 72,
+      "measured": {
+        "width": 72,
+        "height": 72
+      },
+      "id": "e5f12531dc2319732b418fcd",
+      "type": "trigger",
+      "data": {
+        "description": "Triggers when a new chat is created for the signed-in user",
+        "showRunningStatus": true,
+        "name": "teams-on-new-chat-trigger",
+        "label": "Trigger: On New Chat",
+        "inputs": {},
+        "outputs": {
+          "success": {
+            "label": "Success",
+            "isConnectable": null
+          },
+          "error": {
+            "label": "Error",
+            "isConnectable": null
+          }
+        },
+        "parameters": {
+          "tenantId": "",
+          "clientId": "",
+          "clientSecret": "",
+          "accessToken": "",
+          "pollInterval": 30
+        },
+        "defaultOutput": null
+      },
+      "inputs": null,
+      "outputs": null
+    },
+    {
+      "position": {
+        "x": 320,
+        "y": 110
+      },
+      "dragHandle": ".drag-handle__custom",
+      "measured": {
+        "width": 352,
+        "height": 87
+      },
+      "id": "93229158d533092d1d90c380",
+      "type": "display",
+      "data": {
+        "description": "Logs the input data to the console.",
+        "showRunningStatus": false,
+        "name": "log",
+        "label": "Log",
+        "inputs": {
+          "input": {
+            "label": "Input"
+          }
+        },
+        "outputs": {
+          "success": {
+            "label": "Success",
+            "isConnectable": false
+          }
+        },
+        "parameters": {},
+        "defaultOutput": null
+      },
+      "inputs": null,
+      "outputs": null
+    }
+  ],
+  "connections": [
+    {
+      "type": "directed",
+      "id": "xy-edge__e5f12531dc2319732b418fcdsuccess-93229158d533092d1d90c380input",
+      "source": "e5f12531dc2319732b418fcd",
+      "target": "93229158d533092d1d90c380",
+      "sourceHandle": "success",
+      "targetHandle": "input"
+    }
+  ],
+  "tracingEnabled": true
+}
