@@ -1,50 +1,53 @@
 ---
 node_id: "invoice-ninja-payments"
 title: "Invoice Ninja Payments"
-description: "Record customer payments, query payment history, and reconcile balances in Invoice Ninja."
-category: "peer-only"
-subcategory: "integrations"
+description: "Record, find and delete the payments of your invoices in Invoice Ninja."
+category: "Business & Commerce"
+subcategory: "Finance & Accounting"
 version: "1.0.0"
 language: "en"
-last_updated: "2026-10-03"
+last_updated: "2026-12-23"
 author: "Fusion Team"
 tags:
   - invoice-ninja
-  - payments
-  - reconciliation
-  - finance
+  - payment
   - accounting
-  - peer-only
-  - action
+  - finance
 related_nodes:
-  - invoice-ninja-invoices
   - invoice-ninja-clients
-  - invoice-ninja-expenses
-  - http-request
+  - invoice-ninja-invoices
+  - invoice-ninja-quotes
+  - function
+---
+
+<!-- SECTION: header -->
+# Invoice Ninja Payments
+
+> **Category:** Business & Commerce | **Subcategory:** Finance & Accounting | **Type:** Action Node
+
+Record the money received for the invoices of [Invoice Ninja](https://www.invoiceninja.com), a tool for quotes, invoices and payments.
+
+<!-- /SECTION: header -->
+
 ---
 
 <!-- SECTION: overview -->
-# Invoice Ninja Payments
+## Overview
 
-> **Category:** Peer-only Integrations&nbsp;&nbsp;|&nbsp;&nbsp;**Type:** Action Node
-
-Record customer payments, query payment history, and reconcile balances in Invoice Ninja.
-
-The **Invoice Ninja Payments** node connects Fusion workflows directly to Invoice Ninja (both hosted SaaS and self-hosted instances). It provides production-ready operations with automated token authentication, URL normalization, robust input validation, and structured error handling.
+The node records a payment that you already received, by cash or bank transfer for example. It does not charge a card. The balance and the status of the invoice are updated.
 
 ### Key Features
 
-- **Automated Reconciliation:** Instantly credit payments against specific invoice IDs
-- **Payment Method Mapping:** Support standard payment types (Bank Transfer, Credit Card, PayPal)
-- **Audit Trail:** Store external transaction gateway references and private bookkeeping notes
-- **Payment Queries:** Retrieve and filter transaction histories by client or status
+- **Record:** Link a payment to an invoice
+- **Partial payments:** Record a part of the amount, and the rest later
+- **Follow:** List the payments of a client or of an invoice
 
 ### Use Cases
 
-- Record incoming payments received from payment gateways (Stripe, PayPal, Wire Transfer)
-- Reconcile outstanding invoice balances automatically in real-time
-- Audit payment transaction history for accounting and tax reporting
-- Void or delete erroneous payment entries securely
+- Mark an invoice as paid after a bank transfer
+- Record the payments of another tool
+- List what a client has paid
+
 <!-- /SECTION: overview -->
 
 ---
@@ -52,54 +55,64 @@ The **Invoice Ninja Payments** node connects Fusion workflows directly to Invoic
 <!-- SECTION: configuration -->
 ## Configuration
 
-### Connection Parameters
+1. Drag a **Manual Trigger**, a **Invoice Ninja - Payments** node and a **Log** node to the canvas, and connect them in this order. Connect the `success` output to **Log**.
+2. Open the **Invoice Ninja - Payments** node. Type the address of your Invoice Ninja in **Host** and your token in **API Token**.
+3. Choose an **Operation** and fill in its fields.
+4. Save, start the workflow, then click the **Manual Trigger**.
 
-| Parameter | Type | Required | Default | Description |
-|-----------|------|----------|---------|-------------|
-| `baseUrl` | `string` | ❌ No | `https://invoicing.co` | Root URL of your Invoice Ninja deployment. Supports SaaS (`https://invoicing.co`) or self-hosted servers (e.g. `https://ninja.example.com`). Trailing slashes and `/api/v1` path segments are automatically normalized. |
-| `apiToken` | `string` | ✅ Yes | — | API Token generated from your Invoice Ninja Admin Panel (**Settings &gt; Account Management &gt; API Tokens**). |
-| `operation` | `enum` | ✅ Yes | — | The operation to perform (see list below). |
+### Get Your API Token
 
-### Available Operations
+1. Sign in to Invoice Ninja.
+2. Open **Settings**, then **Account Management**, then **API Tokens** (in some versions, it is under **Integrations**).
+3. Create a token, give it a name and copy it.
 
-| Operation | Description |
-|-----------|-------------|
-| `create` | Record a payment against an invoice or client account with transaction reference |
-| `get` | Retrieve full details of an existing payment record |
-| `getAll` | List payment transactions with filters by client, status, vendor, or project |
-| `delete` | Delete or void a recorded payment by ID |
+The token gives full access to your account. Keep it secret.
 
-### Operation Parameters
+### Find an ID
 
-### Operation: `create`
+Invoice Ninja gives each record a short ID, such as `VolejRejNm`. It is not the number printed on a document. You can find it:
 
-| Parameter | Type | Required | Default | Description |
-|-----------|------|----------|---------|-------------|
-| `amount` | `number` | ✅ Yes | — | Monetary payment amount. |
-| `clientId` | `string` | ❌ No | — | Associated client ID. |
-| `invoiceId` | `string` | ❌ No | — | Target invoice ID to apply payment towards. |
-| `paymentDate` | `string` | ❌ No | — | Date of payment in `YYYY-MM-DD` format. |
-| `transactionReference` | `string` | ❌ No | — | Bank or gateway transaction reference ID. |
-| `typeId` | `string` | ❌ No | — | Payment method type ID (1=Bank, 4=Credit Card, 6=PayPal, etc.). |
-| `privateNotes` | `string` | ❌ No | — | Internal bookkeeping notes. |
-| `customValue1` | `string` | ❌ No | — | Custom field value 1. |
-| `customValue2` | `string` | ❌ No | — | Custom field value 2. |
+- in `data.id`, in the result of the operation that created the record
+- in the result of the list operation of the matching node
+- in the address of the browser, when the record is open in Invoice Ninja
 
-### Operation: `get` & `delete`
+### Operations
 
-| Parameter | Type | Required | Default | Description |
-|-----------|------|----------|---------|-------------|
-| `id` | `string` | ✅ Yes | — | The unique Invoice Ninja payment ID. |
+| Operation | What it does | Fields to fill in |
+|-----------|--------------|-------------------|
+| `listPayments` or `getAllPayments` | Read the payments, page by page. The two do the same | **Client ID**, **Invoice ID**, **Limit**, **Page** |
+| `getPayment` | Read one payment | **Payment ID** |
+| `createPayment` | Record a payment | **Invoice ID**, **Client ID**, **Amount** |
+| `deletePayment` | Delete a payment. The invoice has to be paid again | **Payment ID** |
 
-### Operation: `getAll`
+### Parameters
 
-| Parameter | Type | Required | Default | Description |
-|-----------|------|----------|---------|-------------|
-| `clientId` | `string` | ❌ No | — | Filter payments by client ID. |
-| `statusId` | `string` | ❌ No | — | Filter payments by status ID. |
-| `vendorId` | `string` | ❌ No | — | Filter payments by vendor ID. |
-| `categoryId` | `string` | ❌ No | — | Filter payments by category ID. |
-| `projectId` | `string` | ❌ No | — | Filter payments by project ID. |
+| Field in the form | Name | Type | Required | Default | Description |
+|-------------------|------|------|----------|---------|-------------|
+| Operation | `operation` | `string` | ✅ Yes | `listPayments` | What to do: see the table above |
+| Host | `host` | `string` | ✅ Yes | — | The address of your Invoice Ninja: `https://invoicing.co` for the hosted version, or the address of your own server. It must use `https` |
+| API Token | `apiToken` | `string` | ✅ Yes | — | Your token |
+| API Secret | `apiSecret` | `string` | ❌ No | — | Only for your own server, when a secret (`API_SECRET`) is set in its settings |
+| Payment ID | `paymentId` | `string` | For get and delete | — | The ID of the payment |
+| Invoice ID | `invoiceId` | `string` | For create | — | The ID of the paid invoice. In the lists, keep only the payments of this invoice |
+| Client ID | `clientId` | `string` | For create | — | The ID of the client of the invoice. In the lists, keep only the payments of this client |
+| Amount | `amount` | `string` | For create | — | The amount received, such as `100` or `100.50`. It cannot be more than the balance of the invoice |
+| Payment Date | `paymentDate` | `string` | ❌ No | today | The day of the payment, such as `2026-12-20` |
+| Type ID | `typeId` | `string` | ❌ No | — | How the client paid: see below |
+| Transaction Reference | `transactionReference` | `string` | ❌ No | — | The reference of the transfer or of the receipt |
+| Limit | `limit` | `number` | ❌ No | `25` | For the lists. The number of payments in one page |
+| Page | `page` | `number` | ❌ No | `1` | For the lists. The page to read |
+
+### Type ID
+
+| Type ID | Type | Type ID | Type |
+|---------|------|---------|------|
+| `1` | Bank transfer | `7` | American Express |
+| `2` | Cash | `12` | Other credit card |
+| `3` | Debit | `13` | PayPal |
+| `4` | ACH | `15` | Check |
+| `5` | Visa | `29` | SEPA |
+| `6` | Mastercard | `31` | Crypto |
 
 <!-- /SECTION: configuration -->
 
@@ -112,141 +125,127 @@ The **Invoice Ninja Payments** node connects Fusion workflows directly to Invoic
 
 | Input | Type | Description |
 |-------|------|-------------|
-| `input` | `object` | Payload passed from the upstream node containing configuration parameters or dynamic query overrides. |
+| `input` | `any` | Starts the node. The values are read from the fields, and a field can use the result of the previous step with **Expression** |
 
 ### Outputs
 
 | Output | Type | Description |
 |--------|------|-------------|
-| `success` | `object` | Emitted when the Invoice Ninja API returns a successful response (`200 OK`, `201 Created`, or `204 No Content`). |
-| `error` | `Error` | Emitted when validation fails, network issues occur, or the API returns an error response (4xx/5xx). |
+| `success` | `object` | The answer of Invoice Ninja |
+| `error` | `Error` | A field is not correct, or Invoice Ninja refused the request |
 
-### Output Schema
+### Output Structure
 
-When an operation succeeds, the response data from Invoice Ninja is emitted through the `success` port:
+**One payment** (create, get or update):
 
 ```json
 {
   "data": {
-    "id": "VolejRejNm",
-    "created_at": 1727974800,
-    "updated_at": 1727974800
+    "id": "kzPdy7aQro",
+    "number": "0013",
+    "client_id": "VolejRejNm",
+    "amount": 300,
+    "applied": 300,
+    "refunded": 0,
+    "date": "2026-12-20",
+    "type_id": "1",
+    "transaction_reference": "TR-1",
+    "paymentables": [{ "invoice_id": "QK9b6nbEvY", "amount": 300 }]
   }
 }
 ```
 
-For `getAll` operations, an array of matching records is returned under the `data` key:
+The real answer has more fields. The most useful ones:
+
+| Field | Description |
+|-------|-------------|
+| `data.id` | The ID of the payment |
+| `data.amount` | The amount received |
+| `data.applied` | The part used to pay invoices |
+| `data.paymentables` | The invoices paid, with the amount of each one |
+
+**A list:** `data` is a list of payments, and `meta.pagination` tells how many exist.
 
 ```json
 {
-  "data": [
-    {
-      "id": "VolejRejNm",
-      "created_at": 1727974800
-    }
-  ]
-}
-```
-
----
-
-### Examples
-
-#### Example: `create`
-
-**Configuration:**
-```json
-{
-  "operation": "create",
-  "invoiceId": "OpkldkE48d",
-  "amount": 1500,
-  "transactionReference": "ch_3N82jx...",
-  "typeId": "4"
-}
-```
-
-**Output (`success`):**
-```json
-{
-  "data": {
-    "id": "Pay77a98v",
-    "amount": 1500,
-    "invoice_id": "OpkldkE48d",
-    "transaction_reference": "ch_3N82jx...",
-    "created_at": 1727974800
+  "data": [{ "id": "VolejRejNm" }],
+  "meta": {
+    "pagination": { "total": 42, "count": 25, "per_page": 25, "current_page": 1, "total_pages": 2 }
   }
 }
 ```
 
-#### Example: `get`
+**Delete:** the deleted payment is in `data`.
 
-**Configuration:**
 ```json
 {
-  "operation": "get",
-  "id": "VolejRejNm"
+  "success": true,
+  "message": "Resource successfully deleted",
+  "data": { "id": "VolejRejNm" }
 }
 ```
 
-#### Example: `getAll` with Filters
-
-**Configuration:**
-```json
-{
-  "operation": "getAll",
-  "statusId": "1"
-}
-```
-
-#### Example: `delete`
-
-**Configuration:**
-```json
-{
-  "operation": "delete",
-  "id": "VolejRejNm"
-}
-```
-
----
-
-### HTTP Request Node Fallback Guidance
-
-If your workflow requires specialized Invoice Ninja endpoints not directly exposed by this action node (such as raw PDF binary downloads, account backups, or custom bulk actions), you can use Fusion's core **HTTP Request** node as a fallback:
-
-1. Add an **HTTP Request** node to your canvas.
-2. Set **Method** to `GET`, `POST`, or `PUT`.
-3. Set **URL** to: `https://<your-ninja-domain>/api/v1/<endpoint>`.
-4. Include the required headers:
-   - `X-Api-Token`: `{{secrets.INVOICE_NINJA_API_TOKEN}}`
-   - `X-Requested-With`: `XMLHttpRequest`
-   - `Content-Type`: `application/json`
 <!-- /SECTION: inputs-outputs -->
+
+---
+
+<!-- SECTION: examples -->
+## Examples
+
+### Example: Record a Bank Transfer
+
+| Field | Value |
+|-------|-------|
+| Operation | `createPayment` |
+| Invoice ID | `QK9b6nbEvY` |
+| Client ID | `VolejRejNm` |
+| Amount | `300` |
+| Payment Date | `2026-12-20` |
+| Type ID | `1` |
+| Transaction Reference | `TR-1` |
+
+The invoice has a total of `300`. Its balance becomes `0` and its status becomes paid.
+
+---
+
+### Example: Pay the Balance of an Invoice
+
+1. Add an **Invoice Ninja - Invoices** node with `getInvoice`.
+2. Add a **Function** node. **Amount** needs a text:
+
+```javascript
+return {
+  invoice: input.data.id,
+  client: input.data.client_id,
+  amount: String(input.data.balance),
+};
+```
+
+3. In **Invoice Ninja - Payments**, choose `createPayment`. With **Expression**, choose `invoice`, `client` and `amount` of the **Function** node for **Invoice ID**, **Client ID** and **Amount**.
+
+The invoice must already be sent: the balance of a draft is `0`.
+
+<!-- /SECTION: examples -->
 
 ---
 
 <!-- SECTION: workflow-example -->
 ## Workflow Integration
 
-### Sample Workflow: Reconcile Stripe Webhook Payments in Invoice Ninja
-
-Catch a charge.succeeded webhook and record the payment against the matching invoice.
+### Example Workflow
 
 ```fusion-workflow
 src: example.workflow.json
-title: Reconcile Stripe Webhook Payments in Invoice Ninja
+title: Record a payment in Invoice Ninja
 ```
 
-**How it flows:**
-1. Stripe triggers webhook when payment clears.
-2. **Invoice Ninja Payments** (`create`) logs the payment and updates the invoice balance to 0.
-3. Notification node alerts the finance team.
+Start the workflow, then click the **Manual Trigger**. The payment appears in the **Log** node. Type your own **Host**, **API Token**, **Invoice ID** and **Client ID** first.
 
 ### Common Patterns
 
-- **Gateway Reconcile:** Stripe / PayPal Webhook ➔ Invoice Ninja Payments (`create`)
-- **Audit Ledger:** Cron ➔ Invoice Ninja Payments (`getAll`) ➔ ERP Export
-- **Payment Lookup:** API Trigger ➔ Invoice Ninja Payments (`get`)
+- **Bank transfer:** Webhook Trigger → Invoice Ninja - Payments (create) → send a receipt
+- **Monthly report:** Schedule → Invoice Ninja - Payments (list) → Function (add the amounts)
+
 <!-- /SECTION: workflow-example -->
 
 ---
@@ -256,30 +255,48 @@ title: Reconcile Stripe Webhook Payments in Invoice Ninja
 
 ### Common Issues
 
-#### `401 Unauthorized`
-- **Cause:** Missing, invalid, or expired `apiToken`.
-- **Solution:** Generate or verify your API token in Invoice Ninja under **Settings &gt; Account Management &gt; API Tokens**. Ensure the token has adequate permissions.
+#### The invoice is not fully paid
 
-#### `404 Not Found`
-- **Cause:** The requested entity ID does not exist, was permanently deleted, or belongs to a different company account.
-- **Solution:** Confirm the record ID in your Invoice Ninja dashboard. For self-hosted setups, check that the `baseUrl` does not contain extra subpath prefixes.
+**Cause:** The amount is less than the balance.
 
-#### `422 Unprocessable Entity`
-- **Cause:** Validation failed on the remote server (e.g., missing required fields, invalid date formats, or malformed line items).
-- **Solution:** Inspect the error output for specific field validation messages. Ensure all dates use the `YYYY-MM-DD` standard format.
+**Solution:** Record a second payment with the rest.
 
-#### `Self-Hosted Connection Refused / Timeout`
-- **Cause:** Firewall, reverse proxy (Nginx, Traefik), or SSL certificate issue preventing the request from reaching the Invoice Ninja server.
-- **Solution:** Verify network connectivity and make sure the reverse proxy forwards the `X-Api-Token` and `X-Requested-With` headers without stripping them.
+#### Duplicate request
 
-### Error Codes
+**Cause:** The same request was sent twice in the same second, for example by a loop.
 
-| Code | Message | Solution |
-|------|---------|----------|
-| `401` | Unauthorized | Check that `apiToken` is valid and not expired |
-| `404` | Not Found | Verify the target resource `id` |
-| `422` | Unprocessable Entity | Ensure all required fields and valid formats are provided |
-| `ECONNREFUSED` | Connection Refused | Check host availability and SSL certificate validity |
+**Solution:** Send the requests one after the other, with a **Delay** node of one or two seconds between them.
+
+#### Only a part of the list is returned
+
+**Cause:** The result has one page of 25 records.
+
+**Solution:** Raise **Limit**, or read the next pages with **Page** until `current_page` is equal to `total_pages`.
+
+#### The connection fails
+
+**Cause:** **Host** is wrong, or the server cannot be reached from Fusion.
+
+**Solution:** Open the address in a browser. A server on your own computer or private network must be reachable by Fusion, with `https`.
+
+### Error Reference
+
+| Message | Cause | Solution |
+|---------|-------|----------|
+| `host is required` | **Host** is empty | Type the address of your Invoice Ninja |
+| `apiToken is required` | **API Token** is empty | Paste your token |
+| `Credentials require HTTPS to avoid sending API tokens over plaintext connections.` | **Host** starts with `http://` | Use an address with `https://` |
+| `Invoice Ninja API Error: 403 …` | The token is wrong or was deleted | Create a new token |
+| `Invalid secret` | Your server needs a secret | Fill in **API Secret** |
+| `Validation Error: 'paymentId' is required.` | **Payment ID** is empty | Give the ID of the payment |
+| `Invoice Ninja API Error: 404 …` | No payment has this ID | Check the ID. The number of a document is not its ID |
+| `invoiceId is required for createPayment` | **Invoice ID** is empty | Give the ID of the invoice |
+| `clientId is required for createPayment` | **Client ID** is empty | Give the ID of the client |
+| `amount is required for createPayment` | **Amount** is empty | Type the amount received |
+| `Validation Error: 'amount' must contain digits only, with an optional decimal part (e.g. 75 or 75.50).` | **Amount** has letters, spaces or a currency | Type only the number |
+| `Validation Error: 'paymentDate' must use the YYYY-MM-DD format.` | The date is written another way | Write it like `2026-12-20` |
+| `Amount cannot be greater than invoice balance` | The amount is more than what is still to pay | Check `balance` with `getInvoice` |
+| `amount: Invalid string` | The value chosen with **Expression** is a number | Change it to a text with `String(…)` in a **Function** node |
 
 <!-- /SECTION: troubleshooting -->
 
@@ -288,10 +305,10 @@ title: Reconcile Stripe Webhook Payments in Invoice Ninja
 <!-- SECTION: related -->
 ## Related
 
-- [invoice-ninja-invoices](/docs/invoice-ninja-invoices)
-- [invoice-ninja-clients](/docs/invoice-ninja-clients)
-- [invoice-ninja-expenses](/docs/invoice-ninja-expenses)
-- [http-request](/docs/http-request)
+- [Invoice Ninja Clients](/docs/invoice-ninja-clients) - Create and find the customers
+- [Invoice Ninja Invoices](/docs/invoice-ninja-invoices) - Create and send the invoices
+- [Invoice Ninja Quotes](/docs/invoice-ninja-quotes) - Send a price before the invoice
+- [Function](/docs/function) - Change the data with your own code
 
 <!-- /SECTION: related -->
 
@@ -302,5 +319,6 @@ title: Reconcile Stripe Webhook Payments in Invoice Ninja
 
 | Version | Date | Changes |
 |---------|------|---------|
-| 1.0.0 | 2026-10-03 | Initial release of modular Invoice Ninja action node |
+| 1.0.0 | 2026-12-23 | Initial release |
+
 <!-- /SECTION: changelog -->
