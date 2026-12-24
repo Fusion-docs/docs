@@ -1,0 +1,159 @@
+{
+  "name": "Insert or update a row with Supabase Upsert",
+  "variables": {},
+  "secretNames": [],
+  "nodes": [
+    {
+      "position": {
+        "x": 120,
+        "y": 120
+      },
+      "width": 72,
+      "height": 72,
+      "measured": {
+        "width": 72,
+        "height": 72
+      },
+      "id": "5b4053902a4c0262bb260609",
+      "type": "trigger",
+      "data": {
+        "description": "Triggers the workflow manually.",
+        "showRunningStatus": false,
+        "name": "manual-trigger",
+        "label": "Manual Trigger",
+        "inputs": {},
+        "outputs": {
+          "success": {
+            "label": "Success",
+            "isConnectable": null
+          },
+          "error": {
+            "label": "Error",
+            "isConnectable": null
+          }
+        },
+        "parameters": {},
+        "defaultOutput": null
+      },
+      "inputs": null,
+      "outputs": null
+    },
+    {
+      "position": {
+        "x": 320,
+        "y": 120
+      },
+      "width": 72,
+      "height": 72,
+      "measured": {
+        "width": 72,
+        "height": 72
+      },
+      "id": "4746be3492f9d4147c80556d",
+      "type": "action",
+      "data": {
+        "description": "Insert or update rows in a Supabase table (upsert operation)",
+        "showRunningStatus": true,
+        "name": "supabase-upsert",
+        "label": "Supabase Upsert",
+        "inputs": {
+          "input": {
+            "label": "Input"
+          }
+        },
+        "outputs": {
+          "success": {
+            "label": "Success",
+            "isConnectable": null
+          },
+          "error": {
+            "label": "Error",
+            "isConnectable": null
+          }
+        },
+        "parameters": {
+          "host": "",
+          "serviceRole": "",
+          "anonKey": "",
+          "useCustomSchema": false,
+          "schema": "public",
+          "tableId": "contacts",
+          "dataToSend": "defineBelow",
+          "inputsToIgnore": "",
+          "fieldsUi": {
+            "fieldValues": [
+              {
+                "fieldId": "email",
+                "fieldValue": "ada@example.com"
+              },
+              {
+                "fieldId": "plan",
+                "fieldValue": "pro"
+              }
+            ]
+          },
+          "onConflict": "email",
+          "ignoreDuplicates": false,
+          "returnData": true,
+          "selectColumns": ""
+        },
+        "defaultOutput": null
+      },
+      "inputs": null,
+      "outputs": null
+    },
+    {
+      "position": {
+        "x": 520,
+        "y": 110
+      },
+      "dragHandle": ".drag-handle__custom",
+      "measured": {
+        "width": 352,
+        "height": 87
+      },
+      "id": "130d45ac6409f618f31567d3",
+      "type": "display",
+      "data": {
+        "description": "Logs the input data to the console.",
+        "showRunningStatus": false,
+        "name": "log",
+        "label": "Log",
+        "inputs": {
+          "input": {
+            "label": "Input"
+          }
+        },
+        "outputs": {
+          "success": {
+            "label": "Success",
+            "isConnectable": false
+          }
+        },
+        "parameters": {},
+        "defaultOutput": null
+      },
+      "inputs": null,
+      "outputs": null
+    }
+  ],
+  "connections": [
+    {
+      "type": "directed",
+      "id": "xy-edge__5b4053902a4c0262bb260609success-4746be3492f9d4147c80556dinput",
+      "source": "5b4053902a4c0262bb260609",
+      "target": "4746be3492f9d4147c80556d",
+      "sourceHandle": "success",
+      "targetHandle": "input"
+    },
+    {
+      "type": "directed",
+      "id": "xy-edge__4746be3492f9d4147c80556dsuccess-130d45ac6409f618f31567d3input",
+      "source": "4746be3492f9d4147c80556d",
+      "target": "130d45ac6409f618f31567d3",
+      "sourceHandle": "success",
+      "targetHandle": "input"
+    }
+  ],
+  "tracingEnabled": true
+}
