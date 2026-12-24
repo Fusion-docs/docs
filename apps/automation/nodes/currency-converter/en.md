@@ -98,6 +98,37 @@ date: "2026-01-15"
 
 ---
 
+<!-- SECTION: workflow-example -->
+## Workflow Integration
+
+### Example Workflow
+
+```fusion-workflow
+src: example.workflow.json
+title: Convert USD to EUR
+```
+
+### How it flows
+
+1. **Manual Trigger:** Starts the workflow.
+2. **Currency Converter Node:** Converts the amount.
+3. **Log Node:** Displays the result.
+
+### Example Configuration
+
+```json
+{
+  "operation": "convert",
+  "amount": 100,
+  "from": "USD",
+  "to": "EUR"
+}
+```
+
+<!-- /SECTION: workflow-example -->
+
+---
+
 <!-- SECTION: examples -->
 ## Examples
 
