@@ -66,16 +66,16 @@ In IAM, a person or a program is a user. A user receives permissions from polici
 | Operation | What it does | Fields to fill in |
 |-----------|--------------|-------------------|
 | `listUsers` | List the users | None |
-| `createUser` | Create a user, without any permission | **User Name** |
-| `deleteUser` | Delete a user | **User Name** |
+| `createUser` | Create a user, without any permission | **UserName** |
+| `deleteUser` | Delete a user | **UserName** |
 | `listGroups` | List the groups | None |
-| `addUserToGroup` | Add a user to a group that exists | **User Name**, **Group Name** |
-| `removeUserFromGroup` | Remove a user from a group | **User Name**, **Group Name** |
+| `addUserToGroup` | Add a user to a group that exists | **UserName**, **GroupName** |
+| `removeUserFromGroup` | Remove a user from a group | **UserName**, **GroupName** |
 | `listPolicies` | List the policies made in your account. The ones made by AWS are not listed | None |
-| `attachUserPolicy` | Give a policy to a user | **User Name**, **Policy ARN** |
-| `detachUserPolicy` | Take back a policy | **User Name**, **Policy ARN** |
-| `createAccessKey` | Create an access key for a user | **User Name** |
-| `deleteAccessKey` | Delete an access key | **User Name**, **Access Key ID To Delete** |
+| `attachUserPolicy` | Give a policy to a user | **UserName**, **PolicyArn** |
+| `detachUserPolicy` | Take back a policy | **UserName**, **PolicyArn** |
+| `createAccessKey` | Create an access key for a user | **UserName** |
+| `deleteAccessKey` | Delete an access key | **UserName**, **AccessKeyIdToDelete** |
 
 ### Get Your Access Key
 
@@ -95,13 +95,13 @@ Give only the permissions of the operations that you use. Each one has the name 
 | Field in the form | Name | Type | Required | Default | Description |
 |-------------------|------|------|----------|---------|-------------|
 | Operation | `operation` | `string` | ✅ Yes | `listUsers` | What to do: see the table above |
-| Access Key ID | `accessKeyId` | `string` | ✅ Yes | — | The ID of your access key |
-| Secret Access Key | `secretAccessKey` | `string` | ✅ Yes | — | The secret of the access key |
+| AccessKeyId | `accessKeyId` | `string` | ✅ Yes | — | The ID of your access key |
+| SecretAccessKey | `secretAccessKey` | `string` | ✅ Yes | — | The secret of the access key |
 | Region | `region` | `string` | ❌ No | `us-east-1` | Keep the default. IAM is the same in every region |
-| User Name | `userName` | `string` | See the table above | — | The name of the user, without spaces, such as `sara` |
-| Group Name | `groupName` | `string` | For the two group operations | — | The name of a group that exists |
-| Policy ARN | `policyArn` | `string` | For the two policy operations | — | The full name of the policy: see below |
-| Access Key ID To Delete | `accessKeyIdToDelete` | `string` | For `deleteAccessKey` | — | The ID of the key to delete. It is not the key that signs in |
+| UserName | `userName` | `string` | See the table above | — | The name of the user, without spaces, such as `sara` |
+| GroupName | `groupName` | `string` | For the two group operations | — | The name of a group that exists |
+| PolicyArn | `policyArn` | `string` | For the two policy operations | — | The full name of the policy: see below |
+| AccessKeyIdToDelete | `accessKeyIdToDelete` | `string` | For `deleteAccessKey` | — | The ID of the key to delete. It is not the key that signs in |
 
 ### Policy ARN
 
@@ -181,10 +181,10 @@ The operations that delete, add or remove return only `RequestId` in `parsed`.
 
 ### Example: Create a User and Give Access
 
-1. Add an **AWS IAM** node with `createUser` and `sara` in **User Name**.
+1. Add an **AWS IAM** node with `createUser` and `sara` in **UserName**.
 2. Add a second **AWS IAM** node with `attachUserPolicy`.
-3. Click **Expression** next to **User Name**, open the first node, then `success`, then `parsed`, and choose `UserName`.
-4. Type `arn:aws:iam::aws:policy/ReadOnlyAccess` in **Policy ARN**.
+3. Click **Expression** next to **UserName**, open the first node, then `success`, then `parsed`, and choose `UserName`.
+4. Type `arn:aws:iam::aws:policy/ReadOnlyAccess` in **PolicyArn**.
 
 Sara can now read everything in the account, and change nothing.
 
@@ -209,7 +209,7 @@ Result:
 
 ### Example: Create an Access Key
 
-Choose `createAccessKey` and type the **User Name**. The key is in `parsed.AccessKeyId` and its secret in `parsed.SecretAccessKey`.
+Choose `createAccessKey` and type the **UserName**. The key is in `parsed.AccessKeyId` and its secret in `parsed.SecretAccessKey`.
 
 AWS gives the secret only once. Save it immediately in a safe place, and do not connect this node to a **Log** node, which would show the secret.
 
@@ -259,8 +259,8 @@ Start the workflow, then click the **Manual Trigger**. The users appear in the *
 
 | Message | Cause | Solution |
 |---------|-------|----------|
-| `AWS IAM error: …InvalidClientTokenId…` | **Access Key ID** is wrong or was deleted | Copy the key again, or create a new one |
-| `AWS IAM error: …SignatureDoesNotMatch…` | **Secret Access Key** is wrong | Copy the secret again, without spaces |
+| `AWS IAM error: …InvalidClientTokenId…` | **AccessKeyId** is wrong or was deleted | Copy the key again, or create a new one |
+| `AWS IAM error: …SignatureDoesNotMatch…` | **SecretAccessKey** is wrong | Copy the secret again, without spaces |
 | `AWS IAM error: …AccessDenied…` | Your user does not have this permission | Add the permission of the operation |
 | `AWS IAM error: …EntityAlreadyExists…` | This user already exists | Choose another name |
 | `AWS IAM error: …NoSuchEntity…` | The user, group, policy or key does not exist | Check the name with one of the lists |
