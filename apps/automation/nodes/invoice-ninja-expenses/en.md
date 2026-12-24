@@ -1,50 +1,53 @@
 ---
 node_id: "invoice-ninja-expenses"
 title: "Invoice Ninja Expenses"
-description: "Track operational expenses, billable costs, vendor charges, and categories in Invoice Ninja."
-category: "peer-only"
-subcategory: "integrations"
+description: "Record, find, update and delete your expenses in Invoice Ninja."
+category: "Business & Commerce"
+subcategory: "Finance & Accounting"
 version: "1.0.0"
 language: "en"
-last_updated: "2026-10-03"
+last_updated: "2026-12-23"
 author: "Fusion Team"
 tags:
   - invoice-ninja
-  - expenses
-  - bookkeeping
-  - finance
+  - expense
   - accounting
-  - peer-only
-  - action
+  - finance
 related_nodes:
-  - invoice-ninja-invoices
   - invoice-ninja-clients
-  - invoice-ninja-payments
-  - http-request
+  - invoice-ninja-invoices
+  - invoice-ninja-quotes
+  - function
+---
+
+<!-- SECTION: header -->
+# Invoice Ninja Expenses
+
+> **Category:** Business & Commerce | **Subcategory:** Finance & Accounting | **Type:** Action Node
+
+Record what your company spends in [Invoice Ninja](https://www.invoiceninja.com), a tool for quotes, invoices and payments.
+
+<!-- /SECTION: header -->
+
 ---
 
 <!-- SECTION: overview -->
-# Invoice Ninja Expenses
+## Overview
 
-> **Category:** Peer-only Integrations&nbsp;&nbsp;|&nbsp;&nbsp;**Type:** Action Node
-
-Track operational expenses, billable costs, vendor charges, and categories in Invoice Ninja.
-
-The **Invoice Ninja Expenses** node connects Fusion workflows directly to Invoice Ninja (both hosted SaaS and self-hosted instances). It provides production-ready operations with automated token authentication, URL normalization, robust input validation, and structured error handling.
+An expense has an amount and a date. You can link it to a client, a category and a vendor, the company that you paid.
 
 ### Key Features
 
-- **Vendor & Category Attribution:** Categorize costs by vendor ID and accounting category ID
-- **Client Billability:** Associate expenses with clients for later re-invoicing
-- **Multi-Currency Recording:** Track global expenses in native currencies
-- **Flexible Filtering:** Query expenses across vendors, clients, dates, and categories
+- **Record:** Save an expense with its date and notes
+- **Sort:** Link it to a client, a category or a vendor
+- **Find:** List the expenses with these three filters
 
 ### Use Cases
 
-- Log supplier bills, software subscriptions, and operational expenses automatically
-- Track billable expenses incurred on behalf of a specific client for later invoicing
-- Filter and aggregate quarterly expenses by category or vendor for tax preparation
-- Delete or adjust obsolete expense records via automated maintenance jobs
+- Save an expense from a form
+- Follow the costs of a client
+- Export the expenses of a category
+
 <!-- /SECTION: overview -->
 
 ---
@@ -52,53 +55,58 @@ The **Invoice Ninja Expenses** node connects Fusion workflows directly to Invoic
 <!-- SECTION: configuration -->
 ## Configuration
 
-### Connection Parameters
+1. Drag a **Manual Trigger**, a **Invoice Ninja - Expenses** node and a **Log** node to the canvas, and connect them in this order. Connect the `success` output to **Log**.
+2. Open the **Invoice Ninja - Expenses** node. Type the address of your Invoice Ninja in **Host** and your token in **API Token**.
+3. Choose an **Operation** and fill in its fields.
+4. Save, start the workflow, then click the **Manual Trigger**.
 
-| Parameter | Type | Required | Default | Description |
-|-----------|------|----------|---------|-------------|
-| `baseUrl` | `string` | ❌ No | `https://invoicing.co` | Root URL of your Invoice Ninja deployment. Supports SaaS (`https://invoicing.co`) or self-hosted servers (e.g. `https://ninja.example.com`). Trailing slashes and `/api/v1` path segments are automatically normalized. |
-| `apiToken` | `string` | ✅ Yes | — | API Token generated from your Invoice Ninja Admin Panel (**Settings &gt; Account Management &gt; API Tokens**). |
-| `operation` | `enum` | ✅ Yes | — | The operation to perform (see list below). |
+### Get Your API Token
 
-### Available Operations
+1. Sign in to Invoice Ninja.
+2. Open **Settings**, then **Account Management**, then **API Tokens** (in some versions, it is under **Integrations**).
+3. Create a token, give it a name and copy it.
 
-| Operation | Description |
-|-----------|-------------|
-| `create` | Record a new expense with amount, vendor, category, and billable client assignment |
-| `get` | Retrieve full details of an expense record |
-| `getAll` | List expenses filtered by vendor, client, status, category, or project |
-| `delete` | Delete an expense record by its ID |
+The token gives full access to your account. Keep it secret.
 
-### Operation Parameters
+### Find an ID
 
-### Operation: `create`
+Invoice Ninja gives each record a short ID, such as `VolejRejNm`. It is not the number printed on a document. You can find it:
 
-| Parameter | Type | Required | Default | Description |
-|-----------|------|----------|---------|-------------|
-| `amount` | `number` | ✅ Yes | — | Total monetary amount of the expense. |
-| `date` | `string` | ❌ No | — | Expense date in `YYYY-MM-DD` format. |
-| `vendorId` | `string` | ❌ No | — | Unique ID of the vendor or supplier. |
-| `categoryId` | `string` | ❌ No | — | Expense category ID for classification. |
-| `clientId` | `string` | ❌ No | — | Client ID (if expense is re-billable to a client). |
-| `currencyId` | `string` | ❌ No | — | Currency ID of the expense. |
-| `customValue1` | `string` | ❌ No | — | Custom field value 1. |
-| `customValue2` | `string` | ❌ No | — | Custom field value 2. |
+- in `data.id`, in the result of the operation that created the record
+- in the result of the list operation of the matching node
+- in the address of the browser, when the record is open in Invoice Ninja
 
-### Operation: `get` & `delete`
+### Operations
 
-| Parameter | Type | Required | Default | Description |
-|-----------|------|----------|---------|-------------|
-| `id` | `string` | ✅ Yes | — | The unique Invoice Ninja expense ID. |
+| Operation | What it does | Fields to fill in |
+|-----------|--------------|-------------------|
+| `listExpenses` or `getAllExpenses` | Read the expenses, page by page. The two do the same | **Client ID**, **Category ID**, **Vendor ID**, **Limit**, **Page** |
+| `getExpense` | Read one expense | **Expense ID** |
+| `createExpense` | Record an expense | **Amount**, and the other fields if you want |
+| `updateExpense` | Change an expense. The empty fields are not changed | **Expense ID**, and the fields to change |
+| `deleteExpense` | Delete an expense | **Expense ID** |
 
-### Operation: `getAll`
+### Parameters
 
-| Parameter | Type | Required | Default | Description |
-|-----------|------|----------|---------|-------------|
-| `clientId` | `string` | ❌ No | — | Filter expenses by assigned client ID. |
-| `statusId` | `string` | ❌ No | — | Filter expenses by status ID. |
-| `vendorId` | `string` | ❌ No | — | Filter expenses by vendor ID. |
-| `categoryId` | `string` | ❌ No | — | Filter expenses by category ID. |
-| `projectId` | `string` | ❌ No | — | Filter expenses by project ID. |
+| Field in the form | Name | Type | Required | Default | Description |
+|-------------------|------|------|----------|---------|-------------|
+| Operation | `operation` | `string` | ✅ Yes | `listExpenses` | What to do: see the table above |
+| Host | `host` | `string` | ✅ Yes | — | The address of your Invoice Ninja: `https://invoicing.co` for the hosted version, or the address of your own server. It must use `https` |
+| API Token | `apiToken` | `string` | ✅ Yes | — | Your token |
+| API Secret | `apiSecret` | `string` | ❌ No | — | Only for your own server, when a secret (`API_SECRET`) is set in its settings |
+| Expense ID | `expenseId` | `string` | For get, update and delete | — | The ID of the expense |
+| Amount | `amount` | `string` | For create | — | The amount spent, such as `75` or `75.50` |
+| Client ID | `clientId` | `string` | ❌ No | — | The client of this expense. In the lists, keep only the expenses of this client |
+| Category ID | `categoryId` | `string` | ❌ No | — | The category of the expense. In the lists, keep only this category. You can give several, separated by commas |
+| Vendor ID | `vendorId` | `string` | ❌ No | — | The company you paid. In the lists, keep only this vendor |
+| Expense Date | `expenseDate` | `string` | ❌ No | today | The day of the expense, such as `2026-12-20` |
+| Public Notes | `publicNotes` | `string` | ❌ No | — | A description. The client can see it if the expense is added to an invoice |
+| Limit | `limit` | `number` | ❌ No | `25` | For the lists. The number of expenses in one page |
+| Page | `page` | `number` | ❌ No | `1` | For the lists. The page to read |
+
+### Categories and Vendors
+
+Create the categories in **Settings**, then **Expense Categories**, and the vendors in **Vendors**. Open one in Invoice Ninja: its ID is in the address of the browser.
 
 <!-- /SECTION: configuration -->
 
@@ -111,142 +119,113 @@ The **Invoice Ninja Expenses** node connects Fusion workflows directly to Invoic
 
 | Input | Type | Description |
 |-------|------|-------------|
-| `input` | `object` | Payload passed from the upstream node containing configuration parameters or dynamic query overrides. |
+| `input` | `any` | Starts the node. The values are read from the fields, and a field can use the result of the previous step with **Expression** |
 
 ### Outputs
 
 | Output | Type | Description |
 |--------|------|-------------|
-| `success` | `object` | Emitted when the Invoice Ninja API returns a successful response (`200 OK`, `201 Created`, or `204 No Content`). |
-| `error` | `Error` | Emitted when validation fails, network issues occur, or the API returns an error response (4xx/5xx). |
+| `success` | `object` | The answer of Invoice Ninja |
+| `error` | `Error` | A field is not correct, or Invoice Ninja refused the request |
 
-### Output Schema
+### Output Structure
 
-When an operation succeeds, the response data from Invoice Ninja is emitted through the `success` port:
+**One expense** (create, get or update):
 
 ```json
 {
   "data": {
-    "id": "VolejRejNm",
-    "created_at": 1727974800,
-    "updated_at": 1727974800
+    "id": "oBDbDxbl2E",
+    "number": "0015",
+    "amount": 75.5,
+    "date": "2026-12-20",
+    "client_id": "VolejRejNm",
+    "category_id": "Wpmbk5ezJn",
+    "vendor_id": "Opnel5aKBz",
+    "public_notes": "Taxi",
+    "invoice_id": ""
   }
 }
 ```
 
-For `getAll` operations, an array of matching records is returned under the `data` key:
+The real answer has more fields. The most useful ones:
+
+| Field | Description |
+|-------|-------------|
+| `data.id` | The ID to give to the other operations |
+| `data.number` | The number of the expense |
+| `data.amount` | The amount |
+| `data.invoice_id` | The invoice that contains the expense, if there is one |
+
+**A list:** `data` is a list of expenses, and `meta.pagination` tells how many exist.
 
 ```json
 {
-  "data": [
-    {
-      "id": "VolejRejNm",
-      "created_at": 1727974800
-    }
-  ]
-}
-```
-
----
-
-### Examples
-
-#### Example: `create`
-
-**Configuration:**
-```json
-{
-  "operation": "create",
-  "amount": 250,
-  "vendorId": "Ven98Kll3",
-  "categoryId": "Cat112",
-  "date": "2026-10-02"
-}
-```
-
-**Output (`success`):**
-```json
-{
-  "data": {
-    "id": "Exp4429vL",
-    "amount": 250,
-    "vendor_id": "Ven98Kll3",
-    "category_id": "Cat112",
-    "date": "2026-10-02",
-    "created_at": 1727974800
+  "data": [{ "id": "VolejRejNm" }],
+  "meta": {
+    "pagination": { "total": 42, "count": 25, "per_page": 25, "current_page": 1, "total_pages": 2 }
   }
 }
 ```
 
-#### Example: `get`
+**Delete:** the deleted expense is in `data`.
 
-**Configuration:**
 ```json
 {
-  "operation": "get",
-  "id": "VolejRejNm"
+  "success": true,
+  "message": "Resource successfully deleted",
+  "data": { "id": "VolejRejNm" }
 }
 ```
 
-#### Example: `getAll` with Filters
-
-**Configuration:**
-```json
-{
-  "operation": "getAll",
-  "statusId": "1"
-}
-```
-
-#### Example: `delete`
-
-**Configuration:**
-```json
-{
-  "operation": "delete",
-  "id": "VolejRejNm"
-}
-```
-
----
-
-### HTTP Request Node Fallback Guidance
-
-If your workflow requires specialized Invoice Ninja endpoints not directly exposed by this action node (such as raw PDF binary downloads, account backups, or custom bulk actions), you can use Fusion's core **HTTP Request** node as a fallback:
-
-1. Add an **HTTP Request** node to your canvas.
-2. Set **Method** to `GET`, `POST`, or `PUT`.
-3. Set **URL** to: `https://<your-ninja-domain>/api/v1/<endpoint>`.
-4. Include the required headers:
-   - `X-Api-Token`: `{{secrets.INVOICE_NINJA_API_TOKEN}}`
-   - `X-Requested-With`: `XMLHttpRequest`
-   - `Content-Type`: `application/json`
 <!-- /SECTION: inputs-outputs -->
+
+---
+
+<!-- SECTION: examples -->
+## Examples
+
+### Example: Record a Taxi
+
+| Field | Value |
+|-------|-------|
+| Operation | `createExpense` |
+| Amount | `75.50` |
+| Expense Date | `2026-12-20` |
+| Public Notes | `Taxi` |
+
+---
+
+### Example: Total of the Expenses of a Client
+
+1. In **Invoice Ninja - Expenses**, choose `listExpenses`, type the **Client ID** and `100` in **Limit**.
+2. Add a **Function** node with this code:
+
+```javascript
+return { total: input.data.reduce((sum, expense) => sum + expense.amount, 0) };
+```
+
+<!-- /SECTION: examples -->
 
 ---
 
 <!-- SECTION: workflow-example -->
 ## Workflow Integration
 
-### Sample Workflow: Log Monthly Cloud Infrastructure Expenses
-
-Scheduled automation that captures AWS invoice data and logs it as a categorized expense in Invoice Ninja.
+### Example Workflow
 
 ```fusion-workflow
 src: example.workflow.json
-title: Log Monthly Cloud Infrastructure Expenses
+title: Record an expense in Invoice Ninja
 ```
 
-**How it flows:**
-1. Cron trigger fires on the 1st of every month.
-2. **Invoice Ninja Expenses** creates the operational expenditure record.
-3. Downstream node records execution metrics.
+Start the workflow, then click the **Manual Trigger**. The expense appears in the **Log** node. Type your own **Host** and **API Token** first.
 
 ### Common Patterns
 
-- **Subscription Logging:** Cron ➔ Invoice Ninja Expenses (`create`)
-- **Billable Expenses:** Incident resolution ➔ Invoice Ninja Expenses (`create` with `clientId`)
-- **Financial Reporting:** Cron ➔ Invoice Ninja Expenses (`getAll`) ➔ Spreadsheet
+- **Expense form:** Webhook Trigger → Invoice Ninja - Expenses (create)
+- **Costs of a client:** Invoice Ninja - Expenses (list) → Function (add the amounts)
+
 <!-- /SECTION: workflow-example -->
 
 ---
@@ -256,30 +235,32 @@ title: Log Monthly Cloud Infrastructure Expenses
 
 ### Common Issues
 
-#### `401 Unauthorized`
-- **Cause:** Missing, invalid, or expired `apiToken`.
-- **Solution:** Generate or verify your API token in Invoice Ninja under **Settings &gt; Account Management &gt; API Tokens**. Ensure the token has adequate permissions.
+#### Only a part of the list is returned
 
-#### `404 Not Found`
-- **Cause:** The requested entity ID does not exist, was permanently deleted, or belongs to a different company account.
-- **Solution:** Confirm the record ID in your Invoice Ninja dashboard. For self-hosted setups, check that the `baseUrl` does not contain extra subpath prefixes.
+**Cause:** The result has one page of 25 records.
 
-#### `422 Unprocessable Entity`
-- **Cause:** Validation failed on the remote server (e.g., missing required fields, invalid date formats, or malformed line items).
-- **Solution:** Inspect the error output for specific field validation messages. Ensure all dates use the `YYYY-MM-DD` standard format.
+**Solution:** Raise **Limit**, or read the next pages with **Page** until `current_page` is equal to `total_pages`.
 
-#### `Self-Hosted Connection Refused / Timeout`
-- **Cause:** Firewall, reverse proxy (Nginx, Traefik), or SSL certificate issue preventing the request from reaching the Invoice Ninja server.
-- **Solution:** Verify network connectivity and make sure the reverse proxy forwards the `X-Api-Token` and `X-Requested-With` headers without stripping them.
+#### The connection fails
 
-### Error Codes
+**Cause:** **Host** is wrong, or the server cannot be reached from Fusion.
 
-| Code | Message | Solution |
-|------|---------|----------|
-| `401` | Unauthorized | Check that `apiToken` is valid and not expired |
-| `404` | Not Found | Verify the target resource `id` |
-| `422` | Unprocessable Entity | Ensure all required fields and valid formats are provided |
-| `ECONNREFUSED` | Connection Refused | Check host availability and SSL certificate validity |
+**Solution:** Open the address in a browser. A server on your own computer or private network must be reachable by Fusion, with `https`.
+
+### Error Reference
+
+| Message | Cause | Solution |
+|---------|-------|----------|
+| `host is required` | **Host** is empty | Type the address of your Invoice Ninja |
+| `apiToken is required` | **API Token** is empty | Paste your token |
+| `Credentials require HTTPS to avoid sending API tokens over plaintext connections.` | **Host** starts with `http://` | Use an address with `https://` |
+| `Invoice Ninja API Error: 403 …` | The token is wrong or was deleted | Create a new token |
+| `Invalid secret` | Your server needs a secret | Fill in **API Secret** |
+| `Validation Error: 'expenseId' is required.` | **Expense ID** is empty | Give the ID of the expense |
+| `Invoice Ninja API Error: 404 …` | No expense has this ID | Check the ID. The number of a document is not its ID |
+| `amount is required for createExpense` | **Amount** is empty | Type the amount |
+| `Validation Error: 'amount' must contain digits only, with an optional decimal part (e.g. 75 or 75.50).` | **Amount** has letters, spaces or a currency | Type only the number |
+| `amount: Invalid string` | The value chosen with **Expression** is a number | Change it to a text with `String(…)` in a **Function** node |
 
 <!-- /SECTION: troubleshooting -->
 
@@ -288,10 +269,10 @@ title: Log Monthly Cloud Infrastructure Expenses
 <!-- SECTION: related -->
 ## Related
 
-- [invoice-ninja-invoices](/docs/invoice-ninja-invoices)
-- [invoice-ninja-clients](/docs/invoice-ninja-clients)
-- [invoice-ninja-payments](/docs/invoice-ninja-payments)
-- [http-request](/docs/http-request)
+- [Invoice Ninja Clients](/docs/invoice-ninja-clients) - Create and find the customers
+- [Invoice Ninja Invoices](/docs/invoice-ninja-invoices) - Create and send the invoices
+- [Invoice Ninja Quotes](/docs/invoice-ninja-quotes) - Send a price before the invoice
+- [Function](/docs/function) - Change the data with your own code
 
 <!-- /SECTION: related -->
 
@@ -302,5 +283,6 @@ title: Log Monthly Cloud Infrastructure Expenses
 
 | Version | Date | Changes |
 |---------|------|---------|
-| 1.0.0 | 2026-10-03 | Initial release of modular Invoice Ninja action node |
+| 1.0.0 | 2026-12-23 | Initial release |
+
 <!-- /SECTION: changelog -->
