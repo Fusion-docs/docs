@@ -67,6 +67,15 @@ None.
 
 - **Ignore a case:** If/Else → (false) No Operation "Ignore drafts"
 
+### Example: Skip articles that are not ready
+
+Once triggers the example, and Function creates a sample article. If/Else checks the article’s `status`. With the default `not ready` status, the item reaches No Operation and the branch ends without output. Change the sample status to `ready` and run again to send the item to Log instead.
+
+```fusion-workflow
+src: example.workflow.json
+title: Skip articles that are not ready
+```
+
 <!-- /SECTION: workflow-example -->
 
 ---
