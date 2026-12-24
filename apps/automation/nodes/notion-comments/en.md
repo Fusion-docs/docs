@@ -27,7 +27,7 @@ Read comments on a Notion page or block.
 
 | Setting | What it does |
 |---------|--------------|
-| Integration Token | The reader’s own read-only Notion token is saved in Fusion Secrets as `NOTION_TOKEN` and imported in the workflow’s settings. The Integration Token field already points to that name. |
+| Integration Token | This example uses your read-only Notion token. The field already points to `NOTION_TOKEN`, the name the token needs in Fusion Secrets. The workflow also needs that secret imported in its settings. |
 | Action | The example uses “List comments”. |
 | Block ID | The ID of a test page or block that the integration can read. The JSON contains a sample ID. |
 <!-- /SECTION: configuration -->
