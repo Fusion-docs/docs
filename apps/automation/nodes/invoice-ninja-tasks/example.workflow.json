@@ -1,0 +1,108 @@
+{
+  "name": "Create a task in Invoice Ninja",
+  "nodes": [
+    {
+      "id": "14eca5c2742fdf2765d56df3",
+      "type": "trigger",
+      "position": {
+        "x": 120,
+        "y": 120
+      },
+      "data": {
+        "name": "manual-trigger",
+        "label": "Manual Trigger",
+        "description": "Triggers the workflow manually.",
+        "showRunningStatus": false,
+        "inputs": {},
+        "outputs": {
+          "success": {
+            "label": "Success"
+          },
+          "error": {
+            "label": "Error"
+          }
+        },
+        "parameters": {}
+      }
+    },
+    {
+      "id": "17d9d9a516082c4266ae27e0",
+      "type": "action",
+      "position": {
+        "x": 320,
+        "y": 120
+      },
+      "data": {
+        "name": "invoice-ninja-tasks",
+        "label": "Invoice Ninja - Tasks",
+        "description": "Manage tasks, hourly tracking, and projects in Invoice Ninja.",
+        "showRunningStatus": true,
+        "inputs": {
+          "input": {
+            "label": "Input"
+          }
+        },
+        "outputs": {
+          "success": {
+            "label": "Success"
+          },
+          "error": {
+            "label": "Error"
+          }
+        },
+        "parameters": {
+          "operation": "createTask",
+          "host": "https://invoicing.co",
+          "apiToken": "YOUR_API_TOKEN",
+          "taskDescription": "Draw the logo",
+          "rate": "49.99"
+        }
+      }
+    },
+    {
+      "id": "2722d41ff9ebfd5ef5a9f652",
+      "type": "display",
+      "position": {
+        "x": 520,
+        "y": 128
+      },
+      "dragHandle": ".drag-handle__custom",
+      "data": {
+        "name": "log",
+        "label": "Log",
+        "description": "Logs the input data to the console.",
+        "showRunningStatus": false,
+        "inputs": {
+          "input": {
+            "label": "Input"
+          }
+        },
+        "outputs": {
+          "success": {
+            "label": "Success",
+            "isConnectable": false
+          }
+        },
+        "parameters": {}
+      }
+    }
+  ],
+  "connections": [
+    {
+      "id": "xy-edge__14eca5c2742fdf2765d56df3success-17d9d9a516082c4266ae27e0input",
+      "type": "directed",
+      "source": "14eca5c2742fdf2765d56df3",
+      "target": "17d9d9a516082c4266ae27e0",
+      "sourceHandle": "success",
+      "targetHandle": "input"
+    },
+    {
+      "id": "xy-edge__17d9d9a516082c4266ae27e0success-2722d41ff9ebfd5ef5a9f652input",
+      "type": "directed",
+      "source": "17d9d9a516082c4266ae27e0",
+      "target": "2722d41ff9ebfd5ef5a9f652",
+      "sourceHandle": "success",
+      "targetHandle": "input"
+    }
+  ]
+}

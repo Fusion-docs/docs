@@ -1,50 +1,53 @@
 ---
 node_id: "invoice-ninja-tasks"
 title: "Invoice Ninja Tasks"
-description: "Track project tasks, time logs, hourly billable work, and project progress in Invoice Ninja."
-category: "peer-only"
-subcategory: "integrations"
+description: "Create, find, update and delete tasks in Invoice Ninja."
+category: "Business & Commerce"
+subcategory: "Finance & Accounting"
 version: "1.0.0"
 language: "en"
-last_updated: "2026-10-03"
+last_updated: "2026-12-23"
 author: "Fusion Team"
 tags:
   - invoice-ninja
-  - tasks
+  - task
+  - project
   - time-tracking
-  - projects
-  - billing
-  - peer-only
-  - action
 related_nodes:
+  - invoice-ninja-clients
   - invoice-ninja-invoices
   - invoice-ninja-quotes
-  - invoice-ninja-clients
-  - http-request
+  - function
+---
+
+<!-- SECTION: header -->
+# Invoice Ninja Tasks
+
+> **Category:** Business & Commerce | **Subcategory:** Finance & Accounting | **Type:** Action Node
+
+Manage the tasks of [Invoice Ninja](https://www.invoiceninja.com), a tool for quotes, invoices and payments.
+
+<!-- /SECTION: header -->
+
 ---
 
 <!-- SECTION: overview -->
-# Invoice Ninja Tasks
+## Overview
 
-> **Category:** Peer-only Integrations&nbsp;&nbsp;|&nbsp;&nbsp;**Type:** Action Node
-
-Track project tasks, time logs, hourly billable work, and project progress in Invoice Ninja.
-
-The **Invoice Ninja Tasks** node connects Fusion workflows directly to Invoice Ninja (both hosted SaaS and self-hosted instances). It provides production-ready operations with automated token authentication, URL normalization, robust input validation, and structured error handling.
+A task describes a work to do or done for a client. With an hourly rate, Invoice Ninja can bill it later.
 
 ### Key Features
 
-- **Time & Duration Logging:** Track exact task duration in seconds with active running states
-- **Hourly Billing Rates:** Specify custom billing rates per task or project
-- **Project & Client Association:** Link tasks directly to clients and project IDs
-- **Comprehensive Task Search:** Query tasks by client, project, status, or category
+- **Create:** Save a task with a client, a project and a rate
+- **Update:** Change the text, the rate or the project
+- **Find:** List the tasks of a client or of a project
 
 ### Use Cases
 
-- Sync task progress and billable time logs from Jira, GitHub, or Linear into Invoice Ninja
-- Record billable project hours with custom hourly rates for automated time-and-materials invoicing
-- Query all open tasks for a client or project to generate executive status reports
-- Start or stop running task timers in response to external automation events
+- Create a task for each support request
+- Follow the work of a project
+- Prepare the hours to bill
+
 <!-- /SECTION: overview -->
 
 ---
@@ -52,53 +55,56 @@ The **Invoice Ninja Tasks** node connects Fusion workflows directly to Invoice N
 <!-- SECTION: configuration -->
 ## Configuration
 
-### Connection Parameters
+1. Drag a **Manual Trigger**, a **Invoice Ninja - Tasks** node and a **Log** node to the canvas, and connect them in this order. Connect the `success` output to **Log**.
+2. Open the **Invoice Ninja - Tasks** node. Type the address of your Invoice Ninja in **Host** and your token in **API Token**.
+3. Choose an **Operation** and fill in its fields.
+4. Save, start the workflow, then click the **Manual Trigger**.
 
-| Parameter | Type | Required | Default | Description |
-|-----------|------|----------|---------|-------------|
-| `baseUrl` | `string` | ❌ No | `https://invoicing.co` | Root URL of your Invoice Ninja deployment. Supports SaaS (`https://invoicing.co`) or self-hosted servers (e.g. `https://ninja.example.com`). Trailing slashes and `/api/v1` path segments are automatically normalized. |
-| `apiToken` | `string` | ✅ Yes | — | API Token generated from your Invoice Ninja Admin Panel (**Settings &gt; Account Management &gt; API Tokens**). |
-| `operation` | `enum` | ✅ Yes | — | The operation to perform (see list below). |
+### Get Your API Token
 
-### Available Operations
+1. Sign in to Invoice Ninja.
+2. Open **Settings**, then **Account Management**, then **API Tokens** (in some versions, it is under **Integrations**).
+3. Create a token, give it a name and copy it.
 
-| Operation | Description |
-|-----------|-------------|
-| `create` | Create a task with duration, hourly billing rate, client, project, and timer state |
-| `get` | Retrieve full task details, tracked time, and status |
-| `getAll` | List tasks with optional filters for client, status, vendor, category, or project |
-| `delete` | Delete a task record by ID |
+The token gives full access to your account. Keep it secret.
 
-### Operation Parameters
+### Find an ID
 
-### Operation: `create`
+Invoice Ninja gives each record a short ID, such as `VolejRejNm`. It is not the number printed on a document. You can find it:
 
-| Parameter | Type | Required | Default | Description |
-|-----------|------|----------|---------|-------------|
-| `clientId` | `string` | ❌ No | — | Associated client ID. |
-| `projectId` | `string` | ❌ No | — | Associated project ID. |
-| `description` | `string` | ❌ No | — | Description or work summary of the task. |
-| `duration` | `number` | ❌ No | — | Tracked task duration in seconds. |
-| `isRunning` | `boolean` | ❌ No | `false` | Set to `true` if the timer is actively running, or `false` if stopped. |
-| `rate` | `number` | ❌ No | — | Hourly billing rate for the task. |
-| `customValue1` | `string` | ❌ No | — | Custom field value 1. |
-| `customValue2` | `string` | ❌ No | — | Custom field value 2. |
+- in `data.id`, in the result of the operation that created the record
+- in the result of the list operation of the matching node
+- in the address of the browser, when the record is open in Invoice Ninja
 
-### Operation: `get` & `delete`
+### Operations
 
-| Parameter | Type | Required | Default | Description |
-|-----------|------|----------|---------|-------------|
-| `id` | `string` | ✅ Yes | — | The unique Invoice Ninja task ID. |
+| Operation | What it does | Fields to fill in |
+|-----------|--------------|-------------------|
+| `listTasks` or `getAllTasks` | Read the tasks, page by page. The two do the same | **Client ID**, **Project ID**, **Limit**, **Page** |
+| `getTask` | Read one task | **Task ID** |
+| `createTask` | Create a task | **Task Description**, and the other fields if you want |
+| `updateTask` | Change a task. The empty fields are not changed | **Task ID**, and the fields to change |
+| `deleteTask` | Delete a task | **Task ID** |
 
-### Operation: `getAll`
+### Parameters
 
-| Parameter | Type | Required | Default | Description |
-|-----------|------|----------|---------|-------------|
-| `clientId` | `string` | ❌ No | — | Filter tasks by client ID. |
-| `statusId` | `string` | ❌ No | — | Filter tasks by status ID. |
-| `vendorId` | `string` | ❌ No | — | Filter tasks by vendor ID. |
-| `categoryId` | `string` | ❌ No | — | Filter tasks by category ID. |
-| `projectId` | `string` | ❌ No | — | Filter tasks by project ID. |
+| Field in the form | Name | Type | Required | Default | Description |
+|-------------------|------|------|----------|---------|-------------|
+| Operation | `operation` | `string` | ✅ Yes | `listTasks` | What to do: see the table above |
+| Host | `host` | `string` | ✅ Yes | — | The address of your Invoice Ninja: `https://invoicing.co` for the hosted version, or the address of your own server. It must use `https` |
+| API Token | `apiToken` | `string` | ✅ Yes | — | Your token |
+| API Secret | `apiSecret` | `string` | ❌ No | — | Only for your own server, when a secret (`API_SECRET`) is set in its settings |
+| Task ID | `taskId` | `string` | For get, update and delete | — | The ID of the task |
+| Client ID | `clientId` | `string` | ❌ No | — | The client of this task. In the lists, keep only the tasks of this client |
+| Project ID | `projectId` | `string` | ❌ No | — | The project of this task. In the lists, keep only the tasks of this project. The ID is in the address of the browser, when the project is open in Invoice Ninja |
+| Task Description | `taskDescription` | `string` | For create | — | What there is to do |
+| Rate | `rate` | `string` | ❌ No | — | The price of one hour, such as `50` or `49.99` |
+| Limit | `limit` | `number` | ❌ No | `25` | For the lists. The number of tasks in one page |
+| Page | `page` | `number` | ❌ No | `1` | For the lists. The page to read |
+
+### Time of a Task
+
+The node creates the task without any time. Start and stop the timer in Invoice Ninja: the seconds are then in `duration`.
 
 <!-- /SECTION: configuration -->
 
@@ -111,142 +117,115 @@ The **Invoice Ninja Tasks** node connects Fusion workflows directly to Invoice N
 
 | Input | Type | Description |
 |-------|------|-------------|
-| `input` | `object` | Payload passed from the upstream node containing configuration parameters or dynamic query overrides. |
+| `input` | `any` | Starts the node. The values are read from the fields, and a field can use the result of the previous step with **Expression** |
 
 ### Outputs
 
 | Output | Type | Description |
 |--------|------|-------------|
-| `success` | `object` | Emitted when the Invoice Ninja API returns a successful response (`200 OK`, `201 Created`, or `204 No Content`). |
-| `error` | `Error` | Emitted when validation fails, network issues occur, or the API returns an error response (4xx/5xx). |
+| `success` | `object` | The answer of Invoice Ninja |
+| `error` | `Error` | A field is not correct, or Invoice Ninja refused the request |
 
-### Output Schema
+### Output Structure
 
-When an operation succeeds, the response data from Invoice Ninja is emitted through the `success` port:
+**One task** (create, get or update):
 
 ```json
 {
   "data": {
-    "id": "VolejRejNm",
-    "created_at": 1727974800,
-    "updated_at": 1727974800
-  }
-}
-```
-
-For `getAll` operations, an array of matching records is returned under the `data` key:
-
-```json
-{
-  "data": [
-    {
-      "id": "VolejRejNm",
-      "created_at": 1727974800
-    }
-  ]
-}
-```
-
----
-
-### Examples
-
-#### Example: `create`
-
-**Configuration:**
-```json
-{
-  "operation": "create",
-  "clientId": "VolejRejNm",
-  "description": "API Integration and Automated Testing",
-  "duration": 7200,
-  "rate": 95
-}
-```
-
-**Output (`success`):**
-```json
-{
-  "data": {
-    "id": "Tsk9981aB",
+    "id": "4w9aAOdvMR",
+    "number": "0018",
+    "description": "Draw the logo",
+    "rate": 49.99,
+    "duration": 0,
     "client_id": "VolejRejNm",
-    "description": "API Integration and Automated Testing",
-    "duration": 7200,
-    "rate": 95,
-    "created_at": 1727974800
+    "project_id": "",
+    "is_running": false,
+    "invoice_id": ""
   }
 }
 ```
 
-#### Example: `get`
+The real answer has more fields. The most useful ones:
 
-**Configuration:**
+| Field | Description |
+|-------|-------------|
+| `data.id` | The ID to give to the other operations |
+| `data.number` | The number of the task |
+| `data.duration` | The time spent, in seconds |
+| `data.is_running` | `true` when the timer is on |
+| `data.invoice_id` | The invoice that contains the task, if there is one |
+
+**A list:** `data` is a list of tasks, and `meta.pagination` tells how many exist.
+
 ```json
 {
-  "operation": "get",
-  "id": "VolejRejNm"
+  "data": [{ "id": "VolejRejNm" }],
+  "meta": {
+    "pagination": { "total": 42, "count": 25, "per_page": 25, "current_page": 1, "total_pages": 2 }
+  }
 }
 ```
 
-#### Example: `getAll` with Filters
+**Delete:** the deleted task is in `data`.
 
-**Configuration:**
 ```json
 {
-  "operation": "getAll",
-  "statusId": "1"
+  "success": true,
+  "message": "Resource successfully deleted",
+  "data": { "id": "VolejRejNm" }
 }
 ```
 
-#### Example: `delete`
-
-**Configuration:**
-```json
-{
-  "operation": "delete",
-  "id": "VolejRejNm"
-}
-```
+<!-- /SECTION: inputs-outputs -->
 
 ---
 
-### HTTP Request Node Fallback Guidance
+<!-- SECTION: examples -->
+## Examples
 
-If your workflow requires specialized Invoice Ninja endpoints not directly exposed by this action node (such as raw PDF binary downloads, account backups, or custom bulk actions), you can use Fusion's core **HTTP Request** node as a fallback:
+### Example: Create a Task
 
-1. Add an **HTTP Request** node to your canvas.
-2. Set **Method** to `GET`, `POST`, or `PUT`.
-3. Set **URL** to: `https://<your-ninja-domain>/api/v1/<endpoint>`.
-4. Include the required headers:
-   - `X-Api-Token`: `{{secrets.INVOICE_NINJA_API_TOKEN}}`
-   - `X-Requested-With`: `XMLHttpRequest`
-   - `Content-Type`: `application/json`
-<!-- /SECTION: inputs-outputs -->
+| Field | Value |
+|-------|-------|
+| Operation | `createTask` |
+| Task Description | `Draw the logo` |
+| Client ID | `VolejRejNm` |
+| Rate | `49.99` |
+
+---
+
+### Example: Price of the Work of a Project
+
+1. In **Invoice Ninja - Tasks**, choose `listTasks`, type the **Project ID** and `100` in **Limit**.
+2. Add a **Function** node with this code. `duration` is in seconds:
+
+```javascript
+const price = input.data.reduce((sum, task) => sum + (task.duration / 3600) * task.rate, 0);
+return { price: price.toFixed(2) };
+```
+
+<!-- /SECTION: examples -->
 
 ---
 
 <!-- SECTION: workflow-example -->
 ## Workflow Integration
 
-### Sample Workflow: Sync Completed GitHub Issues to Billable Tasks
-
-When an issue closes in GitHub, log the spent time as a billable task in Invoice Ninja.
+### Example Workflow
 
 ```fusion-workflow
 src: example.workflow.json
-title: Sync Completed GitHub Issues to Billable Tasks
+title: Create a task in Invoice Ninja
 ```
 
-**How it flows:**
-1. GitHub webhook sends issue closed event.
-2. **Invoice Ninja Tasks** logs the task duration and hourly rate.
-3. Downstream node records the synchronized task ID.
+Start the workflow, then click the **Manual Trigger**. The task appears in the **Log** node. Type your own **Host** and **API Token** first.
 
 ### Common Patterns
 
-- **Issue Tracker Sync:** GitHub / Linear Webhook ➔ Tasks (`create`)
-- **Timer Control:** External Timer Start/Stop ➔ Tasks (`create` with `isRunning`)
-- **Project Audit:** Cron ➔ Tasks (`getAll` by `projectId`) ➔ Slack Progress Digest
+- **Support request:** Webhook Trigger → Invoice Ninja - Tasks (create)
+- **Weekly report:** Schedule → Invoice Ninja - Tasks (list) → send an email
+
 <!-- /SECTION: workflow-example -->
 
 ---
@@ -256,30 +235,32 @@ title: Sync Completed GitHub Issues to Billable Tasks
 
 ### Common Issues
 
-#### `401 Unauthorized`
-- **Cause:** Missing, invalid, or expired `apiToken`.
-- **Solution:** Generate or verify your API token in Invoice Ninja under **Settings &gt; Account Management &gt; API Tokens**. Ensure the token has adequate permissions.
+#### Only a part of the list is returned
 
-#### `404 Not Found`
-- **Cause:** The requested entity ID does not exist, was permanently deleted, or belongs to a different company account.
-- **Solution:** Confirm the record ID in your Invoice Ninja dashboard. For self-hosted setups, check that the `baseUrl` does not contain extra subpath prefixes.
+**Cause:** The result has one page of 25 records.
 
-#### `422 Unprocessable Entity`
-- **Cause:** Validation failed on the remote server (e.g., missing required fields, invalid date formats, or malformed line items).
-- **Solution:** Inspect the error output for specific field validation messages. Ensure all dates use the `YYYY-MM-DD` standard format.
+**Solution:** Raise **Limit**, or read the next pages with **Page** until `current_page` is equal to `total_pages`.
 
-#### `Self-Hosted Connection Refused / Timeout`
-- **Cause:** Firewall, reverse proxy (Nginx, Traefik), or SSL certificate issue preventing the request from reaching the Invoice Ninja server.
-- **Solution:** Verify network connectivity and make sure the reverse proxy forwards the `X-Api-Token` and `X-Requested-With` headers without stripping them.
+#### The connection fails
 
-### Error Codes
+**Cause:** **Host** is wrong, or the server cannot be reached from Fusion.
 
-| Code | Message | Solution |
-|------|---------|----------|
-| `401` | Unauthorized | Check that `apiToken` is valid and not expired |
-| `404` | Not Found | Verify the target resource `id` |
-| `422` | Unprocessable Entity | Ensure all required fields and valid formats are provided |
-| `ECONNREFUSED` | Connection Refused | Check host availability and SSL certificate validity |
+**Solution:** Open the address in a browser. A server on your own computer or private network must be reachable by Fusion, with `https`.
+
+### Error Reference
+
+| Message | Cause | Solution |
+|---------|-------|----------|
+| `host is required` | **Host** is empty | Type the address of your Invoice Ninja |
+| `apiToken is required` | **API Token** is empty | Paste your token |
+| `Credentials require HTTPS to avoid sending API tokens over plaintext connections.` | **Host** starts with `http://` | Use an address with `https://` |
+| `Invoice Ninja API Error: 403 …` | The token is wrong or was deleted | Create a new token |
+| `Invalid secret` | Your server needs a secret | Fill in **API Secret** |
+| `Validation Error: 'taskId' is required.` | **Task ID** is empty | Give the ID of the task |
+| `Invoice Ninja API Error: 404 …` | No task has this ID | Check the ID. The number of a document is not its ID |
+| `taskDescription is required for createTask` | **Task Description** is empty | Type the text of the task |
+| `Validation Error: 'rate' must contain digits only, with an optional decimal part (e.g. 75 or 75.50).` | **Rate** has letters, spaces or a currency | Type only the number |
+| `rate: Invalid string` | The value chosen with **Expression** is a number | Change it to a text with `String(…)` in a **Function** node |
 
 <!-- /SECTION: troubleshooting -->
 
@@ -288,10 +269,10 @@ title: Sync Completed GitHub Issues to Billable Tasks
 <!-- SECTION: related -->
 ## Related
 
-- [invoice-ninja-invoices](/docs/invoice-ninja-invoices)
-- [invoice-ninja-quotes](/docs/invoice-ninja-quotes)
-- [invoice-ninja-clients](/docs/invoice-ninja-clients)
-- [http-request](/docs/http-request)
+- [Invoice Ninja Clients](/docs/invoice-ninja-clients) - Create and find the customers
+- [Invoice Ninja Invoices](/docs/invoice-ninja-invoices) - Create and send the invoices
+- [Invoice Ninja Quotes](/docs/invoice-ninja-quotes) - Send a price before the invoice
+- [Function](/docs/function) - Change the data with your own code
 
 <!-- /SECTION: related -->
 
@@ -302,5 +283,6 @@ title: Sync Completed GitHub Issues to Billable Tasks
 
 | Version | Date | Changes |
 |---------|------|---------|
-| 1.0.0 | 2026-10-03 | Initial release of modular Invoice Ninja action node |
+| 1.0.0 | 2026-12-23 | Initial release |
+
 <!-- /SECTION: changelog -->
