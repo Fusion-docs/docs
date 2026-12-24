@@ -45,3 +45,10 @@ Optional (operation-specific):
 - `firewallRule` (`startIpAddress`, `endIpAddress`)
 
 Outputs are Azure SDK responses, or status objects like `{ deleted: true }`, `{ paused: true }`, `{ resumed: true }`.
+
+## Example Workflow
+
+```fusion-workflow
+src: example.workflow.json
+title: List the databases of an Azure SQL server
+```
