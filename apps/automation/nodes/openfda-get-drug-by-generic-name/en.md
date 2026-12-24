@@ -167,8 +167,10 @@ This limits the result to two matching drug records.
 
 ```fusion-workflow
 src: example.workflow.json
-title: OpenFDA Get Drug by Generic Name Example
+title: OpenFDA Get Drug by Generic Name
 ```
+
+Manual Trigger starts a lookup for "acetaminophen". With Limit set to 1, the result contains one drug label record, which is sent to Log so you can inspect it after the run.
 
 <!-- /SECTION: examples -->
 
