@@ -94,6 +94,16 @@ The workflow is picked from a searchable list of the workflows you can access. W
 
 - **Health check:** Schedule (every 5 min) → Workflow Info (sync) → If/Else (`status != "running"`) → Email
 
+
+### Example: Log the current workflow’s status
+
+Start the example. Once calls Workflow Info, which reads the current workflow. Log shows its name and the `running` status.
+
+```fusion-workflow
+src: example.workflow.json
+title: Log the current workflow’s status
+```
+
 <!-- /SECTION: workflow-example -->
 
 ---
