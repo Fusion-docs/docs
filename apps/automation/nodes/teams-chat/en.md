@@ -213,16 +213,16 @@ To find a chat ID, open the chat in Teams on the web: the ID is in the address a
 
 ```fusion-workflow
 src: example.workflow.json
-title: Read Teams chat messages
+title: Get a Teams chat message
 ```
 
 ### How It Flows
 
 1. **Manual Trigger** starts the workflow.
-2. **Microsoft Teams - Chat** reads the last 10 messages of a chat (`list`).
-3. **Log** shows the messages in `value`.
+2. **Microsoft Teams - Chat** reads one message of a chat (`get`).
+3. **Log** shows the message: author, text, date.
 
-Set the app credentials (or `accessToken`) and `chatId` before running it.
+Set the app credentials (or `accessToken`), `chatId` and `messageId` before running it.
 
 ### Common Patterns
 

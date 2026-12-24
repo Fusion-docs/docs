@@ -1,5 +1,5 @@
 {
-  "name": "Read Teams chat messages",
+  "name": "Get a Teams chat message",
   "variables": {},
   "secretNames": [],
   "nodes": [
@@ -76,9 +76,9 @@
           "clientId": "",
           "clientSecret": "",
           "accessToken": "",
-          "operation": "list",
+          "operation": "get",
           "chatId": "",
-          "top": 10
+          "messageId": ""
         },
         "defaultOutput": null
       },
