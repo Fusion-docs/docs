@@ -1,0 +1,71 @@
+{
+  "name": "example osisoft-trigger",
+  "variables": {},
+  "secrets": {},
+  "nodes": [
+    {
+      "id": "osisoft-trigger-1",
+      "position": {
+        "x": 340,
+        "y": 180
+      },
+      "type": "trigger",
+      "width": 64,
+      "height": 64,
+      "data": {
+        "name": "osisoft-trigger",
+        "label": "OSIsoft PI Trigger",
+        "inputs": {},
+        "outputs": {
+          "success": {
+            "label": "Success"
+          },
+          "error": {
+            "label": "Error"
+          }
+        },
+        "description": "Monitors PI Web API stream values.",
+        "showRunningStatus": false,
+        "parameters": {}
+      }
+    },
+    {
+      "id": "log-1",
+      "position": {
+        "x": 560,
+        "y": 180
+      },
+      "type": "display",
+      "width": 64,
+      "height": 64,
+      "data": {
+        "name": "log",
+        "label": "Log",
+        "inputs": {
+          "input": {
+            "label": "Input"
+          }
+        },
+        "outputs": {
+          "success": {
+            "label": "Success"
+          }
+        },
+        "description": "Logs the input data to the console.",
+        "showRunningStatus": false,
+        "parameters": {}
+      }
+    }
+  ],
+  "connections": [
+    {
+      "id": "edge-osisoft-trigger-1-log-1",
+      "type": "directed",
+      "source": "osisoft-trigger-1",
+      "sourceHandle": "success",
+      "target": "log-1",
+      "targetHandle": "input"
+    }
+  ],
+  "tracingEnabled": true
+}
