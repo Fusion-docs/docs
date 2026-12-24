@@ -56,14 +56,14 @@ An expense has an amount and a date. You can link it to a client, a category and
 ## Configuration
 
 1. Drag a **Manual Trigger**, a **Invoice Ninja - Expenses** node and a **Log** node to the canvas, and connect them in this order. Connect the `success` output to **Log**.
-2. Open the **Invoice Ninja - Expenses** node. Type the address of your Invoice Ninja in **Host** and your token in **API Token**.
+2. Open the **Invoice Ninja - Expenses** node. Type the address of your Invoice Ninja in **Host** and your token in **ApiToken**.
 3. Choose an **Operation** and fill in its fields.
 4. Save, start the workflow, then click the **Manual Trigger**.
 
 ### Get Your API Token
 
 1. Sign in to Invoice Ninja.
-2. Open **Settings**, then **Account Management**, then **API Tokens** (in some versions, it is under **Integrations**).
+2. Open **Settings**, then **Account Management**, then **Integrations**, then **API Tokens**.
 3. Create a token, give it a name and copy it.
 
 The token gives full access to your account. Keep it secret.
@@ -80,11 +80,11 @@ Invoice Ninja gives each record a short ID, such as `VolejRejNm`. It is not the 
 
 | Operation | What it does | Fields to fill in |
 |-----------|--------------|-------------------|
-| `listExpenses` or `getAllExpenses` | Read the expenses, page by page. The two do the same | **Client ID**, **Category ID**, **Vendor ID**, **Limit**, **Page** |
-| `getExpense` | Read one expense | **Expense ID** |
+| `listExpenses` or `getAllExpenses` | Read the expenses, page by page. The two do the same | **ClientId**, **CategoryId**, **VendorId**, **Limit**, **Page** |
+| `getExpense` | Read one expense | **ExpenseId** |
 | `createExpense` | Record an expense | **Amount**, and the other fields if you want |
-| `updateExpense` | Change an expense. The empty fields are not changed | **Expense ID**, and the fields to change |
-| `deleteExpense` | Delete an expense | **Expense ID** |
+| `updateExpense` | Change an expense. The empty fields are not changed | **ExpenseId**, and the fields to change |
+| `deleteExpense` | Delete an expense | **ExpenseId** |
 
 ### Parameters
 
@@ -92,15 +92,15 @@ Invoice Ninja gives each record a short ID, such as `VolejRejNm`. It is not the 
 |-------------------|------|------|----------|---------|-------------|
 | Operation | `operation` | `string` | ✅ Yes | `listExpenses` | What to do: see the table above |
 | Host | `host` | `string` | ✅ Yes | — | The address of your Invoice Ninja: `https://invoicing.co` for the hosted version, or the address of your own server. It must use `https` |
-| API Token | `apiToken` | `string` | ✅ Yes | — | Your token |
-| API Secret | `apiSecret` | `string` | ❌ No | — | Only for your own server, when a secret (`API_SECRET`) is set in its settings |
-| Expense ID | `expenseId` | `string` | For get, update and delete | — | The ID of the expense |
+| ApiToken | `apiToken` | `string` | ✅ Yes | — | Your token |
+| ApiSecret | `apiSecret` | `string` | ❌ No | — | Only for your own server, when a secret (`API_SECRET`) is set in its settings |
+| ExpenseId | `expenseId` | `string` | For get, update and delete | — | The ID of the expense |
 | Amount | `amount` | `string` | For create | — | The amount spent, such as `75` or `75.50` |
-| Client ID | `clientId` | `string` | ❌ No | — | The client of this expense. In the lists, keep only the expenses of this client |
-| Category ID | `categoryId` | `string` | ❌ No | — | The category of the expense. In the lists, keep only this category. You can give several, separated by commas |
-| Vendor ID | `vendorId` | `string` | ❌ No | — | The company you paid. In the lists, keep only this vendor |
-| Expense Date | `expenseDate` | `string` | ❌ No | today | The day of the expense, such as `2026-12-20` |
-| Public Notes | `publicNotes` | `string` | ❌ No | — | A description. The client can see it if the expense is added to an invoice |
+| ClientId | `clientId` | `string` | ❌ No | — | The client of this expense. In the lists, keep only the expenses of this client |
+| CategoryId | `categoryId` | `string` | ❌ No | — | The category of the expense. In the lists, keep only this category. You can give several, separated by commas |
+| VendorId | `vendorId` | `string` | ❌ No | — | The company you paid. In the lists, keep only this vendor |
+| ExpenseDate | `expenseDate` | `string` | ❌ No | today | The day of the expense, such as `2026-12-20` |
+| PublicNotes | `publicNotes` | `string` | ❌ No | — | A description. The client can see it if the expense is added to an invoice |
 | Limit | `limit` | `number` | ❌ No | `25` | For the lists. The number of expenses in one page |
 | Page | `page` | `number` | ❌ No | `1` | For the lists. The page to read |
 
@@ -191,14 +191,14 @@ The real answer has more fields. The most useful ones:
 |-------|-------|
 | Operation | `createExpense` |
 | Amount | `75.50` |
-| Expense Date | `2026-12-20` |
-| Public Notes | `Taxi` |
+| ExpenseDate | `2026-12-20` |
+| PublicNotes | `Taxi` |
 
 ---
 
 ### Example: Total of the Expenses of a Client
 
-1. In **Invoice Ninja - Expenses**, choose `listExpenses`, type the **Client ID** and `100` in **Limit**.
+1. In **Invoice Ninja - Expenses**, choose `listExpenses`, type the **ClientId** and `100` in **Limit**.
 2. Add a **Function** node with this code:
 
 ```javascript
@@ -219,7 +219,7 @@ src: example.workflow.json
 title: Record an expense in Invoice Ninja
 ```
 
-Start the workflow, then click the **Manual Trigger**. The expense appears in the **Log** node. Type your own **Host** and **API Token** first.
+Start the workflow, then click the **Manual Trigger**. The expense appears in the **Log** node. Type your own **Host** and **ApiToken** first.
 
 ### Common Patterns
 
@@ -252,11 +252,11 @@ Start the workflow, then click the **Manual Trigger**. The expense appears in th
 | Message | Cause | Solution |
 |---------|-------|----------|
 | `host is required` | **Host** is empty | Type the address of your Invoice Ninja |
-| `apiToken is required` | **API Token** is empty | Paste your token |
+| `apiToken is required` | **ApiToken** is empty | Paste your token |
 | `Credentials require HTTPS to avoid sending API tokens over plaintext connections.` | **Host** starts with `http://` | Use an address with `https://` |
 | `Invoice Ninja API Error: 403 …` | The token is wrong or was deleted | Create a new token |
-| `Invalid secret` | Your server needs a secret | Fill in **API Secret** |
-| `Validation Error: 'expenseId' is required.` | **Expense ID** is empty | Give the ID of the expense |
+| `Invalid secret` | Your server needs a secret | Fill in **ApiSecret** |
+| `Validation Error: 'expenseId' is required.` | **ExpenseId** is empty | Give the ID of the expense |
 | `Invoice Ninja API Error: 404 …` | No expense has this ID | Check the ID. The number of a document is not its ID |
 | `amount is required for createExpense` | **Amount** is empty | Type the amount |
 | `Validation Error: 'amount' must contain digits only, with an optional decimal part (e.g. 75 or 75.50).` | **Amount** has letters, spaces or a currency | Type only the number |
