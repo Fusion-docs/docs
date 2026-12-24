@@ -27,7 +27,7 @@ List and manage file uploads made through a Notion integration.
 
 | Setting | What it does |
 |---------|--------------|
-| Integration Token | Read-only Notion integration token, referenced as the Fusion secret `NOTION_TOKEN`. |
+| Integration Token | The reader’s own read-only Notion token is saved in Fusion Secrets as `NOTION_TOKEN` and imported in the workflow’s settings. The Integration Token field already points to that name. |
 | Action | The example uses “List file uploads”. |
 | Status | The example lists uploads with the “pending” status. |
 <!-- /SECTION: configuration -->
