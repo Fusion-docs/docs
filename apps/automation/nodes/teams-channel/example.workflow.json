@@ -1,5 +1,5 @@
 {
-  "name": "List Teams channels",
+  "name": "Get a Teams channel",
   "variables": {},
   "secretNames": [],
   "nodes": [
@@ -76,8 +76,9 @@
           "clientId": "",
           "clientSecret": "",
           "accessToken": "",
-          "operation": "list",
-          "teamId": ""
+          "operation": "get",
+          "teamId": "",
+          "channelId": ""
         },
         "defaultOutput": null
       },

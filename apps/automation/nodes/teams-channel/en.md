@@ -229,16 +229,16 @@ To find a team ID, open the team in Teams, choose **Get link to team**: the `gro
 
 ```fusion-workflow
 src: example.workflow.json
-title: List Teams channels
+title: Get a Teams channel
 ```
 
 ### How It Flows
 
 1. **Manual Trigger** starts the workflow.
-2. **Microsoft Teams - Channel** lists the channels of a team (`list`).
-3. **Log** shows the channels in `value`.
+2. **Microsoft Teams - Channel** reads one channel of a team (`get`).
+3. **Log** shows the channel: name, description, link.
 
-Set the app credentials and `teamId` before running it.
+Set the app credentials, `teamId` and `channelId` before running it.
 
 ### Common Patterns
 
