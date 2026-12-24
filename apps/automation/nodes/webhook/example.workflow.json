@@ -1,39 +1,70 @@
 {
   "name": "Webhook Trigger",
+  "variables": {},
+  "secretNames": [],
   "nodes": [
     {
-      "id": "n1",
-      "type": "trigger",
       "position": {
         "x": 0,
         "y": 0
       },
       "width": 72,
       "height": 72,
+      "measured": {
+        "width": 72,
+        "height": 72
+      },
+      "selected": true,
+      "draggable": true,
+      "id": "e29dba26-5e47-4053-b233-7fb0648e93fa",
+      "type": "trigger",
       "data": {
+        "description": "Triggers workflow on incoming HTTP requests",
+        "showRunningStatus": false,
         "name": "webhook",
         "label": "Webhook Trigger",
         "inputs": {},
         "outputs": {
           "success": {
-            "label": "Success"
+            "label": "Success",
+            "isConnectable": null
           },
           "error": {
-            "label": "Error"
+            "label": "Error",
+            "isConnectable": null
           }
-        }
-      }
+        },
+        "parameters": {
+          "method": "get",
+          "auth": {
+            "type": "none"
+          },
+          "respondType": "deferred",
+          "path": "/example-request-received"
+        },
+        "defaultOutput": null
+      },
+      "inputs": null,
+      "outputs": null
     },
     {
-      "id": "n2",
-      "type": "action",
       "position": {
         "x": 124,
         "y": 0
       },
       "width": 72,
       "height": 72,
+      "measured": {
+        "width": 72,
+        "height": 72
+      },
+      "selected": false,
+      "draggable": true,
+      "id": "f63d1006-a364-430b-b093-33e656acd5ce",
+      "type": "action",
       "data": {
+        "description": "Sends a response to a webhook request.",
+        "showRunningStatus": false,
         "name": "respond-to-webhook",
         "label": "Respond to Webhook",
         "inputs": {
@@ -43,23 +74,37 @@
         },
         "outputs": {
           "success": {
-            "label": "Success"
+            "label": "Success",
+            "isConnectable": null
           },
           "error": {
-            "label": "Error"
+            "label": "Error",
+            "isConnectable": null
           }
-        }
-      }
+        },
+        "parameters": {
+          "responseBody": {
+            "message": "Request received"
+          }
+        },
+        "defaultOutput": null
+      },
+      "inputs": null,
+      "outputs": null
     }
   ],
   "connections": [
     {
-      "id": "edge-1",
       "type": "directed",
-      "source": "n1",
-      "target": "n2",
+      "id": "xy-edge__dy4k9y408mrbqq4bh2xmp7ggsuccess-x9fihi6y0cahyhkwavp4nr39input",
+      "data": {
+        "isAnimated": false
+      },
+      "source": "e29dba26-5e47-4053-b233-7fb0648e93fa",
+      "target": "f63d1006-a364-430b-b093-33e656acd5ce",
       "sourceHandle": "success",
       "targetHandle": "input"
     }
-  ]
+  ],
+  "tracingEnabled": false
 }
