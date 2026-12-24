@@ -97,6 +97,16 @@ None. The execution log records the error before the workflow stops.
 - **Validate then fail:** Trigger → If/Else → (false) Raise Error
 - **Fail on a failed call:** HTTP Request → (error) Raise Error
 
+
+### Example: Stop a workflow with a clear error
+
+Start the example. Once runs Raise Error, which stops the workflow with `Intentional demo error`. The workflow does not restart on its own.
+
+```fusion-workflow
+src: example.workflow.json
+title: Stop a workflow with a clear error
+```
+
 <!-- /SECTION: workflow-example -->
 
 ---

@@ -1,0 +1,93 @@
+{
+    "name": "Raise Error",
+    "variables": {},
+    "secretNames": [],
+    "nodes": [
+      {
+        "position": {
+          "x": 124,
+          "y": 0
+        },
+        "width": 72,
+        "height": 72,
+        "measured": {
+          "width": 72,
+          "height": 72
+        },
+        "selected": false,
+        "draggable": true,
+        "id": "xmhnronbry5qyf4654ysavs2",
+        "type": "utility",
+        "data": {
+          "description": "Stop this demo with the message Intentional demo error.",
+          "showRunningStatus": false,
+          "name": "raise-error",
+          "label": "Raise Error",
+          "inputs": {
+            "input": {
+              "label": "Input"
+            }
+          },
+          "outputs": {},
+          "parameters": {
+            "errorType": "message",
+            "message": "Intentional demo error"
+          },
+          "defaultOutput": null
+        },
+        "inputs": null,
+        "outputs": null
+      },
+      {
+        "position": {
+          "x": 0,
+          "y": 0
+        },
+        "width": 72,
+        "height": 72,
+        "measured": {
+          "width": 72,
+          "height": 72
+        },
+        "selected": false,
+        "draggable": true,
+        "id": "s7adayiv2iixnkiu1c3449m9",
+        "type": "trigger",
+        "data": {
+          "description": "Starts the workflow exactly once, then stops.",
+          "showRunningStatus": true,
+          "name": "once",
+          "label": "Once",
+          "inputs": {},
+          "outputs": {
+            "success": {
+              "label": "Success",
+              "isConnectable": null
+            },
+            "error": {
+              "label": "Error",
+              "isConnectable": null
+            }
+          },
+          "parameters": {},
+          "defaultOutput": null
+        },
+        "inputs": null,
+        "outputs": null
+      }
+    ],
+    "connections": [
+      {
+        "type": "directed",
+        "id": "xy-edge__s7adayiv2iixnkiu1c3449m9success-xmhnronbry5qyf4654ysavs2input",
+        "data": {
+          "isAnimated": false
+        },
+        "source": "s7adayiv2iixnkiu1c3449m9",
+        "target": "xmhnronbry5qyf4654ysavs2",
+        "sourceHandle": "success",
+        "targetHandle": "input"
+      }
+    ],
+    "tracingEnabled": false
+  }
