@@ -1,0 +1,71 @@
+{
+  "name": "example cosmos-change-feed",
+  "variables": {},
+  "secrets": {},
+  "nodes": [
+    {
+      "id": "cosmos-change-feed-1",
+      "position": {
+        "x": 120,
+        "y": 180
+      },
+      "type": "trigger",
+      "width": 64,
+      "height": 64,
+      "data": {
+        "name": "cosmos-change-feed",
+        "label": "Cosmos Change Feed",
+        "inputs": {},
+        "outputs": {
+          "success": {
+            "label": "Success"
+          },
+          "error": {
+            "label": "Error"
+          }
+        },
+        "description": "Triggers on document changes using the Cosmos DB Change Feed Processor and emits batches into the workflow.",
+        "showRunningStatus": false,
+        "parameters": {}
+      }
+    },
+    {
+      "id": "log-1",
+      "position": {
+        "x": 340,
+        "y": 180
+      },
+      "type": "display",
+      "width": 64,
+      "height": 64,
+      "data": {
+        "name": "log",
+        "label": "Log",
+        "inputs": {
+          "input": {
+            "label": "Input"
+          }
+        },
+        "outputs": {
+          "success": {
+            "label": "Success"
+          }
+        },
+        "description": "Logs the input data to the console.",
+        "showRunningStatus": false,
+        "parameters": {}
+      }
+    }
+  ],
+  "connections": [
+    {
+      "id": "edge-cosmos-change-feed-1-log-1",
+      "type": "directed",
+      "source": "cosmos-change-feed-1",
+      "sourceHandle": "success",
+      "target": "log-1",
+      "targetHandle": "input"
+    }
+  ],
+  "tracingEnabled": true
+}
