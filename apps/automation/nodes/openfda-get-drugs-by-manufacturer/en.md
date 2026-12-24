@@ -187,8 +187,10 @@ When no matching drugs are found, the node returns a structured no-result respon
 
 ```fusion-workflow
 src: example.workflow.json
-title: OpenFDA Get Drugs by Manufacturer Example
+title: OpenFDA Get Drugs by Manufacturer
 ```
+
+Manual Trigger starts a lookup for drugs made by "Kenvue". With Limit set to 1, the result contains one drug record, which is sent to Log so you can inspect it after the run.
 
 <!-- /SECTION: examples -->
 
