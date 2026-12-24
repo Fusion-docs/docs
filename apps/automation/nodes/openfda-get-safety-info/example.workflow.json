@@ -1,11 +1,87 @@
 {
-  "name": "OpenFDA Get Safety Info Example",
+  "name": "OpenFDA Get Safety Info",
   "nodes": [
     {
-      "id": "jyb97hf58zxaqtd0hav1gyoy",
       "position": {
-        "x": 722.5,
-        "y": 561.5
+        "x": 0,
+        "y": 0
+      },
+      "width": 72,
+      "height": 72,
+      "measured": {
+        "width": 72,
+        "height": 72
+      },
+      "id": "t0iwqsjjvrebe0kp6qpydfxo",
+      "type": "trigger",
+      "data": {
+        "description": "Triggers the workflow manually.",
+        "showRunningStatus": false,
+        "name": "manual-trigger",
+        "label": "Manual Trigger",
+        "inputs": {},
+        "outputs": {
+          "success": {
+            "label": "Success",
+            "isConnectable": null
+          },
+          "error": {
+            "label": "Error",
+            "isConnectable": null
+          }
+        },
+        "parameters": {},
+        "defaultOutput": null
+      },
+      "inputs": null,
+      "outputs": null
+    },
+    {
+      "position": {
+        "x": 155,
+        "y": 0
+      },
+      "width": 72,
+      "height": 72,
+      "measured": {
+        "width": 72,
+        "height": 72
+      },
+      "id": "i7ljjl49g7lc5xu9la3001nu",
+      "type": "action",
+      "data": {
+        "description": "Get comprehensive safety information including warnings and contraindications",
+        "showRunningStatus": true,
+        "name": "openfda-get-safety-info",
+        "label": "OpenFDA Get Safety Info",
+        "inputs": {
+          "input": {
+            "label": "Input"
+          }
+        },
+        "outputs": {
+          "success": {
+            "label": "Success",
+            "isConnectable": null
+          },
+          "error": {
+            "label": "Error",
+            "isConnectable": null
+          }
+        },
+        "parameters": {
+          "drugName": "acetaminophen"
+        },
+        "defaultOutput": null
+      },
+      "inputs": null,
+      "outputs": null
+    },
+    {
+      "id": "logjjl49g7lc5xu9la3001nu",
+      "position": {
+        "x": 310,
+        "y": -14
       },
       "type": "display",
       "width": 256,
@@ -29,86 +105,24 @@
         "showRunningStatus": false,
         "parameters": {}
       }
-    },
-    {
-      "id": "urdujw500sp5vq4gsi4f6v1e",
-      "position": {
-        "x": 316,
-        "y": 577
-      },
-      "type": "trigger",
-      "width": 64,
-      "height": 64,
-      "data": {
-        "name": "manual-trigger",
-        "label": "Manual Trigger",
-        "inputs": {},
-        "outputs": {
-          "success": {
-            "label": "Success"
-          },
-          "error": {
-            "label": "Error"
-          }
-        },
-        "description": "Triggers the workflow manually.",
-        "showRunningStatus": false,
-        "parameters": {}
-      }
-    },
-    {
-      "id": "spqv0rgknibua25kls7ohdfn",
-      "position": {
-        "x": 472.75,
-        "y": 580.25
-      },
-      "type": "action",
-      "width": 64,
-      "height": 64,
-      "data": {
-        "name": "openfda-get-safety-info",
-        "label": "OpenFDA Get Safety Info",
-        "inputs": {
-          "input": {
-            "label": "Input"
-          }
-        },
-        "outputs": {
-          "success": {
-            "label": "Success"
-          },
-          "error": {
-            "label": "Error"
-          }
-        },
-        "description": "Get comprehensive safety information including warnings and contraindications",
-        "showRunningStatus": true,
-        "parameters": {}
-      }
     }
   ],
   "connections": [
     {
-      "source": "urdujw500sp5vq4gsi4f6v1e",
-      "sourceHandle": "success",
-      "target": "spqv0rgknibua25kls7ohdfn",
-      "targetHandle": "input",
       "type": "directed",
-      "id": "xy-edge__urdujw500sp5vq4gsi4f6v1esuccess-spqv0rgknibua25kls7ohdfninput",
-      "data": {
-        "isAnimated": false
-      }
+      "id": "xy-edge__t0iwqsjjvrebe0kp6qpydfxosuccess-i7ljjl49g7lc5xu9la3001nuinput",
+      "source": "t0iwqsjjvrebe0kp6qpydfxo",
+      "target": "i7ljjl49g7lc5xu9la3001nu",
+      "sourceHandle": "success",
+      "targetHandle": "input"
     },
     {
-      "source": "spqv0rgknibua25kls7ohdfn",
-      "sourceHandle": "success",
-      "target": "jyb97hf58zxaqtd0hav1gyoy",
-      "targetHandle": "input",
       "type": "directed",
-      "id": "xy-edge__spqv0rgknibua25kls7ohdfnsuccess-jyb97hf58zxaqtd0hav1gyoyinput",
-      "data": {
-        "isAnimated": false
-      }
+      "id": "xy-edge__i7ljjl49g7lc5xu9la3001nusuccess-logjjl49g7lc5xu9la3001nuinput",
+      "source": "i7ljjl49g7lc5xu9la3001nu",
+      "target": "logjjl49g7lc5xu9la3001nu",
+      "sourceHandle": "success",
+      "targetHandle": "input"
     }
   ]
 }

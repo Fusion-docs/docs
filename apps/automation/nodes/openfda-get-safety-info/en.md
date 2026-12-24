@@ -179,8 +179,10 @@ The node returns:
 
 ```fusion-workflow
 src: example.workflow.json
-title: OpenFDA Get Safety Info Example
+title: OpenFDA Get Safety Info
 ```
+
+Manual Trigger starts a lookup for "acetaminophen". The safety information that OpenFDA returns, such as warnings and contraindications, is sent to Log so you can inspect it after the run.
 
 <!-- /SECTION: examples -->
 
