@@ -54,4 +54,14 @@ Send this object to Wait Until with its `dateTime` configuration empty:
 ```
 
 The same object is forwarded at the specified time. Alternatively, map an extracted date field into the node's Date and Time setting while retaining the entire incoming mail payload.
+
+## Example: Wait until the time in the input
+
+Once starts the run. Function sets `dateTime` about 3.5 seconds ahead and adds the label `Wait test`. Wait Until passes that object to Log when the time arrives.
+
+```fusion-workflow
+src: example.workflow.json
+title: Wait until the time in the input
+```
+
 <!-- /SECTION: examples -->
