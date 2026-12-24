@@ -92,7 +92,7 @@ The **AWS S3 - Folder** node treats S3 prefixes as folders. It can list objects 
 
 | Output   | Type    | Description                  |
 | -------- | ------- | ---------------------------- |
-| `output` | `any`   | Operation result             |
+| `success` | `any`  | Operation result             |
 | `error`  | `Error` | Emitted on operation failure |
 
 <!-- /SECTION: inputs-outputs -->
@@ -135,6 +135,20 @@ The **AWS S3 - Folder** node treats S3 prefixes as folders. It can list objects 
 ```
 
 <!-- /SECTION: examples -->
+
+---
+
+<!-- SECTION: workflow-example -->
+## Workflow Integration
+
+### Example Workflow
+
+```fusion-workflow
+src: example.workflow.json
+title: List a folder in an S3 bucket
+```
+
+<!-- /SECTION: workflow-example -->
 
 ---
 
