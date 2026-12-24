@@ -1,5 +1,4 @@
-[
-  {
+{
     "name": "Workflow Info",
     "variables": {},
     "secretNames": [],
@@ -145,4 +144,3 @@
     ],
     "tracingEnabled": false
   }
-]
