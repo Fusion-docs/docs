@@ -1,0 +1,109 @@
+{
+  "name": "example open-street-map",
+  "variables": {},
+  "secrets": {},
+  "nodes": [
+    {
+      "id": "manual-trigger-1",
+      "position": {
+        "x": 120,
+        "y": 180
+      },
+      "type": "trigger",
+      "width": 64,
+      "height": 64,
+      "data": {
+        "name": "manual-trigger",
+        "label": "Manual Trigger",
+        "inputs": {},
+        "outputs": {
+          "success": {
+            "label": "Success"
+          },
+          "error": {
+            "label": "Error"
+          }
+        },
+        "description": "Triggers the workflow manually.",
+        "showRunningStatus": false,
+        "parameters": {}
+      }
+    },
+    {
+      "id": "open-street-map-1",
+      "position": {
+        "x": 340,
+        "y": 180
+      },
+      "type": "action",
+      "width": 64,
+      "height": 64,
+      "data": {
+        "name": "open-street-map",
+        "label": "OpenStreetMap (Overpass)",
+        "inputs": {
+          "input": {
+            "label": "Input"
+          }
+        },
+        "outputs": {
+          "success": {
+            "label": "Success"
+          },
+          "error": {
+            "label": "Error"
+          }
+        },
+        "description": "Query OpenStreetMap data using Overpass QL.",
+        "showRunningStatus": true,
+        "parameters": {}
+      }
+    },
+    {
+      "id": "log-1",
+      "position": {
+        "x": 560,
+        "y": 180
+      },
+      "type": "display",
+      "width": 64,
+      "height": 64,
+      "data": {
+        "name": "log",
+        "label": "Log",
+        "inputs": {
+          "input": {
+            "label": "Input"
+          }
+        },
+        "outputs": {
+          "success": {
+            "label": "Success"
+          }
+        },
+        "description": "Logs the input data to the console.",
+        "showRunningStatus": false,
+        "parameters": {}
+      }
+    }
+  ],
+  "connections": [
+    {
+      "id": "edge-manual-trigger-1-open-street-map-1",
+      "type": "directed",
+      "source": "manual-trigger-1",
+      "sourceHandle": "success",
+      "target": "open-street-map-1",
+      "targetHandle": "input"
+    },
+    {
+      "id": "edge-open-street-map-1-log-1",
+      "type": "directed",
+      "source": "open-street-map-1",
+      "sourceHandle": "success",
+      "target": "log-1",
+      "targetHandle": "input"
+    }
+  ],
+  "tracingEnabled": true
+}
