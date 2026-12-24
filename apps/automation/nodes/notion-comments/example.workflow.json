@@ -1,0 +1,201 @@
+{
+  "name": "Notion Comments",
+  "variables": {},
+  "secretNames": [
+    "NOTION_TOKEN"
+  ],
+  "nodes": [
+    {
+      "position": {
+        "x": 697.5,
+        "y": 419
+      },
+      "width": 72,
+      "height": 72,
+      "measured": {
+        "width": 72,
+        "height": 72
+      },
+      "id": "h8kc9l20zptx2ovqup46ijco",
+      "type": "action",
+      "data": {
+        "description": "Create, retrieve, and list Notion comments",
+        "showRunningStatus": true,
+        "name": "notion-comments",
+        "label": "Notion Comments",
+        "inputs": {
+          "input": {
+            "label": "Input"
+          }
+        },
+        "outputs": {
+          "success": {
+            "label": "Success",
+            "isConnectable": null
+          },
+          "error": {
+            "label": "Error",
+            "isConnectable": null
+          }
+        },
+        "parameters": {
+          "action": "List comments",
+          "integrationToken": {
+            "$expr": "secret",
+            "path": "NOTION_TOKEN"
+          },
+          "blockId": "00000000-0000-4000-8000-000000000001"
+        },
+        "defaultOutput": null
+      },
+      "inputs": null,
+      "outputs": null
+    },
+    {
+      "position": {
+        "x": 475.5,
+        "y": 419
+      },
+      "width": 72,
+      "height": 72,
+      "measured": {
+        "width": 72,
+        "height": 72
+      },
+      "id": "x8umnqu54j6jebyj2iuw4bht",
+      "type": "trigger",
+      "data": {
+        "description": "Starts the workflow exactly once, then stops.",
+        "showRunningStatus": true,
+        "name": "once",
+        "label": "Once",
+        "inputs": {},
+        "outputs": {
+          "success": {
+            "label": "Success",
+            "isConnectable": null
+          },
+          "error": {
+            "label": "Error",
+            "isConnectable": null
+          }
+        },
+        "parameters": {},
+        "defaultOutput": null
+      },
+      "inputs": null,
+      "outputs": null
+    },
+    {
+      "position": {
+        "x": 802.5,
+        "y": 470
+      },
+      "dragHandle": ".drag-handle__custom",
+      "measured": {
+        "width": 352,
+        "height": 87
+      },
+      "id": "l6gt7v2yo7rv6i3e5wgvz7e9",
+      "type": "display",
+      "data": {
+        "description": "Logs the input data to the console.",
+        "showRunningStatus": false,
+        "name": "log",
+        "label": "Log",
+        "inputs": {
+          "input": {
+            "label": "Input"
+          }
+        },
+        "outputs": {
+          "success": {
+            "label": "Success",
+            "isConnectable": false
+          }
+        },
+        "parameters": {},
+        "defaultOutput": null
+      },
+      "inputs": null,
+      "outputs": null
+    },
+    {
+      "position": {
+        "x": 586.5,
+        "y": 417.5
+      },
+      "width": 72,
+      "height": 72,
+      "measured": {
+        "width": 72,
+        "height": 72
+      },
+      "id": "xk1o2byuau12g3t55046kpzz",
+      "type": "action",
+      "data": {
+        "description": "Executes custom JavaScript code on the input data.",
+        "showRunningStatus": true,
+        "name": "function",
+        "label": "Function",
+        "inputs": {
+          "input": {
+            "label": "Input"
+          }
+        },
+        "outputs": {
+          "success": {
+            "label": "Success",
+            "isConnectable": null
+          },
+          "error": {
+            "label": "Error",
+            "isConnectable": null
+          }
+        },
+        "parameters": {
+          "code": "return { pageSize: 5 };"
+        },
+        "defaultOutput": null
+      },
+      "inputs": null,
+      "outputs": null
+    }
+  ],
+  "connections": [
+    {
+      "type": "directed",
+      "id": "xy-edge__h8kc9l20zptx2ovqup46ijcosuccess-l6gt7v2yo7rv6i3e5wgvz7e9input",
+      "data": {
+        "isAnimated": false
+      },
+      "source": "h8kc9l20zptx2ovqup46ijco",
+      "target": "l6gt7v2yo7rv6i3e5wgvz7e9",
+      "sourceHandle": "success",
+      "targetHandle": "input"
+    },
+    {
+      "type": "directed",
+      "id": "xy-edge__x8umnqu54j6jebyj2iuw4bhtsuccess-xk1o2byuau12g3t55046kpzzinput",
+      "data": {
+        "isAnimated": false
+      },
+      "source": "x8umnqu54j6jebyj2iuw4bht",
+      "target": "xk1o2byuau12g3t55046kpzz",
+      "sourceHandle": "success",
+      "targetHandle": "input"
+    },
+    {
+      "type": "directed",
+      "id": "xy-edge__xk1o2byuau12g3t55046kpzzsuccess-h8kc9l20zptx2ovqup46ijcoinput",
+      "data": {
+        "isAnimated": false
+      },
+      "source": "xk1o2byuau12g3t55046kpzz",
+      "target": "h8kc9l20zptx2ovqup46ijco",
+      "sourceHandle": "success",
+      "targetHandle": "input"
+    }
+  ],
+  "tracingEnabled": false
+}
