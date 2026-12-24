@@ -56,14 +56,14 @@ The node records a payment that you already received, by cash or bank transfer f
 ## Configuration
 
 1. Drag a **Manual Trigger**, a **Invoice Ninja - Payments** node and a **Log** node to the canvas, and connect them in this order. Connect the `success` output to **Log**.
-2. Open the **Invoice Ninja - Payments** node. Type the address of your Invoice Ninja in **Host** and your token in **API Token**.
+2. Open the **Invoice Ninja - Payments** node. Type the address of your Invoice Ninja in **Host** and your token in **ApiToken**.
 3. Choose an **Operation** and fill in its fields.
 4. Save, start the workflow, then click the **Manual Trigger**.
 
 ### Get Your API Token
 
 1. Sign in to Invoice Ninja.
-2. Open **Settings**, then **Account Management**, then **API Tokens** (in some versions, it is under **Integrations**).
+2. Open **Settings**, then **Account Management**, then **Integrations**, then **API Tokens**.
 3. Create a token, give it a name and copy it.
 
 The token gives full access to your account. Keep it secret.
@@ -80,10 +80,10 @@ Invoice Ninja gives each record a short ID, such as `VolejRejNm`. It is not the 
 
 | Operation | What it does | Fields to fill in |
 |-----------|--------------|-------------------|
-| `listPayments` or `getAllPayments` | Read the payments, page by page. The two do the same | **Client ID**, **Invoice ID**, **Limit**, **Page** |
-| `getPayment` | Read one payment | **Payment ID** |
-| `createPayment` | Record a payment | **Invoice ID**, **Client ID**, **Amount** |
-| `deletePayment` | Delete a payment. The invoice has to be paid again | **Payment ID** |
+| `listPayments` or `getAllPayments` | Read the payments, page by page. The two do the same | **ClientId**, **InvoiceId**, **Limit**, **Page** |
+| `getPayment` | Read one payment | **PaymentId** |
+| `createPayment` | Record a payment | **InvoiceId**, **ClientId**, **Amount** |
+| `deletePayment` | Delete a payment. The invoice has to be paid again | **PaymentId** |
 
 ### Parameters
 
@@ -91,21 +91,21 @@ Invoice Ninja gives each record a short ID, such as `VolejRejNm`. It is not the 
 |-------------------|------|------|----------|---------|-------------|
 | Operation | `operation` | `string` | ✅ Yes | `listPayments` | What to do: see the table above |
 | Host | `host` | `string` | ✅ Yes | — | The address of your Invoice Ninja: `https://invoicing.co` for the hosted version, or the address of your own server. It must use `https` |
-| API Token | `apiToken` | `string` | ✅ Yes | — | Your token |
-| API Secret | `apiSecret` | `string` | ❌ No | — | Only for your own server, when a secret (`API_SECRET`) is set in its settings |
-| Payment ID | `paymentId` | `string` | For get and delete | — | The ID of the payment |
-| Invoice ID | `invoiceId` | `string` | For create | — | The ID of the paid invoice. In the lists, keep only the payments of this invoice |
-| Client ID | `clientId` | `string` | For create | — | The ID of the client of the invoice. In the lists, keep only the payments of this client |
+| ApiToken | `apiToken` | `string` | ✅ Yes | — | Your token |
+| ApiSecret | `apiSecret` | `string` | ❌ No | — | Only for your own server, when a secret (`API_SECRET`) is set in its settings |
+| PaymentId | `paymentId` | `string` | For get and delete | — | The ID of the payment |
+| InvoiceId | `invoiceId` | `string` | For create | — | The ID of the paid invoice. In the lists, keep only the payments of this invoice |
+| ClientId | `clientId` | `string` | For create | — | The ID of the client of the invoice. In the lists, keep only the payments of this client |
 | Amount | `amount` | `string` | For create | — | The amount received, such as `100` or `100.50`. It cannot be more than the balance of the invoice |
-| Payment Date | `paymentDate` | `string` | ❌ No | today | The day of the payment, such as `2026-12-20` |
-| Type ID | `typeId` | `string` | ❌ No | — | How the client paid: see below |
-| Transaction Reference | `transactionReference` | `string` | ❌ No | — | The reference of the transfer or of the receipt |
+| PaymentDate | `paymentDate` | `string` | ❌ No | today | The day of the payment, such as `2026-12-20` |
+| TypeId | `typeId` | `string` | ❌ No | — | How the client paid: see below |
+| TransactionReference | `transactionReference` | `string` | ❌ No | — | The reference of the transfer or of the receipt |
 | Limit | `limit` | `number` | ❌ No | `25` | For the lists. The number of payments in one page |
 | Page | `page` | `number` | ❌ No | `1` | For the lists. The page to read |
 
 ### Type ID
 
-| Type ID | Type | Type ID | Type |
+| TypeId | Type | Type ID | Type |
 |---------|------|---------|------|
 | `1` | Bank transfer | `7` | American Express |
 | `2` | Cash | `12` | Other credit card |
@@ -197,12 +197,12 @@ The real answer has more fields. The most useful ones:
 | Field | Value |
 |-------|-------|
 | Operation | `createPayment` |
-| Invoice ID | `QK9b6nbEvY` |
-| Client ID | `VolejRejNm` |
+| InvoiceId | `QK9b6nbEvY` |
+| ClientId | `VolejRejNm` |
 | Amount | `300` |
-| Payment Date | `2026-12-20` |
-| Type ID | `1` |
-| Transaction Reference | `TR-1` |
+| PaymentDate | `2026-12-20` |
+| TypeId | `1` |
+| TransactionReference | `TR-1` |
 
 The invoice has a total of `300`. Its balance becomes `0` and its status becomes paid.
 
@@ -221,7 +221,7 @@ return {
 };
 ```
 
-3. In **Invoice Ninja - Payments**, choose `createPayment`. With **Expression**, choose `invoice`, `client` and `amount` of the **Function** node for **Invoice ID**, **Client ID** and **Amount**.
+3. In **Invoice Ninja - Payments**, choose `createPayment`. With **Expression**, choose `invoice`, `client` and `amount` of the **Function** node for **InvoiceId**, **ClientId** and **Amount**.
 
 The invoice must already be sent: the balance of a draft is `0`.
 
@@ -239,7 +239,7 @@ src: example.workflow.json
 title: Record a payment in Invoice Ninja
 ```
 
-Start the workflow, then click the **Manual Trigger**. The payment appears in the **Log** node. Type your own **Host**, **API Token**, **Invoice ID** and **Client ID** first.
+Start the workflow, then click the **Manual Trigger**. The payment appears in the **Log** node. Type your own **Host**, **ApiToken**, **InvoiceId** and **ClientId** first.
 
 ### Common Patterns
 
@@ -284,14 +284,14 @@ Start the workflow, then click the **Manual Trigger**. The payment appears in th
 | Message | Cause | Solution |
 |---------|-------|----------|
 | `host is required` | **Host** is empty | Type the address of your Invoice Ninja |
-| `apiToken is required` | **API Token** is empty | Paste your token |
+| `apiToken is required` | **ApiToken** is empty | Paste your token |
 | `Credentials require HTTPS to avoid sending API tokens over plaintext connections.` | **Host** starts with `http://` | Use an address with `https://` |
 | `Invoice Ninja API Error: 403 …` | The token is wrong or was deleted | Create a new token |
-| `Invalid secret` | Your server needs a secret | Fill in **API Secret** |
-| `Validation Error: 'paymentId' is required.` | **Payment ID** is empty | Give the ID of the payment |
+| `Invalid secret` | Your server needs a secret | Fill in **ApiSecret** |
+| `Validation Error: 'paymentId' is required.` | **PaymentId** is empty | Give the ID of the payment |
 | `Invoice Ninja API Error: 404 …` | No payment has this ID | Check the ID. The number of a document is not its ID |
-| `invoiceId is required for createPayment` | **Invoice ID** is empty | Give the ID of the invoice |
-| `clientId is required for createPayment` | **Client ID** is empty | Give the ID of the client |
+| `invoiceId is required for createPayment` | **InvoiceId** is empty | Give the ID of the invoice |
+| `clientId is required for createPayment` | **ClientId** is empty | Give the ID of the client |
 | `amount is required for createPayment` | **Amount** is empty | Type the amount received |
 | `Validation Error: 'amount' must contain digits only, with an optional decimal part (e.g. 75 or 75.50).` | **Amount** has letters, spaces or a currency | Type only the number |
 | `Validation Error: 'paymentDate' must use the YYYY-MM-DD format.` | The date is written another way | Write it like `2026-12-20` |
