@@ -77,6 +77,35 @@
       },
       "inputs": null,
       "outputs": null
+    },
+    {
+      "id": "loge8nuv4ti655c7mae40odl",
+      "position": {
+        "x": 310,
+        "y": -14
+      },
+      "type": "display",
+      "width": 256,
+      "height": 100,
+      "dragHandle": ".drag-handle__custom",
+      "data": {
+        "name": "log",
+        "label": "Log",
+        "inputs": {
+          "input": {
+            "label": "Input"
+          }
+        },
+        "outputs": {
+          "success": {
+            "label": "Success",
+            "isConnectable": false
+          }
+        },
+        "description": "Logs the input data to the console.",
+        "showRunningStatus": false,
+        "parameters": {}
+      }
     }
   ],
   "connections": [
@@ -85,6 +114,14 @@
       "id": "xy-edge__lgivp8zchnsr6lupdyfctm7isuccess-oa0e8nuv4ti655c7mae40odlinput",
       "source": "lgivp8zchnsr6lupdyfctm7i",
       "target": "oa0e8nuv4ti655c7mae40odl",
+      "sourceHandle": "success",
+      "targetHandle": "input"
+    },
+    {
+      "type": "directed",
+      "id": "xy-edge__oa0e8nuv4ti655c7mae40odlsuccess-loge8nuv4ti655c7mae40odlinput",
+      "source": "oa0e8nuv4ti655c7mae40odl",
+      "target": "loge8nuv4ti655c7mae40odl",
       "sourceHandle": "success",
       "targetHandle": "input"
     }
