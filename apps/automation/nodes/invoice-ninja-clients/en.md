@@ -56,14 +56,14 @@ A client is the person or company that receives your invoices. Create the client
 ## Configuration
 
 1. Drag a **Manual Trigger**, a **Invoice Ninja - Clients** node and a **Log** node to the canvas, and connect them in this order. Connect the `success` output to **Log**.
-2. Open the **Invoice Ninja - Clients** node. Type the address of your Invoice Ninja in **Host** and your token in **API Token**.
+2. Open the **Invoice Ninja - Clients** node. Type the address of your Invoice Ninja in **Host** and your token in **ApiToken**.
 3. Choose an **Operation** and fill in its fields.
 4. Save, start the workflow, then click the **Manual Trigger**.
 
 ### Get Your API Token
 
 1. Sign in to Invoice Ninja.
-2. Open **Settings**, then **Account Management**, then **API Tokens** (in some versions, it is under **Integrations**).
+2. Open **Settings**, then **Account Management**, then **Integrations**, then **API Tokens**.
 3. Create a token, give it a name and copy it.
 
 The token gives full access to your account. Keep it secret.
@@ -81,10 +81,10 @@ Invoice Ninja gives each record a short ID, such as `VolejRejNm`. It is not the 
 | Operation | What it does | Fields to fill in |
 |-----------|--------------|-------------------|
 | `listClients` or `getAllClients` | Read the clients, page by page. The two do the same | **Limit**, **Page** |
-| `getClient` | Read one client | **Client ID** |
-| `createClient` | Create a client | **Client Name**, and the contact if you want |
-| `updateClient` | Change the name or the main contact | **Client ID**, and the fields to change |
-| `deleteClient` | Delete a client | **Client ID** |
+| `getClient` | Read one client | **ClientId** |
+| `createClient` | Create a client | **ClientName**, and the contact if you want |
+| `updateClient` | Change the name or the main contact | **ClientId**, and the fields to change |
+| `deleteClient` | Delete a client | **ClientId** |
 
 ### Parameters
 
@@ -92,13 +92,13 @@ Invoice Ninja gives each record a short ID, such as `VolejRejNm`. It is not the 
 |-------------------|------|------|----------|---------|-------------|
 | Operation | `operation` | `string` | ✅ Yes | `listClients` | What to do: see the table above |
 | Host | `host` | `string` | ✅ Yes | — | The address of your Invoice Ninja: `https://invoicing.co` for the hosted version, or the address of your own server. It must use `https` |
-| API Token | `apiToken` | `string` | ✅ Yes | — | Your token |
-| API Secret | `apiSecret` | `string` | ❌ No | — | Only for your own server, when a secret (`API_SECRET`) is set in its settings |
-| Client ID | `clientId` | `string` | For get, update and delete | — | The ID of the client |
-| Client Name | `clientName` | `string` | For create | — | The name of the person or company |
-| Contact Email | `contactEmail` | `string` | ❌ No | — | The email that receives the invoices and quotes |
-| Contact First Name | `contactFirstName` | `string` | ❌ No | — | The first name of the contact |
-| Contact Last Name | `contactLastName` | `string` | ❌ No | — | The last name of the contact |
+| ApiToken | `apiToken` | `string` | ✅ Yes | — | Your token |
+| ApiSecret | `apiSecret` | `string` | ❌ No | — | Only for your own server, when a secret (`API_SECRET`) is set in its settings |
+| ClientId | `clientId` | `string` | For get, update and delete | — | The ID of the client |
+| ClientName | `clientName` | `string` | For create | — | The name of the person or company |
+| ContactEmail | `contactEmail` | `string` | ❌ No | — | The email that receives the invoices and quotes |
+| ContactFirstName | `contactFirstName` | `string` | ❌ No | — | The first name of the contact |
+| ContactLastName | `contactLastName` | `string` | ❌ No | — | The last name of the contact |
 | Limit | `limit` | `number` | ❌ No | `25` | For the lists. The number of clients in one page |
 | Page | `page` | `number` | ❌ No | `1` | For the lists. The page to read |
 
@@ -187,10 +187,10 @@ The real answer has more fields. The most useful ones:
 | Field | Value |
 |-------|-------|
 | Operation | `createClient` |
-| Client Name | `Atlas Media` |
-| Contact Email | `sara@example.com` |
-| Contact First Name | `Sara` |
-| Contact Last Name | `Alami` |
+| ClientName | `Atlas Media` |
+| ContactEmail | `sara@example.com` |
+| ContactFirstName | `Sara` |
+| ContactLastName | `Alami` |
 
 The ID of the new client is in `data.id`.
 
@@ -200,7 +200,7 @@ The ID of the new client is in `data.id`.
 
 1. Add an **Invoice Ninja - Invoices** node after this node.
 2. Choose `createInvoice`.
-3. Click **Expression** next to **Client ID**, open **Invoice Ninja - Clients**, then `success`, then `data`, and choose `id`.
+3. Click **Expression** next to **ClientId**, open **Invoice Ninja - Clients**, then `success`, then `data`, and choose `id`.
 
 <!-- /SECTION: examples -->
 
@@ -216,7 +216,7 @@ src: example.workflow.json
 title: Create a client in Invoice Ninja
 ```
 
-Start the workflow, then click the **Manual Trigger**. The new client appears in the **Log** node. Type your own **Host** and **API Token** first.
+Start the workflow, then click the **Manual Trigger**. The new client appears in the **Log** node. Type your own **Host** and **ApiToken** first.
 
 ### Common Patterns
 
@@ -236,7 +236,7 @@ Start the workflow, then click the **Manual Trigger**. The new client appears in
 
 **Cause:** The three contact fields are empty.
 
-**Solution:** Fill in at least **Contact Email**: Invoice Ninja needs it to send documents.
+**Solution:** Fill in at least **ContactEmail**: Invoice Ninja needs it to send documents.
 
 #### Only a part of the list is returned
 
@@ -255,13 +255,13 @@ Start the workflow, then click the **Manual Trigger**. The new client appears in
 | Message | Cause | Solution |
 |---------|-------|----------|
 | `host is required` | **Host** is empty | Type the address of your Invoice Ninja |
-| `apiToken is required` | **API Token** is empty | Paste your token |
+| `apiToken is required` | **ApiToken** is empty | Paste your token |
 | `Credentials require HTTPS to avoid sending API tokens over plaintext connections.` | **Host** starts with `http://` | Use an address with `https://` |
 | `Invoice Ninja API Error: 403 …` | The token is wrong or was deleted | Create a new token |
-| `Invalid secret` | Your server needs a secret | Fill in **API Secret** |
-| `Validation Error: 'clientId' is required.` | **Client ID** is empty | Give the ID of the client |
+| `Invalid secret` | Your server needs a secret | Fill in **ApiSecret** |
+| `Validation Error: 'clientId' is required.` | **ClientId** is empty | Give the ID of the client |
 | `Invoice Ninja API Error: 404 …` | No client has this ID | Check the ID. The number of a document is not its ID |
-| `clientName is required for createClient` | **Client Name** is empty | Type the name of the client |
+| `clientName is required for createClient` | **ClientName** is empty | Type the name of the client |
 
 <!-- /SECTION: troubleshooting -->
 
