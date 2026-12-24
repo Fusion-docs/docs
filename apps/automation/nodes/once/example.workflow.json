@@ -1,0 +1,62 @@
+{
+  "name": "Once",
+  "nodes": [
+    {
+      "id": "n1",
+      "type": "trigger",
+      "position": {
+        "x": 0,
+        "y": 0
+      },
+      "width": 72,
+      "height": 72,
+      "data": {
+        "name": "once",
+        "label": "Once",
+        "inputs": {},
+        "outputs": {
+          "success": {
+            "label": "Success"
+          },
+          "error": {
+            "label": "Error"
+          }
+        }
+      }
+    },
+    {
+      "id": "n2",
+      "type": "display",
+      "position": {
+        "x": 124,
+        "y": 10
+      },
+      "width": 72,
+      "height": 72,
+      "data": {
+        "name": "log",
+        "label": "Log",
+        "inputs": {
+          "input": {
+            "label": "Input"
+          }
+        },
+        "outputs": {
+          "success": {
+            "label": "Success"
+          }
+        }
+      }
+    }
+  ],
+  "connections": [
+    {
+      "id": "edge-1",
+      "type": "directed",
+      "source": "n1",
+      "target": "n2",
+      "sourceHandle": "success",
+      "targetHandle": "input"
+    }
+  ]
+}
