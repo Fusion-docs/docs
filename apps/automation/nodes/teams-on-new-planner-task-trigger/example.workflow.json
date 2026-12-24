@@ -1,0 +1,94 @@
+{
+  "name": "Log new Planner tasks",
+  "variables": {},
+  "secretNames": [],
+  "nodes": [
+    {
+      "position": {
+        "x": 120,
+        "y": 120
+      },
+      "width": 72,
+      "height": 72,
+      "measured": {
+        "width": 72,
+        "height": 72
+      },
+      "id": "8dc92d2d86fe28bde3eb63f9",
+      "type": "trigger",
+      "data": {
+        "description": "Triggers when a new Planner task is created in the plan",
+        "showRunningStatus": true,
+        "name": "teams-on-new-planner-task-trigger",
+        "label": "Trigger: On New Planner Task",
+        "inputs": {},
+        "outputs": {
+          "success": {
+            "label": "Success",
+            "isConnectable": null
+          },
+          "error": {
+            "label": "Error",
+            "isConnectable": null
+          }
+        },
+        "parameters": {
+          "tenantId": "",
+          "clientId": "",
+          "clientSecret": "",
+          "accessToken": "",
+          "planId": "",
+          "pollInterval": 30
+        },
+        "defaultOutput": null
+      },
+      "inputs": null,
+      "outputs": null
+    },
+    {
+      "position": {
+        "x": 320,
+        "y": 110
+      },
+      "dragHandle": ".drag-handle__custom",
+      "measured": {
+        "width": 352,
+        "height": 87
+      },
+      "id": "b9020e3abc20ca216d3761a8",
+      "type": "display",
+      "data": {
+        "description": "Logs the input data to the console.",
+        "showRunningStatus": false,
+        "name": "log",
+        "label": "Log",
+        "inputs": {
+          "input": {
+            "label": "Input"
+          }
+        },
+        "outputs": {
+          "success": {
+            "label": "Success",
+            "isConnectable": false
+          }
+        },
+        "parameters": {},
+        "defaultOutput": null
+      },
+      "inputs": null,
+      "outputs": null
+    }
+  ],
+  "connections": [
+    {
+      "type": "directed",
+      "id": "xy-edge__8dc92d2d86fe28bde3eb63f9success-b9020e3abc20ca216d3761a8input",
+      "source": "8dc92d2d86fe28bde3eb63f9",
+      "target": "b9020e3abc20ca216d3761a8",
+      "sourceHandle": "success",
+      "targetHandle": "input"
+    }
+  ],
+  "tracingEnabled": true
+}
