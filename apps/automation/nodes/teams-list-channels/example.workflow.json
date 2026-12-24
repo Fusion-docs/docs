@@ -1,0 +1,140 @@
+{
+  "name": "List Teams channels",
+  "variables": {},
+  "secretNames": [],
+  "nodes": [
+    {
+      "position": {
+        "x": 120,
+        "y": 120
+      },
+      "width": 72,
+      "height": 72,
+      "measured": {
+        "width": 72,
+        "height": 72
+      },
+      "id": "18f6d71b95d41740afc0b9aa",
+      "type": "trigger",
+      "data": {
+        "description": "Triggers the workflow manually.",
+        "showRunningStatus": false,
+        "name": "manual-trigger",
+        "label": "Manual Trigger",
+        "inputs": {},
+        "outputs": {
+          "success": {
+            "label": "Success",
+            "isConnectable": null
+          },
+          "error": {
+            "label": "Error",
+            "isConnectable": null
+          }
+        },
+        "parameters": {},
+        "defaultOutput": null
+      },
+      "inputs": null,
+      "outputs": null
+    },
+    {
+      "position": {
+        "x": 320,
+        "y": 120
+      },
+      "width": 72,
+      "height": 72,
+      "measured": {
+        "width": 72,
+        "height": 72
+      },
+      "id": "2839a6c70d65be0708fc7ff3",
+      "type": "action",
+      "data": {
+        "description": "List channels in a team",
+        "showRunningStatus": true,
+        "name": "teams-list-channels",
+        "label": "Teams - List Channels",
+        "inputs": {
+          "input": {
+            "label": "Input"
+          }
+        },
+        "outputs": {
+          "success": {
+            "label": "Success",
+            "isConnectable": null
+          },
+          "error": {
+            "label": "Error",
+            "isConnectable": null
+          }
+        },
+        "parameters": {
+          "tenantId": "",
+          "clientId": "",
+          "clientSecret": "",
+          "accessToken": "",
+          "teamId": ""
+        },
+        "defaultOutput": null
+      },
+      "inputs": null,
+      "outputs": null
+    },
+    {
+      "position": {
+        "x": 520,
+        "y": 110
+      },
+      "dragHandle": ".drag-handle__custom",
+      "measured": {
+        "width": 352,
+        "height": 87
+      },
+      "id": "9bba166caaa956e90f87d8d9",
+      "type": "display",
+      "data": {
+        "description": "Logs the input data to the console.",
+        "showRunningStatus": false,
+        "name": "log",
+        "label": "Log",
+        "inputs": {
+          "input": {
+            "label": "Input"
+          }
+        },
+        "outputs": {
+          "success": {
+            "label": "Success",
+            "isConnectable": false
+          }
+        },
+        "parameters": {},
+        "defaultOutput": null
+      },
+      "inputs": null,
+      "outputs": null
+    }
+  ],
+  "connections": [
+    {
+      "type": "directed",
+      "id": "xy-edge__18f6d71b95d41740afc0b9aasuccess-2839a6c70d65be0708fc7ff3input",
+      "source": "18f6d71b95d41740afc0b9aa",
+      "target": "2839a6c70d65be0708fc7ff3",
+      "sourceHandle": "success",
+      "targetHandle": "input"
+    },
+    {
+      "type": "directed",
+      "id": "xy-edge__2839a6c70d65be0708fc7ff3success-9bba166caaa956e90f87d8d9input",
+      "source": "2839a6c70d65be0708fc7ff3",
+      "target": "9bba166caaa956e90f87d8d9",
+      "sourceHandle": "success",
+      "targetHandle": "input"
+    }
+  ],
+  "tracingEnabled": true
+}
