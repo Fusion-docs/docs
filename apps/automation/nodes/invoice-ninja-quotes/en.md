@@ -1,51 +1,53 @@
 ---
 node_id: "invoice-ninja-quotes"
 title: "Invoice Ninja Quotes"
-description: "Create, retrieve, query, delete, and email price estimates and quotes in Invoice Ninja."
-category: "peer-only"
-subcategory: "integrations"
+description: "Create, find, update, send and delete quotes in Invoice Ninja."
+category: "Business & Commerce"
+subcategory: "Finance & Accounting"
 version: "1.0.0"
 language: "en"
-last_updated: "2026-10-03"
+last_updated: "2026-12-23"
 author: "Fusion Team"
 tags:
   - invoice-ninja
-  - quotes
-  - estimates
-  - proposals
-  - finance
-  - accounting
-  - peer-only
-  - action
+  - quote
+  - estimate
+  - sales
 related_nodes:
-  - invoice-ninja-invoices
   - invoice-ninja-clients
-  - invoice-ninja-tasks
-  - http-request
+  - invoice-ninja-invoices
+  - invoice-ninja-payments
+  - function
+---
+
+<!-- SECTION: header -->
+# Invoice Ninja Quotes
+
+> **Category:** Business & Commerce | **Subcategory:** Finance & Accounting | **Type:** Action Node
+
+Manage the quotes of [Invoice Ninja](https://www.invoiceninja.com), a tool for quotes, invoices and payments.
+
+<!-- /SECTION: header -->
+
 ---
 
 <!-- SECTION: overview -->
-# Invoice Ninja Quotes
+## Overview
 
-> **Category:** Peer-only Integrations&nbsp;&nbsp;|&nbsp;&nbsp;**Type:** Action Node
-
-Create, retrieve, query, delete, and email price estimates and quotes in Invoice Ninja.
-
-The **Invoice Ninja Quotes** node connects Fusion workflows directly to Invoice Ninja (both hosted SaaS and self-hosted instances). It provides production-ready operations with automated token authentication, URL normalization, robust input validation, and structured error handling.
+A quote gives a price to a client before the work starts. A new quote is a draft, until you send it by email.
 
 ### Key Features
 
-- **Detailed Estimates:** Build multi-item quotations with custom descriptions and pricing
-- **Direct Client Delivery:** Email proposals directly from workflows using Invoice Ninja templates
-- **Lifecycle Tracking:** Query quotes by status to track accepted, rejected, or pending proposals
-- **Seamless Conversion:** Integrate quotes that can easily transition into full invoices
+- **Create:** Prepare a quote with several lines
+- **Send:** Email the quote to the client
+- **Follow:** List the quotes of a client
 
 ### Use Cases
 
-- Generate customized price quotes automatically from web form inquiry submissions
-- Email formal PDF proposals and quotes to prospective clients directly from workflows
-- Track quote status (sent, approved, expired) to automate sales follow-up cadences
-- Remove outdated or rejected quotations cleanly
+- Answer a price request from a form
+- Send a quote after a meeting
+- List the quotes of a client
+
 <!-- /SECTION: overview -->
 
 ---
@@ -53,56 +55,72 @@ The **Invoice Ninja Quotes** node connects Fusion workflows directly to Invoice 
 <!-- SECTION: configuration -->
 ## Configuration
 
-### Connection Parameters
+1. Drag a **Manual Trigger**, a **Invoice Ninja - Quotes** node and a **Log** node to the canvas, and connect them in this order. Connect the `success` output to **Log**.
+2. Open the **Invoice Ninja - Quotes** node. Type the address of your Invoice Ninja in **Host** and your token in **API Token**.
+3. Choose an **Operation** and fill in its fields.
+4. Save, start the workflow, then click the **Manual Trigger**.
 
-| Parameter | Type | Required | Default | Description |
-|-----------|------|----------|---------|-------------|
-| `baseUrl` | `string` | ❌ No | `https://invoicing.co` | Root URL of your Invoice Ninja deployment. Supports SaaS (`https://invoicing.co`) or self-hosted servers (e.g. `https://ninja.example.com`). Trailing slashes and `/api/v1` path segments are automatically normalized. |
-| `apiToken` | `string` | ✅ Yes | — | API Token generated from your Invoice Ninja Admin Panel (**Settings &gt; Account Management &gt; API Tokens**). |
-| `operation` | `enum` | ✅ Yes | — | The operation to perform (see list below). |
+### Get Your API Token
 
-### Available Operations
+1. Sign in to Invoice Ninja.
+2. Open **Settings**, then **Account Management**, then **API Tokens** (in some versions, it is under **Integrations**).
+3. Create a token, give it a name and copy it.
 
-| Operation | Description |
-|-----------|-------------|
-| `create` | Create a price estimate with line items, valid-until date, terms, and discounts |
-| `get` | Retrieve full details of an existing quote |
-| `getAll` | List quotes filtered by client, status, vendor, category, or project |
-| `delete` | Delete a quotation by its ID |
-| `email` | Send the quote directly to the client via email |
+The token gives full access to your account. Keep it secret.
 
-### Operation Parameters
+### Find an ID
 
-### Operation: `create`
+Invoice Ninja gives each record a short ID, such as `VolejRejNm`. It is not the number printed on a document. You can find it:
 
-| Parameter | Type | Required | Default | Description |
-|-----------|------|----------|---------|-------------|
-| `clientId` | `string` | ✅ Yes | — | Unique ID of the client receiving the quote. |
-| `lineItems` | `array` or `string` | ✅ Yes | — | Array of line items or JSON string. Each item supports `product_key`, `notes`, `cost`, and `quantity`. |
-| `date` | `string` | ❌ No | — | Quote issue date in `YYYY-MM-DD` format. |
-| `dueDate` | `string` | ❌ No | — | Quote expiration / valid-until date in `YYYY-MM-DD` format. |
-| `discount` | `number` | ❌ No | — | Discount applied to the quote. |
-| `isAmountDiscount` | `boolean` | ❌ No | `false` | Set to `true` for fixed monetary discount, or `false` for percentage. |
-| `terms` | `string` | ❌ No | — | Terms, conditions, and scope of work. |
-| `footer` | `string` | ❌ No | — | Custom footer message. |
-| `customValue1` | `string` | ❌ No | — | Custom field value 1. |
-| `customValue2` | `string` | ❌ No | — | Custom field value 2. |
+- in `data.id`, in the result of the operation that created the record
+- in the result of the list operation of the matching node
+- in the address of the browser, when the record is open in Invoice Ninja
 
-### Operation: `get`, `delete`, & `email`
+### Operations
 
-| Parameter | Type | Required | Default | Description |
-|-----------|------|----------|---------|-------------|
-| `id` | `string` | ✅ Yes | — | The unique Invoice Ninja quote ID. |
+| Operation | What it does | Fields to fill in |
+|-----------|--------------|-------------------|
+| `listQuotes` or `getAllQuotes` | Read the quotes, page by page. The two do the same | **Client ID**, **Limit**, **Page** |
+| `getQuote` | Read one quote | **Quote ID** |
+| `createQuote` | Create a draft | **Client ID**, **Line Items**, **Due Date** |
+| `updateQuote` | Change the lines or the date | **Quote ID**, and the fields to change |
+| `sendQuote` or `emailQuote` | Send the quote by email. The two do the same | **Quote ID** |
+| `deleteQuote` | Delete a quote | **Quote ID** |
 
-### Operation: `getAll`
+### Parameters
 
-| Parameter | Type | Required | Default | Description |
-|-----------|------|----------|---------|-------------|
-| `clientId` | `string` | ❌ No | — | Filter quotes by client ID. |
-| `statusId` | `string` | ❌ No | — | Filter quotes by status ID. |
-| `vendorId` | `string` | ❌ No | — | Filter quotes by vendor ID. |
-| `categoryId` | `string` | ❌ No | — | Filter quotes by category ID. |
-| `projectId` | `string` | ❌ No | — | Filter quotes by project ID. |
+| Field in the form | Name | Type | Required | Default | Description |
+|-------------------|------|------|----------|---------|-------------|
+| Operation | `operation` | `string` | ✅ Yes | `listQuotes` | What to do: see the table above |
+| Host | `host` | `string` | ✅ Yes | — | The address of your Invoice Ninja: `https://invoicing.co` for the hosted version, or the address of your own server. It must use `https` |
+| API Token | `apiToken` | `string` | ✅ Yes | — | Your token |
+| API Secret | `apiSecret` | `string` | ❌ No | — | Only for your own server, when a secret (`API_SECRET`) is set in its settings |
+| Quote ID | `quoteId` | `string` | For get, update, send and delete | — | The ID of the quote |
+| Client ID | `clientId` | `string` | For create | — | The ID of the client. In the lists, keep only the quotes of this client |
+| Line Items | `lineItems` | `string` | ❌ No | — | The lines of the quote, in JSON: see below. In an update, they replace all the old lines |
+| Due Date | `dueDate` | `string` | ❌ No | — | The quote is valid until this day, such as `2027-01-31` |
+| Limit | `limit` | `number` | ❌ No | `25` | For the lists. The number of quotes in one page |
+| Page | `page` | `number` | ❌ No | `1` | For the lists. The page to read |
+
+### Line Items
+
+**Line Items** is a list in JSON, with one object per line:
+
+```json
+[
+  { "product_key": "Logo design", "notes": "Three proposals", "cost": 150, "quantity": 2 },
+  { "product_key": "Hosting", "notes": "One year", "cost": 90, "quantity": 1 }
+]
+```
+
+| Property | Description |
+|----------|-------------|
+| `product_key` | The name of the product or service |
+| `notes` | The description |
+| `cost` | The price of one unit |
+| `quantity` | How many. `qty` is accepted too |
+| `discount` | A discount on the line |
+| `tax_name1`, `tax_rate1` | The name and the percentage of a tax, such as `"VAT"` and `20` |
 
 <!-- /SECTION: configuration -->
 
@@ -115,142 +133,150 @@ The **Invoice Ninja Quotes** node connects Fusion workflows directly to Invoice 
 
 | Input | Type | Description |
 |-------|------|-------------|
-| `input` | `object` | Payload passed from the upstream node containing configuration parameters or dynamic query overrides. |
+| `input` | `any` | Starts the node. The values are read from the fields, and a field can use the result of the previous step with **Expression** |
 
 ### Outputs
 
 | Output | Type | Description |
 |--------|------|-------------|
-| `success` | `object` | Emitted when the Invoice Ninja API returns a successful response (`200 OK`, `201 Created`, or `204 No Content`). |
-| `error` | `Error` | Emitted when validation fails, network issues occur, or the API returns an error response (4xx/5xx). |
+| `success` | `object` | The answer of Invoice Ninja |
+| `error` | `Error` | A field is not correct, or Invoice Ninja refused the request |
 
-### Output Schema
+### Output Structure
 
-When an operation succeeds, the response data from Invoice Ninja is emitted through the `success` port:
+**One quote** (create, get or update):
 
 ```json
 {
   "data": {
-    "id": "VolejRejNm",
-    "created_at": 1727974800,
-    "updated_at": 1727974800
+    "id": "K4oeEva0By",
+    "number": "0018",
+    "client_id": "VolejRejNm",
+    "status_id": "1",
+    "amount": 300,
+    "date": "2026-12-23",
+    "due_date": "2027-01-31",
+    "invoice_id": "",
+    "line_items": [
+      { "product_key": "Logo design", "cost": 150, "quantity": 2, "line_total": 300 }
+    ]
   }
 }
 ```
 
-For `getAll` operations, an array of matching records is returned under the `data` key:
+The real answer has more fields. The most useful ones:
+
+| Field | Description |
+|-------|-------------|
+| `data.id` | The ID to give to the other operations |
+| `data.number` | The number printed on the quote |
+| `data.status_id` | `1` draft, `2` sent, `3` approved by the client, `4` changed to an invoice |
+| `data.amount` | The total |
+| `data.invoice_id` | The invoice made from this quote, if there is one |
+
+After `sendQuote` or `emailQuote`, `data` is a list with the quote.
+
+**A list:** `data` is a list of quotes, and `meta.pagination` tells how many exist.
 
 ```json
 {
-  "data": [
-    {
-      "id": "VolejRejNm",
-      "created_at": 1727974800
-    }
+  "data": [{ "id": "VolejRejNm" }],
+  "meta": {
+    "pagination": { "total": 42, "count": 25, "per_page": 25, "current_page": 1, "total_pages": 2 }
+  }
+}
+```
+
+**Delete:** the deleted quote is in `data`.
+
+```json
+{
+  "success": true,
+  "message": "Resource successfully deleted",
+  "data": { "id": "VolejRejNm" }
+}
+```
+
+<!-- /SECTION: inputs-outputs -->
+
+---
+
+<!-- SECTION: examples -->
+## Examples
+
+### Example: Create a Quote
+
+| Field | Value |
+|-------|-------|
+| Operation | `createQuote` |
+| Client ID | `VolejRejNm` |
+| Line Items | `[{"product_key": "Logo design", "cost": 150, "quantity": 2}]` |
+| Due Date | `2027-01-31` |
+
+The result is a draft with an `amount` of `300`.
+
+---
+
+### Example: Send the Quote
+
+1. Add a second **Invoice Ninja - Quotes** node after the first one, and choose `sendQuote`.
+2. Click **Expression** next to **Quote ID**, open the first node, then `success`, then `data`, and choose `id`.
+
+The client receives the email, and the status becomes `2`.
+
+---
+
+### Example: Use the Items of an Order
+
+The previous step returns this order:
+
+```json
+{
+  "client": "VolejRejNm",
+  "items": [
+    { "name": "Logo design", "price": 150, "count": 2 },
+    { "name": "Hosting", "price": 90, "count": 1 }
   ]
 }
 ```
 
----
+1. Add a **Function** node before **Invoice Ninja - Quotes**. The field needs a text, so the list is changed with `JSON.stringify`:
 
-### Examples
-
-#### Example: `create`
-
-**Configuration:**
-```json
-{
-  "operation": "create",
-  "clientId": "VolejRejNm",
-  "lineItems": [
-    { "notes": "Consulting Services", "cost": 120, "quantity": 10 }
-  ],
-  "dueDate": "2026-11-15"
-}
+```javascript
+const lines = input.items.map((item) => ({
+  product_key: item.name,
+  cost: item.price,
+  quantity: item.count,
+}));
+return { client: input.client, lines: JSON.stringify(lines) };
 ```
 
-**Output (`success`):**
-```json
-{
-  "data": {
-    "id": "Qte1088dF",
-    "client_id": "VolejRejNm",
-    "amount": 1200,
-    "status_id": "1",
-    "created_at": 1727974800
-  }
-}
-```
+2. In **Invoice Ninja - Quotes**, choose `createQuote`. Click **Expression** next to **Client ID**, open **Function**, then `success`, and choose `client`.
+3. Do the same for **Line Items** with `lines`.
 
-#### Example: `get`
+The quote has two lines and a total of `390`.
 
-**Configuration:**
-```json
-{
-  "operation": "get",
-  "id": "VolejRejNm"
-}
-```
-
-#### Example: `getAll` with Filters
-
-**Configuration:**
-```json
-{
-  "operation": "getAll",
-  "statusId": "1"
-}
-```
-
-#### Example: `delete`
-
-**Configuration:**
-```json
-{
-  "operation": "delete",
-  "id": "VolejRejNm"
-}
-```
-
----
-
-### HTTP Request Node Fallback Guidance
-
-If your workflow requires specialized Invoice Ninja endpoints not directly exposed by this action node (such as raw PDF binary downloads, account backups, or custom bulk actions), you can use Fusion's core **HTTP Request** node as a fallback:
-
-1. Add an **HTTP Request** node to your canvas.
-2. Set **Method** to `GET`, `POST`, or `PUT`.
-3. Set **URL** to: `https://<your-ninja-domain>/api/v1/<endpoint>`.
-4. Include the required headers:
-   - `X-Api-Token`: `{{secrets.INVOICE_NINJA_API_TOKEN}}`
-   - `X-Requested-With`: `XMLHttpRequest`
-   - `Content-Type`: `application/json`
-<!-- /SECTION: inputs-outputs -->
+<!-- /SECTION: examples -->
 
 ---
 
 <!-- SECTION: workflow-example -->
 ## Workflow Integration
 
-### Sample Workflow: Generate and Email Estimate from Web Inquiry
-
-Receive a website proposal request form and immediately dispatch a quote to the client.
+### Example Workflow
 
 ```fusion-workflow
 src: example.workflow.json
-title: Generate and Email Estimate from Web Inquiry
+title: Create a quote in Invoice Ninja
 ```
 
-**How it flows:**
-1. Website inquiry triggers workflow.
-2. **Invoice Ninja Quotes** (`create`) generates the proposal.
-3. The quote is emailed directly to the prospect via `email` operation.
+Start the workflow, then click the **Manual Trigger**. The new quote appears in the **Log** node. Type your own **Host**, **API Token** and **Client ID** first.
 
 ### Common Patterns
 
-- **Form ➔ Quote ➔ Email:** Webhook ➔ Quotes (`create`) ➔ Quotes (`email`)
-- **Quote Status Audit:** Cron ➔ Quotes (`getAll`) ➔ Slack follow-up reminder
-- **Quote Retrieval:** API Trigger ➔ Quotes (`get`)
+- **Price request:** Webhook Trigger → Invoice Ninja - Quotes (create) → Invoice Ninja - Quotes (send)
+- **Follow-up:** Schedule → Invoice Ninja - Quotes (list) → keep the quotes with the status `2`
+
 <!-- /SECTION: workflow-example -->
 
 ---
@@ -260,30 +286,37 @@ title: Generate and Email Estimate from Web Inquiry
 
 ### Common Issues
 
-#### `401 Unauthorized`
-- **Cause:** Missing, invalid, or expired `apiToken`.
-- **Solution:** Generate or verify your API token in Invoice Ninja under **Settings &gt; Account Management &gt; API Tokens**. Ensure the token has adequate permissions.
+#### The client does not receive the email
 
-#### `404 Not Found`
-- **Cause:** The requested entity ID does not exist, was permanently deleted, or belongs to a different company account.
-- **Solution:** Confirm the record ID in your Invoice Ninja dashboard. For self-hosted setups, check that the `baseUrl` does not contain extra subpath prefixes.
+**Cause:** The contact has no email, or email is not set up in Invoice Ninja.
 
-#### `422 Unprocessable Entity`
-- **Cause:** Validation failed on the remote server (e.g., missing required fields, invalid date formats, or malformed line items).
-- **Solution:** Inspect the error output for specific field validation messages. Ensure all dates use the `YYYY-MM-DD` standard format.
+**Solution:** Add an email to the client, and check the email settings of Invoice Ninja.
 
-#### `Self-Hosted Connection Refused / Timeout`
-- **Cause:** Firewall, reverse proxy (Nginx, Traefik), or SSL certificate issue preventing the request from reaching the Invoice Ninja server.
-- **Solution:** Verify network connectivity and make sure the reverse proxy forwards the `X-Api-Token` and `X-Requested-With` headers without stripping them.
+#### Only a part of the list is returned
 
-### Error Codes
+**Cause:** The result has one page of 25 records.
 
-| Code | Message | Solution |
-|------|---------|----------|
-| `401` | Unauthorized | Check that `apiToken` is valid and not expired |
-| `404` | Not Found | Verify the target resource `id` |
-| `422` | Unprocessable Entity | Ensure all required fields and valid formats are provided |
-| `ECONNREFUSED` | Connection Refused | Check host availability and SSL certificate validity |
+**Solution:** Raise **Limit**, or read the next pages with **Page** until `current_page` is equal to `total_pages`.
+
+#### The connection fails
+
+**Cause:** **Host** is wrong, or the server cannot be reached from Fusion.
+
+**Solution:** Open the address in a browser. A server on your own computer or private network must be reachable by Fusion, with `https`.
+
+### Error Reference
+
+| Message | Cause | Solution |
+|---------|-------|----------|
+| `host is required` | **Host** is empty | Type the address of your Invoice Ninja |
+| `apiToken is required` | **API Token** is empty | Paste your token |
+| `Credentials require HTTPS to avoid sending API tokens over plaintext connections.` | **Host** starts with `http://` | Use an address with `https://` |
+| `Invoice Ninja API Error: 403 …` | The token is wrong or was deleted | Create a new token |
+| `Invalid secret` | Your server needs a secret | Fill in **API Secret** |
+| `Validation Error: 'quoteId' is required.` | **Quote ID** is empty | Give the ID of the quote |
+| `Invoice Ninja API Error: 404 …` | No quote has this ID | Check the ID. The number of a document is not its ID |
+| `clientId is required for createQuote` | **Client ID** is empty | Give the ID of the client |
+| `Validation Error: 'lineItems' must be valid JSON (an array of line item objects).` | **Line Items** is not correct JSON | Compare it with the example in **Line Items** above |
 
 <!-- /SECTION: troubleshooting -->
 
@@ -292,10 +325,10 @@ title: Generate and Email Estimate from Web Inquiry
 <!-- SECTION: related -->
 ## Related
 
-- [invoice-ninja-invoices](/docs/invoice-ninja-invoices)
-- [invoice-ninja-clients](/docs/invoice-ninja-clients)
-- [invoice-ninja-tasks](/docs/invoice-ninja-tasks)
-- [http-request](/docs/http-request)
+- [Invoice Ninja Clients](/docs/invoice-ninja-clients) - Create and find the customers
+- [Invoice Ninja Invoices](/docs/invoice-ninja-invoices) - Create and send the invoices
+- [Invoice Ninja Payments](/docs/invoice-ninja-payments) - Record the money received
+- [Function](/docs/function) - Change the data with your own code
 
 <!-- /SECTION: related -->
 
@@ -306,5 +339,6 @@ title: Generate and Email Estimate from Web Inquiry
 
 | Version | Date | Changes |
 |---------|------|---------|
-| 1.0.0 | 2026-10-03 | Initial release of modular Invoice Ninja action node |
+| 1.0.0 | 2026-12-23 | Initial release |
+
 <!-- /SECTION: changelog -->
