@@ -1,5 +1,4 @@
-[
-  {
+{
     "name": "Raise Error",
     "variables": {},
     "secretNames": [],
@@ -92,4 +91,3 @@
     ],
     "tracingEnabled": false
   }
-]
