@@ -1,111 +1,109 @@
-[
-  {
-    "name": "example pub-med-get-summaries",
-    "variables": {},
-    "secrets": {},
-    "nodes": [
-      {
-        "id": "manual-trigger-1",
-        "position": {
-          "x": 120,
-          "y": 180
-        },
-        "type": "trigger",
-        "width": 64,
-        "height": 64,
-        "data": {
-          "name": "manual-trigger",
-          "label": "Manual Trigger",
-          "inputs": {},
-          "outputs": {
-            "success": {
-              "label": "Success"
-            },
-            "error": {
-              "label": "Error"
-            }
-          },
-          "description": "Triggers the workflow manually.",
-          "showRunningStatus": false,
-          "parameters": {}
-        }
+{
+  "name": "example pub-med-get-summaries",
+  "variables": {},
+  "secrets": {},
+  "nodes": [
+    {
+      "id": "manual-trigger-1",
+      "position": {
+        "x": 120,
+        "y": 180
       },
-      {
-        "id": "pub-med-get-summaries-1",
-        "position": {
-          "x": 340,
-          "y": 180
+      "type": "trigger",
+      "width": 64,
+      "height": 64,
+      "data": {
+        "name": "manual-trigger",
+        "label": "Manual Trigger",
+        "inputs": {},
+        "outputs": {
+          "success": {
+            "label": "Success"
+          },
+          "error": {
+            "label": "Error"
+          }
         },
-        "type": "action",
-        "width": 64,
-        "height": 64,
-        "data": {
-          "name": "pub-med-get-summaries",
-          "label": "PubMed Get Summaries",
-          "inputs": {
-            "input": {
-              "label": "Input"
-            }
-          },
-          "outputs": {
-            "success": {
-              "label": "Success"
-            },
-            "error": {
-              "label": "Error"
-            }
-          },
-          "description": "Retrieve full article data for PubMed IDs using esummary + efetch API.",
-          "showRunningStatus": true,
-          "parameters": {}
-        }
-      },
-      {
-        "id": "log-1",
-        "position": {
-          "x": 560,
-          "y": 180
-        },
-        "type": "display",
-        "width": 64,
-        "height": 64,
-        "data": {
-          "name": "log",
-          "label": "Log",
-          "inputs": {
-            "input": {
-              "label": "Input"
-            }
-          },
-          "outputs": {
-            "success": {
-              "label": "Success"
-            }
-          },
-          "description": "Logs the input data to the console.",
-          "showRunningStatus": false,
-          "parameters": {}
-        }
+        "description": "Triggers the workflow manually.",
+        "showRunningStatus": false,
+        "parameters": {}
       }
-    ],
-    "connections": [
-      {
-        "id": "edge-manual-trigger-1-pub-med-get-summaries-1",
-        "type": "directed",
-        "source": "manual-trigger-1",
-        "sourceHandle": "success",
-        "target": "pub-med-get-summaries-1",
-        "targetHandle": "input"
+    },
+    {
+      "id": "pub-med-get-summaries-1",
+      "position": {
+        "x": 340,
+        "y": 180
       },
-      {
-        "id": "edge-pub-med-get-summaries-1-log-1",
-        "type": "directed",
-        "source": "pub-med-get-summaries-1",
-        "sourceHandle": "success",
-        "target": "log-1",
-        "targetHandle": "input"
+      "type": "action",
+      "width": 64,
+      "height": 64,
+      "data": {
+        "name": "pub-med-get-summaries",
+        "label": "PubMed Get Summaries",
+        "inputs": {
+          "input": {
+            "label": "Input"
+          }
+        },
+        "outputs": {
+          "success": {
+            "label": "Success"
+          },
+          "error": {
+            "label": "Error"
+          }
+        },
+        "description": "Retrieve full article data for PubMed IDs using esummary + efetch API.",
+        "showRunningStatus": true,
+        "parameters": {}
       }
-    ],
-    "tracingEnabled": true
-  }
-]
+    },
+    {
+      "id": "log-1",
+      "position": {
+        "x": 560,
+        "y": 180
+      },
+      "type": "display",
+      "width": 64,
+      "height": 64,
+      "data": {
+        "name": "log",
+        "label": "Log",
+        "inputs": {
+          "input": {
+            "label": "Input"
+          }
+        },
+        "outputs": {
+          "success": {
+            "label": "Success"
+          }
+        },
+        "description": "Logs the input data to the console.",
+        "showRunningStatus": false,
+        "parameters": {}
+      }
+    }
+  ],
+  "connections": [
+    {
+      "id": "edge-manual-trigger-1-pub-med-get-summaries-1",
+      "type": "directed",
+      "source": "manual-trigger-1",
+      "sourceHandle": "success",
+      "target": "pub-med-get-summaries-1",
+      "targetHandle": "input"
+    },
+    {
+      "id": "edge-pub-med-get-summaries-1-log-1",
+      "type": "directed",
+      "source": "pub-med-get-summaries-1",
+      "sourceHandle": "success",
+      "target": "log-1",
+      "targetHandle": "input"
+    }
+  ],
+  "tracingEnabled": true
+}
