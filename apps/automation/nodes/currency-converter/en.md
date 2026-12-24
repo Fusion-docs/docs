@@ -1,12 +1,12 @@
 ---
 node_id: "currency-converter"
 title: "Currency Converter"
-description: "Convert currencies and get exchange rates with historical data support"
+description: "Convert an amount between currencies and get the latest or historical exchange rates from ExchangeRate-API."
 category: "Business & Commerce"
 subcategory: "Finance & Accounting"
-version: "1.0.0"
+version: "1.1.0"
 language: "en"
-last_updated: "2026-08-06"
+last_updated: "2026-12-24"
 author: "Fusion Team"
 tags:
   - currency
@@ -19,35 +19,19 @@ related_nodes:
   - http-request
 ---
 
-<!-- SECTION: header -->
+<!-- SECTION: overview -->
 # Currency Converter
 
-> **Category:**Business & Commerce | **Type:** Action Node
+> **Category:** Business & Commerce &nbsp;&nbsp;|&nbsp;&nbsp;**Type:** Action Node
 
-Convert currencies, retrieve exchange rates, and optionally work with historical exchange data.
-
-<!-- /SECTION: header -->
-
----
-
-<!-- SECTION: overview -->
-## Overview
-
-The **Currency Converter** node helps convert amounts between currencies and retrieve current or historical exchange rates. It is useful for invoices, financial workflows, multi-currency reporting, and pricing automation.
-
-### Key Features
-
-- **Currency Conversion:** Convert an amount from one currency to another
-- **Exchange Rate Lookup:** Retrieve the latest market rate for a currency pair
-- **Historical Data Support:** Access exchange rates for specific dates
-- **Simple Configuration:** Use a compact set of parameters for common financial use cases
+Convert an **amount** from one currency to another, list the **latest exchange rates** of a currency, or get the rates of a **past date**. Rates come from **ExchangeRate-API**. Conversion and latest rates work **without a key**; historical rates need a paid key.
 
 ### Use Cases
 
-- Convert transaction values to the base currency
-- Prepare invoices or quotes in multiple currencies
-- Pull historical exchange rates for reporting
-- Automate financial calculations in business workflows
+- **Invoices and quotes:** Show prices in the client's currency.
+- **Reporting:** Convert sales in several currencies to one base currency.
+- **Accounting:** Get the rate of the day of a transaction.
+- **Alerts:** Check a rate every day and notify when it passes a threshold.
 
 <!-- /SECTION: overview -->
 
@@ -56,23 +40,26 @@ The **Currency Converter** node helps convert amounts between currencies and ret
 <!-- SECTION: configuration -->
 ## Configuration
 
+### Authentication
+
+| Parameter | Type | Required | Description |
+|-----------|------|----------|-------------|
+| `apiKey` | `string` | Only for `getHistoricalRates` | ExchangeRate-API key. Leave empty to use the free endpoint (rates updated once a day). |
+
+Get a key at **exchangerate-api.com** (free plan available). Historical rates need a **Pro, Business or Volume** plan.
+
 ### Parameters
 
-| Parameter | Type | Required | Default | Description |
-|-----------|------|----------|---------|-------------|
-| `fromCurrency` | `string` | ✅ Yes | — | Source currency code such as `USD` |
-| `toCurrency` | `string` | ✅ Yes | — | Target currency code such as `EUR` |
-| `amount` | `number` | ✅ Yes | — | Amount to convert |
-| `date` | `string` | ❌ No | — | Optional date for historical exchange rate lookup |
+| Parameter | Type | Operation | Default | Description |
+|-----------|------|-----------|---------|-------------|
+| `operation` | `enum` | all | `convert` | `convert`, `getLatestRates` or `getHistoricalRates`. |
+| `amount` | `number` | `convert` | `1` | Amount to convert. |
+| `from` | `string` | `convert` | `USD` | Source currency code (ISO 4217), e.g. `USD`. |
+| `to` | `string` | `convert` | `EUR` | Target currency code, e.g. `MAD`. |
+| `baseCurrency` | `string` | `getLatestRates`, `getHistoricalRates` | `USD` | Currency the rates are given for. |
+| `date` | `string` | `getHistoricalRates` | — | Date of the rates, `YYYY-MM-DD`. |
 
-### Example
-
-```text
-fromCurrency: "USD"
-toCurrency: "EUR"
-amount: 100
-date: "2026-01-15"
-```
+Use **upper-case** codes (`EUR`, not `eur`).
 
 <!-- /SECTION: configuration -->
 
@@ -85,14 +72,84 @@ date: "2026-01-15"
 
 | Input | Type | Description |
 |-------|------|-------------|
-| `input` | `any` | Optional incoming data that can drive the conversion values |
+| `input` | `any` | Triggers the node. Use upstream values in the parameters through expressions, e.g. `{{ input.total }}`. |
 
 ### Outputs
 
 | Output | Type | Description |
 |--------|------|-------------|
-| `success` | `object` | Conversion result or exchange rate data |
-| `error` | `object` | Error details if the conversion fails |
+| `success` | `object` | The result (see below). `success` is `true` when it worked. When something is wrong (unknown currency, missing key or date), the node answers here with `success: false` and an `error` message. |
+
+### Output Examples
+
+Rate values below are examples.
+
+#### convert
+
+```json
+{
+  "success": true,
+  "from": {
+    "currency": "USD",
+    "amount": 100
+  },
+  "to": {
+    "currency": "EUR",
+    "amount": 86
+  },
+  "rate": 0.86,
+  "date": "2026-12-24",
+  "formatted": "100 USD = 86.00 EUR"
+}
+```
+
+`to.amount` is not rounded; `formatted` shows it with 2 decimals.
+
+#### getLatestRates
+
+```json
+{
+  "success": true,
+  "base": "USD",
+  "date": "2026-12-24",
+  "rates": {
+    "USD": 1,
+    "EUR": 0.86,
+    "GBP": 0.75,
+    "MAD": 9.21,
+    "JPY": 156.4
+  }
+}
+```
+
+(The real list has about 160 currencies.)
+
+#### getHistoricalRates
+
+```json
+{
+  "success": true,
+  "base": "USD",
+  "date": "2026-01-15",
+  "rates": {
+    "USD": 1,
+    "EUR": 0.86,
+    "GBP": 0.74,
+    "MAD": 9.15
+  }
+}
+```
+
+#### Error
+
+```json
+{
+  "success": false,
+  "error": "Currency XYZ not found"
+}
+```
+
+With an API key, `date` is the last update time given by the API, e.g. `Thu, 24 Dec 2026 00:00:01 +0000`.
 
 <!-- /SECTION: inputs-outputs -->
 
@@ -114,7 +171,9 @@ title: Convert USD to EUR
 2. **Currency Converter Node:** Converts the amount.
 3. **Log Node:** Displays the result.
 
-### Example Configuration
+### Example Configurations
+
+#### Convert 100 USD to EUR
 
 ```json
 {
@@ -125,40 +184,77 @@ title: Convert USD to EUR
 }
 ```
 
+#### Latest rates for MAD
+
+```json
+{
+  "operation": "getLatestRates",
+  "baseCurrency": "MAD"
+}
+```
+
+#### Rates of a past date
+
+```json
+{
+  "operation": "getHistoricalRates",
+  "baseCurrency": "USD",
+  "date": "2026-01-15",
+  "apiKey": "{{ secrets.EXCHANGERATE_API_KEY }}"
+}
+```
+
 <!-- /SECTION: workflow-example -->
 
 ---
 
-<!-- SECTION: examples -->
-## Examples
+<!-- SECTION: security -->
+## Security
 
-### Example: Convert USD to EUR
+> Store the API key in Fusion's **Secrets** vault. Do not commit it into version control or exported workflows.
 
-```text
-fromCurrency: "USD"
-toCurrency: "EUR"
-amount: 100
-```
+- The key is sent in the request URL: do not log the URLs.
+- Rates are indicative market rates, not the rate a bank will apply. Check them before legal or accounting use.
 
-**Result:**
+<!-- /SECTION: security -->
 
-```json
-{
-  "amount": 100,
-  "fromCurrency": "USD",
-  "toCurrency": "EUR",
-  "rate": 0.92,
-  "convertedAmount": 92
-}
-```
+---
 
-### Example: Historical Rate Lookup
+<!-- SECTION: troubleshooting -->
+## Troubleshooting
 
-```text
-fromCurrency: "USD"
-toCurrency: "GBP"
-amount: 50
-date: "2025-12-01"
-```
+### Common Issues
 
-<!-- /SECTION: examples -->
+#### `Currency XYZ not found`
+- **Cause:** `to` is not a supported code, or is in lower case.
+- **Solution:** Use an upper-case ISO 4217 code, e.g. `EUR`.
+
+#### `Cannot read properties of undefined`
+- **Cause:** The API answered with an error instead of rates: wrong `from` / `baseCurrency`, invalid or inactive key, or quota reached.
+- **Solution:** Check the codes and the key in your ExchangeRate-API dashboard.
+
+#### `API key required for historical data`
+- **Cause:** `getHistoricalRates` without `apiKey`.
+- **Solution:** Set a key from a plan that includes historical data.
+
+#### `Date is required for historical rates`
+- **Cause:** `date` is empty.
+- **Solution:** Set a date as `YYYY-MM-DD`.
+
+#### `rates` is empty for a historical date
+- **Cause:** The plan does not include historical data, or the date is not available.
+- **Solution:** Check your plan, or use another date.
+
+<!-- /SECTION: troubleshooting -->
+
+---
+
+<!-- SECTION: changelog -->
+## Changelog
+
+| Version | Date | Changes |
+|---------|------|---------|
+| 1.1.0 | 2026-12-24 | Rewritten: real parameters (`operation`, `from`, `to`, `baseCurrency`, `apiKey`), output examples for each operation, example workflow |
+| 1.0.0 | 2026-08-06 | Initial documentation |
+
+<!-- /SECTION: changelog -->
