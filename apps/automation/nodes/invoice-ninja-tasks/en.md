@@ -56,14 +56,14 @@ A task describes a work to do or done for a client. With an hourly rate, Invoice
 ## Configuration
 
 1. Drag a **Manual Trigger**, a **Invoice Ninja - Tasks** node and a **Log** node to the canvas, and connect them in this order. Connect the `success` output to **Log**.
-2. Open the **Invoice Ninja - Tasks** node. Type the address of your Invoice Ninja in **Host** and your token in **API Token**.
+2. Open the **Invoice Ninja - Tasks** node. Type the address of your Invoice Ninja in **Host** and your token in **ApiToken**.
 3. Choose an **Operation** and fill in its fields.
 4. Save, start the workflow, then click the **Manual Trigger**.
 
 ### Get Your API Token
 
 1. Sign in to Invoice Ninja.
-2. Open **Settings**, then **Account Management**, then **API Tokens** (in some versions, it is under **Integrations**).
+2. Open **Settings**, then **Account Management**, then **Integrations**, then **API Tokens**.
 3. Create a token, give it a name and copy it.
 
 The token gives full access to your account. Keep it secret.
@@ -80,11 +80,11 @@ Invoice Ninja gives each record a short ID, such as `VolejRejNm`. It is not the 
 
 | Operation | What it does | Fields to fill in |
 |-----------|--------------|-------------------|
-| `listTasks` or `getAllTasks` | Read the tasks, page by page. The two do the same | **Client ID**, **Project ID**, **Limit**, **Page** |
-| `getTask` | Read one task | **Task ID** |
-| `createTask` | Create a task | **Task Description**, and the other fields if you want |
-| `updateTask` | Change a task. The empty fields are not changed | **Task ID**, and the fields to change |
-| `deleteTask` | Delete a task | **Task ID** |
+| `listTasks` or `getAllTasks` | Read the tasks, page by page. The two do the same | **ClientId**, **ProjectId**, **Limit**, **Page** |
+| `getTask` | Read one task | **TaskId** |
+| `createTask` | Create a task | **TaskDescription**, and the other fields if you want |
+| `updateTask` | Change a task. The empty fields are not changed | **TaskId**, and the fields to change |
+| `deleteTask` | Delete a task | **TaskId** |
 
 ### Parameters
 
@@ -92,12 +92,12 @@ Invoice Ninja gives each record a short ID, such as `VolejRejNm`. It is not the 
 |-------------------|------|------|----------|---------|-------------|
 | Operation | `operation` | `string` | ✅ Yes | `listTasks` | What to do: see the table above |
 | Host | `host` | `string` | ✅ Yes | — | The address of your Invoice Ninja: `https://invoicing.co` for the hosted version, or the address of your own server. It must use `https` |
-| API Token | `apiToken` | `string` | ✅ Yes | — | Your token |
-| API Secret | `apiSecret` | `string` | ❌ No | — | Only for your own server, when a secret (`API_SECRET`) is set in its settings |
-| Task ID | `taskId` | `string` | For get, update and delete | — | The ID of the task |
-| Client ID | `clientId` | `string` | ❌ No | — | The client of this task. In the lists, keep only the tasks of this client |
-| Project ID | `projectId` | `string` | ❌ No | — | The project of this task. In the lists, keep only the tasks of this project. The ID is in the address of the browser, when the project is open in Invoice Ninja |
-| Task Description | `taskDescription` | `string` | For create | — | What there is to do |
+| ApiToken | `apiToken` | `string` | ✅ Yes | — | Your token |
+| ApiSecret | `apiSecret` | `string` | ❌ No | — | Only for your own server, when a secret (`API_SECRET`) is set in its settings |
+| TaskId | `taskId` | `string` | For get, update and delete | — | The ID of the task |
+| ClientId | `clientId` | `string` | ❌ No | — | The client of this task. In the lists, keep only the tasks of this client |
+| ProjectId | `projectId` | `string` | ❌ No | — | The project of this task. In the lists, keep only the tasks of this project. The ID is in the address of the browser, when the project is open in Invoice Ninja |
+| TaskDescription | `taskDescription` | `string` | For create | — | What there is to do |
 | Rate | `rate` | `string` | ❌ No | — | The price of one hour, such as `50` or `49.99` |
 | Limit | `limit` | `number` | ❌ No | `25` | For the lists. The number of tasks in one page |
 | Page | `page` | `number` | ❌ No | `1` | For the lists. The page to read |
@@ -189,15 +189,15 @@ The real answer has more fields. The most useful ones:
 | Field | Value |
 |-------|-------|
 | Operation | `createTask` |
-| Task Description | `Draw the logo` |
-| Client ID | `VolejRejNm` |
+| TaskDescription | `Draw the logo` |
+| ClientId | `VolejRejNm` |
 | Rate | `49.99` |
 
 ---
 
 ### Example: Price of the Work of a Project
 
-1. In **Invoice Ninja - Tasks**, choose `listTasks`, type the **Project ID** and `100` in **Limit**.
+1. In **Invoice Ninja - Tasks**, choose `listTasks`, type the **ProjectId** and `100` in **Limit**.
 2. Add a **Function** node with this code. `duration` is in seconds:
 
 ```javascript
@@ -219,7 +219,7 @@ src: example.workflow.json
 title: Create a task in Invoice Ninja
 ```
 
-Start the workflow, then click the **Manual Trigger**. The task appears in the **Log** node. Type your own **Host** and **API Token** first.
+Start the workflow, then click the **Manual Trigger**. The task appears in the **Log** node. Type your own **Host** and **ApiToken** first.
 
 ### Common Patterns
 
@@ -252,13 +252,13 @@ Start the workflow, then click the **Manual Trigger**. The task appears in the *
 | Message | Cause | Solution |
 |---------|-------|----------|
 | `host is required` | **Host** is empty | Type the address of your Invoice Ninja |
-| `apiToken is required` | **API Token** is empty | Paste your token |
+| `apiToken is required` | **ApiToken** is empty | Paste your token |
 | `Credentials require HTTPS to avoid sending API tokens over plaintext connections.` | **Host** starts with `http://` | Use an address with `https://` |
 | `Invoice Ninja API Error: 403 …` | The token is wrong or was deleted | Create a new token |
-| `Invalid secret` | Your server needs a secret | Fill in **API Secret** |
-| `Validation Error: 'taskId' is required.` | **Task ID** is empty | Give the ID of the task |
+| `Invalid secret` | Your server needs a secret | Fill in **ApiSecret** |
+| `Validation Error: 'taskId' is required.` | **TaskId** is empty | Give the ID of the task |
 | `Invoice Ninja API Error: 404 …` | No task has this ID | Check the ID. The number of a document is not its ID |
-| `taskDescription is required for createTask` | **Task Description** is empty | Type the text of the task |
+| `taskDescription is required for createTask` | **TaskDescription** is empty | Type the text of the task |
 | `Validation Error: 'rate' must contain digits only, with an optional decimal part (e.g. 75 or 75.50).` | **Rate** has letters, spaces or a currency | Type only the number |
 | `rate: Invalid string` | The value chosen with **Expression** is a number | Change it to a text with `String(…)` in a **Function** node |
 
