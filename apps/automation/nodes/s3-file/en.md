@@ -96,6 +96,40 @@ The **S3 Compatible - File** node handles object-level operations across S3-comp
 
 ---
 
+<!-- SECTION: workflow-example -->
+## Workflow Integration
+
+### Example Workflow
+
+```fusion-workflow
+src: example.workflow.json
+title: List files in a bucket
+```
+
+### How it flows
+
+1. **Manual Trigger:** Starts the workflow.
+2. **S3 Compatible - File Node:** Lists the files of the bucket.**
+3. **Log Node:** Displays the result.
+
+### Example Configuration
+
+```json
+{
+  "operation": "list",
+  "region": "eu-west-3",
+  "accessKeyId": "{{ secrets.S3_ACCESS_KEY_ID }}",
+  "secretAccessKey": "{{ secrets.S3_SECRET_ACCESS_KEY }}",
+  "bucketName": "my-company-files",
+  "prefix": "reports/2026/",
+  "maxKeys": 100
+}
+```
+
+<!-- /SECTION: workflow-example -->
+
+---
+
 <!-- SECTION: examples -->
 
 ## Examples

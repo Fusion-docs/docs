@@ -84,6 +84,39 @@ The **S3 Compatible - Folder** node treats prefixes as folders and helps list pr
 
 ---
 
+<!-- SECTION: workflow-example -->
+## Workflow Integration
+
+### Example Workflow
+
+```fusion-workflow
+src: example.workflow.json
+title: List folders in a bucket
+```
+
+### How it flows
+
+1. **Manual Trigger:** Starts the workflow.
+2. **S3 Compatible - Folder Node:** Lists the folders of the bucket.**
+3. **Log Node:** Displays the result.
+
+### Example Configuration
+
+```json
+{
+  "operation": "list",
+  "region": "eu-west-3",
+  "accessKeyId": "{{ secrets.S3_ACCESS_KEY_ID }}",
+  "secretAccessKey": "{{ secrets.S3_SECRET_ACCESS_KEY }}",
+  "bucketName": "my-company-files",
+  "folderPath": "reports/"
+}
+```
+
+<!-- /SECTION: workflow-example -->
+
+---
+
 <!-- SECTION: examples -->
 
 ## Examples
