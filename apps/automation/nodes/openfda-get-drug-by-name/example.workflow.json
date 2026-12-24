@@ -1,71 +1,57 @@
 {
-  "name": "OpenFDA Get Drug by Name Example",
+  "name": "OpenFDA Get Drug by Name",
   "nodes": [
     {
-      "id": "jyb97hf58zxaqtd0hav1gyoy",
       "position": {
-        "x": 722.5,
-        "y": 561.5
+        "x": 0,
+        "y": 0
       },
-      "type": "display",
-      "width": 256,
-      "height": 100,
-      "dragHandle": ".drag-handle__custom",
-      "data": {
-        "name": "log",
-        "label": "Log",
-        "inputs": {
-          "input": {
-            "label": "Input"
-          }
-        },
-        "outputs": {
-          "success": {
-            "label": "Success",
-            "isConnectable": false
-          }
-        },
-        "description": "Logs the input data to the console.",
-        "showRunningStatus": false,
-        "parameters": {}
-      }
-    },
-    {
-      "id": "urdujw500sp5vq4gsi4f6v1e",
-      "position": {
-        "x": 316,
-        "y": 577
+      "width": 72,
+      "height": 72,
+      "measured": {
+        "width": 72,
+        "height": 72
       },
+      "id": "rcsxgo7zkeet49a5hin77psf",
       "type": "trigger",
-      "width": 64,
-      "height": 64,
       "data": {
+        "description": "Triggers the workflow manually.",
+        "showRunningStatus": false,
         "name": "manual-trigger",
         "label": "Manual Trigger",
         "inputs": {},
         "outputs": {
           "success": {
-            "label": "Success"
+            "label": "Success",
+            "isConnectable": null
           },
           "error": {
-            "label": "Error"
+            "label": "Error",
+            "isConnectable": null
           }
         },
-        "description": "Triggers the workflow manually.",
-        "showRunningStatus": false,
-        "parameters": {}
-      }
+        "parameters": {},
+        "defaultOutput": null
+      },
+      "inputs": null,
+      "outputs": null
     },
     {
-      "id": "vm0dpaekz7qnbx7vrf0jh8tt",
       "position": {
-        "x": 475.75,
-        "y": 572.25
+        "x": 155,
+        "y": 0
       },
+      "width": 72,
+      "height": 72,
+      "measured": {
+        "width": 72,
+        "height": 72
+      },
+      "id": "ajwankki06t8ngy8uqd00k0o",
       "type": "action",
-      "width": 64,
-      "height": 64,
       "data": {
+        "description": "Get drug information by brand name from OpenFDA",
+        "showRunningStatus": true,
         "name": "openfda-get-drug-by-name",
         "label": "OpenFDA Get Drug by Name",
         "inputs": {
@@ -75,40 +61,31 @@
         },
         "outputs": {
           "success": {
-            "label": "Success"
+            "label": "Success",
+            "isConnectable": null
           },
           "error": {
-            "label": "Error"
+            "label": "Error",
+            "isConnectable": null
           }
         },
-        "description": "Get drug information by brand name from OpenFDA",
-        "showRunningStatus": true,
-        "parameters": {}
-      }
+        "parameters": {
+          "drugName": "Tylenol"
+        },
+        "defaultOutput": null
+      },
+      "inputs": null,
+      "outputs": null
     }
   ],
   "connections": [
     {
-      "source": "urdujw500sp5vq4gsi4f6v1e",
-      "sourceHandle": "success",
-      "target": "vm0dpaekz7qnbx7vrf0jh8tt",
-      "targetHandle": "input",
       "type": "directed",
-      "id": "xy-edge__urdujw500sp5vq4gsi4f6v1esuccess-vm0dpaekz7qnbx7vrf0jh8ttinput",
-      "data": {
-        "isAnimated": false
-      }
-    },
-    {
-      "source": "vm0dpaekz7qnbx7vrf0jh8tt",
+      "id": "xy-edge__rcsxgo7zkeet49a5hin77psfsuccess-ajwankki06t8ngy8uqd00k0oinput",
+      "source": "rcsxgo7zkeet49a5hin77psf",
+      "target": "ajwankki06t8ngy8uqd00k0o",
       "sourceHandle": "success",
-      "target": "jyb97hf58zxaqtd0hav1gyoy",
-      "targetHandle": "input",
-      "type": "directed",
-      "id": "xy-edge__vm0dpaekz7qnbx7vrf0jh8ttsuccess-jyb97hf58zxaqtd0hav1gyoyinput",
-      "data": {
-        "isAnimated": false
-      }
+      "targetHandle": "input"
     }
   ]
 }
