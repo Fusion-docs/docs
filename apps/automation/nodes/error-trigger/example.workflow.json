@@ -1,5 +1,4 @@
-[
-  {
+{
     "name": "Error Trigger",
     "variables": {},
     "secretNames": [],
@@ -93,4 +92,3 @@
     ],
     "tracingEnabled": false
   }
-]
