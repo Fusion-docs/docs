@@ -1,16 +1,28 @@
 {
   "name": "Parse CSV",
+  "variables": {},
+  "secretNames": [],
   "nodes": [
     {
-      "id": "n3",
-      "type": "action",
       "position": {
-        "x": 242,
-        "y": 0
+        "x": 493.5,
+        "y": 384
       },
       "width": 72,
       "height": 72,
+      "measured": {
+        "width": 72,
+        "height": 72
+      },
+      "selected": true,
+      "id": "ydc5w3tc5gpq83deqg72b4lc",
+      "type": "action",
       "data": {
+        "description": "Parse CSV string to array of objects.",
+        "showRunningStatus": false,
+        "metadata": {
+          "headers": "checkbox"
+        },
         "name": "parse-csv",
         "label": "Parse CSV",
         "inputs": {
@@ -20,24 +32,38 @@
         },
         "outputs": {
           "success": {
-            "label": "Success"
+            "label": "Success",
+            "isConnectable": null
           },
           "error": {
-            "label": "Error"
+            "label": "Error",
+            "isConnectable": null
           }
-        }
-      }
+        },
+        "parameters": {
+          "headers": true
+        },
+        "defaultOutput": null
+      },
+      "inputs": null,
+      "outputs": null
     },
     {
-      "id": "n4",
-      "type": "display",
       "position": {
-        "x": 364,
-        "y": 14
+        "x": 614.5,
+        "y": 398
       },
-      "width": 72,
-      "height": 72,
+      "dragHandle": ".drag-handle__custom",
+      "measured": {
+        "width": 352,
+        "height": 87
+      },
+      "selected": false,
+      "id": "f07izpxmt6stjqkpbz0kizn1",
+      "type": "display",
       "data": {
+        "description": "Logs the input data to the console.",
+        "showRunningStatus": false,
         "name": "log",
         "label": "Log",
         "inputs": {
@@ -47,21 +73,34 @@
         },
         "outputs": {
           "success": {
-            "label": "Success"
+            "label": "Success",
+            "isConnectable": false
           }
-        }
-      }
+        },
+        "parameters": {},
+        "defaultOutput": null
+      },
+      "inputs": null,
+      "outputs": null
     },
     {
-      "id": "n2",
-      "type": "action",
       "position": {
-        "x": 122,
-        "y": 2
+        "x": 372.5,
+        "y": 386
       },
       "width": 72,
       "height": 72,
+      "measured": {
+        "width": 72,
+        "height": 72
+      },
+      "selected": false,
+      "id": "ug2lun3fqbs6hirvfbpcjg7t",
+      "type": "action",
       "data": {
+        "description": "Executes custom JavaScript code on the input data.",
+        "showRunningStatus": true,
+        "_morphing": false,
         "name": "function",
         "label": "Function",
         "inputs": {
@@ -71,62 +110,94 @@
         },
         "outputs": {
           "success": {
-            "label": "Success"
+            "label": "Success",
+            "isConnectable": null
           },
           "error": {
-            "label": "Error"
+            "label": "Error",
+            "isConnectable": null
           }
-        }
-      }
+        },
+        "parameters": {
+          "code": "return \"item,qty\\nTea,2\\nPaint,1\";"
+        },
+        "defaultOutput": null
+      },
+      "inputs": null,
+      "outputs": null
     },
     {
-      "id": "n1",
-      "type": "trigger",
       "position": {
-        "x": 0,
-        "y": 0
+        "x": 251,
+        "y": 384.5
       },
       "width": 72,
       "height": 72,
+      "measured": {
+        "width": 72,
+        "height": 72
+      },
+      "selected": false,
+      "id": "z9b957k475gvqo29i5kxopnk",
+      "type": "trigger",
       "data": {
+        "description": "Starts the workflow exactly once, then stops.",
+        "showRunningStatus": true,
+        "_morphing": false,
         "name": "once",
         "label": "Once",
         "inputs": {},
         "outputs": {
           "success": {
-            "label": "Success"
+            "label": "Success",
+            "isConnectable": null
           },
           "error": {
-            "label": "Error"
+            "label": "Error",
+            "isConnectable": null
           }
-        }
-      }
+        },
+        "parameters": {},
+        "defaultOutput": null
+      },
+      "inputs": null,
+      "outputs": null
     }
   ],
   "connections": [
     {
-      "id": "edge-1",
       "type": "directed",
-      "source": "n2",
-      "target": "n3",
+      "id": "xy-edge__ug2lun3fqbs6hirvfbpcjg7tsuccess-ydc5w3tc5gpq83deqg72b4lcinput",
+      "data": {
+        "isAnimated": false
+      },
+      "source": "ug2lun3fqbs6hirvfbpcjg7t",
+      "target": "ydc5w3tc5gpq83deqg72b4lc",
       "sourceHandle": "success",
       "targetHandle": "input"
     },
     {
-      "id": "edge-2",
       "type": "directed",
-      "source": "n1",
-      "target": "n2",
+      "id": "xy-edge__z9b957k475gvqo29i5kxopnksuccess-ug2lun3fqbs6hirvfbpcjg7tinput",
+      "data": {
+        "isAnimated": false
+      },
+      "source": "z9b957k475gvqo29i5kxopnk",
+      "target": "ug2lun3fqbs6hirvfbpcjg7t",
       "sourceHandle": "success",
       "targetHandle": "input"
     },
     {
-      "id": "edge-3",
       "type": "directed",
-      "source": "n3",
-      "target": "n4",
+      "id": "xy-edge__ydc5w3tc5gpq83deqg72b4lcsuccess-f07izpxmt6stjqkpbz0kizn1input",
+      "data": {
+        "isAnimated": false
+      },
+      "source": "ydc5w3tc5gpq83deqg72b4lc",
+      "target": "f07izpxmt6stjqkpbz0kizn1",
       "sourceHandle": "success",
       "targetHandle": "input"
     }
-  ]
+  ],
+  "tracingEnabled": false
 }
