@@ -1,0 +1,144 @@
+{
+  "name": "Ask in a Teams chat and wait",
+  "variables": {},
+  "secretNames": [],
+  "nodes": [
+    {
+      "position": {
+        "x": 120,
+        "y": 120
+      },
+      "width": 72,
+      "height": 72,
+      "measured": {
+        "width": 72,
+        "height": 72
+      },
+      "id": "5dbab8c8c1512d9f0e9ec1dd",
+      "type": "trigger",
+      "data": {
+        "description": "Triggers the workflow manually.",
+        "showRunningStatus": false,
+        "name": "manual-trigger",
+        "label": "Manual Trigger",
+        "inputs": {},
+        "outputs": {
+          "success": {
+            "label": "Success",
+            "isConnectable": null
+          },
+          "error": {
+            "label": "Error",
+            "isConnectable": null
+          }
+        },
+        "parameters": {},
+        "defaultOutput": null
+      },
+      "inputs": null,
+      "outputs": null
+    },
+    {
+      "position": {
+        "x": 320,
+        "y": 120
+      },
+      "width": 72,
+      "height": 72,
+      "measured": {
+        "width": 72,
+        "height": 72
+      },
+      "id": "1a1a12630cceca579abe4d11",
+      "type": "action",
+      "data": {
+        "description": "Send a message to a chat and wait for replies (simple polling)",
+        "showRunningStatus": true,
+        "name": "teams-send-chat-message-and-wait",
+        "label": "Teams - Send Chat Message and Wait",
+        "inputs": {
+          "input": {
+            "label": "Input"
+          }
+        },
+        "outputs": {
+          "success": {
+            "label": "Success",
+            "isConnectable": null
+          },
+          "error": {
+            "label": "Error",
+            "isConnectable": null
+          }
+        },
+        "parameters": {
+          "tenantId": "",
+          "clientId": "",
+          "clientSecret": "",
+          "accessToken": "",
+          "chatId": "",
+          "contentType": "text",
+          "content": "Can you confirm? Reply yes or no.",
+          "waitForSeconds": 30,
+          "pollIntervalSeconds": 2
+        },
+        "defaultOutput": null
+      },
+      "inputs": null,
+      "outputs": null
+    },
+    {
+      "position": {
+        "x": 520,
+        "y": 110
+      },
+      "dragHandle": ".drag-handle__custom",
+      "measured": {
+        "width": 352,
+        "height": 87
+      },
+      "id": "2660ae28669f715d3ccb5aea",
+      "type": "display",
+      "data": {
+        "description": "Logs the input data to the console.",
+        "showRunningStatus": false,
+        "name": "log",
+        "label": "Log",
+        "inputs": {
+          "input": {
+            "label": "Input"
+          }
+        },
+        "outputs": {
+          "success": {
+            "label": "Success",
+            "isConnectable": false
+          }
+        },
+        "parameters": {},
+        "defaultOutput": null
+      },
+      "inputs": null,
+      "outputs": null
+    }
+  ],
+  "connections": [
+    {
+      "type": "directed",
+      "id": "xy-edge__5dbab8c8c1512d9f0e9ec1ddsuccess-1a1a12630cceca579abe4d11input",
+      "source": "5dbab8c8c1512d9f0e9ec1dd",
+      "target": "1a1a12630cceca579abe4d11",
+      "sourceHandle": "success",
+      "targetHandle": "input"
+    },
+    {
+      "type": "directed",
+      "id": "xy-edge__1a1a12630cceca579abe4d11success-2660ae28669f715d3ccb5aeainput",
+      "source": "1a1a12630cceca579abe4d11",
+      "target": "2660ae28669f715d3ccb5aea",
+      "sourceHandle": "success",
+      "targetHandle": "input"
+    }
+  ],
+  "tracingEnabled": true
+}
