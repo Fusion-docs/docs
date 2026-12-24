@@ -1,0 +1,199 @@
+{
+  "name": "Notion Search",
+  "variables": {},
+  "secretNames": [
+    "NOTION_TOKEN"
+  ],
+  "nodes": [
+    {
+      "position": {
+        "x": 697.5,
+        "y": 419
+      },
+      "width": 72,
+      "height": 72,
+      "measured": {
+        "width": 72,
+        "height": 72
+      },
+      "id": "b72onn2e38fsmkzx4934ba05",
+      "type": "action",
+      "data": {
+        "description": "Search pages and databases available to a Notion integration",
+        "showRunningStatus": true,
+        "name": "notion-search",
+        "label": "Notion Search",
+        "inputs": {
+          "input": {
+            "label": "Input"
+          }
+        },
+        "outputs": {
+          "success": {
+            "label": "Success",
+            "isConnectable": null
+          },
+          "error": {
+            "label": "Error",
+            "isConnectable": null
+          }
+        },
+        "parameters": {
+          "integrationToken": {
+            "$expr": "secret",
+            "path": "NOTION_TOKEN"
+          }
+        },
+        "defaultOutput": null
+      },
+      "inputs": null,
+      "outputs": null
+    },
+    {
+      "position": {
+        "x": 475.5,
+        "y": 419
+      },
+      "width": 72,
+      "height": 72,
+      "measured": {
+        "width": 72,
+        "height": 72
+      },
+      "id": "cmiiqft38nhip8r213ej83ff",
+      "type": "trigger",
+      "data": {
+        "description": "Starts the workflow exactly once, then stops.",
+        "showRunningStatus": true,
+        "name": "once",
+        "label": "Once",
+        "inputs": {},
+        "outputs": {
+          "success": {
+            "label": "Success",
+            "isConnectable": null
+          },
+          "error": {
+            "label": "Error",
+            "isConnectable": null
+          }
+        },
+        "parameters": {},
+        "defaultOutput": null
+      },
+      "inputs": null,
+      "outputs": null
+    },
+    {
+      "position": {
+        "x": 802.5,
+        "y": 473
+      },
+      "dragHandle": ".drag-handle__custom",
+      "measured": {
+        "width": 352,
+        "height": 263
+      },
+      "id": "vfyifm9usughan4a11selcnl",
+      "type": "display",
+      "data": {
+        "description": "Logs the input data to the console.",
+        "showRunningStatus": false,
+        "name": "log",
+        "label": "Log",
+        "inputs": {
+          "input": {
+            "label": "Input"
+          }
+        },
+        "outputs": {
+          "success": {
+            "label": "Success",
+            "isConnectable": false
+          }
+        },
+        "parameters": {},
+        "defaultOutput": null
+      },
+      "inputs": null,
+      "outputs": null
+    },
+    {
+      "position": {
+        "x": 586.5,
+        "y": 418.5
+      },
+      "width": 72,
+      "height": 72,
+      "measured": {
+        "width": 72,
+        "height": 72
+      },
+      "id": "l9tfcdct754m4nmsswihtohy",
+      "type": "action",
+      "data": {
+        "description": "Executes custom JavaScript code on the input data.",
+        "showRunningStatus": true,
+        "name": "function",
+        "label": "Function",
+        "inputs": {
+          "input": {
+            "label": "Input"
+          }
+        },
+        "outputs": {
+          "success": {
+            "label": "Success",
+            "isConnectable": null
+          },
+          "error": {
+            "label": "Error",
+            "isConnectable": null
+          }
+        },
+        "parameters": {
+          "code": "return { query: \"Sample table\" };"
+        },
+        "defaultOutput": null
+      },
+      "inputs": null,
+      "outputs": null
+    }
+  ],
+  "connections": [
+    {
+      "type": "directed",
+      "id": "xy-edge__b72onn2e38fsmkzx4934ba05success-vfyifm9usughan4a11selcnlinput",
+      "data": {
+        "isAnimated": false
+      },
+      "source": "b72onn2e38fsmkzx4934ba05",
+      "target": "vfyifm9usughan4a11selcnl",
+      "sourceHandle": "success",
+      "targetHandle": "input"
+    },
+    {
+      "type": "directed",
+      "id": "xy-edge__cmiiqft38nhip8r213ej83ffsuccess-l9tfcdct754m4nmsswihtohyinput",
+      "data": {
+        "isAnimated": false
+      },
+      "source": "cmiiqft38nhip8r213ej83ff",
+      "target": "l9tfcdct754m4nmsswihtohy",
+      "sourceHandle": "success",
+      "targetHandle": "input"
+    },
+    {
+      "type": "directed",
+      "id": "xy-edge__l9tfcdct754m4nmsswihtohysuccess-b72onn2e38fsmkzx4934ba05input",
+      "data": {
+        "isAnimated": false
+      },
+      "source": "l9tfcdct754m4nmsswihtohy",
+      "target": "b72onn2e38fsmkzx4934ba05",
+      "sourceHandle": "success",
+      "targetHandle": "input"
+    }
+  ],
+  "tracingEnabled": false
+}
