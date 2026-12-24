@@ -57,14 +57,14 @@ A new invoice is a draft. It becomes active when you send it by email or change 
 ## Configuration
 
 1. Drag a **Manual Trigger**, a **Invoice Ninja - Invoices** node and a **Log** node to the canvas, and connect them in this order. Connect the `success` output to **Log**.
-2. Open the **Invoice Ninja - Invoices** node. Type the address of your Invoice Ninja in **Host** and your token in **API Token**.
+2. Open the **Invoice Ninja - Invoices** node. Type the address of your Invoice Ninja in **Host** and your token in **ApiToken**.
 3. Choose an **Operation** and fill in its fields.
 4. Save, start the workflow, then click the **Manual Trigger**.
 
 ### Get Your API Token
 
 1. Sign in to Invoice Ninja.
-2. Open **Settings**, then **Account Management**, then **API Tokens** (in some versions, it is under **Integrations**).
+2. Open **Settings**, then **Account Management**, then **Integrations**, then **API Tokens**.
 3. Create a token, give it a name and copy it.
 
 The token gives full access to your account. Keep it secret.
@@ -81,12 +81,12 @@ Invoice Ninja gives each record a short ID, such as `VolejRejNm`. It is not the 
 
 | Operation | What it does | Fields to fill in |
 |-----------|--------------|-------------------|
-| `listInvoices` or `getAllInvoices` | Read the invoices, page by page. The two do the same | **Client ID**, **Status ID**, **Limit**, **Page** |
-| `getInvoice` | Read one invoice | **Invoice ID** |
-| `createInvoice` | Create a draft | **Client ID**, **Line Items**, **Due Date** |
-| `updateInvoice` | Change the lines, the due date or the status | **Invoice ID**, and the fields to change |
-| `sendInvoice` or `emailInvoice` | Send the invoice by email. The two do the same | **Invoice ID** |
-| `deleteInvoice` | Delete an invoice | **Invoice ID** |
+| `listInvoices` or `getAllInvoices` | Read the invoices, page by page. The two do the same | **ClientId**, **StatusId**, **Limit**, **Page** |
+| `getInvoice` | Read one invoice | **InvoiceId** |
+| `createInvoice` | Create a draft | **ClientId**, **LineItems**, **DueDate** |
+| `updateInvoice` | Change the lines, the due date or the status | **InvoiceId**, and the fields to change |
+| `sendInvoice` or `emailInvoice` | Send the invoice by email. The two do the same | **InvoiceId** |
+| `deleteInvoice` | Delete an invoice | **InvoiceId** |
 
 ### Parameters
 
@@ -94,19 +94,19 @@ Invoice Ninja gives each record a short ID, such as `VolejRejNm`. It is not the 
 |-------------------|------|------|----------|---------|-------------|
 | Operation | `operation` | `string` | ✅ Yes | `listInvoices` | What to do: see the table above |
 | Host | `host` | `string` | ✅ Yes | — | The address of your Invoice Ninja: `https://invoicing.co` for the hosted version, or the address of your own server. It must use `https` |
-| API Token | `apiToken` | `string` | ✅ Yes | — | Your token |
-| API Secret | `apiSecret` | `string` | ❌ No | — | Only for your own server, when a secret (`API_SECRET`) is set in its settings |
-| Invoice ID | `invoiceId` | `string` | For get, update, send and delete | — | The ID of the invoice |
-| Client ID | `clientId` | `string` | For create | — | The ID of the client. In the lists, keep only the invoices of this client |
-| Line Items | `lineItems` | `string` | ❌ No | — | The lines of the invoice, in JSON: see below. In an update, they replace all the old lines |
-| Due Date | `dueDate` | `string` | ❌ No | — | The last day to pay, such as `2027-01-31` |
-| Status ID | `statusId` | `string` | ❌ No | — | The status to set in an update, or to keep in the lists: see below |
+| ApiToken | `apiToken` | `string` | ✅ Yes | — | Your token |
+| ApiSecret | `apiSecret` | `string` | ❌ No | — | Only for your own server, when a secret (`API_SECRET`) is set in its settings |
+| InvoiceId | `invoiceId` | `string` | For get, update, send and delete | — | The ID of the invoice |
+| ClientId | `clientId` | `string` | For create | — | The ID of the client. In the lists, keep only the invoices of this client |
+| LineItems | `lineItems` | `string` | ❌ No | — | The lines of the invoice, in JSON: see below. In an update, they replace all the old lines |
+| DueDate | `dueDate` | `string` | ❌ No | — | The last day to pay, such as `2027-01-31` |
+| StatusId | `statusId` | `string` | ❌ No | — | The status to set in an update, or to keep in the lists: see below |
 | Limit | `limit` | `number` | ❌ No | `25` | For the lists. The number of invoices in one page |
 | Page | `page` | `number` | ❌ No | `1` | For the lists. The page to read |
 
 ### Line Items
 
-**Line Items** is a list in JSON, with one object per line:
+**LineItems** is a list in JSON, with one object per line:
 
 ```json
 [
@@ -126,7 +126,7 @@ Invoice Ninja gives each record a short ID, such as `VolejRejNm`. It is not the 
 
 ### Status ID
 
-| Status ID | Meaning | In a list | In an update |
+| StatusId | Meaning | In a list | In an update |
 |-----------|---------|-----------|--------------|
 | `1` | Draft | ✅ Yes | ❌ No |
 | `2` | Sent, not paid | ✅ Yes | ✅ Marks the invoice as sent, without an email |
@@ -185,7 +185,7 @@ The real answer has more fields. The most useful ones:
 |-------|-------------|
 | `data.id` | The ID to give to the other operations |
 | `data.number` | The number printed on the invoice |
-| `data.status_id` | The status: see **Status ID** |
+| `data.status_id` | The status: see **StatusId** |
 | `data.amount` | The total |
 | `data.balance` | What is still to pay. It is `0` for a draft |
 | `data.invitations[0].link` | The page where the client sees the invoice |
@@ -225,9 +225,9 @@ After `sendInvoice` or `emailInvoice`, `data` is a list with the invoice.
 | Field | Value |
 |-------|-------|
 | Operation | `createInvoice` |
-| Client ID | `VolejRejNm` |
-| Line Items | `[{"product_key": "Logo design", "cost": 150, "quantity": 2}]` |
-| Due Date | `2027-01-31` |
+| ClientId | `VolejRejNm` |
+| LineItems | `[{"product_key": "Logo design", "cost": 150, "quantity": 2}]` |
+| DueDate | `2027-01-31` |
 
 The result is a draft with an `amount` of `300`.
 
@@ -236,7 +236,7 @@ The result is a draft with an `amount` of `300`.
 ### Example: Send the Invoice
 
 1. Add a second **Invoice Ninja - Invoices** node after the first one, and choose `sendInvoice`.
-2. Click **Expression** next to **Invoice ID**, open the first node, then `success`, then `data`, and choose `id`.
+2. Click **Expression** next to **InvoiceId**, open the first node, then `success`, then `data`, and choose `id`.
 
 The client receives the email, and the status becomes `2`.
 
@@ -267,8 +267,8 @@ const lines = input.items.map((item) => ({
 return { client: input.client, lines: JSON.stringify(lines) };
 ```
 
-2. In **Invoice Ninja - Invoices**, choose `createInvoice`. Click **Expression** next to **Client ID**, open **Function**, then `success`, and choose `client`.
-3. Do the same for **Line Items** with `lines`.
+2. In **Invoice Ninja - Invoices**, choose `createInvoice`. Click **Expression** next to **ClientId**, open **Function**, then `success`, and choose `client`.
+3. Do the same for **LineItems** with `lines`.
 
 The invoice has two lines and a total of `390`.
 
@@ -286,7 +286,7 @@ src: example.workflow.json
 title: Create an invoice in Invoice Ninja
 ```
 
-Start the workflow, then click the **Manual Trigger**. The new invoice appears in the **Log** node. Type your own **Host**, **API Token** and **Client ID** first.
+Start the workflow, then click the **Manual Trigger**. The new invoice appears in the **Log** node. Type your own **Host**, **ApiToken** and **ClientId** first.
 
 ### Common Patterns
 
@@ -331,14 +331,14 @@ Start the workflow, then click the **Manual Trigger**. The new invoice appears i
 | Message | Cause | Solution |
 |---------|-------|----------|
 | `host is required` | **Host** is empty | Type the address of your Invoice Ninja |
-| `apiToken is required` | **API Token** is empty | Paste your token |
+| `apiToken is required` | **ApiToken** is empty | Paste your token |
 | `Credentials require HTTPS to avoid sending API tokens over plaintext connections.` | **Host** starts with `http://` | Use an address with `https://` |
 | `Invoice Ninja API Error: 403 …` | The token is wrong or was deleted | Create a new token |
-| `Invalid secret` | Your server needs a secret | Fill in **API Secret** |
-| `Validation Error: 'invoiceId' is required.` | **Invoice ID** is empty | Give the ID of the invoice |
+| `Invalid secret` | Your server needs a secret | Fill in **ApiSecret** |
+| `Validation Error: 'invoiceId' is required.` | **InvoiceId** is empty | Give the ID of the invoice |
 | `Invoice Ninja API Error: 404 …` | No invoice has this ID | Check the ID. The number of a document is not its ID |
-| `clientId is required for createInvoice` | **Client ID** is empty | Give the ID of the client |
-| `Validation Error: 'lineItems' must be valid JSON (an array of line item objects).` | **Line Items** is not correct JSON | Compare it with the example in **Line Items** above |
+| `clientId is required for createInvoice` | **ClientId** is empty | Give the ID of the client |
+| `Validation Error: 'lineItems' must be valid JSON (an array of line item objects).` | **LineItems** is not correct JSON | Compare it with the example in **LineItems** above |
 | `Validation Error: 'statusId' can be set to 2 (sent), 4 (paid) or 5 (cancelled).` | Another status was given in an update | Use one of these three values |
 | `Invoice Ninja API Error: 429 Too Many Requests - Duplicate request` | The same request was sent twice in one second | Wait a second between the requests |
 
