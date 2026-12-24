@@ -23,4 +23,11 @@ For configuration values containing spaces, quote the complete assignment, for e
 
 ## Workflow example
 
+### Example Workflow
+
+```fusion-workflow
+src: example.workflow.json
+title: Dokku example workflow
+```
+
 See [example.workflow.json](./example.workflow.json).

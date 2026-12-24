@@ -171,7 +171,7 @@ The existing trailing `%` is preserved. The chapter filter and flags are forward
 ### Example Workflow
 
 ```fusion-workflow
-src: search-example.workflow.json
+src: example.workflow.json
 title: Search ICD-11 and inspect the response
 ```
 

@@ -181,6 +181,13 @@ If no IP address can be found, the node throws an error.
 <!-- SECTION: workflow-example -->
 ## Workflow Integration
 
+### Example Workflow
+
+```fusion-workflow
+src: example.workflow.json
+title: AbuseIPDB example workflow
+```
+
 ### Sample Workflow: Block Malicious Login Attempts
 
 ```json

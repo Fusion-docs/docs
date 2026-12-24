@@ -1,4 +1,3 @@
-[
   {
     "name": "USDA Get Food by ID Example",
     "nodes": [
@@ -118,4 +117,3 @@
     "version": 1,
     "secrets": {}
   }
-]

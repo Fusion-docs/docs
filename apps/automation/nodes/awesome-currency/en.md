@@ -120,6 +120,15 @@ Key features:
 
 ---
 
+## Workflow Integration
+
+### Example Workflow
+
+```fusion-workflow
+src: example.workflow.json
+title: AwesomeAPI: Currency Quotes example workflow
+```
+
 ## Notes
 
 - Respect AwesomeAPI rate limits and authentication requirements configured by your subscription.

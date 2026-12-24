@@ -282,6 +282,13 @@ When `operatingIncome` is truthy, the configured value is used directly.
 
 ## Workflow Integration
 
+### Example Workflow
+
+```fusion-workflow
+src: example.workflow.json
+title: Financial Ratio Analyzer example workflow
+```
+
 ### Sample Workflow: Financial Analysis
 
 ```json

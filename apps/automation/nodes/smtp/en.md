@@ -252,6 +252,13 @@ Note: a non-empty `rejected` array does **not** cause the node to throw — part
 
 ## Workflow Integration
 
+### Example Workflow
+
+```fusion-workflow
+src: example.workflow.json
+title: SMTP: Send Email example workflow
+```
+
 ### Sample Workflow: Function (build content) → SMTP
 
 ```json

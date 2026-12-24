@@ -193,6 +193,20 @@ The following shows the output shape rather than a live API response:
 
 ---
 
+<!-- SECTION: workflow-example -->
+## Workflow Integration
+
+### Example Workflow
+
+```fusion-workflow
+src: example.workflow.json
+title: Walmart Search example workflow
+```
+
+<!-- /SECTION: workflow-example -->
+
+---
+
 <!-- SECTION: troubleshooting -->
 ## Troubleshooting
 

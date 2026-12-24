@@ -41,4 +41,11 @@ Prefer GoogleSQL parameters: use `@name` with `parameterMode: named`, or `?` wit
 
 ## Workflow example
 
+### Example Workflow
+
+```fusion-workflow
+src: example.workflow.json
+title: Google BigQuery (Legacy) example workflow
+```
+
 The [legacy workflow example](./example.workflow.json) remains available for compatibility.

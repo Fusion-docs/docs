@@ -309,6 +309,13 @@ Set `maxItems` to `0` or another non-positive value.
 
 ## Workflow Integration
 
+### Example Workflow
+
+```fusion-workflow
+src: example.workflow.json
+title: Le Matin example workflow
+```
+
 ### Sample Workflow: Fetch Latest News
 
 ```json

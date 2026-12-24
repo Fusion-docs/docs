@@ -169,3 +169,14 @@ apiKey: "{{secrets.binaryedgeApiKey}}"
 Use the node early in a security workflow to determine whether an IP is exposing sensitive services before escalating or blocking access.
 
 <!-- /SECTION: examples -->
+
+---
+
+## Workflow Integration
+
+### Example Workflow
+
+```fusion-workflow
+src: example.workflow.json
+title: BinaryEdge IP Lookup example workflow
+```

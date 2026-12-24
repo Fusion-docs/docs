@@ -1,4 +1,3 @@
-[
   {
     "name": "FX Hedging Example",
     "nodes": [
@@ -128,4 +127,3 @@
     "status": "stopped",
     "publishedNames": []
   }
-]

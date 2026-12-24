@@ -364,3 +364,14 @@ The `stop()` method performs no cleanup logic.
 | Version | Date | Changes |
 | ------- | ---- | ------- |
 | 1.0.0 | 2026-09-15 | Initial release |
+
+---
+
+## Workflow Integration
+
+### Example Workflow
+
+```fusion-workflow
+src: example.workflow.json
+title: Discord Bot Send Message example workflow
+```

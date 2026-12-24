@@ -48,3 +48,13 @@ Combine normalized scholarly provider pages and preserve pagination metadata.
 This node combines pages; duplicate removal is handled by Scientific Article Deduplicate.
 <!-- /SECTION: behavior -->
 
+---
+
+## Workflow Integration
+
+### Example Workflow
+
+```fusion-workflow
+src: example.workflow.json
+title: Scientific Search Pages Combine example workflow
+```

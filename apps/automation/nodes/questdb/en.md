@@ -32,5 +32,5 @@ This operation executes the supplied SQL text exactly as written and therefore r
 The optional result limit must be an integer between 1 and 100,000.
 
 ```fusion-workflow
-./example.workflow.json
+src: example.workflow.json
 ```

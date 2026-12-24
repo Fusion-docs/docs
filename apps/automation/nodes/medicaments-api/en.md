@@ -313,6 +313,13 @@ The exact structure of the `data` property depends on the API operation and the 
 
 ## Workflow Integration
 
+### Example Workflow
+
+```fusion-workflow
+src: example.workflow.json
+title: Médicaments API FR example workflow
+```
+
 ### Sample Workflow: Search for a Medication
 
 ~~~json

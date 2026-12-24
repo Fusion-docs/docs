@@ -166,6 +166,15 @@ Use the node to discover scientific resources from CERN, then pass the result to
 <!-- /SECTION: examples -->
 
 <!-- SECTION: security -->
+## Workflow Integration
+
+### Example Workflow
+
+```fusion-workflow
+src: example.workflow.json
+title: CERN Open Data example workflow
+```
+
 ## Security
 
 Store credentials in Fusion's credential system. Do not place secrets directly in workflow parameters or exported examples.

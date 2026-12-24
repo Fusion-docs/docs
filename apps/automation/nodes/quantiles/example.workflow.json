@@ -1,4 +1,3 @@
-[
   {
     "name": "Quantiles Example",
     "nodes": [
@@ -133,4 +132,3 @@
     "status": "stopped",
     "publishedNames": []
   }
-]

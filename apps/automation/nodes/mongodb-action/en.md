@@ -453,6 +453,13 @@ Count the number of pending orders.
 <!-- SECTION: workflow-example -->
 ## Workflow Integration
 
+### Example Workflow
+
+```fusion-workflow
+src: example.workflow.json
+title: MongoDB Action example workflow
+```
+
 ### Sample Workflow: Ingest and Store API Data
 
 Fetch data from an external API and store each item as a MongoDB document.

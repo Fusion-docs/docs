@@ -54,3 +54,13 @@ Filter scholarly results using title/abstract keywords and scientific metadata c
 matchScore is matched unique keywords divided by total keywords. The latest option is a rolling date filter, not a sort operation.
 <!-- /SECTION: behavior -->
 
+---
+
+## Workflow Integration
+
+### Example Workflow
+
+```fusion-workflow
+src: example.workflow.json
+title: Scientific Relevance Filter example workflow
+```

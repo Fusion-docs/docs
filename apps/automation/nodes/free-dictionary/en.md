@@ -360,6 +360,13 @@ beautiful
 
 ## Workflow Integration
 
+### Example Workflow
+
+```fusion-workflow
+src: example.workflow.json
+title: Free Dictionary example workflow
+```
+
 ### Sample Workflow: Dictionary Lookup
 
 ```json

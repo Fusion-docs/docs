@@ -283,6 +283,15 @@ year_from: 2024
 <!-- /SECTION: examples -->
 
 <!-- SECTION: security -->
+## Workflow Integration
+
+### Example Workflow
+
+```fusion-workflow
+src: example.workflow.json
+title: PubMed Search example workflow
+```
+
 ## Security
 
 Store NCBI API credentials in Fusion's credential system. Do not place your API key directly in workflow parameters or exported examples. The node works with the public NCBI E-utilities API, but using an API key increases your rate limit quota.

@@ -23,4 +23,11 @@ Structured operations validate schema, table, and column identifiers and bind ev
 
 ## Workflow example
 
+### Example Workflow
+
+```fusion-workflow
+src: example.workflow.json
+title: Oracle Database example workflow
+```
+
 See [example.workflow.json](./example.workflow.json).

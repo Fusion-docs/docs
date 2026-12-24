@@ -1,4 +1,3 @@
-[
   {
     "name": "PROFINET Write Example",
     "variables": {},
@@ -126,4 +125,3 @@
     "tracingEnabled": true,
     "version": 1
   }
-]

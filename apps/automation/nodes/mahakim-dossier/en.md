@@ -108,6 +108,15 @@ The node sends a `GET` request to the endpoint for the selected operation. It en
 
 These endpoint names match the node implementation, including `ListeDicisions`.
 
+## Workflow Integration
+
+### Example Workflow
+
+```fusion-workflow
+src: example.workflow.json
+title: mahakim-dossier example workflow
+```
+
 ## Troubleshooting
 
 - **A required parameter is missing:** Set the identifier listed for the selected operation. For example, `getCarteDossier` needs both `numeroCompletDossier` and `idJuridiction`.

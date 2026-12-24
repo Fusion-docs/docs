@@ -161,3 +161,14 @@ year: 2022
 Use the node to enrich customer, region, or planning data with official demographic statistics from the US Census API.
 
 <!-- /SECTION: examples -->
+
+---
+
+## Workflow Integration
+
+### Example Workflow
+
+```fusion-workflow
+src: example.workflow.json
+title: Census.gov example workflow
+```

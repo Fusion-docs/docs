@@ -1,4 +1,3 @@
-[
   {
     "name": "smtp",
     "variables": {},
@@ -93,4 +92,3 @@
     "publishedNames": [],
     "previousStatus": "running"
   }
-]

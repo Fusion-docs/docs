@@ -165,3 +165,14 @@ limit: 5
 Use the node to validate address fields before storing customer data or generating shipping labels.
 
 <!-- /SECTION: examples -->
+
+---
+
+## Workflow Integration
+
+### Example Workflow
+
+```fusion-workflow
+src: example.workflow.json
+title: Data.gouv.fr example workflow
+```

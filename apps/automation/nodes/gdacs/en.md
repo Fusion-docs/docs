@@ -474,6 +474,13 @@ limit → 100
 
 ## Workflow Integration
 
+### Example Workflow
+
+```fusion-workflow
+src: example.workflow.json
+title: GDACS example workflow
+```
+
 ### Sample Workflow: Get Disaster Alerts
 
 ```json

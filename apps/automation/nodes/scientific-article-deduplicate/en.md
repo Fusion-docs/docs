@@ -48,3 +48,13 @@ Generate stable article keys and exclude stored or cross-provider duplicates.
 Identity preference is DOI, then provider record ID, then a deterministic title/year/first-author hash.
 <!-- /SECTION: behavior -->
 
+---
+
+## Workflow Integration
+
+### Example Workflow
+
+```fusion-workflow
+src: example.workflow.json
+title: Scientific Article Deduplicate example workflow
+```

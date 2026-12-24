@@ -243,6 +243,13 @@ Every operation returns a `success` boolean. On failure, `success: false` is ret
 
 ## Workflow Integration
 
+### Example Workflow
+
+```fusion-workflow
+src: example.workflow.json
+title: Roman Numeral Converter example workflow
+```
+
 ### Sample Workflow: Convert → Function
 
 ```json

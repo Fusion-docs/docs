@@ -123,3 +123,14 @@ command: "uname -a"
 ```
 
 <!-- /SECTION: examples -->
+
+---
+
+## Workflow Integration
+
+### Example Workflow
+
+```fusion-workflow
+src: example.workflow.json
+title: SSH example workflow
+```

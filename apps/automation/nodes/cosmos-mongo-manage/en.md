@@ -28,4 +28,11 @@ The `drop` action is destructive. Use a narrowly scoped database account and kee
 
 ## Workflow example
 
+### Example Workflow
+
+```fusion-workflow
+src: example.workflow.json
+title: Cosmos MongoDB Manage example workflow
+```
+
 See [example.workflow.json](./example.workflow.json) for a minimal workflow containing this node.

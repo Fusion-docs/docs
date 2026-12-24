@@ -1,4 +1,3 @@
-[
   {
     "name": "SCADA Write Example",
     "nodes": [
@@ -122,4 +121,3 @@
     "version": 1,
     "secrets": {}
   }
-]

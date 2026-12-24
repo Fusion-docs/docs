@@ -72,4 +72,11 @@ The node returns the corresponding BigQuery query or query-results API response.
 
 ## Workflow example
 
+### Example Workflow
+
+```fusion-workflow
+src: example.workflow.json
+title: Google BigQuery - Query example workflow
+```
+
 See the focused [safe-query workflow example](./example.workflow.json).

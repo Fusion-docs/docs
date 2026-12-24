@@ -357,6 +357,13 @@ Third page:
 
 ## Workflow Integration
 
+### Example Workflow
+
+```fusion-workflow
+src: example.workflow.json
+title: GBIF Occurrence example workflow
+```
+
 ### Sample Workflow: Search Species
 
 ```json

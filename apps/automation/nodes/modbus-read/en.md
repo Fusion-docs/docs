@@ -147,7 +147,7 @@ Calling `stop()` attempts to close and remove **every connection in the shared p
 ## Example Workflow
 
 ```fusion-workflow
-src: read-example.workflow.json
+src: example.workflow.json
 title: Read Modbus values and inspect the result
 ```
 

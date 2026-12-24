@@ -398,6 +398,15 @@ Calculate transfer time for 5 GB over 50 Mbps:
 
 
 
+## Workflow Integration
+
+### Example Workflow
+
+```fusion-workflow
+src: example.workflow.json
+title: File Size Converter example workflow
+```
+
 ## Notes
 
 

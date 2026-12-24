@@ -23,4 +23,11 @@ The `queryFlux` operation executes complete Flux programs and therefore requires
 
 ## Workflow example
 
+### Example Workflow
+
+```fusion-workflow
+src: example.workflow.json
+title: InfluxDB example workflow
+```
+
 See [example.workflow.json](./example.workflow.json).

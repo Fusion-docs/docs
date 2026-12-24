@@ -309,6 +309,13 @@ United Kingdom
 <!-- SECTION: workflow-example -->
 ## Workflow Integration
 
+### Example Workflow
+
+```fusion-workflow
+src: example.workflow.json
+title: Address Validator example workflow
+```
+
 ### Sample Workflow: Validate Shipping Address
 
 ```json

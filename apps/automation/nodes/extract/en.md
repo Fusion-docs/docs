@@ -145,3 +145,14 @@ Pattern: "#(\\d+)"
 ```
 
 <!-- /SECTION: examples -->
+
+---
+
+## Workflow Integration
+
+### Example Workflow
+
+```fusion-workflow
+src: example.workflow.json
+title: Extract example workflow
+```

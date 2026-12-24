@@ -195,6 +195,20 @@ You can use `queryData.id` instead of `queryData.vector` to query by an existing
 
 ---
 
+<!-- SECTION: workflow-example -->
+## Workflow Integration
+
+### Example Workflow
+
+```fusion-workflow
+src: example.workflow.json
+title: Pinecone Vector Store example workflow
+```
+
+<!-- /SECTION: workflow-example -->
+
+---
+
 <!-- SECTION: troubleshooting -->
 ## Troubleshooting
 

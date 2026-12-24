@@ -48,3 +48,13 @@ Route non-empty scientific result sets to processing and empty sets to checkpoin
 Use Empty to advance a pagination checkpoint without running PDF or Sheets article stages.
 <!-- /SECTION: behavior -->
 
+---
+
+## Workflow Integration
+
+### Example Workflow
+
+```fusion-workflow
+src: example.workflow.json
+title: Scientific Articles Route example workflow
+```

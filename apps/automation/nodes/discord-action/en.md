@@ -282,6 +282,13 @@ Reply inline to a thread or conversation.
 <!-- SECTION: workflow-example -->
 ## Workflow Integration
 
+### Example Workflow
+
+```fusion-workflow
+src: example.workflow.json
+title: Discord Action example workflow
+```
+
 ### Sample Workflow: CI Build → Discord Notification
 
 After a GitHub Actions workflow completes, post the result to a Discord channel.

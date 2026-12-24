@@ -1,4 +1,3 @@
-[
   {
     "name": "USGS Real-time Feed Example",
     "nodes": [
@@ -118,4 +117,3 @@
     "version": 1,
     "secrets": {}
   }
-]

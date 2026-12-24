@@ -506,3 +506,14 @@ The `stop()` method performs no cleanup logic.
 | Version | Date | Changes |
 | ------- | ---- | ------- |
 | 1.0.0 | 2026-09-16 | Initial release |
+
+---
+
+## Workflow Integration
+
+### Example Workflow
+
+```fusion-workflow
+src: example.workflow.json
+title: LinkedIn Job Scraper example workflow
+```

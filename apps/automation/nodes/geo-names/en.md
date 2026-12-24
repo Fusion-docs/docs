@@ -211,6 +211,15 @@ Use the node to enrich customer or business records with geographical coordinate
 <!-- /SECTION: examples -->
 
 <!-- SECTION: security -->
+## Workflow Integration
+
+### Example Workflow
+
+```fusion-workflow
+src: example.workflow.json
+title: GeoNames example workflow
+```
+
 ## Security
 
 Store GeoNames API credentials in Fusion's credential system. Do not place your username or API key directly in workflow parameters or exported examples.

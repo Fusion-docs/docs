@@ -464,6 +464,13 @@ Run a custom aggregation.
 
 ## Workflow Integration
 
+### Example Workflow
+
+```fusion-workflow
+src: example.workflow.json
+title: PostgreSQL Action example workflow
+```
+
 ### Sample Workflow: Daily Cleanup Job
 
 Run every night to delete expired sessions from the database.

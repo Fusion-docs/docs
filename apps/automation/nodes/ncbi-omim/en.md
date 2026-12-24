@@ -218,7 +218,7 @@ Keep the API key in Fusion’s secret system even when the query comes from inco
 ### Example Workflow
 
 ```fusion-workflow
-src: test ncbi omim-2026-09-08T11_03_36.800Z.json
+src: example.workflow.json
 title: Search and retrieve NCBI OMIM records
 ```
 

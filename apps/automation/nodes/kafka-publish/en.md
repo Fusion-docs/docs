@@ -247,6 +247,13 @@ Force the message into partition `0` (e.g. for ordered processing).
 <!-- SECTION: workflow-example -->
 ## Workflow Integration
 
+### Example Workflow
+
+```fusion-workflow
+src: example.workflow.json
+title: Kafka Publish example workflow
+```
+
 ### Sample Workflow: Webhook to Kafka
 
 Receive a webhook and forward the payload to Kafka for downstream processing.

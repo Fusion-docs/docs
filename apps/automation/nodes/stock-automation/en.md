@@ -387,6 +387,13 @@ All configuration is provided through the node configuration.
 
 ## Workflow Integration
 
+### Example Workflow
+
+```fusion-workflow
+src: example.workflow.json
+title: Stock Automation example workflow
+```
+
 ### Sample Workflow: Reorder Check → If → Purchase Order
 
 ```json

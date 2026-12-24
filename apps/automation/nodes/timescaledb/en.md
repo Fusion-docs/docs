@@ -23,4 +23,11 @@ Use `$1`, `$2`, and subsequent placeholders with the `params` array. Never conca
 
 ## Workflow example
 
+### Example Workflow
+
+```fusion-workflow
+src: example.workflow.json
+title: TimescaleDB example workflow
+```
+
 See [example.workflow.json](./example.workflow.json).

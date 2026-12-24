@@ -223,6 +223,13 @@ Listen for messages and process only those containing a keyword.
 <!-- SECTION: workflow-example -->
 ## Workflow Integration
 
+### Example Workflow
+
+```fusion-workflow
+src: example.workflow.json
+title: Discord Trigger example workflow
+```
+
 ### Sample Workflow: Discord Message → Jira Issue (Command Bot)
 
 When a user posts `!bug <description>` in `#bug-reports`, automatically create a Jira issue.

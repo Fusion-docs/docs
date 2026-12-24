@@ -51,3 +51,13 @@ Prepare a research query, load stored article keys, and resume provider paginati
 The query-key namespace is versioned so offsets created by incompatible ordering strategies are not reused.
 <!-- /SECTION: behavior -->
 
+---
+
+## Workflow Integration
+
+### Example Workflow
+
+```fusion-workflow
+src: example.workflow.json
+title: Scientific Research State Prepare example workflow
+```

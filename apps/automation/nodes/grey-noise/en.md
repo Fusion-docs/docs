@@ -116,3 +116,14 @@ ip: "185.220.101.5"
 Route the result to a decision node to distinguish benign scanner traffic from suspicious activity.
 
 <!-- /SECTION: examples -->
+
+---
+
+## Workflow Integration
+
+### Example Workflow
+
+```fusion-workflow
+src: example.workflow.json
+title: GreyNoise IP Lookup example workflow
+```

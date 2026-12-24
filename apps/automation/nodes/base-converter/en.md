@@ -122,6 +122,15 @@ Configuration: `operation=custom`, `value=1011`, `inputBase=2`, `outputBase=10` 
 
 ---
 
+## Workflow Integration
+
+### Example Workflow
+
+```fusion-workflow
+src: example.workflow.json
+title: Number Base Converter example workflow
+```
+
 ## Notes
 
 - The node currently supports integer conversions only. Fractional conversions are not supported.

@@ -264,6 +264,20 @@ Omit the filter to allow traversal of all regular directories and files.
 
 ---
 
+<!-- SECTION: workflow-example -->
+## Workflow Integration
+
+### Example Workflow
+
+```fusion-workflow
+src: example.workflow.json
+title: SFTP example workflow
+```
+
+<!-- /SECTION: workflow-example -->
+
+---
+
 <!-- SECTION: troubleshooting -->
 ## Troubleshooting
 

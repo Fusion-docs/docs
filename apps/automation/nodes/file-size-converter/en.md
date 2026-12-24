@@ -198,6 +198,15 @@ Calculate transfer time for 5 GB over 50 Mbps:
 
 ---
 
+## Workflow Integration
+
+### Example Workflow
+
+```fusion-workflow
+src: example.workflow.json
+title: File Size Converter example workflow
+```
+
 ## Notes
 
 - The node uses uppercase units (`KB`, `MB`, `GB`, `TB`, `PB`) for 1024-based conversions and lowercase units (`kB`, `mB`, `gB`, `tB`, `pB`) for 1000-based conversions.

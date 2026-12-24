@@ -263,6 +263,13 @@ Connect to a production Kafka cluster with SSL and SCRAM-SHA-512.
 <!-- SECTION: workflow-example -->
 ## Workflow Integration
 
+### Example Workflow
+
+```fusion-workflow
+src: example.workflow.json
+title: Kafka Trigger example workflow
+```
+
 ### Sample Workflow: Kafka → Database Pipeline
 
 Consume messages from a Kafka topic and insert each one into PostgreSQL.

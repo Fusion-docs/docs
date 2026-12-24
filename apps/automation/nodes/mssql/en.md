@@ -532,3 +532,14 @@ The node does not:
 | Version | Date | Changes |
 | ------- | ---- | ------- |
 | 1.0.0 | 2026-09-08 | Initial release |
+
+---
+
+## Workflow Integration
+
+### Example Workflow
+
+```fusion-workflow
+src: example.workflow.json
+title: SQL Server example workflow
+```

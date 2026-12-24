@@ -48,3 +48,13 @@ Extract accepted articles into a plain array for loops and downstream processing
 This replaces a custom Function node before batch or PDF loops.
 <!-- /SECTION: behavior -->
 
+---
+
+## Workflow Integration
+
+### Example Workflow
+
+```fusion-workflow
+src: example.workflow.json
+title: Scientific Articles Extract example workflow
+```

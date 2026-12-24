@@ -321,6 +321,13 @@ Whitespace-only names are also rejected.
 
 ## Workflow Integration
 
+### Example Workflow
+
+```fusion-workflow
+src: example.workflow.json
+title: Genderize.io example workflow
+```
+
 ### Sample Workflow: Predict Gender
 
 ```json

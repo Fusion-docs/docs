@@ -183,6 +183,13 @@ Set `maxItems` to `0` or another non-positive value to disable the item limit.
 
 ## Workflow Integration
 
+### Example Workflow
+
+```fusion-workflow
+src: example.workflow.json
+title: Agadir 24 example workflow
+```
+
 ### Sample Workflow: Fetch Latest News
 
 ~~~json

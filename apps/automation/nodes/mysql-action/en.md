@@ -456,6 +456,13 @@ Run a custom aggregation query.
 
 ## Workflow Integration
 
+### Example Workflow
+
+```fusion-workflow
+src: example.workflow.json
+title: MySQL Action example workflow
+```
+
 ### Sample Workflow: Webhook to Database
 
 Receive an incoming webhook, validate the payload, and insert it into MySQL.

@@ -129,6 +129,15 @@ Current expression:
 
 <!-- SECTION: errors -->
 
+## Workflow Integration
+
+### Example Workflow
+
+```fusion-workflow
+src: example.workflow.json
+title: Binary to Text example workflow
+```
+
 ## Error Handling
 
 | Error | Code |

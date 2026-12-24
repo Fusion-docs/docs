@@ -170,6 +170,15 @@ Use the node to monitor seismic activity in a country, region, or risk zone and 
 <!-- /SECTION: examples -->
 
 <!-- SECTION: security -->
+## Workflow Integration
+
+### Example Workflow
+
+```fusion-workflow
+src: example.workflow.json
+title: EMSC Seismic Portal example workflow
+```
+
 ## Security
 
 Store credentials in Fusion's credential system. Do not place secrets directly in workflow parameters or exported examples.
