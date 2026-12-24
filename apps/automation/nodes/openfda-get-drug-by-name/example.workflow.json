@@ -1,11 +1,87 @@
 {
-  "name": "OpenFDA Get Drug by Name Example",
+  "name": "OpenFDA Get Drug by Name",
   "nodes": [
     {
-      "id": "jyb97hf58zxaqtd0hav1gyoy",
       "position": {
-        "x": 722.5,
-        "y": 561.5
+        "x": 0,
+        "y": 0
+      },
+      "width": 72,
+      "height": 72,
+      "measured": {
+        "width": 72,
+        "height": 72
+      },
+      "id": "rcsxgo7zkeet49a5hin77psf",
+      "type": "trigger",
+      "data": {
+        "description": "Triggers the workflow manually.",
+        "showRunningStatus": false,
+        "name": "manual-trigger",
+        "label": "Manual Trigger",
+        "inputs": {},
+        "outputs": {
+          "success": {
+            "label": "Success",
+            "isConnectable": null
+          },
+          "error": {
+            "label": "Error",
+            "isConnectable": null
+          }
+        },
+        "parameters": {},
+        "defaultOutput": null
+      },
+      "inputs": null,
+      "outputs": null
+    },
+    {
+      "position": {
+        "x": 155,
+        "y": 0
+      },
+      "width": 72,
+      "height": 72,
+      "measured": {
+        "width": 72,
+        "height": 72
+      },
+      "id": "ajwankki06t8ngy8uqd00k0o",
+      "type": "action",
+      "data": {
+        "description": "Get drug information by brand name from OpenFDA",
+        "showRunningStatus": true,
+        "name": "openfda-get-drug-by-name",
+        "label": "OpenFDA Get Drug by Name",
+        "inputs": {
+          "input": {
+            "label": "Input"
+          }
+        },
+        "outputs": {
+          "success": {
+            "label": "Success",
+            "isConnectable": null
+          },
+          "error": {
+            "label": "Error",
+            "isConnectable": null
+          }
+        },
+        "parameters": {
+          "drugName": "Tylenol"
+        },
+        "defaultOutput": null
+      },
+      "inputs": null,
+      "outputs": null
+    },
+    {
+      "id": "logankki06t8ngy8uqd00k0o",
+      "position": {
+        "x": 310,
+        "y": -14
       },
       "type": "display",
       "width": 256,
@@ -29,86 +105,24 @@
         "showRunningStatus": false,
         "parameters": {}
       }
-    },
-    {
-      "id": "urdujw500sp5vq4gsi4f6v1e",
-      "position": {
-        "x": 316,
-        "y": 577
-      },
-      "type": "trigger",
-      "width": 64,
-      "height": 64,
-      "data": {
-        "name": "manual-trigger",
-        "label": "Manual Trigger",
-        "inputs": {},
-        "outputs": {
-          "success": {
-            "label": "Success"
-          },
-          "error": {
-            "label": "Error"
-          }
-        },
-        "description": "Triggers the workflow manually.",
-        "showRunningStatus": false,
-        "parameters": {}
-      }
-    },
-    {
-      "id": "vm0dpaekz7qnbx7vrf0jh8tt",
-      "position": {
-        "x": 475.75,
-        "y": 572.25
-      },
-      "type": "action",
-      "width": 64,
-      "height": 64,
-      "data": {
-        "name": "openfda-get-drug-by-name",
-        "label": "OpenFDA Get Drug by Name",
-        "inputs": {
-          "input": {
-            "label": "Input"
-          }
-        },
-        "outputs": {
-          "success": {
-            "label": "Success"
-          },
-          "error": {
-            "label": "Error"
-          }
-        },
-        "description": "Get drug information by brand name from OpenFDA",
-        "showRunningStatus": true,
-        "parameters": {}
-      }
     }
   ],
   "connections": [
     {
-      "source": "urdujw500sp5vq4gsi4f6v1e",
-      "sourceHandle": "success",
-      "target": "vm0dpaekz7qnbx7vrf0jh8tt",
-      "targetHandle": "input",
       "type": "directed",
-      "id": "xy-edge__urdujw500sp5vq4gsi4f6v1esuccess-vm0dpaekz7qnbx7vrf0jh8ttinput",
-      "data": {
-        "isAnimated": false
-      }
+      "id": "xy-edge__rcsxgo7zkeet49a5hin77psfsuccess-ajwankki06t8ngy8uqd00k0oinput",
+      "source": "rcsxgo7zkeet49a5hin77psf",
+      "target": "ajwankki06t8ngy8uqd00k0o",
+      "sourceHandle": "success",
+      "targetHandle": "input"
     },
     {
-      "source": "vm0dpaekz7qnbx7vrf0jh8tt",
-      "sourceHandle": "success",
-      "target": "jyb97hf58zxaqtd0hav1gyoy",
-      "targetHandle": "input",
       "type": "directed",
-      "id": "xy-edge__vm0dpaekz7qnbx7vrf0jh8ttsuccess-jyb97hf58zxaqtd0hav1gyoyinput",
-      "data": {
-        "isAnimated": false
-      }
+      "id": "xy-edge__ajwankki06t8ngy8uqd00k0osuccess-logankki06t8ngy8uqd00k0oinput",
+      "source": "ajwankki06t8ngy8uqd00k0o",
+      "target": "logankki06t8ngy8uqd00k0o",
+      "sourceHandle": "success",
+      "targetHandle": "input"
     }
   ]
 }

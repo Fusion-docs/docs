@@ -174,8 +174,10 @@ If no matching drug is found, the node returns an error message and suggestions 
 
 ```fusion-workflow
 src: example.workflow.json
-title: OpenFDA Get Drug by Name Example
+title: OpenFDA Get Drug by Name
 ```
+
+Manual Trigger starts a lookup for "Tylenol". The drug label information that OpenFDA returns is sent to Log, so you can inspect it after the run.
 
 <!-- /SECTION: examples -->
 
