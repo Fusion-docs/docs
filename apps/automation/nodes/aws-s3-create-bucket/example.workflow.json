@@ -1,0 +1,107 @@
+{
+  "name": "Create an S3 bucket",
+  "nodes": [
+    {
+      "id": "02d9f87d435fb84cad8c5d92",
+      "type": "trigger",
+      "position": {
+        "x": 120,
+        "y": 120
+      },
+      "data": {
+        "name": "manual-trigger",
+        "label": "Manual Trigger",
+        "description": "Triggers the workflow manually.",
+        "showRunningStatus": false,
+        "inputs": {},
+        "outputs": {
+          "success": {
+            "label": "Success"
+          },
+          "error": {
+            "label": "Error"
+          }
+        },
+        "parameters": {}
+      }
+    },
+    {
+      "id": "8503c9746e72af9f30d621f4",
+      "type": "action",
+      "position": {
+        "x": 320,
+        "y": 120
+      },
+      "data": {
+        "name": "aws-s3-create-bucket",
+        "label": "AWS S3 Create Bucket",
+        "description": "Create an AWS S3 bucket",
+        "showRunningStatus": true,
+        "inputs": {
+          "input": {
+            "label": "Input"
+          }
+        },
+        "outputs": {
+          "success": {
+            "label": "Success"
+          },
+          "error": {
+            "label": "Error"
+          }
+        },
+        "parameters": {
+          "bucketName": "my-company-files-2026",
+          "region": "eu-west-3",
+          "accessKeyId": "YOUR_ACCESS_KEY_ID",
+          "secretAccessKey": "YOUR_SECRET_ACCESS_KEY"
+        }
+      }
+    },
+    {
+      "id": "9cf015ebe1b3044d59a79e4f",
+      "type": "display",
+      "position": {
+        "x": 520,
+        "y": 128
+      },
+      "dragHandle": ".drag-handle__custom",
+      "data": {
+        "name": "log",
+        "label": "Log",
+        "description": "Logs the input data to the console.",
+        "showRunningStatus": false,
+        "inputs": {
+          "input": {
+            "label": "Input"
+          }
+        },
+        "outputs": {
+          "success": {
+            "label": "Success",
+            "isConnectable": false
+          }
+        },
+        "parameters": {}
+      }
+    }
+  ],
+  "connections": [
+    {
+      "id": "xy-edge__02d9f87d435fb84cad8c5d92success-8503c9746e72af9f30d621f4input",
+      "type": "directed",
+      "source": "02d9f87d435fb84cad8c5d92",
+      "target": "8503c9746e72af9f30d621f4",
+      "sourceHandle": "success",
+      "targetHandle": "input"
+    },
+    {
+      "id": "xy-edge__8503c9746e72af9f30d621f4success-9cf015ebe1b3044d59a79e4finput",
+      "type": "directed",
+      "source": "8503c9746e72af9f30d621f4",
+      "target": "9cf015ebe1b3044d59a79e4f",
+      "sourceHandle": "success",
+      "targetHandle": "input"
+    }
+  ]
+}
