@@ -1,0 +1,110 @@
+{
+  "name": "Create a client in Invoice Ninja",
+  "nodes": [
+    {
+      "id": "da076ce62379d6de59fd36ed",
+      "type": "trigger",
+      "position": {
+        "x": 120,
+        "y": 120
+      },
+      "data": {
+        "name": "manual-trigger",
+        "label": "Manual Trigger",
+        "description": "Triggers the workflow manually.",
+        "showRunningStatus": false,
+        "inputs": {},
+        "outputs": {
+          "success": {
+            "label": "Success"
+          },
+          "error": {
+            "label": "Error"
+          }
+        },
+        "parameters": {}
+      }
+    },
+    {
+      "id": "3e3d6bb14fdb6ef06a91691b",
+      "type": "action",
+      "position": {
+        "x": 320,
+        "y": 120
+      },
+      "data": {
+        "name": "invoice-ninja-clients",
+        "label": "Invoice Ninja - Clients",
+        "description": "Manage clients and customer records in Invoice Ninja.",
+        "showRunningStatus": true,
+        "inputs": {
+          "input": {
+            "label": "Input"
+          }
+        },
+        "outputs": {
+          "success": {
+            "label": "Success"
+          },
+          "error": {
+            "label": "Error"
+          }
+        },
+        "parameters": {
+          "operation": "createClient",
+          "host": "https://invoicing.co",
+          "apiToken": "YOUR_API_TOKEN",
+          "clientName": "Atlas Media",
+          "contactEmail": "sara@example.com",
+          "contactFirstName": "Sara",
+          "contactLastName": "Alami"
+        }
+      }
+    },
+    {
+      "id": "b6f4332a8e235903aaf6ed3a",
+      "type": "display",
+      "position": {
+        "x": 520,
+        "y": 128
+      },
+      "dragHandle": ".drag-handle__custom",
+      "data": {
+        "name": "log",
+        "label": "Log",
+        "description": "Logs the input data to the console.",
+        "showRunningStatus": false,
+        "inputs": {
+          "input": {
+            "label": "Input"
+          }
+        },
+        "outputs": {
+          "success": {
+            "label": "Success",
+            "isConnectable": false
+          }
+        },
+        "parameters": {}
+      }
+    }
+  ],
+  "connections": [
+    {
+      "id": "xy-edge__da076ce62379d6de59fd36edsuccess-3e3d6bb14fdb6ef06a91691binput",
+      "type": "directed",
+      "source": "da076ce62379d6de59fd36ed",
+      "target": "3e3d6bb14fdb6ef06a91691b",
+      "sourceHandle": "success",
+      "targetHandle": "input"
+    },
+    {
+      "id": "xy-edge__3e3d6bb14fdb6ef06a91691bsuccess-b6f4332a8e235903aaf6ed3ainput",
+      "type": "directed",
+      "source": "3e3d6bb14fdb6ef06a91691b",
+      "target": "b6f4332a8e235903aaf6ed3a",
+      "sourceHandle": "success",
+      "targetHandle": "input"
+    }
+  ]
+}

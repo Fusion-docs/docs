@@ -1,50 +1,53 @@
 ---
 node_id: "invoice-ninja-clients"
 title: "Invoice Ninja Clients"
-description: "Manage client lifecycles, contact details, and account configurations in Invoice Ninja."
-category: "peer-only"
-subcategory: "integrations"
+description: "Create, find, update and delete the clients of your Invoice Ninja account."
+category: "Business & Commerce"
+subcategory: "Finance & Accounting"
 version: "1.0.0"
 language: "en"
-last_updated: "2026-10-03"
+last_updated: "2026-12-23"
 author: "Fusion Team"
 tags:
   - invoice-ninja
-  - clients
+  - client
+  - customer
   - crm
-  - finance
-  - accounting
-  - peer-only
-  - action
 related_nodes:
   - invoice-ninja-invoices
-  - invoice-ninja-payments
   - invoice-ninja-quotes
-  - http-request
+  - invoice-ninja-payments
+  - function
+---
+
+<!-- SECTION: header -->
+# Invoice Ninja Clients
+
+> **Category:** Business & Commerce | **Subcategory:** Finance & Accounting | **Type:** Action Node
+
+Manage the clients of [Invoice Ninja](https://www.invoiceninja.com), a tool for quotes, invoices and payments.
+
+<!-- /SECTION: header -->
+
 ---
 
 <!-- SECTION: overview -->
-# Invoice Ninja Clients
+## Overview
 
-> **Category:** Peer-only Integrations&nbsp;&nbsp;|&nbsp;&nbsp;**Type:** Action Node
-
-Manage client lifecycles, contact details, and account configurations in Invoice Ninja.
-
-The **Invoice Ninja Clients** node connects Fusion workflows directly to Invoice Ninja (both hosted SaaS and self-hosted instances). It provides production-ready operations with automated token authentication, URL normalization, robust input validation, and structured error handling.
+A client is the person or company that receives your invoices. Create the client first: the other Invoice Ninja nodes need its ID.
 
 ### Key Features
 
-- **Full Client Lifecycle:** Create, inspect, filter, and archive customer accounts
-- **Tax & Currency Controls:** Assign default currencies and tax/VAT numbers per client
-- **Custom Field Support:** Extend client schemas with custom attributes (`customValue1`, `customValue2`)
-- **Multi-Criteria Querying:** Filter customer directories by status, vendor, category, or project
+- **Create and update:** Save the name and the main contact
+- **Find:** Read one client or a page of the list
+- **Safe update:** The fields you leave empty and the other contacts are kept
 
 ### Use Cases
 
-- Automatically provision new clients when a lead converts in your CRM
-- Look up client account records and tax identifiers before generating invoices
-- Filter and export active customer lists for synchronization with external data warehouses
-- Safely archive or delete deprecated client profiles from automated workflows
+- Create a client when a form is sent
+- Update an email address from another tool
+- Export the list of clients
+
 <!-- /SECTION: overview -->
 
 ---
@@ -52,51 +55,56 @@ The **Invoice Ninja Clients** node connects Fusion workflows directly to Invoice
 <!-- SECTION: configuration -->
 ## Configuration
 
-### Connection Parameters
+1. Drag a **Manual Trigger**, a **Invoice Ninja - Clients** node and a **Log** node to the canvas, and connect them in this order. Connect the `success` output to **Log**.
+2. Open the **Invoice Ninja - Clients** node. Type the address of your Invoice Ninja in **Host** and your token in **API Token**.
+3. Choose an **Operation** and fill in its fields.
+4. Save, start the workflow, then click the **Manual Trigger**.
 
-| Parameter | Type | Required | Default | Description |
-|-----------|------|----------|---------|-------------|
-| `baseUrl` | `string` | ❌ No | `https://invoicing.co` | Root URL of your Invoice Ninja deployment. Supports SaaS (`https://invoicing.co`) or self-hosted servers (e.g. `https://ninja.example.com`). Trailing slashes and `/api/v1` path segments are automatically normalized. |
-| `apiToken` | `string` | ✅ Yes | — | API Token generated from your Invoice Ninja Admin Panel (**Settings &gt; Account Management &gt; API Tokens**). |
-| `operation` | `enum` | ✅ Yes | — | The operation to perform (see list below). |
+### Get Your API Token
 
-### Available Operations
+1. Sign in to Invoice Ninja.
+2. Open **Settings**, then **Account Management**, then **API Tokens** (in some versions, it is under **Integrations**).
+3. Create a token, give it a name and copy it.
 
-| Operation | Description |
-|-----------|-------------|
-| `create` | Create a new client with business details, VAT number, and currency settings |
-| `get` | Fetch a single client record by its unique identifier |
-| `getAll` | Retrieve a list of clients with optional filtering by status, project, vendor, or category |
-| `delete` | Permanently remove or archive a client by ID |
+The token gives full access to your account. Keep it secret.
 
-### Operation Parameters
+### Find an ID
 
-### Operation: `create`
+Invoice Ninja gives each record a short ID, such as `VolejRejNm`. It is not the number printed on a document. You can find it:
 
-| Parameter | Type | Required | Default | Description |
-|-----------|------|----------|---------|-------------|
-| `name` | `string` | ✅ Yes | — | Name of the client or company. |
-| `idNumber` | `string` | ❌ No | — | Customer ID or internal accounting identifier. |
-| `vatNumber` | `string` | ❌ No | — | Tax or VAT registration number. |
-| `currencyId` | `string` | ❌ No | — | Currency ID (e.g. `'1'` for USD, `'3'` for EUR). |
-| `customValue1` | `string` | ❌ No | — | Custom field value 1. |
-| `customValue2` | `string` | ❌ No | — | Custom field value 2. |
+- in `data.id`, in the result of the operation that created the record
+- in the result of the list operation of the matching node
+- in the address of the browser, when the record is open in Invoice Ninja
 
-### Operation: `get` & `delete`
+### Operations
 
-| Parameter | Type | Required | Default | Description |
-|-----------|------|----------|---------|-------------|
-| `id` | `string` | ✅ Yes | — | The unique Invoice Ninja client ID. |
+| Operation | What it does | Fields to fill in |
+|-----------|--------------|-------------------|
+| `listClients` or `getAllClients` | Read the clients, page by page. The two do the same | **Limit**, **Page** |
+| `getClient` | Read one client | **Client ID** |
+| `createClient` | Create a client | **Client Name**, and the contact if you want |
+| `updateClient` | Change the name or the main contact | **Client ID**, and the fields to change |
+| `deleteClient` | Delete a client | **Client ID** |
 
-### Operation: `getAll`
+### Parameters
 
-| Parameter | Type | Required | Default | Description |
-|-----------|------|----------|---------|-------------|
-| `clientId` | `string` | ❌ No | — | Filter by specific client ID. |
-| `statusId` | `string` | ❌ No | — | Filter by client status ID. |
-| `vendorId` | `string` | ❌ No | — | Filter by associated vendor ID. |
-| `categoryId` | `string` | ❌ No | — | Filter by category ID. |
-| `projectId` | `string` | ❌ No | — | Filter by project ID. |
+| Field in the form | Name | Type | Required | Default | Description |
+|-------------------|------|------|----------|---------|-------------|
+| Operation | `operation` | `string` | ✅ Yes | `listClients` | What to do: see the table above |
+| Host | `host` | `string` | ✅ Yes | — | The address of your Invoice Ninja: `https://invoicing.co` for the hosted version, or the address of your own server. It must use `https` |
+| API Token | `apiToken` | `string` | ✅ Yes | — | Your token |
+| API Secret | `apiSecret` | `string` | ❌ No | — | Only for your own server, when a secret (`API_SECRET`) is set in its settings |
+| Client ID | `clientId` | `string` | For get, update and delete | — | The ID of the client |
+| Client Name | `clientName` | `string` | For create | — | The name of the person or company |
+| Contact Email | `contactEmail` | `string` | ❌ No | — | The email that receives the invoices and quotes |
+| Contact First Name | `contactFirstName` | `string` | ❌ No | — | The first name of the contact |
+| Contact Last Name | `contactLastName` | `string` | ❌ No | — | The last name of the contact |
+| Limit | `limit` | `number` | ❌ No | `25` | For the lists. The number of clients in one page |
+| Page | `page` | `number` | ❌ No | `1` | For the lists. The page to read |
+
+### Delete a Client
+
+`deleteClient` moves the client to the deleted records. It can be restored in Invoice Ninja.
 
 <!-- /SECTION: configuration -->
 
@@ -109,141 +117,112 @@ The **Invoice Ninja Clients** node connects Fusion workflows directly to Invoice
 
 | Input | Type | Description |
 |-------|------|-------------|
-| `input` | `object` | Payload passed from the upstream node containing configuration parameters or dynamic query overrides. |
+| `input` | `any` | Starts the node. The values are read from the fields, and a field can use the result of the previous step with **Expression** |
 
 ### Outputs
 
 | Output | Type | Description |
 |--------|------|-------------|
-| `success` | `object` | Emitted when the Invoice Ninja API returns a successful response (`200 OK`, `201 Created`, or `204 No Content`). |
-| `error` | `Error` | Emitted when validation fails, network issues occur, or the API returns an error response (4xx/5xx). |
+| `success` | `object` | The answer of Invoice Ninja |
+| `error` | `Error` | A field is not correct, or Invoice Ninja refused the request |
 
-### Output Schema
+### Output Structure
 
-When an operation succeeds, the response data from Invoice Ninja is emitted through the `success` port:
+**One client** (create, get or update):
 
 ```json
 {
   "data": {
     "id": "VolejRejNm",
-    "created_at": 1727974800,
-    "updated_at": 1727974800
+    "name": "Atlas Media",
+    "number": "0012",
+    "balance": 0,
+    "paid_to_date": 0,
+    "contacts": [
+      { "id": "JX7ax9byv4", "first_name": "Sara", "last_name": "Alami", "email": "sara@example.com", "is_primary": true }
+    ]
   }
 }
 ```
 
-For `getAll` operations, an array of matching records is returned under the `data` key:
+The real answer has more fields. The most useful ones:
+
+| Field | Description |
+|-------|-------------|
+| `data.id` | The ID to give to the other nodes |
+| `data.balance` | What the client still has to pay |
+| `data.paid_to_date` | What the client has already paid |
+| `data.contacts` | The people of this client |
+
+**A list:** `data` is a list of clients, and `meta.pagination` tells how many exist.
 
 ```json
 {
-  "data": [
-    {
-      "id": "VolejRejNm",
-      "created_at": 1727974800
-    }
-  ]
-}
-```
-
----
-
-### Examples
-
-#### Example: `create`
-
-**Configuration:**
-```json
-{
-  "operation": "create",
-  "name": "Acme Corporation",
-  "vatNumber": "FR12345678901",
-  "currencyId": "1"
-}
-```
-
-**Output (`success`):**
-```json
-{
-  "data": {
-    "id": "VolejRejNm",
-    "name": "Acme Corporation",
-    "vat_number": "FR12345678901",
-    "currency_id": "1",
-    "created_at": 1727974800,
-    "updated_at": 1727974800
+  "data": [{ "id": "VolejRejNm" }],
+  "meta": {
+    "pagination": { "total": 42, "count": 25, "per_page": 25, "current_page": 1, "total_pages": 2 }
   }
 }
 ```
 
-#### Example: `get`
+**Delete:** the deleted client is in `data`.
 
-**Configuration:**
 ```json
 {
-  "operation": "get",
-  "id": "VolejRejNm"
+  "success": true,
+  "message": "Resource successfully deleted",
+  "data": { "id": "VolejRejNm" }
 }
 ```
 
-#### Example: `getAll` with Filters
-
-**Configuration:**
-```json
-{
-  "operation": "getAll",
-  "statusId": "1"
-}
-```
-
-#### Example: `delete`
-
-**Configuration:**
-```json
-{
-  "operation": "delete",
-  "id": "VolejRejNm"
-}
-```
-
----
-
-### HTTP Request Node Fallback Guidance
-
-If your workflow requires specialized Invoice Ninja endpoints not directly exposed by this action node (such as raw PDF binary downloads, account backups, or custom bulk actions), you can use Fusion's core **HTTP Request** node as a fallback:
-
-1. Add an **HTTP Request** node to your canvas.
-2. Set **Method** to `GET`, `POST`, or `PUT`.
-3. Set **URL** to: `https://<your-ninja-domain>/api/v1/<endpoint>`.
-4. Include the required headers:
-   - `X-Api-Token`: `{{secrets.INVOICE_NINJA_API_TOKEN}}`
-   - `X-Requested-With`: `XMLHttpRequest`
-   - `Content-Type`: `application/json`
 <!-- /SECTION: inputs-outputs -->
+
+---
+
+<!-- SECTION: examples -->
+## Examples
+
+### Example: Create a Client
+
+| Field | Value |
+|-------|-------|
+| Operation | `createClient` |
+| Client Name | `Atlas Media` |
+| Contact Email | `sara@example.com` |
+| Contact First Name | `Sara` |
+| Contact Last Name | `Alami` |
+
+The ID of the new client is in `data.id`.
+
+---
+
+### Example: Create a Client, Then an Invoice
+
+1. Add an **Invoice Ninja - Invoices** node after this node.
+2. Choose `createInvoice`.
+3. Click **Expression** next to **Client ID**, open **Invoice Ninja - Clients**, then `success`, then `data`, and choose `id`.
+
+<!-- /SECTION: examples -->
 
 ---
 
 <!-- SECTION: workflow-example -->
 ## Workflow Integration
 
-### Sample Workflow: Sync CRM Contacts to Invoice Ninja Clients
-
-Listen for new contacts via webhook and automatically create them as clients in Invoice Ninja.
+### Example Workflow
 
 ```fusion-workflow
 src: example.workflow.json
-title: Sync CRM Contacts to Invoice Ninja Clients
+title: Create a client in Invoice Ninja
 ```
 
-**How it flows:**
-1. Webhook receives a converted CRM lead with `{ "companyName": "Acme Corp", "vat": "FR998877" }`.
-2. The **Invoice Ninja Clients** node creates the client and assigns a unique ID.
-3. Downstream nodes log the newly created client record or trigger onboarding sequences.
+Start the workflow, then click the **Manual Trigger**. The new client appears in the **Log** node. Type your own **Host** and **API Token** first.
 
 ### Common Patterns
 
-- **CRM Sync:** Hubspot / Pipedrive Webhook ➔ Invoice Ninja Clients (`create`)
-- **Client Validation:** Pre-invoice check ➔ Invoice Ninja Clients (`get`)
-- **Batch Reconcile:** Scheduled Cron ➔ Invoice Ninja Clients (`getAll`) ➔ Database
+- **New customer:** Webhook Trigger → Invoice Ninja - Clients (create) → send a welcome email
+- **Bill a new customer:** Invoice Ninja - Clients (create) → Invoice Ninja - Invoices (create)
+
 <!-- /SECTION: workflow-example -->
 
 ---
@@ -253,30 +232,36 @@ title: Sync CRM Contacts to Invoice Ninja Clients
 
 ### Common Issues
 
-#### `401 Unauthorized`
-- **Cause:** Missing, invalid, or expired `apiToken`.
-- **Solution:** Generate or verify your API token in Invoice Ninja under **Settings &gt; Account Management &gt; API Tokens**. Ensure the token has adequate permissions.
+#### The client is created without a contact
 
-#### `404 Not Found`
-- **Cause:** The requested entity ID does not exist, was permanently deleted, or belongs to a different company account.
-- **Solution:** Confirm the record ID in your Invoice Ninja dashboard. For self-hosted setups, check that the `baseUrl` does not contain extra subpath prefixes.
+**Cause:** The three contact fields are empty.
 
-#### `422 Unprocessable Entity`
-- **Cause:** Validation failed on the remote server (e.g., missing required fields, invalid date formats, or malformed line items).
-- **Solution:** Inspect the error output for specific field validation messages. Ensure all dates use the `YYYY-MM-DD` standard format.
+**Solution:** Fill in at least **Contact Email**: Invoice Ninja needs it to send documents.
 
-#### `Self-Hosted Connection Refused / Timeout`
-- **Cause:** Firewall, reverse proxy (Nginx, Traefik), or SSL certificate issue preventing the request from reaching the Invoice Ninja server.
-- **Solution:** Verify network connectivity and make sure the reverse proxy forwards the `X-Api-Token` and `X-Requested-With` headers without stripping them.
+#### Only a part of the list is returned
 
-### Error Codes
+**Cause:** The result has one page of 25 records.
 
-| Code | Message | Solution |
-|------|---------|----------|
-| `401` | Unauthorized | Check that `apiToken` is valid and not expired |
-| `404` | Not Found | Verify the target resource `id` |
-| `422` | Unprocessable Entity | Ensure all required fields and valid formats are provided |
-| `ECONNREFUSED` | Connection Refused | Check host availability and SSL certificate validity |
+**Solution:** Raise **Limit**, or read the next pages with **Page** until `current_page` is equal to `total_pages`.
+
+#### The connection fails
+
+**Cause:** **Host** is wrong, or the server cannot be reached from Fusion.
+
+**Solution:** Open the address in a browser. A server on your own computer or private network must be reachable by Fusion, with `https`.
+
+### Error Reference
+
+| Message | Cause | Solution |
+|---------|-------|----------|
+| `host is required` | **Host** is empty | Type the address of your Invoice Ninja |
+| `apiToken is required` | **API Token** is empty | Paste your token |
+| `Credentials require HTTPS to avoid sending API tokens over plaintext connections.` | **Host** starts with `http://` | Use an address with `https://` |
+| `Invoice Ninja API Error: 403 …` | The token is wrong or was deleted | Create a new token |
+| `Invalid secret` | Your server needs a secret | Fill in **API Secret** |
+| `Validation Error: 'clientId' is required.` | **Client ID** is empty | Give the ID of the client |
+| `Invoice Ninja API Error: 404 …` | No client has this ID | Check the ID. The number of a document is not its ID |
+| `clientName is required for createClient` | **Client Name** is empty | Type the name of the client |
 
 <!-- /SECTION: troubleshooting -->
 
@@ -285,10 +270,10 @@ title: Sync CRM Contacts to Invoice Ninja Clients
 <!-- SECTION: related -->
 ## Related
 
-- [invoice-ninja-invoices](/docs/invoice-ninja-invoices)
-- [invoice-ninja-payments](/docs/invoice-ninja-payments)
-- [invoice-ninja-quotes](/docs/invoice-ninja-quotes)
-- [http-request](/docs/http-request)
+- [Invoice Ninja Invoices](/docs/invoice-ninja-invoices) - Create and send the invoices
+- [Invoice Ninja Quotes](/docs/invoice-ninja-quotes) - Send a price before the invoice
+- [Invoice Ninja Payments](/docs/invoice-ninja-payments) - Record the money received
+- [Function](/docs/function) - Change the data with your own code
 
 <!-- /SECTION: related -->
 
@@ -299,5 +284,6 @@ title: Sync CRM Contacts to Invoice Ninja Clients
 
 | Version | Date | Changes |
 |---------|------|---------|
-| 1.0.0 | 2026-10-03 | Initial release of modular Invoice Ninja action node |
+| 1.0.0 | 2026-12-23 | Initial release |
+
 <!-- /SECTION: changelog -->
