@@ -1,0 +1,110 @@
+{
+  "name": "Call an AWS Lambda function",
+  "nodes": [
+    {
+      "id": "50af5548423c1e5e19d45458",
+      "type": "trigger",
+      "position": {
+        "x": 120,
+        "y": 120
+      },
+      "data": {
+        "name": "manual-trigger",
+        "label": "Manual Trigger",
+        "description": "Triggers the workflow manually.",
+        "showRunningStatus": false,
+        "inputs": {},
+        "outputs": {
+          "success": {
+            "label": "Success"
+          },
+          "error": {
+            "label": "Error"
+          }
+        },
+        "parameters": {}
+      }
+    },
+    {
+      "id": "a144a7b8d674a36f8586ad8b",
+      "type": "action",
+      "position": {
+        "x": 320,
+        "y": 120
+      },
+      "data": {
+        "name": "aws-lambda",
+        "label": "AWS Lambda",
+        "description": "Manage and invoke AWS Lambda functions",
+        "showRunningStatus": true,
+        "inputs": {
+          "input": {
+            "label": "Input"
+          }
+        },
+        "outputs": {
+          "success": {
+            "label": "Success"
+          },
+          "error": {
+            "label": "Error"
+          }
+        },
+        "parameters": {
+          "operation": "invokeFunction",
+          "region": "eu-west-3",
+          "functionName": "hello",
+          "payload": "{\"name\": \"Sara\"}",
+          "invocationType": "RequestResponse",
+          "accessKeyId": "YOUR_ACCESS_KEY_ID",
+          "secretAccessKey": "YOUR_SECRET_ACCESS_KEY"
+        }
+      }
+    },
+    {
+      "id": "1fc3652ef7144ab0be49adc2",
+      "type": "display",
+      "position": {
+        "x": 520,
+        "y": 128
+      },
+      "dragHandle": ".drag-handle__custom",
+      "data": {
+        "name": "log",
+        "label": "Log",
+        "description": "Logs the input data to the console.",
+        "showRunningStatus": false,
+        "inputs": {
+          "input": {
+            "label": "Input"
+          }
+        },
+        "outputs": {
+          "success": {
+            "label": "Success",
+            "isConnectable": false
+          }
+        },
+        "parameters": {}
+      }
+    }
+  ],
+  "connections": [
+    {
+      "id": "xy-edge__50af5548423c1e5e19d45458success-a144a7b8d674a36f8586ad8binput",
+      "type": "directed",
+      "source": "50af5548423c1e5e19d45458",
+      "target": "a144a7b8d674a36f8586ad8b",
+      "sourceHandle": "success",
+      "targetHandle": "input"
+    },
+    {
+      "id": "xy-edge__a144a7b8d674a36f8586ad8bsuccess-1fc3652ef7144ab0be49adc2input",
+      "type": "directed",
+      "source": "a144a7b8d674a36f8586ad8b",
+      "target": "1fc3652ef7144ab0be49adc2",
+      "sourceHandle": "success",
+      "targetHandle": "input"
+    }
+  ]
+}
