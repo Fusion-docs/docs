@@ -1,246 +1,244 @@
-[
-  {
-    "name": "No Operation",
-    "variables": {},
-    "secretNames": [],
-    "nodes": [
-      {
-        "position": {
-          "x": 701.5,
-          "y": 391
-        },
+{
+  "name": "No Operation",
+  "variables": {},
+  "secretNames": [],
+  "nodes": [
+    {
+      "position": {
+        "x": 701.5,
+        "y": 391
+      },
+      "width": 72,
+      "height": 72,
+      "measured": {
         "width": 72,
-        "height": 72,
-        "measured": {
-          "width": 72,
-          "height": 72
-        },
-        "selected": false,
-        "id": "nm8bmy0ea8am5psqrtnzx7m8",
-        "type": "utility",
-        "data": {
-          "description": "Sends data out through True or False, depending on a condition",
-          "showRunningStatus": false,
-          "name": "if-else",
-          "label": "If-Else",
-          "inputs": {
-            "input": {
-              "label": "Input"
-            }
-          },
-          "outputs": {
-            "true": {
-              "label": "True",
-              "isConnectable": null
-            },
-            "false": {
-              "label": "False",
-              "isConnectable": null
-            },
-            "error": {
-              "label": "Error",
-              "isConnectable": null
-            }
-          },
-          "parameters": {
-            "condition": "input.status === \"ready\""
-          },
-          "defaultOutput": null
-        },
-        "inputs": null,
-        "outputs": null
+        "height": 72
       },
-      {
-        "position": {
-          "x": 830.5,
-          "y": 501
+      "selected": false,
+      "id": "nm8bmy0ea8am5psqrtnzx7m8",
+      "type": "utility",
+      "data": {
+        "description": "Sends data out through True or False, depending on a condition",
+        "showRunningStatus": false,
+        "name": "if-else",
+        "label": "If-Else",
+        "inputs": {
+          "input": {
+            "label": "Input"
+          }
         },
+        "outputs": {
+          "true": {
+            "label": "True",
+            "isConnectable": null
+          },
+          "false": {
+            "label": "False",
+            "isConnectable": null
+          },
+          "error": {
+            "label": "Error",
+            "isConnectable": null
+          }
+        },
+        "parameters": {
+          "condition": "input.status === \"ready\""
+        },
+        "defaultOutput": null
+      },
+      "inputs": null,
+      "outputs": null
+    },
+    {
+      "position": {
+        "x": 830.5,
+        "y": 501
+      },
+      "width": 72,
+      "height": 72,
+      "measured": {
         "width": 72,
-        "height": 72,
-        "measured": {
-          "width": 72,
-          "height": 72
-        },
-        "selected": false,
-        "id": "saklzsgcj6uh80h8n8jwswhf",
-        "type": "utility",
-        "data": {
-          "description": "Ends this branch when an item arrives.",
-          "showRunningStatus": false,
-          "name": "no-op",
-          "label": "No Operation",
-          "inputs": {
-            "input": {
-              "label": "Input"
-            }
-          },
-          "outputs": {},
-          "parameters": {},
-          "defaultOutput": null
-        },
-        "inputs": null,
-        "outputs": null
+        "height": 72
       },
-      {
-        "position": {
-          "x": 829.5,
-          "y": 277
+      "selected": false,
+      "id": "saklzsgcj6uh80h8n8jwswhf",
+      "type": "utility",
+      "data": {
+        "description": "Ends this branch when an item arrives.",
+        "showRunningStatus": false,
+        "name": "no-op",
+        "label": "No Operation",
+        "inputs": {
+          "input": {
+            "label": "Input"
+          }
         },
-        "dragHandle": ".drag-handle__custom",
-        "measured": {
-          "width": 352,
-          "height": 87
-        },
-        "selected": false,
-        "id": "rj53ew28ekaos37y2ar1hmgr",
-        "type": "display",
-        "data": {
-          "description": "Logs the input data to the console.",
-          "showRunningStatus": false,
-          "name": "log",
-          "label": "Log",
-          "inputs": {
-            "input": {
-              "label": "Input"
-            }
-          },
-          "outputs": {
-            "success": {
-              "label": "Success",
-              "isConnectable": false
-            }
-          },
-          "parameters": {},
-          "defaultOutput": null
-        },
-        "inputs": null,
-        "outputs": null
+        "outputs": {},
+        "parameters": {},
+        "defaultOutput": null
       },
-      {
-        "position": {
-          "x": 456.5,
-          "y": 393
+      "inputs": null,
+      "outputs": null
+    },
+    {
+      "position": {
+        "x": 829.5,
+        "y": 277
+      },
+      "dragHandle": ".drag-handle__custom",
+      "measured": {
+        "width": 352,
+        "height": 87
+      },
+      "selected": false,
+      "id": "rj53ew28ekaos37y2ar1hmgr",
+      "type": "display",
+      "data": {
+        "description": "Logs the input data to the console.",
+        "showRunningStatus": false,
+        "name": "log",
+        "label": "Log",
+        "inputs": {
+          "input": {
+            "label": "Input"
+          }
         },
+        "outputs": {
+          "success": {
+            "label": "Success",
+            "isConnectable": false
+          }
+        },
+        "parameters": {},
+        "defaultOutput": null
+      },
+      "inputs": null,
+      "outputs": null
+    },
+    {
+      "position": {
+        "x": 456.5,
+        "y": 393
+      },
+      "width": 72,
+      "height": 72,
+      "measured": {
         "width": 72,
-        "height": 72,
-        "measured": {
-          "width": 72,
-          "height": 72
-        },
-        "selected": false,
-        "id": "jx5f4qw2brjg6hyqllirvm3o",
-        "type": "trigger",
-        "data": {
-          "description": "Starts the workflow exactly once, then stops.",
-          "showRunningStatus": true,
-          "name": "once",
-          "label": "Once",
-          "inputs": {},
-          "outputs": {
-            "success": {
-              "label": "Success",
-              "isConnectable": null
-            },
-            "error": {
-              "label": "Error",
-              "isConnectable": null
-            }
-          },
-          "parameters": {},
-          "defaultOutput": null
-        },
-        "inputs": null,
-        "outputs": null
+        "height": 72
       },
-      {
-        "position": {
-          "x": 581.5,
-          "y": 392
+      "selected": false,
+      "id": "jx5f4qw2brjg6hyqllirvm3o",
+      "type": "trigger",
+      "data": {
+        "description": "Starts the workflow exactly once, then stops.",
+        "showRunningStatus": true,
+        "name": "once",
+        "label": "Once",
+        "inputs": {},
+        "outputs": {
+          "success": {
+            "label": "Success",
+            "isConnectable": null
+          },
+          "error": {
+            "label": "Error",
+            "isConnectable": null
+          }
         },
+        "parameters": {},
+        "defaultOutput": null
+      },
+      "inputs": null,
+      "outputs": null
+    },
+    {
+      "position": {
+        "x": 581.5,
+        "y": 392
+      },
+      "width": 72,
+      "height": 72,
+      "measured": {
         "width": 72,
-        "height": 72,
-        "measured": {
-          "width": 72,
-          "height": 72
-        },
-        "selected": true,
-        "id": "qumtz8rkn9u3kb76azo3pu26",
-        "type": "action",
-        "data": {
-          "description": "Executes custom JavaScript code on the input data.",
-          "showRunningStatus": true,
-          "name": "function",
-          "label": "Function",
-          "inputs": {
-            "input": {
-              "label": "Input"
-            }
-          },
-          "outputs": {
-            "success": {
-              "label": "Success",
-              "isConnectable": null
-            },
-            "error": {
-              "label": "Error",
-              "isConnectable": null
-            }
-          },
-          "parameters": {
-            "code": "return { status: \"not ready\", title: \"Not ready article\" };"
-          },
-          "defaultOutput": null
-        },
-        "inputs": null,
-        "outputs": null
-      }
-    ],
-    "connections": [
-      {
-        "type": "directed",
-        "id": "xy-edge__nm8bmy0ea8am5psqrtnzx7m8true-rj53ew28ekaos37y2ar1hmgrinput",
-        "data": {
-          "isAnimated": false
-        },
-        "source": "nm8bmy0ea8am5psqrtnzx7m8",
-        "target": "rj53ew28ekaos37y2ar1hmgr",
-        "sourceHandle": "true",
-        "targetHandle": "input"
+        "height": 72
       },
-      {
-        "type": "directed",
-        "id": "xy-edge__nm8bmy0ea8am5psqrtnzx7m8false-saklzsgcj6uh80h8n8jwswhfinput",
-        "data": {
-          "isAnimated": false
+      "selected": false,
+      "id": "qumtz8rkn9u3kb76azo3pu26",
+      "type": "action",
+      "data": {
+        "description": "Executes custom JavaScript code on the input data.",
+        "showRunningStatus": true,
+        "name": "function",
+        "label": "Function",
+        "inputs": {
+          "input": {
+            "label": "Input"
+          }
         },
-        "source": "nm8bmy0ea8am5psqrtnzx7m8",
-        "target": "saklzsgcj6uh80h8n8jwswhf",
-        "sourceHandle": "false",
-        "targetHandle": "input"
+        "outputs": {
+          "success": {
+            "label": "Success",
+            "isConnectable": null
+          },
+          "error": {
+            "label": "Error",
+            "isConnectable": null
+          }
+        },
+        "parameters": {
+          "code": "return { status: \"not ready\", title: \"Not ready article\" };"
+        },
+        "defaultOutput": null
       },
-      {
-        "type": "directed",
-        "id": "xy-edge__jx5f4qw2brjg6hyqllirvm3osuccess-qumtz8rkn9u3kb76azo3pu26input",
-        "data": {
-          "isAnimated": false
-        },
-        "source": "jx5f4qw2brjg6hyqllirvm3o",
-        "target": "qumtz8rkn9u3kb76azo3pu26",
-        "sourceHandle": "success",
-        "targetHandle": "input"
+      "inputs": null,
+      "outputs": null
+    }
+  ],
+  "connections": [
+    {
+      "type": "directed",
+      "id": "xy-edge__nm8bmy0ea8am5psqrtnzx7m8true-rj53ew28ekaos37y2ar1hmgrinput",
+      "data": {
+        "isAnimated": false
       },
-      {
-        "type": "directed",
-        "id": "xy-edge__qumtz8rkn9u3kb76azo3pu26success-nm8bmy0ea8am5psqrtnzx7m8input",
-        "data": {
-          "isAnimated": false
-        },
-        "source": "qumtz8rkn9u3kb76azo3pu26",
-        "target": "nm8bmy0ea8am5psqrtnzx7m8",
-        "sourceHandle": "success",
-        "targetHandle": "input"
-      }
-    ],
-    "tracingEnabled": false
-  }
-]
+      "source": "nm8bmy0ea8am5psqrtnzx7m8",
+      "target": "rj53ew28ekaos37y2ar1hmgr",
+      "sourceHandle": "true",
+      "targetHandle": "input"
+    },
+    {
+      "type": "directed",
+      "id": "xy-edge__nm8bmy0ea8am5psqrtnzx7m8false-saklzsgcj6uh80h8n8jwswhfinput",
+      "data": {
+        "isAnimated": false
+      },
+      "source": "nm8bmy0ea8am5psqrtnzx7m8",
+      "target": "saklzsgcj6uh80h8n8jwswhf",
+      "sourceHandle": "false",
+      "targetHandle": "input"
+    },
+    {
+      "type": "directed",
+      "id": "xy-edge__jx5f4qw2brjg6hyqllirvm3osuccess-qumtz8rkn9u3kb76azo3pu26input",
+      "data": {
+        "isAnimated": false
+      },
+      "source": "jx5f4qw2brjg6hyqllirvm3o",
+      "target": "qumtz8rkn9u3kb76azo3pu26",
+      "sourceHandle": "success",
+      "targetHandle": "input"
+    },
+    {
+      "type": "directed",
+      "id": "xy-edge__qumtz8rkn9u3kb76azo3pu26success-nm8bmy0ea8am5psqrtnzx7m8input",
+      "data": {
+        "isAnimated": false
+      },
+      "source": "qumtz8rkn9u3kb76azo3pu26",
+      "target": "nm8bmy0ea8am5psqrtnzx7m8",
+      "sourceHandle": "success",
+      "targetHandle": "input"
+    }
+  ],
+  "tracingEnabled": false
+}
