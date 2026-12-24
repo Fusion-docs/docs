@@ -1,0 +1,147 @@
+{
+  "name": "Upload a file with Supabase Storage Upload",
+  "variables": {},
+  "secretNames": [],
+  "nodes": [
+    {
+      "position": {
+        "x": 120,
+        "y": 120
+      },
+      "width": 72,
+      "height": 72,
+      "measured": {
+        "width": 72,
+        "height": 72
+      },
+      "id": "ccf0e72b323f1606d2cfb2f5",
+      "type": "trigger",
+      "data": {
+        "description": "Triggers the workflow manually.",
+        "showRunningStatus": false,
+        "name": "manual-trigger",
+        "label": "Manual Trigger",
+        "inputs": {},
+        "outputs": {
+          "success": {
+            "label": "Success",
+            "isConnectable": null
+          },
+          "error": {
+            "label": "Error",
+            "isConnectable": null
+          }
+        },
+        "parameters": {},
+        "defaultOutput": null
+      },
+      "inputs": null,
+      "outputs": null
+    },
+    {
+      "position": {
+        "x": 320,
+        "y": 120
+      },
+      "width": 72,
+      "height": 72,
+      "measured": {
+        "width": 72,
+        "height": 72
+      },
+      "id": "0b62c6e1cfe493ad646e1409",
+      "type": "action",
+      "data": {
+        "description": "Upload a file to Supabase Storage",
+        "showRunningStatus": true,
+        "name": "supabase-storage-upload",
+        "label": "Supabase Storage Upload",
+        "inputs": {
+          "input": {
+            "label": "Input"
+          }
+        },
+        "outputs": {
+          "success": {
+            "label": "Success",
+            "isConnectable": null
+          },
+          "error": {
+            "label": "Error",
+            "isConnectable": null
+          }
+        },
+        "parameters": {
+          "host": "",
+          "serviceRole": "",
+          "anonKey": "",
+          "bucketId": "documents",
+          "filePath": "fusion/hello.txt",
+          "fileContentType": "text",
+          "fileContent": "Hello from Fusion!",
+          "fileUrl": "",
+          "upsert": true,
+          "contentType": "text/plain",
+          "cacheControl": "",
+          "metadata": ""
+        },
+        "defaultOutput": null
+      },
+      "inputs": null,
+      "outputs": null
+    },
+    {
+      "position": {
+        "x": 520,
+        "y": 110
+      },
+      "dragHandle": ".drag-handle__custom",
+      "measured": {
+        "width": 352,
+        "height": 87
+      },
+      "id": "117d8f392bd5500a2806ee43",
+      "type": "display",
+      "data": {
+        "description": "Logs the input data to the console.",
+        "showRunningStatus": false,
+        "name": "log",
+        "label": "Log",
+        "inputs": {
+          "input": {
+            "label": "Input"
+          }
+        },
+        "outputs": {
+          "success": {
+            "label": "Success",
+            "isConnectable": false
+          }
+        },
+        "parameters": {},
+        "defaultOutput": null
+      },
+      "inputs": null,
+      "outputs": null
+    }
+  ],
+  "connections": [
+    {
+      "type": "directed",
+      "id": "xy-edge__ccf0e72b323f1606d2cfb2f5success-0b62c6e1cfe493ad646e1409input",
+      "source": "ccf0e72b323f1606d2cfb2f5",
+      "target": "0b62c6e1cfe493ad646e1409",
+      "sourceHandle": "success",
+      "targetHandle": "input"
+    },
+    {
+      "type": "directed",
+      "id": "xy-edge__0b62c6e1cfe493ad646e1409success-117d8f392bd5500a2806ee43input",
+      "source": "0b62c6e1cfe493ad646e1409",
+      "target": "117d8f392bd5500a2806ee43",
+      "sourceHandle": "success",
+      "targetHandle": "input"
+    }
+  ],
+  "tracingEnabled": true
+}
