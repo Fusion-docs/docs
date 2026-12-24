@@ -107,6 +107,16 @@ Chat Trigger  →  Agent / LLM  →  Chat Response
 To reply with one field of an object rather than the whole thing, set `message`
 to an expression such as `{{ $node["Agent"].answer }}`.
 
+
+### Example: Echo a chat message
+
+Open the test chat and send `Hello, this is a test.` Chat Trigger passes it to Chat Response. Leave **message** empty to send the incoming text back to the chat.
+
+```fusion-workflow
+src: example.workflow.json
+title: Echo a chat message
+```
+
 <!-- /SECTION: workflow-example -->
 
 ---

@@ -1,0 +1,99 @@
+{
+    "name": "Chat Response",
+    "variables": {},
+    "secretNames": [],
+    "nodes": [
+      {
+        "position": {
+          "x": 124,
+          "y": 0
+        },
+        "width": 72,
+        "height": 72,
+        "measured": {
+          "width": 72,
+          "height": 72
+        },
+        "selected": false,
+        "draggable": true,
+        "id": "ws5amv2bebv8gq122t5wvhsk",
+        "type": "action",
+        "data": {
+          "description": "Send the incoming message back to the test chat.",
+          "showRunningStatus": false,
+          "name": "chat-respond",
+          "label": "Chat Response",
+          "inputs": {
+            "input": {
+              "label": "Input"
+            }
+          },
+          "outputs": {
+            "success": {
+              "label": "Success",
+              "isConnectable": null
+            },
+            "error": {
+              "label": "Error",
+              "isConnectable": null
+            }
+          },
+          "parameters": {},
+          "defaultOutput": null
+        },
+        "inputs": null,
+        "outputs": null
+      },
+      {
+        "position": {
+          "x": 0,
+          "y": 0
+        },
+        "width": 72,
+        "height": 72,
+        "measured": {
+          "width": 72,
+          "height": 72
+        },
+        "selected": false,
+        "draggable": true,
+        "id": "sg58aek87lp12cifrtjnpjfj",
+        "type": "trigger",
+        "data": {
+          "description": "Starts the workflow when someone sends a message in the chat box.",
+          "showRunningStatus": false,
+          "name": "chat-trigger",
+          "label": "Chat Trigger",
+          "inputs": {},
+          "outputs": {
+            "success": {
+              "label": "Success",
+              "isConnectable": null
+            },
+            "error": {
+              "label": "Error",
+              "isConnectable": null
+            }
+          },
+          "parameters": {},
+          "defaultOutput": null
+        },
+        "inputs": null,
+        "outputs": null
+      }
+    ],
+    "connections": [
+      {
+        "type": "directed",
+        "id": "xy-edge__sg58aek87lp12cifrtjnpjfjsuccess-ws5amv2bebv8gq122t5wvhskinput",
+        "data": {
+          "isAnimated": false
+        },
+        "source": "sg58aek87lp12cifrtjnpjfj",
+        "target": "ws5amv2bebv8gq122t5wvhsk",
+        "sourceHandle": "success",
+        "targetHandle": "input"
+      }
+    ],
+    "tracingEnabled": false
+  }
