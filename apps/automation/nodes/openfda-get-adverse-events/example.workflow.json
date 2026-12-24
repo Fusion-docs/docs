@@ -1,0 +1,93 @@
+{
+  "name": "OpenFDA Get Adverse Events",
+  "nodes": [
+    {
+      "position": {
+        "x": 0,
+        "y": 0
+      },
+      "width": 72,
+      "height": 72,
+      "measured": {
+        "width": 72,
+        "height": 72
+      },
+      "id": "sdq199wx0xhgkymliy0s8nt9",
+      "type": "trigger",
+      "data": {
+        "description": "Triggers the workflow manually.",
+        "showRunningStatus": false,
+        "name": "manual-trigger",
+        "label": "Manual Trigger",
+        "inputs": {},
+        "outputs": {
+          "success": {
+            "label": "Success",
+            "isConnectable": null
+          },
+          "error": {
+            "label": "Error",
+            "isConnectable": null
+          }
+        },
+        "parameters": {},
+        "defaultOutput": null
+      },
+      "inputs": null,
+      "outputs": null
+    },
+    {
+      "position": {
+        "x": 155,
+        "y": 0
+      },
+      "width": 72,
+      "height": 72,
+      "measured": {
+        "width": 72,
+        "height": 72
+      },
+      "id": "uoajv5emtqngx8dsjrl02n1p",
+      "type": "action",
+      "data": {
+        "description": "Get adverse event reports for a drug (safety information)",
+        "showRunningStatus": true,
+        "name": "openfda-get-adverse-events",
+        "label": "OpenFDA Get Adverse Events",
+        "inputs": {
+          "input": {
+            "label": "Input"
+          }
+        },
+        "outputs": {
+          "success": {
+            "label": "Success",
+            "isConnectable": null
+          },
+          "error": {
+            "label": "Error",
+            "isConnectable": null
+          }
+        },
+        "parameters": {
+          "seriousness": "all",
+          "drugName": "acetaminophen",
+          "limit": 1
+        },
+        "defaultOutput": null
+      },
+      "inputs": null,
+      "outputs": null
+    }
+  ],
+  "connections": [
+    {
+      "type": "directed",
+      "id": "xy-edge__sdq199wx0xhgkymliy0s8nt9success-uoajv5emtqngx8dsjrl02n1pinput",
+      "source": "sdq199wx0xhgkymliy0s8nt9",
+      "target": "uoajv5emtqngx8dsjrl02n1p",
+      "sourceHandle": "success",
+      "targetHandle": "input"
+    }
+  ]
+}
