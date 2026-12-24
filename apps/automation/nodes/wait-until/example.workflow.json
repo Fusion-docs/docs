@@ -1,5 +1,4 @@
-[
-  {
+{
     "name": "Wait Until",
     "variables": {},
     "secretNames": [],
@@ -199,4 +198,3 @@
     ],
     "tracingEnabled": false
   }
-]
