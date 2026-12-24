@@ -1,5 +1,4 @@
-[
-  {
+{
     "name": "Chat Response",
     "variables": {},
     "secretNames": [],
@@ -98,4 +97,3 @@
     ],
     "tracingEnabled": false
   }
-]
