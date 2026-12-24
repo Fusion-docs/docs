@@ -122,6 +122,16 @@ This is a trigger node — it has no data inputs.
 - **Only stops:** Error Trigger → If/Else (`execution.mode == "workflow"`) → Email
 - **Fallback:** Error Trigger → Start Workflow (backup)
 
+
+### Example: Log an error from another workflow
+
+Select your local **Raise Error** demo as the only workflow to watch. Start this listener, then run **Raise Error**. Log shows the source workflow and `Intentional demo error`. Stop the listener when you’re done.
+
+```fusion-workflow
+src: example.workflow.json
+title: Log an error from another workflow
+```
+
 <!-- /SECTION: workflow-example -->
 
 ---
