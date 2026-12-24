@@ -92,7 +92,8 @@ This is a trigger node and does not accept upstream inputs.
 
 | Output   | Type    | Description                                 |
 | -------- | ------- | ------------------------------------------- |
-| `output` | `array` | Array of newly discovered S3 object entries |
+| `success` | `array` | Array of newly discovered S3 object entries |
+| `error` | `Error` | Emitted when polling fails |
 
 ### Output Example
 
@@ -151,6 +152,20 @@ This is a trigger node and does not accept upstream inputs.
 ```
 
 <!-- /SECTION: examples -->
+
+---
+
+<!-- SECTION: workflow-example -->
+## Workflow Integration
+
+### Example Workflow
+
+```fusion-workflow
+src: example.workflow.json
+title: React to a new file in an S3 bucket
+```
+
+<!-- /SECTION: workflow-example -->
 
 ---
 
