@@ -1,11 +1,39 @@
 {
-  "name": "play mt",
+  "name": "example plant-net",
+  "variables": {},
+  "secrets": {},
   "nodes": [
     {
-      "id": "mvx1eqx9q2s94bmtxphkvazr",
+      "id": "manual-trigger-1",
       "position": {
-        "x": 1042,
-        "y": 136.5
+        "x": 120,
+        "y": 180
+      },
+      "type": "trigger",
+      "width": 64,
+      "height": 64,
+      "data": {
+        "name": "manual-trigger",
+        "label": "Manual Trigger",
+        "inputs": {},
+        "outputs": {
+          "success": {
+            "label": "Success"
+          },
+          "error": {
+            "label": "Error"
+          }
+        },
+        "description": "Triggers the workflow manually.",
+        "showRunningStatus": false,
+        "parameters": {}
+      }
+    },
+    {
+      "id": "plant-net-1",
+      "position": {
+        "x": 340,
+        "y": 180
       },
       "type": "action",
       "width": 64,
@@ -26,53 +54,56 @@
             "label": "Error"
           }
         },
-        "description": "Identify plant species from photos.",
+        "description": "Identify a plant species from a photo with Pl@ntNet.",
         "showRunningStatus": true,
-        "parameters": {},
-        "_morphing": false
-      },
-      "selected": true
+        "parameters": {}
+      }
     },
     {
-      "id": "vocrg0p7u5vtjag4bf4njo13",
+      "id": "log-1",
       "position": {
-        "x": 849,
-        "y": 141.5
+        "x": 560,
+        "y": 180
       },
-      "type": "trigger",
+      "type": "display",
       "width": 64,
       "height": 64,
       "data": {
-        "name": "manual-trigger",
-        "label": "Manual Trigger",
-        "inputs": {},
+        "name": "log",
+        "label": "Log",
+        "inputs": {
+          "input": {
+            "label": "Input"
+          }
+        },
         "outputs": {
           "success": {
             "label": "Success"
-          },
-          "error": {
-            "label": "Error"
           }
         },
-        "description": "Triggers the workflow manually.",
+        "description": "Logs the input data to the console.",
         "showRunningStatus": false,
-        "parameters": {},
-        "_morphing": false
-      },
-      "selected": false
+        "parameters": {}
+      }
     }
   ],
   "connections": [
     {
-      "source": "vocrg0p7u5vtjag4bf4njo13",
-      "sourceHandle": "success",
-      "target": "mvx1eqx9q2s94bmtxphkvazr",
-      "targetHandle": "input",
+      "id": "edge-manual-trigger-1-plant-net-1",
       "type": "directed",
-      "id": "xy-edge__vocrg0p7u5vtjag4bf4njo13success-mvx1eqx9q2s94bmtxphkvazrinput",
-      "data": {
-        "isAnimated": false
-      }
+      "source": "manual-trigger-1",
+      "sourceHandle": "success",
+      "target": "plant-net-1",
+      "targetHandle": "input"
+    },
+    {
+      "id": "edge-plant-net-1-log-1",
+      "type": "directed",
+      "source": "plant-net-1",
+      "sourceHandle": "success",
+      "target": "log-1",
+      "targetHandle": "input"
     }
-  ]
+  ],
+  "tracingEnabled": true
 }
