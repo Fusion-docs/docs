@@ -1,16 +1,26 @@
 {
   "name": "Decode Base64",
+  "variables": {},
+  "secretNames": [],
   "nodes": [
     {
-      "id": "n3",
-      "type": "action",
       "position": {
-        "x": 253,
-        "y": 0
+        "x": 253.01974248927036,
+        "y": 124
       },
       "width": 72,
       "height": 72,
+      "measured": {
+        "width": 72,
+        "height": 72
+      },
+      "selected": false,
+      "draggable": true,
+      "id": "r464fr77zyhm5kn8csre6qto",
+      "type": "action",
       "data": {
+        "description": "Decode Base64 string to text or binary.",
+        "showRunningStatus": false,
         "name": "decode-base64",
         "label": "Decode Base64",
         "inputs": {
@@ -20,24 +30,37 @@
         },
         "outputs": {
           "success": {
-            "label": "Success"
+            "label": "Success",
+            "isConnectable": null
           },
           "error": {
-            "label": "Error"
+            "label": "Error",
+            "isConnectable": null
           }
-        }
-      }
+        },
+        "parameters": {},
+        "defaultOutput": null
+      },
+      "inputs": null,
+      "outputs": null
     },
     {
-      "id": "n4",
-      "type": "display",
       "position": {
-        "x": 380,
-        "y": 11
+        "x": 379.52961373390565,
+        "y": 134.92188841201715
       },
-      "width": 72,
-      "height": 72,
+      "dragHandle": ".drag-handle__custom",
+      "measured": {
+        "width": 352,
+        "height": 87
+      },
+      "selected": true,
+      "draggable": true,
+      "id": "lm4izhjpfdmn7u6i9ythp4z2",
+      "type": "display",
       "data": {
+        "description": "Logs the input data to the console.",
+        "showRunningStatus": false,
         "name": "log",
         "label": "Log",
         "inputs": {
@@ -47,21 +70,34 @@
         },
         "outputs": {
           "success": {
-            "label": "Success"
+            "label": "Success",
+            "isConnectable": false
           }
-        }
-      }
+        },
+        "parameters": {},
+        "defaultOutput": null
+      },
+      "inputs": null,
+      "outputs": null
     },
     {
-      "id": "n2",
-      "type": "action",
       "position": {
-        "x": 127,
-        "y": 0
+        "x": 126.50987124463515,
+        "y": 124
       },
       "width": 72,
       "height": 72,
+      "measured": {
+        "width": 72,
+        "height": 72
+      },
+      "selected": false,
+      "draggable": true,
+      "id": "fvvyjbhn1cmvyqqokjipwho4",
+      "type": "action",
       "data": {
+        "description": "Executes custom JavaScript code on the input data.",
+        "showRunningStatus": true,
         "name": "function",
         "label": "Function",
         "inputs": {
@@ -71,62 +107,94 @@
         },
         "outputs": {
           "success": {
-            "label": "Success"
+            "label": "Success",
+            "isConnectable": null
           },
           "error": {
-            "label": "Error"
+            "label": "Error",
+            "isConnectable": null
           }
-        }
-      }
+        },
+        "parameters": {
+          "code": "return \"VGVh\";"
+        },
+        "defaultOutput": null
+      },
+      "inputs": null,
+      "outputs": null
     },
     {
-      "id": "n1",
-      "type": "trigger",
       "position": {
         "x": 0,
-        "y": 0
+        "y": 124
       },
       "width": 72,
       "height": 72,
+      "measured": {
+        "width": 72,
+        "height": 72
+      },
+      "selected": false,
+      "draggable": true,
+      "id": "la9idwan97ukxv5dyjm3rhop",
+      "type": "trigger",
       "data": {
+        "description": "Starts the workflow exactly once, then stops.",
+        "showRunningStatus": true,
         "name": "once",
         "label": "Once",
         "inputs": {},
         "outputs": {
           "success": {
-            "label": "Success"
+            "label": "Success",
+            "isConnectable": null
           },
           "error": {
-            "label": "Error"
+            "label": "Error",
+            "isConnectable": null
           }
-        }
-      }
+        },
+        "parameters": {},
+        "defaultOutput": null
+      },
+      "inputs": null,
+      "outputs": null
     }
   ],
   "connections": [
     {
-      "id": "edge-1",
       "type": "directed",
-      "source": "n2",
-      "target": "n3",
+      "id": "xy-edge__fvvyjbhn1cmvyqqokjipwho4success-r464fr77zyhm5kn8csre6qtoinput",
+      "data": {
+        "isAnimated": false
+      },
+      "source": "fvvyjbhn1cmvyqqokjipwho4",
+      "target": "r464fr77zyhm5kn8csre6qto",
       "sourceHandle": "success",
       "targetHandle": "input"
     },
     {
-      "id": "edge-2",
       "type": "directed",
-      "source": "n1",
-      "target": "n2",
+      "id": "xy-edge__la9idwan97ukxv5dyjm3rhopsuccess-fvvyjbhn1cmvyqqokjipwho4input",
+      "data": {
+        "isAnimated": false
+      },
+      "source": "la9idwan97ukxv5dyjm3rhop",
+      "target": "fvvyjbhn1cmvyqqokjipwho4",
       "sourceHandle": "success",
       "targetHandle": "input"
     },
     {
-      "id": "edge-3",
       "type": "directed",
-      "source": "n3",
-      "target": "n4",
+      "id": "xy-edge__r464fr77zyhm5kn8csre6qtosuccess-lm4izhjpfdmn7u6i9ythp4z2input",
+      "data": {
+        "isAnimated": false
+      },
+      "source": "r464fr77zyhm5kn8csre6qto",
+      "target": "lm4izhjpfdmn7u6i9ythp4z2",
       "sourceHandle": "success",
       "targetHandle": "input"
     }
-  ]
+  ],
+  "tracingEnabled": false
 }
