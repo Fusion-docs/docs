@@ -56,14 +56,14 @@ A quote gives a price to a client before the work starts. A new quote is a draft
 ## Configuration
 
 1. Drag a **Manual Trigger**, a **Invoice Ninja - Quotes** node and a **Log** node to the canvas, and connect them in this order. Connect the `success` output to **Log**.
-2. Open the **Invoice Ninja - Quotes** node. Type the address of your Invoice Ninja in **Host** and your token in **API Token**.
+2. Open the **Invoice Ninja - Quotes** node. Type the address of your Invoice Ninja in **Host** and your token in **ApiToken**.
 3. Choose an **Operation** and fill in its fields.
 4. Save, start the workflow, then click the **Manual Trigger**.
 
 ### Get Your API Token
 
 1. Sign in to Invoice Ninja.
-2. Open **Settings**, then **Account Management**, then **API Tokens** (in some versions, it is under **Integrations**).
+2. Open **Settings**, then **Account Management**, then **Integrations**, then **API Tokens**.
 3. Create a token, give it a name and copy it.
 
 The token gives full access to your account. Keep it secret.
@@ -80,12 +80,12 @@ Invoice Ninja gives each record a short ID, such as `VolejRejNm`. It is not the 
 
 | Operation | What it does | Fields to fill in |
 |-----------|--------------|-------------------|
-| `listQuotes` or `getAllQuotes` | Read the quotes, page by page. The two do the same | **Client ID**, **Limit**, **Page** |
-| `getQuote` | Read one quote | **Quote ID** |
-| `createQuote` | Create a draft | **Client ID**, **Line Items**, **Due Date** |
-| `updateQuote` | Change the lines or the date | **Quote ID**, and the fields to change |
-| `sendQuote` or `emailQuote` | Send the quote by email. The two do the same | **Quote ID** |
-| `deleteQuote` | Delete a quote | **Quote ID** |
+| `listQuotes` or `getAllQuotes` | Read the quotes, page by page. The two do the same | **ClientId**, **Limit**, **Page** |
+| `getQuote` | Read one quote | **QuoteId** |
+| `createQuote` | Create a draft | **ClientId**, **LineItems**, **DueDate** |
+| `updateQuote` | Change the lines or the date | **QuoteId**, and the fields to change |
+| `sendQuote` or `emailQuote` | Send the quote by email. The two do the same | **QuoteId** |
+| `deleteQuote` | Delete a quote | **QuoteId** |
 
 ### Parameters
 
@@ -93,18 +93,18 @@ Invoice Ninja gives each record a short ID, such as `VolejRejNm`. It is not the 
 |-------------------|------|------|----------|---------|-------------|
 | Operation | `operation` | `string` | ✅ Yes | `listQuotes` | What to do: see the table above |
 | Host | `host` | `string` | ✅ Yes | — | The address of your Invoice Ninja: `https://invoicing.co` for the hosted version, or the address of your own server. It must use `https` |
-| API Token | `apiToken` | `string` | ✅ Yes | — | Your token |
-| API Secret | `apiSecret` | `string` | ❌ No | — | Only for your own server, when a secret (`API_SECRET`) is set in its settings |
-| Quote ID | `quoteId` | `string` | For get, update, send and delete | — | The ID of the quote |
-| Client ID | `clientId` | `string` | For create | — | The ID of the client. In the lists, keep only the quotes of this client |
-| Line Items | `lineItems` | `string` | ❌ No | — | The lines of the quote, in JSON: see below. In an update, they replace all the old lines |
-| Due Date | `dueDate` | `string` | ❌ No | — | The quote is valid until this day, such as `2027-01-31` |
+| ApiToken | `apiToken` | `string` | ✅ Yes | — | Your token |
+| ApiSecret | `apiSecret` | `string` | ❌ No | — | Only for your own server, when a secret (`API_SECRET`) is set in its settings |
+| QuoteId | `quoteId` | `string` | For get, update, send and delete | — | The ID of the quote |
+| ClientId | `clientId` | `string` | For create | — | The ID of the client. In the lists, keep only the quotes of this client |
+| LineItems | `lineItems` | `string` | ❌ No | — | The lines of the quote, in JSON: see below. In an update, they replace all the old lines |
+| DueDate | `dueDate` | `string` | ❌ No | — | The quote is valid until this day, such as `2027-01-31` |
 | Limit | `limit` | `number` | ❌ No | `25` | For the lists. The number of quotes in one page |
 | Page | `page` | `number` | ❌ No | `1` | For the lists. The page to read |
 
 ### Line Items
 
-**Line Items** is a list in JSON, with one object per line:
+**LineItems** is a list in JSON, with one object per line:
 
 ```json
 [
@@ -209,9 +209,9 @@ After `sendQuote` or `emailQuote`, `data` is a list with the quote.
 | Field | Value |
 |-------|-------|
 | Operation | `createQuote` |
-| Client ID | `VolejRejNm` |
-| Line Items | `[{"product_key": "Logo design", "cost": 150, "quantity": 2}]` |
-| Due Date | `2027-01-31` |
+| ClientId | `VolejRejNm` |
+| LineItems | `[{"product_key": "Logo design", "cost": 150, "quantity": 2}]` |
+| DueDate | `2027-01-31` |
 
 The result is a draft with an `amount` of `300`.
 
@@ -220,7 +220,7 @@ The result is a draft with an `amount` of `300`.
 ### Example: Send the Quote
 
 1. Add a second **Invoice Ninja - Quotes** node after the first one, and choose `sendQuote`.
-2. Click **Expression** next to **Quote ID**, open the first node, then `success`, then `data`, and choose `id`.
+2. Click **Expression** next to **QuoteId**, open the first node, then `success`, then `data`, and choose `id`.
 
 The client receives the email, and the status becomes `2`.
 
@@ -251,8 +251,8 @@ const lines = input.items.map((item) => ({
 return { client: input.client, lines: JSON.stringify(lines) };
 ```
 
-2. In **Invoice Ninja - Quotes**, choose `createQuote`. Click **Expression** next to **Client ID**, open **Function**, then `success`, and choose `client`.
-3. Do the same for **Line Items** with `lines`.
+2. In **Invoice Ninja - Quotes**, choose `createQuote`. Click **Expression** next to **ClientId**, open **Function**, then `success`, and choose `client`.
+3. Do the same for **LineItems** with `lines`.
 
 The quote has two lines and a total of `390`.
 
@@ -270,7 +270,7 @@ src: example.workflow.json
 title: Create a quote in Invoice Ninja
 ```
 
-Start the workflow, then click the **Manual Trigger**. The new quote appears in the **Log** node. Type your own **Host**, **API Token** and **Client ID** first.
+Start the workflow, then click the **Manual Trigger**. The new quote appears in the **Log** node. Type your own **Host**, **ApiToken** and **ClientId** first.
 
 ### Common Patterns
 
@@ -309,14 +309,14 @@ Start the workflow, then click the **Manual Trigger**. The new quote appears in 
 | Message | Cause | Solution |
 |---------|-------|----------|
 | `host is required` | **Host** is empty | Type the address of your Invoice Ninja |
-| `apiToken is required` | **API Token** is empty | Paste your token |
+| `apiToken is required` | **ApiToken** is empty | Paste your token |
 | `Credentials require HTTPS to avoid sending API tokens over plaintext connections.` | **Host** starts with `http://` | Use an address with `https://` |
 | `Invoice Ninja API Error: 403 …` | The token is wrong or was deleted | Create a new token |
-| `Invalid secret` | Your server needs a secret | Fill in **API Secret** |
-| `Validation Error: 'quoteId' is required.` | **Quote ID** is empty | Give the ID of the quote |
+| `Invalid secret` | Your server needs a secret | Fill in **ApiSecret** |
+| `Validation Error: 'quoteId' is required.` | **QuoteId** is empty | Give the ID of the quote |
 | `Invoice Ninja API Error: 404 …` | No quote has this ID | Check the ID. The number of a document is not its ID |
-| `clientId is required for createQuote` | **Client ID** is empty | Give the ID of the client |
-| `Validation Error: 'lineItems' must be valid JSON (an array of line item objects).` | **Line Items** is not correct JSON | Compare it with the example in **Line Items** above |
+| `clientId is required for createQuote` | **ClientId** is empty | Give the ID of the client |
+| `Validation Error: 'lineItems' must be valid JSON (an array of line item objects).` | **LineItems** is not correct JSON | Compare it with the example in **LineItems** above |
 
 <!-- /SECTION: troubleshooting -->
 
