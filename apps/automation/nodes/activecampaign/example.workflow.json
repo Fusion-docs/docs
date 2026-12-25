@@ -1,0 +1,153 @@
+{
+  "name": "List the contacts of ActiveCampaign",
+  "nodes": [
+    {
+      "id": "47fbcd1943a83819ba45e3cf",
+      "type": "trigger",
+      "position": {
+        "x": 120,
+        "y": 120
+      },
+      "data": {
+        "name": "manual-trigger",
+        "label": "Manual Trigger",
+        "description": "Triggers the workflow manually.",
+        "showRunningStatus": false,
+        "inputs": {},
+        "outputs": {
+          "success": {
+            "label": "Success"
+          },
+          "error": {
+            "label": "Error"
+          }
+        },
+        "parameters": {}
+      }
+    },
+    {
+      "id": "21ff2a79950065681c403a4d",
+      "type": "action",
+      "position": {
+        "x": 320,
+        "y": 120
+      },
+      "data": {
+        "name": "activecampaign",
+        "label": "ActiveCampaign",
+        "description": "Comprehensive ActiveCampaign integration",
+        "showRunningStatus": true,
+        "inputs": {
+          "input": {
+            "label": "Input"
+          }
+        },
+        "outputs": {
+          "success": {
+            "label": "Success"
+          },
+          "error": {
+            "label": "Error"
+          }
+        },
+        "parameters": {
+          "apiUrl": "https://youraccount.api-us1.com",
+          "apiKey": "YOUR_API_KEY",
+          "resource": "Contact",
+          "contactOperation": "List search and filter contacts",
+          "data": {
+            "contact": {
+              "searchParams": {
+                "limit": 20,
+                "offset": 0
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "e5d42d7c7ac65a8ca9c5ed81",
+      "type": "action",
+      "position": {
+        "x": 520,
+        "y": 120
+      },
+      "data": {
+        "name": "function",
+        "label": "Function",
+        "description": "Executes custom JavaScript code on the input data.",
+        "showRunningStatus": true,
+        "inputs": {
+          "input": {
+            "label": "Input"
+          }
+        },
+        "outputs": {
+          "success": {
+            "label": "Success"
+          },
+          "error": {
+            "label": "Error"
+          }
+        },
+        "parameters": {
+          "code": "return input.contacts.map((contact) => ({\n  id: Number(contact.id),\n  name: `${contact.firstName} ${contact.lastName}`.trim(),\n  email: contact.email,\n}));"
+        }
+      }
+    },
+    {
+      "id": "72a83f94f94a8023a379b579",
+      "type": "display",
+      "position": {
+        "x": 720,
+        "y": 128
+      },
+      "dragHandle": ".drag-handle__custom",
+      "data": {
+        "name": "log",
+        "label": "Log",
+        "description": "Logs the input data to the console.",
+        "showRunningStatus": false,
+        "inputs": {
+          "input": {
+            "label": "Input"
+          }
+        },
+        "outputs": {
+          "success": {
+            "label": "Success",
+            "isConnectable": false
+          }
+        },
+        "parameters": {}
+      }
+    }
+  ],
+  "connections": [
+    {
+      "id": "xy-edge__47fbcd1943a83819ba45e3cfsuccess-21ff2a79950065681c403a4dinput",
+      "type": "directed",
+      "source": "47fbcd1943a83819ba45e3cf",
+      "target": "21ff2a79950065681c403a4d",
+      "sourceHandle": "success",
+      "targetHandle": "input"
+    },
+    {
+      "id": "xy-edge__21ff2a79950065681c403a4dsuccess-e5d42d7c7ac65a8ca9c5ed81input",
+      "type": "directed",
+      "source": "21ff2a79950065681c403a4d",
+      "target": "e5d42d7c7ac65a8ca9c5ed81",
+      "sourceHandle": "success",
+      "targetHandle": "input"
+    },
+    {
+      "id": "xy-edge__e5d42d7c7ac65a8ca9c5ed81success-72a83f94f94a8023a379b579input",
+      "type": "directed",
+      "source": "e5d42d7c7ac65a8ca9c5ed81",
+      "target": "72a83f94f94a8023a379b579",
+      "sourceHandle": "success",
+      "targetHandle": "input"
+    }
+  ]
+}
