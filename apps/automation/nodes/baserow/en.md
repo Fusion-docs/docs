@@ -359,6 +359,16 @@ Remove a record by ID.
 <!-- SECTION: workflow-example -->
 ## Workflow Integration
 
+```fusion-workflow
+src: example.workflow.json
+title: List the fields in a Baserow table
+```
+
+Once starts the example. Baserow lists the columns in the target table, and Log shows their names and types. The example reads the table structure, not its rows.
+
+The example connects to Baserow Cloud. The Token field uses your Baserow database token with read access to the target table. In Fusion Secrets, the token is named `BASEROW_TEST`, and the example imports that secret. The Table ID, `123`, is a placeholder for your table’s numeric ID.
+
+
 ### Sample Workflow: Webhook to Baserow
 
 Receive a form submission via webhook and save it directly to a Baserow table.

@@ -1,0 +1,146 @@
+{
+  "name": "Baserow Action",
+  "variables": {},
+  "secretNames": [
+    "BASEROW_TEST"
+  ],
+  "nodes": [
+    {
+      "position": {
+        "x": 632.5,
+        "y": 419
+      },
+      "width": 72,
+      "height": 72,
+      "measured": {
+        "width": 72,
+        "height": 72
+      },
+      "id": "pqkclcnjhn2487nt5czu74t2",
+      "type": "action",
+      "data": {
+        "description": "Perform Baserow database operations",
+        "showRunningStatus": true,
+        "name": "baserow",
+        "label": "Baserow Action",
+        "inputs": {
+          "input": {
+            "label": "Input"
+          }
+        },
+        "outputs": {
+          "success": {
+            "label": "Success",
+            "isConnectable": null
+          },
+          "error": {
+            "label": "Error",
+            "isConnectable": null
+          }
+        },
+        "parameters": {
+          "operation": "listFields",
+          "token": {
+            "$expr": "secret",
+            "path": "BASEROW_TEST"
+          },
+          "baseUrl": "https://api.baserow.io",
+          "tableId": 123
+        },
+        "defaultOutput": null
+      },
+      "inputs": null,
+      "outputs": null
+    },
+    {
+      "position": {
+        "x": 475.5,
+        "y": 419
+      },
+      "width": 72,
+      "height": 72,
+      "measured": {
+        "width": 72,
+        "height": 72
+      },
+      "id": "oxgqdvpib7jlvs1jbr7my6v7",
+      "type": "trigger",
+      "data": {
+        "description": "Starts the workflow exactly once, then stops.",
+        "showRunningStatus": true,
+        "name": "once",
+        "label": "Once",
+        "inputs": {},
+        "outputs": {
+          "success": {
+            "label": "Success",
+            "isConnectable": null
+          },
+          "error": {
+            "label": "Error",
+            "isConnectable": null
+          }
+        },
+        "parameters": {},
+        "defaultOutput": null
+      },
+      "inputs": null,
+      "outputs": null
+    },
+    {
+      "position": {
+        "x": 789.5,
+        "y": 443
+      },
+      "dragHandle": ".drag-handle__custom",
+      "measured": {
+        "width": 352,
+        "height": 87
+      },
+      "id": "otrmzisel9v8vbzkik8h2bw0",
+      "type": "display",
+      "data": {
+        "description": "Logs the input data to the console.",
+        "showRunningStatus": false,
+        "name": "log",
+        "label": "Log",
+        "inputs": {
+          "input": {
+            "label": "Input"
+          }
+        },
+        "outputs": {
+          "success": {
+            "label": "Success",
+            "isConnectable": false
+          }
+        },
+        "parameters": {},
+        "defaultOutput": null
+      },
+      "inputs": null,
+      "outputs": null
+    }
+  ],
+  "connections": [
+    {
+      "type": "directed",
+      "id": "xy-edge__oxgqdvpib7jlvs1jbr7my6v7success-pqkclcnjhn2487nt5czu74t2input",
+      "data": {},
+      "source": "oxgqdvpib7jlvs1jbr7my6v7",
+      "target": "pqkclcnjhn2487nt5czu74t2",
+      "sourceHandle": "success",
+      "targetHandle": "input"
+    },
+    {
+      "type": "directed",
+      "id": "xy-edge__pqkclcnjhn2487nt5czu74t2success-otrmzisel9v8vbzkik8h2bw0input",
+      "data": {},
+      "source": "pqkclcnjhn2487nt5czu74t2",
+      "target": "otrmzisel9v8vbzkik8h2bw0",
+      "sourceHandle": "success",
+      "targetHandle": "input"
+    }
+  ],
+  "tracingEnabled": false
+}
