@@ -1,469 +1,274 @@
 ---
 node_id: "did"
-
 title: "D-ID: Generate Avatar Video"
-
-description: "Generate avatar videos from text or audio using the D-ID API."
-
-category: "AI / Video Generation"
-
+description: "Make the face of a photo speak in a video, from a text or an audio file."
+category: "Generative AI & LLMs"
+subcategory: "LLM Providers"
 version: "1.0.0"
-
 language: "en"
-
-last_updated: "2026-09-09"
-
+last_updated: "2026-12-25"
 author: "Fusion Team"
-
 tags:
-
-- d-id
-
-- avatar
-
-- video-generation
-
-- ai-video
-
-- text-to-video
-
-- audio-to-video
-
-- talking-avatar
-
-- api
-
+  - d-id
+  - avatar
+  - video
+  - text-to-video
 related_nodes:
+  - http-request
+  - function
+  - delay
+  - if-else
+---
 
-- http-request
+<!-- SECTION: header -->
+# D-ID: Generate Avatar Video
 
-- function
+> **Category:** Generative AI & LLMs | **Subcategory:** LLM Providers | **Type:** Action Node
 
-- if
+Make the face of a photo speak in a video with [D-ID](https://www.d-id.com).
+
+<!-- /SECTION: header -->
 
 ---
 
-**# D-ID: Generate Avatar Video**
+<!-- SECTION: overview -->
+## Overview
 
-> **\*\*Category:\*\*** ai-nodes | **\*\*Type:\*\*** Action Node
+You give a photo and a text, or a photo and an audio file. D-ID creates a video where the person of the photo says it.
 
-Generate AI avatar videos using the **\*\*D-ID\*\*** Talks API.
+D-ID needs some time to create the video. The node starts the work and returns its `id`. You then ask for the video with this `id`: see [Example: Get the Video](#example-get-the-video).
 
-The **\*\*D-ID: Generate Avatar Video\*\*** node sends a `POST` request to the D-ID `/talks` endpoint using a source image URL and either text-based or audio-based script input.
+### Key Features
 
-For text scripts, the node can send plain text using `input` and optionally include `ssml`. For audio scripts, it sends an external audio file URL using `audio_url`.
+- **From a text:** D-ID reads it with a voice
+- **From an audio file:** The person speaks with your own recording
+- **Options:** Keep the full photo, add an expression, add a silence at the end
 
-**### Supported Features**
+### Use Cases
 
-\- Generate talking-avatar videos using D-ID
+- Create a welcome video for each new customer
+- Turn a short text into a presentation video
+- Give a face to a recorded message
 
-\- Use text as the avatar speech source
-
-\- Use an external audio URL as the avatar speech source
-
-\- Support optional SSML for text scripts
-
-\- Use a remote source image through `sourceUrl`
-
-\- Configure MP4 video output
-
-\- Enable or disable fluent mode
-
-\- Configure audio padding
-
-\- Enable or disable stitching
-
-\- Configure custom driver expressions
-
-\- Authenticate using D-ID Basic Authentication
-
-\- Return the parsed D-ID API response directly
-
-**### Use Cases**
-
-\- Generate AI presenter videos from text
-
-\- Animate a portrait or avatar image
-
-\- Create talking avatars from prerecorded audio
-
-\- Generate automated presentation videos
-
-\- Create personalized video messages
-
-\- Integrate avatar-video generation into automated workflows
-
-**---**
-
-**## Configuration**
-
-**### Base Parameters**
-
-| Parameter | Type | Required | Default | Description |
-| --------- | ---- | -------- | ------- | ----------- |
-| `apiKey` | `string` | ✅ Yes | — | D-ID API key. Must contain at least one character. |
-| `script` | `object` | ✅ Yes | — | Defines whether the avatar uses text or audio. |
-| `sourceUrl` | `string` | ✅ Yes | — | URL of the source image. Must contain at least one character. |
-| `config` | `object` | ❌ No | — | Optional video-generation configuration. |
-
-**### Script Parameters**
-
-| Parameter | Type | Required | Default | Description |
-| --------- | ---- | -------- | ------- | ----------- |
-| `script.type` | `enum` | ✅ Yes | — | `text` or `audio`. |
-| `script.input` | `string` | ❌ No | — | Text included when `script.type` is `text`. |
-| `script.ssml` | `string` | ❌ No | — | Optional SSML included for text scripts. |
-| `script.audioUrl` | `string` | ❌ No | — | External audio URL included when `script.type` is `audio`. |
-
-**### Configuration Parameters**
-
-| Parameter | Type | Required | Default | Description |
-| --------- | ---- | -------- | ------- | ----------- |
-| `config.resultFormat` | `enum` | ❌ No | — | Video result format. Documented here as `mp4`. |
-| `config.fluent` | `boolean` | ❌ No | — | Optional fluent setting. |
-| `config.padAudio` | `number` | ❌ No | — | Optional audio padding. |
-| `config.stitch` | `boolean` | ❌ No | — | Optional stitching setting. |
-| `config.driverExpressions` | `record` | ❌ No | — | Optional driver expressions. |
-
-**---**
-
-**## Operations**
-
-| Operation | Endpoint | Method | Description |
-| --------- | -------- | ------ | ----------- |
-| Generate Avatar Video | `/talks` | `POST` | Generate a D-ID talking-avatar video from text or audio. |
-
-The fixed endpoint is:
-
-```text
-https://api.d-id.com/talks
-```
-
-**---**
-
-**## Request Body Construction**
-
-**### Text Script**
-
-```json
-{
-  "script": {
-    "type": "text",
-    "input": "Hello, welcome to our presentation."
-  },
-  "source_url": "https://example.com/avatar.jpg"
-}
-```
-
-When `ssml` is supplied for a text script, it is also added to the `script` object.
-
-**### Audio Script**
-
-```json
-{
-  "script": {
-    "type": "audio",
-    "audio_url": "https://example.com/audio.mp3"
-  },
-  "source_url": "https://example.com/avatar.jpg"
-}
-```
-
-The node transforms:
-
-```text
-audioUrl → audio_url
-sourceUrl → source_url
-```
-
-**### Video Configuration**
-
-```json
-{
-  "config": {
-    "result_format": "mp4",
-    "fluent": true,
-    "pad_audio": 0,
-    "stitch": true
-  }
-}
-```
-
-Configuration names are transformed as follows:
-
-```text
-resultFormat → result_format
-padAudio → pad_audio
-driverExpressions → driver_expressions
-```
-
-Boolean `fluent` and `stitch` values are included whenever they are not `undefined`. `padAudio` is also included whenever defined, including `0`.
-
-**---**
-
-**## Inputs & Outputs**
-
-**### Inputs**
-
-The node does not use incoming workflow data. All parameters come from node configuration.
-
-**### Outputs**
-
-The node returns the parsed D-ID JSON response directly.
-
-It does not wrap or normalize the returned response.
-
-**### Output Example**
-
-The exact response depends on the D-ID API. The node returns that JSON object unchanged.
-
-**---**
-
-**## Configuration Examples**
-
-**### Generate Video From Text**
-
-```json
-{
-  "apiKey": "YOUR_DID_API_KEY",
-  "script": {
-    "type": "text",
-    "input": "Hello, welcome to our presentation."
-  },
-  "sourceUrl": "https://example.com/avatar.jpg"
-}
-```
-
-**### Generate Video From Text With SSML**
-
-```json
-{
-  "apiKey": "YOUR_DID_API_KEY",
-  "script": {
-    "type": "text",
-    "input": "Hello, welcome to our presentation.",
-    "ssml": "<speak>Hello, welcome to our presentation.</speak>"
-  },
-  "sourceUrl": "https://example.com/avatar.jpg"
-}
-```
-
-**### Generate Video From Audio**
-
-```json
-{
-  "apiKey": "YOUR_DID_API_KEY",
-  "script": {
-    "type": "audio",
-    "audioUrl": "https://example.com/audio.mp3"
-  },
-  "sourceUrl": "https://example.com/avatar.jpg"
-}
-```
-
-**### Generate MP4 Video**
-
-```json
-{
-  "apiKey": "YOUR_DID_API_KEY",
-  "script": {
-    "type": "text",
-    "input": "This video was generated automatically."
-  },
-  "sourceUrl": "https://example.com/avatar.jpg",
-  "config": {
-    "resultFormat": "mp4",
-    "fluent": true,
-    "padAudio": 0,
-    "stitch": true
-  }
-}
-```
-
-**---**
-
-**## Workflow Integration**
-
-**### Common Patterns**
-
-\- Text Generation → D-ID — create an avatar video request from generated text
-
-\- Text-to-Speech → Audio URL → D-ID — animate an avatar using generated audio
-
-\- Database → Function → D-ID — generate personalized avatar videos
-
-\- Trigger → D-ID → Notification — submit video generation and pass the returned data downstream
-
-\- D-ID → Function — process the returned D-ID talk information
-
-**---**
-
-**## Error Handling**
-
-**### D-ID API Error**
-
-For non-success HTTP responses, the node throws:
-
-```text
-D-ID API error (Status: <status>): <message>
-```
-
-The error message is selected in this order:
-
-```text
-errorData.error.message
-errorData.message
-response.statusText
-```
-
-If the failed response cannot be parsed as JSON, the node falls back to `response.statusText`.
-
-**---**
-
-**## Troubleshooting**
-
-**### "D-ID API error (Status: 401): ..."**
-
-**\*\*Cause\*\***
-
-The D-ID API rejected the supplied credentials.
-
-**\*\*Solution\*\***
-
-Verify `apiKey`.
+<!-- /SECTION: overview -->
 
 ---
 
-**### Text Script Does Not Contain Input**
+<!-- SECTION: configuration -->
+## Configuration
 
-**\*\*Cause\*\***
+1. Drag a **Manual Trigger**, a **D-ID: Generate Avatar Video** node and a **Log** node to the canvas, and connect them in this order. Connect the `success` output to **Log**.
+2. Open the **D-ID** node. Type your API key. In **Script**, choose the type `text` and type your text in **Input**. Type the link of the photo in **Source URL**.
+3. Save, start the workflow, then click the **Manual Trigger**. The **Log** node shows the `id` of the video.
 
-`script.type` is `text`, but `script.input` is empty or undefined.
+### Get Your API Key
 
-**\*\*Solution\*\***
+1. Sign in to [D-ID Studio](https://studio.d-id.com) and open the [account settings](https://studio.d-id.com/account-settings).
+2. Open the **API keys** tab, click **New Key**, and copy the key. D-ID shows it only once. A trial plan allows one key.
+3. Paste the full key in **API Key**. It has two parts with `:` between them: keep both.
 
-Provide a non-empty `input` value.
+Each video uses credits of your D-ID account.
+
+### Parameters
+
+| Field in the form | Name | Type | Required | Default | Description |
+|-------------------|------|------|----------|---------|-------------|
+| API Key | `apiKey` | `string` | ✅ Yes | — | The full key of your D-ID account |
+| Script | `script` | `object` | ✅ Yes | — | What the person says: see below |
+| Source URL | `sourceUrl` | `string` | ✅ Yes | — | The public link of the photo. It starts with `https` and ends with `.jpg`, `.jpeg` or `.png` |
+| Config | `config` | `object` | ❌ No | — | The options of the video: see below |
+
+### Script
+
+| Field in the form | Name | Type | Required | Default | Description |
+|-------------------|------|------|----------|---------|-------------|
+| Type | `type` | `string` | ✅ Yes | — | `text` or `audio` |
+| Input | `input` | `string` | For `text` | — | The text to say, from 3 to 40,000 characters |
+| Ssml | `ssml` | `string` | ❌ No | — | Type `true` when **Input** is written in SSML, a format that adds pauses and tones to a text. Leave it empty for a normal text |
+| Audio URL | `audioUrl` | `string` | For `audio` | — | The public link of the audio file. 15 MB and 10 minutes maximum |
+
+### Config
+
+| Field in the form | Name | Type | Required | Default | Description |
+|-------------------|------|------|----------|---------|-------------|
+| Result Format | `resultFormat` | `string` | ❌ No | `mp4` | The format of the video |
+| Fluent | `fluent` | `boolean` | ❌ No | `false` | Make the end of the movement join its start, without a jump |
+| Pad Audio | `padAudio` | `number` | ❌ No | `0` | Silence at the end, from 0 to 60 seconds. It makes the video longer, so it uses more credits |
+| Stitch | `stitch` | `boolean` | ❌ No | `false` | Show the full photo. Without it, the video shows only the area of the face |
+| Driver Expressions | `driverExpressions` | `record` | ❌ No | — | The expressions of the face: see the example below |
+
+<!-- /SECTION: configuration -->
 
 ---
 
-**### Audio Script Does Not Contain an Audio URL**
+<!-- SECTION: inputs-outputs -->
+## Inputs & Outputs
 
-**\*\*Cause\*\***
+### Inputs
 
-`script.type` is `audio`, but `script.audioUrl` is empty or undefined.
+| Input | Type | Description |
+|-------|------|-------------|
+| `input` | `any` | Starts the node. The values are read from the fields, and a field can use the result of the previous step with **Expression** |
 
-**\*\*Solution\*\***
+### Outputs
 
-Provide a valid external audio URL.
+| Output | Type | Description |
+|--------|------|-------------|
+| `success` | `object` | D-ID accepted the request. The video is not ready yet |
+| `error` | `Error` | D-ID refused the request |
+
+### Output Structure
+
+```json
+{
+  "id": "tlk_AbCs-xcz",
+  "object": "talk",
+  "created_at": "2026-12-25T13:56:54.995Z",
+  "created_by": "123",
+  "status": "created"
+}
+```
+
+| Field | Description |
+|-------|-------------|
+| `id` | The ID of the video. Use it to get the video |
+| `status` | `created`: D-ID received the request |
+
+<!-- /SECTION: inputs-outputs -->
 
 ---
-
-**### Source Image Request Fails**
-
-Verify that `sourceUrl` points to a resource accessible to D-ID.
-
-**---**
-
-**## Security**
-
-Authentication uses HTTP Basic Authentication:
-
-```text
-Authorization: Basic <base64(apiKey:)>
-```
-
-The credential is constructed from:
-
-```text
-Buffer.from(`${apiKey}:`).toString("base64")
-```
-
-The request also includes:
-
-```text
-Content-Type: application/json
-```
-
-For production workflows:
-
-\- Store the API key using protected secrets or expressions
-
-\- Avoid exposing Authorization headers in logs
-
-\- Use trusted HTTPS source and audio URLs
-
-\- Review externally supplied URLs before passing them to D-ID
-
-**---**
-
-**## Notes**
-
-The node uses:
-
-```text
-POST https://api.d-id.com/talks
-```
-
-Supported script types are:
-
-```text
-text
-audio
-```
-
-For text scripts, `input` and `ssml` are included only when truthy.
-
-For audio scripts, `audio_url` is included only when `audioUrl` is truthy.
-
-The node transforms:
-
-```text
-sourceUrl → source_url
-audioUrl → audio_url
-resultFormat → result_format
-padAudio → pad_audio
-driverExpressions → driver_expressions
-```
-
-The node returns the D-ID JSON response directly.
-
-The node does not:
-
-\- Poll the generated talk until processing completes
-
-\- Download the generated video
-
-\- Upload source images
-
-\- Upload audio files
-
-\- Generate text automatically
-
-\- Generate audio automatically
-
-\- Retry failed requests
-
-\- Cache responses
-
-The `stop()` method performs no cleanup logic.
-
-This documentation intentionally excludes WebM usage as requested.
-
-**---**
-
-**---**
 
 <!-- SECTION: examples -->
-## Example Workflow
+## Examples
+
+### Example: Get the Video
+
+Add these nodes after **D-ID**:
+
+1. A **Function** node, which prepares the address of the video:
+
+```javascript
+return { url: "https://api.d-id.com/talks/" + input.id };
+```
+
+2. A **Delay** node with **Duration** `30000`, to wait 30 seconds.
+3. An **HTTP Request** node:
+
+| Field | Value |
+|-------|-------|
+| URL | Click **Expression**, open **Function**, then `success`, and choose `url` |
+| Method | `GET` |
+| Headers | Name `Authorization`, value `Basic ` followed by your API key |
+
+When the video is ready, `body` contains `"status": "done"` and the link of the video in `result_url`. The link works for 24 hours, so save the video before. For another status, see **Troubleshooting**.
+
+---
+
+### Example: Say the Name of Each Customer
+
+Add a **Function** node before **D-ID**:
+
+```javascript
+return { message: "Hello " + input.name + ", welcome to our shop." };
+```
+
+In **Script**, click **Expression** next to **Input**, open **Function**, then `success`, and choose `message`.
+
+---
+
+### Example: Use Your Own Voice
+
+In **Script**, choose the type `audio` and type the link of your recording in **Audio URL**, such as `https://example.com/hello.mp3`.
+
+---
+
+### Example: Add a Smile
+
+In **Config**, add one line to **Driver Expressions**:
+
+| Name | Value |
+|------|-------|
+| `expressions` | `[{"start_frame": 0, "expression": "happy", "intensity": 1}]` |
+
+| Key | Description |
+|-----|-------------|
+| `start_frame` | The image of the video where the expression starts. `0` is the start |
+| `expression` | `neutral`, `happy`, `serious` or `surprise` |
+| `intensity` | From `0` (nothing) to `1` (strong) |
+
+<!-- /SECTION: examples -->
+
+---
+
+<!-- SECTION: workflow-example -->
+## Workflow Integration
+
+### Example Workflow
 
 ```fusion-workflow
 src: example.workflow.json
-title: "Use D-ID: Generate Avatar Video in a workflow"
+title: Create an avatar video and get its link
 ```
-<!-- /SECTION: examples -->
 
-**## Changelog**
+Type your own API key in the **D-ID** node, and in the `Authorization` header of the **HTTP Request** node after `Basic `. Start the workflow, then click the **Manual Trigger**. After 30 seconds, open the result of **HTTP Request** to find the link of the video in `result_url`.
+
+### Common Patterns
+
+- **Welcome video:** Webhook Trigger → Function → D-ID → Delay → HTTP Request → an email node
+- **Video from a generated text:** an AI node → D-ID → Delay → HTTP Request
+
+<!-- /SECTION: workflow-example -->
+
+---
+
+<!-- SECTION: troubleshooting -->
+## Troubleshooting
+
+### Common Issues
+
+#### The result has no `result_url`
+
+**Cause:** D-ID is still working. The `status` is `created` or `started`.
+
+**Solution:** Increase the **Delay**. A longer text needs more time.
+
+#### The status is `error` or `rejected`
+
+**Cause:** D-ID could not create the video, for example because no face was found or the content is not allowed.
+
+**Solution:** Use a clear photo of one person, taken from the front, and check the text.
+
+### Error Reference
+
+| Message | Cause | Solution |
+|---------|-------|----------|
+| `D-ID API error (Status: 400): …` | A value is not accepted | Check the photo link, the text and the options |
+| `D-ID API error (Status: 401): Unauthorized` | **API Key** is wrong or not complete | Paste the full key again, with its two parts |
+| `D-ID API error (Status: 402): …` | Your account has no credits left | Add credits in D-ID Studio |
+| `D-ID API error (Status: 403): …` | Your plan does not include this option | Turn the option off, or change your plan |
+| `D-ID API error (Status: 451): …` | D-ID refused the photo, the text or the audio. Photos of celebrities are refused | Use another photo or another text |
+
+<!-- /SECTION: troubleshooting -->
+
+---
+
+<!-- SECTION: related -->
+## Related
+
+- [HTTP Request](/docs/http-request) - Get the video when it is ready
+- [Delay](/docs/delay) - Wait before you ask for the video
+- [Function](/docs/function) - Prepare the text or the address
+- [If-Else](/docs/if-else) - Continue only when the video is ready
+
+<!-- /SECTION: related -->
+
+---
+
+<!-- SECTION: changelog -->
+## Changelog
 
 | Version | Date | Changes |
-| ------- | ---- | ------- |
-| 1.0.0 | 2026-09-09 | Initial release |
+|---------|------|---------|
+| 1.0.0 | 2026-12-25 | Initial release |
+
+<!-- /SECTION: changelog -->
