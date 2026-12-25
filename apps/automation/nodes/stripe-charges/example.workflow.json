@@ -1,0 +1,147 @@
+{
+  "name": "Stripe Charges",
+  "variables": {},
+  "secretNames": [
+    "STRIPE_TEST"
+  ],
+  "nodes": [
+    {
+      "position": {
+        "x": 632.5,
+        "y": 419
+      },
+      "width": 72,
+      "height": 72,
+      "measured": {
+        "width": 72,
+        "height": 72
+      },
+      "id": "e9sxeree3c3y8vxwbipzjadp",
+      "type": "action",
+      "data": {
+        "description": "Manage Stripe charges, customers, subscriptions, payment intents, and more.",
+        "showRunningStatus": true,
+        "name": "stripe",
+        "label": "Stripe",
+        "inputs": {
+          "input": {
+            "label": "Input"
+          }
+        },
+        "outputs": {
+          "success": {
+            "label": "Success",
+            "isConnectable": null
+          },
+          "error": {
+            "label": "Error",
+            "isConnectable": null
+          }
+        },
+        "parameters": {
+          "operation": "listCharges",
+          "duration": "once",
+          "secretKey": {
+            "$expr": "secret",
+            "path": "STRIPE_TEST"
+          },
+          "limit": 1,
+          "paymentIntentId": "pi_REPLACE_WITH_YOUR_TEST_PAYMENT_INTENT_ID"
+        },
+        "defaultOutput": null
+      },
+      "inputs": null,
+      "outputs": null
+    },
+    {
+      "position": {
+        "x": 475.5,
+        "y": 419
+      },
+      "width": 72,
+      "height": 72,
+      "measured": {
+        "width": 72,
+        "height": 72
+      },
+      "id": "sts90v7valvln3otkzjptj21",
+      "type": "trigger",
+      "data": {
+        "description": "Starts the workflow exactly once, then stops.",
+        "showRunningStatus": true,
+        "name": "once",
+        "label": "Once",
+        "inputs": {},
+        "outputs": {
+          "success": {
+            "label": "Success",
+            "isConnectable": null
+          },
+          "error": {
+            "label": "Error",
+            "isConnectable": null
+          }
+        },
+        "parameters": {},
+        "defaultOutput": null
+      },
+      "inputs": null,
+      "outputs": null
+    },
+    {
+      "position": {
+        "x": 789.5,
+        "y": 443
+      },
+      "dragHandle": ".drag-handle__custom",
+      "measured": {
+        "width": 352,
+        "height": 87
+      },
+      "id": "chknbtn53fo8ts65habux1jm",
+      "type": "display",
+      "data": {
+        "description": "Logs the input data to the console.",
+        "showRunningStatus": false,
+        "name": "log",
+        "label": "Log",
+        "inputs": {
+          "input": {
+            "label": "Input"
+          }
+        },
+        "outputs": {
+          "success": {
+            "label": "Success",
+            "isConnectable": false
+          }
+        },
+        "parameters": {},
+        "defaultOutput": null
+      },
+      "inputs": null,
+      "outputs": null
+    }
+  ],
+  "connections": [
+    {
+      "type": "directed",
+      "id": "xy-edge__sts90v7valvln3otkzjptj21success-e9sxeree3c3y8vxwbipzjadpinput",
+      "data": {},
+      "source": "sts90v7valvln3otkzjptj21",
+      "target": "e9sxeree3c3y8vxwbipzjadp",
+      "sourceHandle": "success",
+      "targetHandle": "input"
+    },
+    {
+      "type": "directed",
+      "id": "xy-edge__e9sxeree3c3y8vxwbipzjadpsuccess-chknbtn53fo8ts65habux1jminput",
+      "data": {},
+      "source": "e9sxeree3c3y8vxwbipzjadp",
+      "target": "chknbtn53fo8ts65habux1jm",
+      "sourceHandle": "success",
+      "targetHandle": "input"
+    }
+  ],
+  "tracingEnabled": false
+}
