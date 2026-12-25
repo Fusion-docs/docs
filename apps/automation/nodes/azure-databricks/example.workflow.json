@@ -1,0 +1,144 @@
+{
+  "name": "List the Databricks workspaces",
+  "nodes": [
+    {
+      "id": "7034e3a3d2bef3989a747ab3",
+      "type": "trigger",
+      "position": {
+        "x": 120,
+        "y": 120
+      },
+      "data": {
+        "name": "manual-trigger",
+        "label": "Manual Trigger",
+        "description": "Triggers the workflow manually.",
+        "showRunningStatus": false,
+        "inputs": {},
+        "outputs": {
+          "success": {
+            "label": "Success"
+          },
+          "error": {
+            "label": "Error"
+          }
+        },
+        "parameters": {}
+      }
+    },
+    {
+      "id": "059b0dcd16353f1a5e7bd7ec",
+      "type": "action",
+      "position": {
+        "x": 320,
+        "y": 120
+      },
+      "data": {
+        "name": "azure-databricks",
+        "label": "Azure Databricks",
+        "description": "Manage Azure Databricks workspaces",
+        "showRunningStatus": true,
+        "inputs": {
+          "input": {
+            "label": "Input"
+          }
+        },
+        "outputs": {
+          "success": {
+            "label": "Success"
+          },
+          "error": {
+            "label": "Error"
+          }
+        },
+        "parameters": {
+          "accessToken": "YOUR_ACCESS_TOKEN",
+          "subscriptionId": "YOUR_SUBSCRIPTION_ID",
+          "operation": "listWorkspaces"
+        }
+      }
+    },
+    {
+      "id": "bc075d398eb06054cf6a3de4",
+      "type": "action",
+      "position": {
+        "x": 520,
+        "y": 120
+      },
+      "data": {
+        "name": "function",
+        "label": "Function",
+        "description": "Executes custom JavaScript code on the input data.",
+        "showRunningStatus": true,
+        "inputs": {
+          "input": {
+            "label": "Input"
+          }
+        },
+        "outputs": {
+          "success": {
+            "label": "Success"
+          },
+          "error": {
+            "label": "Error"
+          }
+        },
+        "parameters": {
+          "code": "return input.value.map((workspace) => ({\n  name: workspace.name,\n  region: workspace.location,\n  state: workspace.properties.provisioningState,\n  address: workspace.properties.workspaceUrl,\n}));"
+        }
+      }
+    },
+    {
+      "id": "de51b3700aeb22395be16c1c",
+      "type": "display",
+      "position": {
+        "x": 720,
+        "y": 128
+      },
+      "dragHandle": ".drag-handle__custom",
+      "data": {
+        "name": "log",
+        "label": "Log",
+        "description": "Logs the input data to the console.",
+        "showRunningStatus": false,
+        "inputs": {
+          "input": {
+            "label": "Input"
+          }
+        },
+        "outputs": {
+          "success": {
+            "label": "Success",
+            "isConnectable": false
+          }
+        },
+        "parameters": {}
+      }
+    }
+  ],
+  "connections": [
+    {
+      "id": "xy-edge__7034e3a3d2bef3989a747ab3success-059b0dcd16353f1a5e7bd7ecinput",
+      "type": "directed",
+      "source": "7034e3a3d2bef3989a747ab3",
+      "target": "059b0dcd16353f1a5e7bd7ec",
+      "sourceHandle": "success",
+      "targetHandle": "input"
+    },
+    {
+      "id": "xy-edge__059b0dcd16353f1a5e7bd7ecsuccess-bc075d398eb06054cf6a3de4input",
+      "type": "directed",
+      "source": "059b0dcd16353f1a5e7bd7ec",
+      "target": "bc075d398eb06054cf6a3de4",
+      "sourceHandle": "success",
+      "targetHandle": "input"
+    },
+    {
+      "id": "xy-edge__bc075d398eb06054cf6a3de4success-de51b3700aeb22395be16c1cinput",
+      "type": "directed",
+      "source": "bc075d398eb06054cf6a3de4",
+      "target": "de51b3700aeb22395be16c1c",
+      "sourceHandle": "success",
+      "targetHandle": "input"
+    }
+  ]
+}
