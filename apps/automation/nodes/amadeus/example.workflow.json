@@ -1,0 +1,147 @@
+{
+  "name": "Structure of an old Amadeus workflow",
+  "nodes": [
+    {
+      "id": "5e7ec9035d58897526143c8d",
+      "type": "trigger",
+      "position": {
+        "x": 120,
+        "y": 120
+      },
+      "data": {
+        "name": "manual-trigger",
+        "label": "Manual Trigger",
+        "description": "Triggers the workflow manually.",
+        "showRunningStatus": false,
+        "inputs": {},
+        "outputs": {
+          "success": {
+            "label": "Success"
+          },
+          "error": {
+            "label": "Error"
+          }
+        },
+        "parameters": {}
+      }
+    },
+    {
+      "id": "015050beb4043d77fc85c46a",
+      "type": "action",
+      "position": {
+        "x": 320,
+        "y": 120
+      },
+      "data": {
+        "name": "amadeus",
+        "label": "Amadeus Flight Status",
+        "description": "Retrieve flight status information using Amadeus On-Demand Flight Status API",
+        "showRunningStatus": true,
+        "inputs": {
+          "input": {
+            "label": "Input"
+          }
+        },
+        "outputs": {
+          "success": {
+            "label": "Success"
+          },
+          "error": {
+            "label": "Error"
+          }
+        },
+        "parameters": {
+          "accessToken": "YOUR_ACCESS_TOKEN",
+          "baseUrl": "https://test.api.amadeus.com/v2",
+          "operation": "Get Flight Status",
+          "carrierCode": "AT",
+          "flightNumber": "205",
+          "scheduledDepartureDate": "2026-06-01"
+        }
+      }
+    },
+    {
+      "id": "185d9f504bd06f931a306e1c",
+      "type": "action",
+      "position": {
+        "x": 520,
+        "y": 120
+      },
+      "data": {
+        "name": "function",
+        "label": "Function",
+        "description": "Executes custom JavaScript code on the input data.",
+        "showRunningStatus": true,
+        "inputs": {
+          "input": {
+            "label": "Input"
+          }
+        },
+        "outputs": {
+          "success": {
+            "label": "Success"
+          },
+          "error": {
+            "label": "Error"
+          }
+        },
+        "parameters": {
+          "code": "const flight = input.data.data[0];\n\nreturn flight.flightPoints[0].departure.timings[0].value;"
+        }
+      }
+    },
+    {
+      "id": "90178d757cfc362608eeaba7",
+      "type": "display",
+      "position": {
+        "x": 720,
+        "y": 128
+      },
+      "dragHandle": ".drag-handle__custom",
+      "data": {
+        "name": "log",
+        "label": "Log",
+        "description": "Logs the input data to the console.",
+        "showRunningStatus": false,
+        "inputs": {
+          "input": {
+            "label": "Input"
+          }
+        },
+        "outputs": {
+          "success": {
+            "label": "Success",
+            "isConnectable": false
+          }
+        },
+        "parameters": {}
+      }
+    }
+  ],
+  "connections": [
+    {
+      "id": "xy-edge__5e7ec9035d58897526143c8dsuccess-015050beb4043d77fc85c46ainput",
+      "type": "directed",
+      "source": "5e7ec9035d58897526143c8d",
+      "target": "015050beb4043d77fc85c46a",
+      "sourceHandle": "success",
+      "targetHandle": "input"
+    },
+    {
+      "id": "xy-edge__015050beb4043d77fc85c46asuccess-185d9f504bd06f931a306e1cinput",
+      "type": "directed",
+      "source": "015050beb4043d77fc85c46a",
+      "target": "185d9f504bd06f931a306e1c",
+      "sourceHandle": "success",
+      "targetHandle": "input"
+    },
+    {
+      "id": "xy-edge__185d9f504bd06f931a306e1csuccess-90178d757cfc362608eeaba7input",
+      "type": "directed",
+      "source": "185d9f504bd06f931a306e1c",
+      "target": "90178d757cfc362608eeaba7",
+      "sourceHandle": "success",
+      "targetHandle": "input"
+    }
+  ]
+}
