@@ -1,0 +1,146 @@
+{
+  "name": "Copy a file in S3",
+  "variables": {},
+  "secretNames": [],
+  "nodes": [
+    {
+      "position": {
+        "x": 120,
+        "y": 120
+      },
+      "width": 72,
+      "height": 72,
+      "measured": {
+        "width": 72,
+        "height": 72
+      },
+      "id": "54599797fb93a4c2b3d6c220",
+      "type": "trigger",
+      "data": {
+        "description": "Triggers the workflow manually.",
+        "showRunningStatus": false,
+        "name": "manual-trigger",
+        "label": "Manual Trigger",
+        "inputs": {},
+        "outputs": {
+          "success": {
+            "label": "Success",
+            "isConnectable": null
+          },
+          "error": {
+            "label": "Error",
+            "isConnectable": null
+          }
+        },
+        "parameters": {},
+        "defaultOutput": null
+      },
+      "inputs": null,
+      "outputs": null
+    },
+    {
+      "position": {
+        "x": 320,
+        "y": 120
+      },
+      "width": 72,
+      "height": 72,
+      "measured": {
+        "width": 72,
+        "height": 72
+      },
+      "id": "5af4efc4d03c8e69d8305078",
+      "type": "action",
+      "data": {
+        "description": "Copy an object in S3-compatible storage",
+        "showRunningStatus": true,
+        "name": "s3-copy-file",
+        "label": "S3 Copy File",
+        "inputs": {
+          "input": {
+            "label": "Input"
+          }
+        },
+        "outputs": {
+          "success": {
+            "label": "Success",
+            "isConnectable": null
+          },
+          "error": {
+            "label": "Error",
+            "isConnectable": null
+          }
+        },
+        "parameters": {
+          "endpoint": "",
+          "forcePathStyle": false,
+          "profile": "",
+          "region": "eu-west-3",
+          "accessKeyId": "",
+          "secretAccessKey": "",
+          "sessionToken": "",
+          "sourceBucket": "my-company-files",
+          "sourceKey": "reports/2026/sales.pdf",
+          "destinationBucket": "my-company-files",
+          "destinationKey": "archive/sales.pdf"
+        },
+        "defaultOutput": null
+      },
+      "inputs": null,
+      "outputs": null
+    },
+    {
+      "position": {
+        "x": 520,
+        "y": 110
+      },
+      "dragHandle": ".drag-handle__custom",
+      "measured": {
+        "width": 352,
+        "height": 87
+      },
+      "id": "39fae409815ac726895a2e2a",
+      "type": "display",
+      "data": {
+        "description": "Logs the input data to the console.",
+        "showRunningStatus": false,
+        "name": "log",
+        "label": "Log",
+        "inputs": {
+          "input": {
+            "label": "Input"
+          }
+        },
+        "outputs": {
+          "success": {
+            "label": "Success",
+            "isConnectable": false
+          }
+        },
+        "parameters": {},
+        "defaultOutput": null
+      },
+      "inputs": null,
+      "outputs": null
+    }
+  ],
+  "connections": [
+    {
+      "type": "directed",
+      "id": "xy-edge__54599797fb93a4c2b3d6c220success-5af4efc4d03c8e69d8305078input",
+      "source": "54599797fb93a4c2b3d6c220",
+      "target": "5af4efc4d03c8e69d8305078",
+      "sourceHandle": "success",
+      "targetHandle": "input"
+    },
+    {
+      "type": "directed",
+      "id": "xy-edge__5af4efc4d03c8e69d8305078success-39fae409815ac726895a2e2ainput",
+      "source": "5af4efc4d03c8e69d8305078",
+      "target": "39fae409815ac726895a2e2a",
+      "sourceHandle": "success",
+      "targetHandle": "input"
+    }
+  ],
+  "tracingEnabled": true
+}
