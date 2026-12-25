@@ -1,0 +1,140 @@
+{
+  "name": "Calculate a container load with SeaRates",
+  "variables": {},
+  "secretNames": [],
+  "nodes": [
+    {
+      "position": {
+        "x": 120,
+        "y": 120
+      },
+      "width": 72,
+      "height": 72,
+      "measured": {
+        "width": 72,
+        "height": 72
+      },
+      "id": "0e2fdedb7153ac164114bce6",
+      "type": "trigger",
+      "data": {
+        "description": "Triggers the workflow manually.",
+        "showRunningStatus": false,
+        "name": "manual-trigger",
+        "label": "Manual Trigger",
+        "inputs": {},
+        "outputs": {
+          "success": {
+            "label": "Success",
+            "isConnectable": null
+          },
+          "error": {
+            "label": "Error",
+            "isConnectable": null
+          }
+        },
+        "parameters": {},
+        "defaultOutput": null
+      },
+      "inputs": null,
+      "outputs": null
+    },
+    {
+      "position": {
+        "x": 320,
+        "y": 120
+      },
+      "width": 72,
+      "height": 72,
+      "measured": {
+        "width": 72,
+        "height": 72
+      },
+      "id": "4290fa717b3cc4f7af87a604",
+      "type": "action",
+      "data": {
+        "description": "Calculate optimal container loading using SeaRates Load Calculator API",
+        "showRunningStatus": true,
+        "name": "searates-load-calculator",
+        "label": "SeaRates Load Calculator",
+        "inputs": {
+          "input": {
+            "label": "Input"
+          }
+        },
+        "outputs": {
+          "success": {
+            "label": "Success",
+            "isConnectable": null
+          },
+          "error": {
+            "label": "Error",
+            "isConnectable": null
+          }
+        },
+        "parameters": {
+          "apiKey": "",
+          "baseUrl": "https://loadcalculator.searates.com/api/v2",
+          "operation": "Calculate Load",
+          "containerType": "20ST",
+          "cargoData": "[{\"name\":\"Box A\",\"length\":120,\"width\":80,\"height\":100,\"weight\":250,\"quantity\":10}]"
+        },
+        "defaultOutput": null
+      },
+      "inputs": null,
+      "outputs": null
+    },
+    {
+      "position": {
+        "x": 520,
+        "y": 110
+      },
+      "dragHandle": ".drag-handle__custom",
+      "measured": {
+        "width": 352,
+        "height": 87
+      },
+      "id": "a7c5fbe9e60bf2993e17bc21",
+      "type": "display",
+      "data": {
+        "description": "Logs the input data to the console.",
+        "showRunningStatus": false,
+        "name": "log",
+        "label": "Log",
+        "inputs": {
+          "input": {
+            "label": "Input"
+          }
+        },
+        "outputs": {
+          "success": {
+            "label": "Success",
+            "isConnectable": false
+          }
+        },
+        "parameters": {},
+        "defaultOutput": null
+      },
+      "inputs": null,
+      "outputs": null
+    }
+  ],
+  "connections": [
+    {
+      "type": "directed",
+      "id": "xy-edge__0e2fdedb7153ac164114bce6success-4290fa717b3cc4f7af87a604input",
+      "source": "0e2fdedb7153ac164114bce6",
+      "target": "4290fa717b3cc4f7af87a604",
+      "sourceHandle": "success",
+      "targetHandle": "input"
+    },
+    {
+      "type": "directed",
+      "id": "xy-edge__4290fa717b3cc4f7af87a604success-a7c5fbe9e60bf2993e17bc21input",
+      "source": "4290fa717b3cc4f7af87a604",
+      "target": "a7c5fbe9e60bf2993e17bc21",
+      "sourceHandle": "success",
+      "targetHandle": "input"
+    }
+  ],
+  "tracingEnabled": true
+}
