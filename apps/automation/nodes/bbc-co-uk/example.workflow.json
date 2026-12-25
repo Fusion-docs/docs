@@ -1,0 +1,105 @@
+{
+  "name": "Structure of an old BBC.co.uk workflow",
+  "nodes": [
+    {
+      "id": "13922b18af9a77a95e14e813",
+      "type": "trigger",
+      "position": {
+        "x": 120,
+        "y": 120
+      },
+      "data": {
+        "name": "manual-trigger",
+        "label": "Manual Trigger",
+        "description": "Triggers the workflow manually.",
+        "showRunningStatus": false,
+        "inputs": {},
+        "outputs": {
+          "success": {
+            "label": "Success"
+          },
+          "error": {
+            "label": "Error"
+          }
+        },
+        "parameters": {}
+      }
+    },
+    {
+      "id": "2e3d9c9ea7990ba0a4449359",
+      "type": "action",
+      "position": {
+        "x": 320,
+        "y": 120
+      },
+      "data": {
+        "name": "bbc-co-uk",
+        "label": "BBC.co.uk",
+        "description": "Access BBC.co.uk programmes and content API",
+        "showRunningStatus": true,
+        "inputs": {
+          "input": {
+            "label": "Input"
+          }
+        },
+        "outputs": {
+          "success": {
+            "label": "Success"
+          },
+          "error": {
+            "label": "Error"
+          }
+        },
+        "parameters": {
+          "operation": "getProgramme",
+          "pid": "b006q2x0"
+        }
+      }
+    },
+    {
+      "id": "4378ae0f8964869cf5c06c1b",
+      "type": "display",
+      "position": {
+        "x": 520,
+        "y": 128
+      },
+      "dragHandle": ".drag-handle__custom",
+      "data": {
+        "name": "log",
+        "label": "Log",
+        "description": "Logs the input data to the console.",
+        "showRunningStatus": false,
+        "inputs": {
+          "input": {
+            "label": "Input"
+          }
+        },
+        "outputs": {
+          "success": {
+            "label": "Success",
+            "isConnectable": false
+          }
+        },
+        "parameters": {}
+      }
+    }
+  ],
+  "connections": [
+    {
+      "id": "xy-edge__13922b18af9a77a95e14e813success-2e3d9c9ea7990ba0a4449359input",
+      "type": "directed",
+      "source": "13922b18af9a77a95e14e813",
+      "target": "2e3d9c9ea7990ba0a4449359",
+      "sourceHandle": "success",
+      "targetHandle": "input"
+    },
+    {
+      "id": "xy-edge__2e3d9c9ea7990ba0a4449359success-4378ae0f8964869cf5c06c1binput",
+      "type": "directed",
+      "source": "2e3d9c9ea7990ba0a4449359",
+      "target": "4378ae0f8964869cf5c06c1b",
+      "sourceHandle": "success",
+      "targetHandle": "input"
+    }
+  ]
+}
