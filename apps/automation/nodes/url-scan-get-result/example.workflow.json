@@ -1,0 +1,144 @@
+{
+  "name": "URLScan Get Result",
+  "variables": {},
+  "secretNames": [
+    "URLSCAN_TEST"
+  ],
+  "nodes": [
+    {
+      "position": {
+        "x": 632.5,
+        "y": 419
+      },
+      "width": 72,
+      "height": 72,
+      "measured": {
+        "width": 72,
+        "height": 72
+      },
+      "id": "lob45pibeb9kw4w8xaesp196",
+      "type": "action",
+      "data": {
+        "description": "Retrieve scan results by UUID from URLScan.io",
+        "showRunningStatus": true,
+        "name": "url-scan-get-result",
+        "label": "URLScan Get Result",
+        "inputs": {
+          "input": {
+            "label": "Input"
+          }
+        },
+        "outputs": {
+          "success": {
+            "label": "Success",
+            "isConnectable": null
+          },
+          "error": {
+            "label": "Error",
+            "isConnectable": null
+          }
+        },
+        "parameters": {
+          "uuid": "01a06de6-7c04-70c8-8c6f-3e14c0265573",
+          "apiKey": {
+            "$expr": "secret",
+            "path": "URLSCAN_TEST"
+          }
+        },
+        "defaultOutput": null
+      },
+      "inputs": null,
+      "outputs": null
+    },
+    {
+      "position": {
+        "x": 475.5,
+        "y": 419
+      },
+      "width": 72,
+      "height": 72,
+      "measured": {
+        "width": 72,
+        "height": 72
+      },
+      "id": "yxie0my2mt7hv1rs7zwz3wlx",
+      "type": "trigger",
+      "data": {
+        "description": "Starts the workflow exactly once, then stops.",
+        "showRunningStatus": true,
+        "name": "once",
+        "label": "Once",
+        "inputs": {},
+        "outputs": {
+          "success": {
+            "label": "Success",
+            "isConnectable": null
+          },
+          "error": {
+            "label": "Error",
+            "isConnectable": null
+          }
+        },
+        "parameters": {},
+        "defaultOutput": null
+      },
+      "inputs": null,
+      "outputs": null
+    },
+    {
+      "position": {
+        "x": 789.5,
+        "y": 443
+      },
+      "dragHandle": ".drag-handle__custom",
+      "measured": {
+        "width": 352,
+        "height": 87
+      },
+      "id": "u03ibauqwih927cy31kdctg1",
+      "type": "display",
+      "data": {
+        "description": "Logs the input data to the console.",
+        "showRunningStatus": false,
+        "name": "log",
+        "label": "Log",
+        "inputs": {
+          "input": {
+            "label": "Input"
+          }
+        },
+        "outputs": {
+          "success": {
+            "label": "Success",
+            "isConnectable": false
+          }
+        },
+        "parameters": {},
+        "defaultOutput": null
+      },
+      "inputs": null,
+      "outputs": null
+    }
+  ],
+  "connections": [
+    {
+      "type": "directed",
+      "id": "xy-edge__yxie0my2mt7hv1rs7zwz3wlxsuccess-lob45pibeb9kw4w8xaesp196input",
+      "data": {},
+      "source": "yxie0my2mt7hv1rs7zwz3wlx",
+      "target": "lob45pibeb9kw4w8xaesp196",
+      "sourceHandle": "success",
+      "targetHandle": "input"
+    },
+    {
+      "type": "directed",
+      "id": "xy-edge__lob45pibeb9kw4w8xaesp196success-u03ibauqwih927cy31kdctg1input",
+      "data": {},
+      "source": "lob45pibeb9kw4w8xaesp196",
+      "target": "u03ibauqwih927cy31kdctg1",
+      "sourceHandle": "success",
+      "targetHandle": "input"
+    }
+  ],
+  "tracingEnabled": false
+}
