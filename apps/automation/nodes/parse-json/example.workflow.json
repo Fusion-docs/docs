@@ -1,16 +1,25 @@
 {
   "name": "Parse JSON",
+  "variables": {},
+  "secretNames": [],
   "nodes": [
     {
-      "id": "n2",
-      "type": "action",
       "position": {
-        "x": 124,
-        "y": 0
+        "x": 374.5,
+        "y": 384
       },
       "width": 72,
       "height": 72,
+      "measured": {
+        "width": 72,
+        "height": 72
+      },
+      "selected": false,
+      "id": "zndo7o3b1fgxcfjvz6ouvpk2",
+      "type": "action",
       "data": {
+        "description": "Parse JSON string to object.",
+        "showRunningStatus": false,
         "name": "parse-json",
         "label": "Parse JSON",
         "inputs": {
@@ -20,24 +29,38 @@
         },
         "outputs": {
           "success": {
-            "label": "Success"
+            "label": "Success",
+            "isConnectable": null
           },
           "error": {
-            "label": "Error"
+            "label": "Error",
+            "isConnectable": null
           }
-        }
-      }
+        },
+        "parameters": {
+          "data": "{\"orderId\":101,\"paid\":true}"
+        },
+        "defaultOutput": null
+      },
+      "inputs": null,
+      "outputs": null
     },
     {
-      "id": "n3",
-      "type": "display",
       "position": {
-        "x": 244,
-        "y": 13
+        "x": 495.5,
+        "y": 397
       },
-      "width": 72,
-      "height": 72,
+      "dragHandle": ".drag-handle__custom",
+      "measured": {
+        "width": 352,
+        "height": 87
+      },
+      "selected": true,
+      "id": "v732dc3b3cyzvzk7g21b0bf4",
+      "type": "display",
       "data": {
+        "description": "Logs the input data to the console.",
+        "showRunningStatus": false,
         "name": "log",
         "label": "Log",
         "inputs": {
@@ -47,51 +70,76 @@
         },
         "outputs": {
           "success": {
-            "label": "Success"
+            "label": "Success",
+            "isConnectable": false
           }
-        }
-      }
+        },
+        "parameters": {},
+        "defaultOutput": null
+      },
+      "inputs": null,
+      "outputs": null
     },
     {
-      "id": "n1",
-      "type": "trigger",
       "position": {
-        "x": 0,
-        "y": 0
+        "x": 251,
+        "y": 384.5
       },
       "width": 72,
       "height": 72,
+      "measured": {
+        "width": 72,
+        "height": 72
+      },
+      "selected": false,
+      "id": "evw6ly57p0wlhnd0uz22dqep",
+      "type": "trigger",
       "data": {
+        "description": "Starts the workflow exactly once, then stops.",
+        "showRunningStatus": true,
         "name": "once",
         "label": "Once",
         "inputs": {},
         "outputs": {
           "success": {
-            "label": "Success"
+            "label": "Success",
+            "isConnectable": null
           },
           "error": {
-            "label": "Error"
+            "label": "Error",
+            "isConnectable": null
           }
-        }
-      }
+        },
+        "parameters": {},
+        "defaultOutput": null
+      },
+      "inputs": null,
+      "outputs": null
     }
   ],
   "connections": [
     {
-      "id": "edge-1",
       "type": "directed",
-      "source": "n2",
-      "target": "n3",
+      "id": "xy-edge__zndo7o3b1fgxcfjvz6ouvpk2success-v732dc3b3cyzvzk7g21b0bf4input",
+      "data": {
+        "isAnimated": false
+      },
+      "source": "zndo7o3b1fgxcfjvz6ouvpk2",
+      "target": "v732dc3b3cyzvzk7g21b0bf4",
       "sourceHandle": "success",
       "targetHandle": "input"
     },
     {
-      "id": "edge-2",
       "type": "directed",
-      "source": "n1",
-      "target": "n2",
+      "id": "xy-edge__evw6ly57p0wlhnd0uz22dqepsuccess-zndo7o3b1fgxcfjvz6ouvpk2input",
+      "data": {
+        "isAnimated": false
+      },
+      "source": "evw6ly57p0wlhnd0uz22dqep",
+      "target": "zndo7o3b1fgxcfjvz6ouvpk2",
       "sourceHandle": "success",
       "targetHandle": "input"
     }
-  ]
+  ],
+  "tracingEnabled": false
 }
