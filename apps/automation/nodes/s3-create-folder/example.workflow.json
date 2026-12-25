@@ -1,0 +1,144 @@
+{
+  "name": "Create a folder in S3",
+  "variables": {},
+  "secretNames": [],
+  "nodes": [
+    {
+      "position": {
+        "x": 120,
+        "y": 120
+      },
+      "width": 72,
+      "height": 72,
+      "measured": {
+        "width": 72,
+        "height": 72
+      },
+      "id": "7d62ff0e020090832df42fa4",
+      "type": "trigger",
+      "data": {
+        "description": "Triggers the workflow manually.",
+        "showRunningStatus": false,
+        "name": "manual-trigger",
+        "label": "Manual Trigger",
+        "inputs": {},
+        "outputs": {
+          "success": {
+            "label": "Success",
+            "isConnectable": null
+          },
+          "error": {
+            "label": "Error",
+            "isConnectable": null
+          }
+        },
+        "parameters": {},
+        "defaultOutput": null
+      },
+      "inputs": null,
+      "outputs": null
+    },
+    {
+      "position": {
+        "x": 320,
+        "y": 120
+      },
+      "width": 72,
+      "height": 72,
+      "measured": {
+        "width": 72,
+        "height": 72
+      },
+      "id": "662c52da40343effbbe01bd1",
+      "type": "action",
+      "data": {
+        "description": "Create a folder in S3-compatible storage by creating an empty object with trailing slash",
+        "showRunningStatus": true,
+        "name": "s3-create-folder",
+        "label": "S3 Create Folder",
+        "inputs": {
+          "input": {
+            "label": "Input"
+          }
+        },
+        "outputs": {
+          "success": {
+            "label": "Success",
+            "isConnectable": null
+          },
+          "error": {
+            "label": "Error",
+            "isConnectable": null
+          }
+        },
+        "parameters": {
+          "endpoint": "",
+          "forcePathStyle": false,
+          "profile": "",
+          "region": "eu-west-3",
+          "accessKeyId": "",
+          "secretAccessKey": "",
+          "sessionToken": "",
+          "bucketName": "my-company-files",
+          "folderPath": "reports/2026/"
+        },
+        "defaultOutput": null
+      },
+      "inputs": null,
+      "outputs": null
+    },
+    {
+      "position": {
+        "x": 520,
+        "y": 110
+      },
+      "dragHandle": ".drag-handle__custom",
+      "measured": {
+        "width": 352,
+        "height": 87
+      },
+      "id": "c7b2f7472412e14b111d87c4",
+      "type": "display",
+      "data": {
+        "description": "Logs the input data to the console.",
+        "showRunningStatus": false,
+        "name": "log",
+        "label": "Log",
+        "inputs": {
+          "input": {
+            "label": "Input"
+          }
+        },
+        "outputs": {
+          "success": {
+            "label": "Success",
+            "isConnectable": false
+          }
+        },
+        "parameters": {},
+        "defaultOutput": null
+      },
+      "inputs": null,
+      "outputs": null
+    }
+  ],
+  "connections": [
+    {
+      "type": "directed",
+      "id": "xy-edge__7d62ff0e020090832df42fa4success-662c52da40343effbbe01bd1input",
+      "source": "7d62ff0e020090832df42fa4",
+      "target": "662c52da40343effbbe01bd1",
+      "sourceHandle": "success",
+      "targetHandle": "input"
+    },
+    {
+      "type": "directed",
+      "id": "xy-edge__662c52da40343effbbe01bd1success-c7b2f7472412e14b111d87c4input",
+      "source": "662c52da40343effbbe01bd1",
+      "target": "c7b2f7472412e14b111d87c4",
+      "sourceHandle": "success",
+      "targetHandle": "input"
+    }
+  ],
+  "tracingEnabled": true
+}
