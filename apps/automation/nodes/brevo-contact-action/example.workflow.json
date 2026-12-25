@@ -1,0 +1,161 @@
+{
+  "name": "Add a contact to Brevo",
+  "nodes": [
+    {
+      "id": "541f9a588241e724c3fc544b",
+      "type": "trigger",
+      "position": {
+        "x": 120,
+        "y": 120
+      },
+      "data": {
+        "name": "manual-trigger",
+        "label": "Manual Trigger",
+        "description": "Triggers the workflow manually.",
+        "showRunningStatus": false,
+        "inputs": {},
+        "outputs": {
+          "success": {
+            "label": "Success"
+          },
+          "error": {
+            "label": "Error"
+          }
+        },
+        "parameters": {}
+      }
+    },
+    {
+      "id": "7de70c11ac2ae63c2e17541e",
+      "type": "action",
+      "position": {
+        "x": 320,
+        "y": 120
+      },
+      "data": {
+        "name": "function",
+        "label": "Function",
+        "description": "Executes custom JavaScript code on the input data.",
+        "showRunningStatus": true,
+        "inputs": {
+          "input": {
+            "label": "Input"
+          }
+        },
+        "outputs": {
+          "success": {
+            "label": "Success"
+          },
+          "error": {
+            "label": "Error"
+          }
+        },
+        "parameters": {
+          "code": "return { email: \"sara@example.com\", firstName: \"Sara\" };"
+        }
+      }
+    },
+    {
+      "id": "65a6e9fe6c18fd65f81782b9",
+      "type": "action",
+      "position": {
+        "x": 520,
+        "y": 120
+      },
+      "data": {
+        "name": "brevo-contact-action",
+        "label": "Brevo Contact",
+        "description": "Create, update, fetch, and delete Brevo contacts",
+        "showRunningStatus": true,
+        "inputs": {
+          "input": {
+            "label": "Input"
+          }
+        },
+        "outputs": {
+          "success": {
+            "label": "Success"
+          },
+          "error": {
+            "label": "Error"
+          }
+        },
+        "parameters": {
+          "apiKey": "YOUR_BREVO_API_KEY",
+          "operation": "Create or Update",
+          "email": {
+            "$expr": "output",
+            "node": "Function",
+            "outputId": "success",
+            "path": "email"
+          },
+          "attributes": [
+            {
+              "fieldname": "FIRSTNAME",
+              "fieldvalue": {
+                "$expr": "output",
+                "node": "Function",
+                "outputId": "success",
+                "path": "firstName"
+              }
+            }
+          ],
+          "updateEnabled": true
+        }
+      }
+    },
+    {
+      "id": "8b32d22f8e5f227cddea4d32",
+      "type": "display",
+      "position": {
+        "x": 720,
+        "y": 128
+      },
+      "dragHandle": ".drag-handle__custom",
+      "data": {
+        "name": "log",
+        "label": "Log",
+        "description": "Logs the input data to the console.",
+        "showRunningStatus": false,
+        "inputs": {
+          "input": {
+            "label": "Input"
+          }
+        },
+        "outputs": {
+          "success": {
+            "label": "Success",
+            "isConnectable": false
+          }
+        },
+        "parameters": {}
+      }
+    }
+  ],
+  "connections": [
+    {
+      "id": "xy-edge__541f9a588241e724c3fc544bsuccess-7de70c11ac2ae63c2e17541einput",
+      "type": "directed",
+      "source": "541f9a588241e724c3fc544b",
+      "target": "7de70c11ac2ae63c2e17541e",
+      "sourceHandle": "success",
+      "targetHandle": "input"
+    },
+    {
+      "id": "xy-edge__7de70c11ac2ae63c2e17541esuccess-65a6e9fe6c18fd65f81782b9input",
+      "type": "directed",
+      "source": "7de70c11ac2ae63c2e17541e",
+      "target": "65a6e9fe6c18fd65f81782b9",
+      "sourceHandle": "success",
+      "targetHandle": "input"
+    },
+    {
+      "id": "xy-edge__65a6e9fe6c18fd65f81782b9success-8b32d22f8e5f227cddea4d32input",
+      "type": "directed",
+      "source": "65a6e9fe6c18fd65f81782b9",
+      "target": "8b32d22f8e5f227cddea4d32",
+      "sourceHandle": "success",
+      "targetHandle": "input"
+    }
+  ]
+}
