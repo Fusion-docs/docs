@@ -47,9 +47,9 @@ Read the structure of a Notion data source.
 <!-- SECTION: workflow-example -->
 ## Example Workflow
 
-Once starts the run and Notion Data Sources performs the read. Log shows the data source and its properties. A Notion data-source ID is different from its database ID.
+The Integration Token field uses your own Notion integration token with Read content access, saved in Fusion Secrets as `NOTION_TOKEN`. The workflow imports that secret. The Data Source ID is a placeholder for a data source in a database shared with the integration.
 
-The example uses a read-only integration secret. The sample ID represents an object that the integration can read.
+Once starts the run and Notion Data Sources performs the read. Log shows the data source and its properties. A Notion data-source ID is different from its database ID.
 
 ```fusion-workflow
 src: example.workflow.json
