@@ -1,0 +1,147 @@
+{
+  "name": "Structure of an old Banana.dev workflow",
+  "nodes": [
+    {
+      "id": "9c30591b5360cf191110fcb8",
+      "type": "trigger",
+      "position": {
+        "x": 120,
+        "y": 120
+      },
+      "data": {
+        "name": "manual-trigger",
+        "label": "Manual Trigger",
+        "description": "Triggers the workflow manually.",
+        "showRunningStatus": false,
+        "inputs": {},
+        "outputs": {
+          "success": {
+            "label": "Success"
+          },
+          "error": {
+            "label": "Error"
+          }
+        },
+        "parameters": {}
+      }
+    },
+    {
+      "id": "4bb5463c57ddeafe3c9372ae",
+      "type": "action",
+      "position": {
+        "x": 320,
+        "y": 120
+      },
+      "data": {
+        "name": "banana-dev",
+        "label": "Banana.dev: GPU / Custom Model",
+        "description": "Run custom models on GPU using Banana.dev API.",
+        "showRunningStatus": true,
+        "inputs": {
+          "input": {
+            "label": "Input"
+          }
+        },
+        "outputs": {
+          "success": {
+            "label": "Success"
+          },
+          "error": {
+            "label": "Error"
+          }
+        },
+        "parameters": {
+          "apiKey": "YOUR_BANANA_API_KEY",
+          "modelKey": "YOUR_MODEL_KEY",
+          "modelInputs": {
+            "prompt": "a red car"
+          },
+          "startOnly": false
+        }
+      }
+    },
+    {
+      "id": "fb81e59f83f3902e8a7d8d4c",
+      "type": "action",
+      "position": {
+        "x": 520,
+        "y": 120
+      },
+      "data": {
+        "name": "function",
+        "label": "Function",
+        "description": "Executes custom JavaScript code on the input data.",
+        "showRunningStatus": true,
+        "inputs": {
+          "input": {
+            "label": "Input"
+          }
+        },
+        "outputs": {
+          "success": {
+            "label": "Success"
+          },
+          "error": {
+            "label": "Error"
+          }
+        },
+        "parameters": {
+          "code": "return input.modelOutputs[0];"
+        }
+      }
+    },
+    {
+      "id": "2edf77d4ad9f072a0aa00cee",
+      "type": "display",
+      "position": {
+        "x": 720,
+        "y": 128
+      },
+      "dragHandle": ".drag-handle__custom",
+      "data": {
+        "name": "log",
+        "label": "Log",
+        "description": "Logs the input data to the console.",
+        "showRunningStatus": false,
+        "inputs": {
+          "input": {
+            "label": "Input"
+          }
+        },
+        "outputs": {
+          "success": {
+            "label": "Success",
+            "isConnectable": false
+          }
+        },
+        "parameters": {}
+      }
+    }
+  ],
+  "connections": [
+    {
+      "id": "xy-edge__9c30591b5360cf191110fcb8success-4bb5463c57ddeafe3c9372aeinput",
+      "type": "directed",
+      "source": "9c30591b5360cf191110fcb8",
+      "target": "4bb5463c57ddeafe3c9372ae",
+      "sourceHandle": "success",
+      "targetHandle": "input"
+    },
+    {
+      "id": "xy-edge__4bb5463c57ddeafe3c9372aesuccess-fb81e59f83f3902e8a7d8d4cinput",
+      "type": "directed",
+      "source": "4bb5463c57ddeafe3c9372ae",
+      "target": "fb81e59f83f3902e8a7d8d4c",
+      "sourceHandle": "success",
+      "targetHandle": "input"
+    },
+    {
+      "id": "xy-edge__fb81e59f83f3902e8a7d8d4csuccess-2edf77d4ad9f072a0aa00ceeinput",
+      "type": "directed",
+      "source": "fb81e59f83f3902e8a7d8d4c",
+      "target": "2edf77d4ad9f072a0aa00cee",
+      "sourceHandle": "success",
+      "targetHandle": "input"
+    }
+  ]
+}
