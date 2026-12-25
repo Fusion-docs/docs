@@ -47,9 +47,9 @@ Read a Notion page and its properties.
 <!-- SECTION: workflow-example -->
 ## Example Workflow
 
-Once starts the run and Notion Pages performs the read. Log shows the requested page and its ID.
+The Integration Token field uses your own Notion integration token with Read content access, saved in Fusion Secrets as `NOTION_TOKEN`. The workflow imports that secret. The Page ID is a placeholder for a page shared with the integration.
 
-The example uses a read-only integration secret. The sample ID represents an object that the integration can read.
+Once starts the run and Notion Pages performs the read. Log shows the requested page and its ID.
 
 ```fusion-workflow
 src: example.workflow.json
