@@ -235,7 +235,7 @@ List Voices → Select Voice → Text to Speech → Audio Storage
 ### Example Workflow
 
 ```fusion-workflow
-src: examples.workflows.json
+src: example.workflow.json
 title: Convert text into ElevenLabs speech
 ```
 
