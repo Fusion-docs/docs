@@ -1,38 +1,53 @@
 ---
 node_id: "azure-document-intelligence"
 title: "Azure Document Intelligence"
-description: "OCR, layout, and table extraction for documents using Azure AI Document Intelligence, with normalized text, table, and confidence extraction."
+description: "Extract text, tables and confidence from PDFs and images with Azure AI Document Intelligence."
 category: "integrations"
 subcategory: "azure"
-version: "1.0.0"
+version: "1.1.0"
 language: "en"
-last_updated: "2026-07-03"
+last_updated: "2026-12-25"
 author: "Fusion Team"
 tags:
+  - azure
   - ocr
   - document-ai
-  - azure
-  - document-intelligence
   - tables
-  - confidence
-  - no-code
+  - pdf
 related_nodes:
   - mistral-doc
   - aws-textract
   - google-document-ai
 ---
 
+<!-- SECTION: header -->
 # Azure Document Intelligence
 
-> **Category:** Integrations&nbsp;&nbsp;|&nbsp;&nbsp;**Type:** Action Node
+> **Category:** Integrations | **Type:** Action Node
 
-Extract text and tables with per-word confidence scores from documents and images using Azure AI Document Intelligence.
+Extract text and tables from PDFs and images with [Azure AI Document Intelligence](https://azure.microsoft.com/products/ai-services/ai-document-intelligence).
+
+<!-- /SECTION: header -->
+
+---
+
+<!-- SECTION: overview -->
+## Overview
+
+The **Azure Document Intelligence** node sends a document to the `analyze` API (version `2024-11-30`), waits for the result (up to 60 seconds), and returns the full text, the tables as rows of cells, an average confidence score and the page count.
+
+### Key Features
+
+- **URL or Base64** input
+- **Any model:** `prebuilt-layout` by default, or `prebuilt-invoice`, `prebuilt-receipt`, `prebuilt-read`, or your own model
+- **Tables as rows** of cells
+- **Confidence** from 0 to 1, averaged over the words
 
 ### Use Cases
 
-- Extract full text and reconstructed tables from scanned PDFs and images.
-- Route low-confidence extractions to human review.
-- Feed structured invoice/report tables into downstream processing.
+- Read scanned invoices and contracts
+- Turn the tables of a PDF report into data
+- Index the text of documents for search
 
 <!-- /SECTION: overview -->
 
@@ -41,20 +56,23 @@ Extract text and tables with per-word confidence scores from documents and image
 <!-- SECTION: configuration -->
 ## Configuration
 
-### Authentication
-
-| Parameter | Type | Required | Description |
-|-----------|------|----------|-------------|
-| `endpoint` | `string` | ✅ Yes | Your Document Intelligence resource endpoint, e.g. `https://<resource>.cognitiveservices.azure.com`. |
-| `apiKey` | `string` | ✅ Yes | Your Document Intelligence API key (sent as `Ocp-Apim-Subscription-Key`). |
-
-### Basic Parameters
+### Parameters
 
 | Parameter | Type | Required | Default | Description |
 |-----------|------|----------|---------|-------------|
-| `inputType` | `enum` | ❌ No | `url` | Whether `document` is a public URL or Base64 content. |
-| `document` | `string` | ✅ Yes | — | The public URL or Base64 content of the document/image. |
-| `modelId` | `string` | ❌ No | `prebuilt-layout` | Document Intelligence model to use. `prebuilt-layout` extracts text and tables. |
+| `endpoint` | `string` | ✅ Yes | — | Endpoint of the resource, e.g. `https://my-docintel.cognitiveservices.azure.com` |
+| `apiKey` | `string` | ✅ Yes | — | Key of the resource |
+| `inputType` | `enum` | ❌ No | `url` | `url` or `base64` |
+| `document` | `string` | ✅ Yes | — | Public URL, or Base64 content (a `data:` prefix is removed) |
+| `modelId` | `string` | ❌ No | `prebuilt-layout` | Model to use |
+
+### Get Your Endpoint and Key
+
+1. Azure portal → **Create a resource** → **Document Intelligence**.
+2. Open the resource → **Keys and Endpoint**.
+3. Copy **KEY 1** and the **Endpoint**.
+
+The free tier (F0) analyzes the first 2 pages of each document.
 
 <!-- /SECTION: configuration -->
 
@@ -67,30 +85,30 @@ Extract text and tables with per-word confidence scores from documents and image
 
 | Input | Type | Description |
 |-------|------|-------------|
-| `input` | `any` | Triggers the node; the incoming data is not used directly. |
+| `input` | `any` | Starts the node. The incoming data is not used. |
 
 ### Outputs
 
 | Output | Type | Description |
 |--------|------|-------------|
-| `success` | `object` | Emitted with the extraction result. |
-| `error` | `Error` | Emitted when the request or polling fails, or times out. |
+| `success` | `object` | Text, tables, confidence and pages |
+| `error` | `object` | Request, analysis or timeout error |
 
-### Output Schema (`success`)
+### Output Example
 
-```ts
+```json
 {
-  text: string;                    // analyzeResult.content — the full extracted text
-  tables: { rows: string[][] }[];  // one entry per detected table, as a 2D cell matrix
-  confidence: number | null;       // average word confidence across all pages, 0-1
-  pages: number | null;            // number of pages analyzed
-  raw: unknown;                    // untouched { status, analyzeResult } response
+  "text": "Invoice 2026-118\nItem Qty Price\nPaper 2 12.00",
+  "tables": [
+    { "rows": [["Item", "Qty", "Price"], ["Paper", "2", "12.00"]] }
+  ],
+  "confidence": 0.991,
+  "pages": 1,
+  "raw": { "status": "succeeded", "analyzeResult": { "modelId": "prebuilt-layout", "pages": ["…"] } }
 }
 ```
 
-### How it works
-
-This node submits the document to Azure's asynchronous `analyze` endpoint, then polls the returned `Operation-Location` until the analysis finishes (up to 60 attempts, 1s apart). This can add a few seconds of latency for larger documents.
+`confidence` is `null` when no word has a score. With `prebuilt-invoice` or `prebuilt-receipt`, the extracted fields are in `raw.analyzeResult.documents`.
 
 <!-- /SECTION: inputs-outputs -->
 
@@ -99,33 +117,58 @@ This node submits the document to Azure's asynchronous `analyze` endpoint, then 
 <!-- SECTION: examples -->
 ## Examples
 
-### Example: Extract text and tables from a PDF
+### Example: Layout of a PDF by URL
 
-**Configuration:**
 ```json
 {
-  "endpoint": "https://my-resource.cognitiveservices.azure.com",
-  "apiKey": "{{credentials.azure.docIntelligenceKey}}",
+  "endpoint": "https://my-docintel.cognitiveservices.azure.com",
+  "apiKey": "",
   "inputType": "url",
-  "document": "https://example.com/report.pdf",
+  "document": "https://raw.githubusercontent.com/Azure-Samples/cognitive-services-REST-api-samples/master/curl/form-recognizer/sample-layout.pdf",
   "modelId": "prebuilt-layout"
 }
 ```
 
-**Output (success):**
+### Example: Invoice Fields from Base64
+
 ```json
 {
-  "text": "Quarterly Report\n\nRevenue increased 12%...",
-  "tables": [
-    { "rows": [["Quarter", "Revenue"], ["Q1", "$1.2M"], ["Q2", "$1.4M"]] }
-  ],
-  "confidence": 0.99,
-  "pages": 3,
-  "raw": { "status": "succeeded", "analyzeResult": "..." }
+  "endpoint": "https://my-docintel.cognitiveservices.azure.com",
+  "apiKey": "",
+  "inputType": "base64",
+  "document": "JVBERi0xLjcKJeLjz9MK…",
+  "modelId": "prebuilt-invoice"
 }
 ```
 
 <!-- /SECTION: examples -->
+
+---
+
+<!-- SECTION: workflow-example -->
+## Workflow Integration
+
+### Example Workflow
+
+```fusion-workflow
+src: example.workflow.json
+title: Azure Document Intelligence layout
+```
+
+### How It Flows
+
+1. **Manual Trigger** starts the workflow.
+2. **Azure Document Intelligence** analyzes the sample PDF with `prebuilt-layout`.
+3. **Log** shows the text, the tables, the confidence and the page count.
+
+Set your endpoint and key, then run the workflow.
+
+### Common Patterns
+
+- **AWS S3 Download File → Document Intelligence**: analyze a file stored in S3 (Base64)
+- **Document Intelligence → LLM**: summarize or classify the text
+
+<!-- /SECTION: workflow-example -->
 
 ---
 
@@ -134,23 +177,29 @@ This node submits the document to Azure's asynchronous `analyze` endpoint, then 
 
 ### Common Issues
 
-#### `Azure Document Intelligence request failed (401): ...`
+#### `request failed (401)`
 
-**Cause:** Invalid `apiKey`, or `endpoint` doesn't match the key's resource.
+**Cause:** Wrong key, or the key belongs to another resource.
 
-**Solution:** Confirm both `endpoint` and `apiKey` come from the same Azure Document Intelligence resource.
+**Solution:** Copy KEY 1 and the endpoint from the same resource.
 
-#### `Azure Document Intelligence analysis timed out while polling for a result.`
+#### `request failed (404)`
 
-**Cause:** The document is very large, or the service is under heavy load.
+**Cause:** Wrong endpoint or unknown `modelId`.
 
-**Solution:** Retry with a smaller document, or split large PDFs into smaller batches.
+**Solution:** Use the endpoint from **Keys and Endpoint**, and a model such as `prebuilt-layout`.
 
-#### `confidence` is `null`
+#### `analysis failed` with `InvalidContent` or `InvalidRequest`
 
-**Cause:** The response's pages didn't include per-word confidence (uncommon for `prebuilt-layout`, but possible for very sparse documents).
+**Cause:** Azure cannot download the URL, or the file is damaged or of an unsupported type.
 
-**Solution:** Treat `confidence: null` as "unavailable" — `text`/`tables` are still populated.
+**Solution:** Use a public link, or send the file as Base64.
+
+#### `analysis timed out while polling for a result`
+
+**Cause:** The analysis took more than 60 seconds (long documents).
+
+**Solution:** Split the document, or use a smaller one.
 
 <!-- /SECTION: troubleshooting -->
 
@@ -159,9 +208,9 @@ This node submits the document to Azure's asynchronous `analyze` endpoint, then 
 <!-- SECTION: related -->
 ## Related
 
-- [Mistral Document AI](/docs/mistral-doc) – Alternative OCR/table extraction via Mistral
-- [AWS Textract](/docs/aws-textract) – Alternative OCR/table extraction via AWS
-- [Google Document AI](/docs/google-document-ai) – Alternative OCR/table extraction via Google Cloud
+- [Mistral Document AI](/docs/mistral-doc) - OCR and tables with Mistral
+- [AWS Textract](/docs/aws-textract) - OCR and tables with AWS
+- [Google Document AI](/docs/google-document-ai) - OCR and tables with Google Cloud
 
 <!-- /SECTION: related -->
 
@@ -172,6 +221,7 @@ This node submits the document to Azure's asynchronous `analyze` endpoint, then 
 
 | Version | Date | Changes |
 |---------|------|---------|
-| 1.0.0 | 2026-07-03 | Initial release. |
+| 1.0.0 | 2026-07-03 | Initial release |
+| 1.1.0 | 2026-12-25 | Full documentation and example workflow |
 
 <!-- /SECTION: changelog -->
