@@ -6,7 +6,7 @@ category: "Security & Networking"
 subcategory: "Network Tools"
 version: "1.0.0"
 language: "en"
-last_updated: "2026-12-23"
+last_updated: "2026-12-25"
 author: "Fusion Team"
 tags:
   - action-network
@@ -91,12 +91,12 @@ It returns the API's answer unchanged on the `success` output.
 | People | `getPerson` | Get one person | Person ID |
 | People | `createPerson` | Create a person | — (fill in at least Email) |
 | People | `updatePerson` | Update a person | Person ID |
-| People | `deletePerson` | Delete a person | Person ID |
+| People | `deletePerson` | Delete a person. Not allowed by Action Network: see [Notes](#notes) | Person ID |
 | Events | `listEvents` | List events | — |
 | Events | `getEvent` | Get one event | Event ID |
 | Events | `createEvent` | Create an event | Title |
 | Events | `updateEvent` | Update an event | Event ID |
-| Events | `deleteEvent` | Delete an event | Event ID |
+| Events | `deleteEvent` | Delete an event. Not allowed by Action Network: see [Notes](#notes) | Event ID |
 | Attendances | `listAttendances` | List the attendances of an event | Event ID |
 | Attendances | `getAttendance` | Get one attendance | Event ID, Attendance ID |
 | Attendances | `createAttendance` | Add an attendee to an event | Event ID, Email |
@@ -104,7 +104,7 @@ It returns the API's answer unchanged on the `success` output.
 | Petitions | `getPetition` | Get one petition | Petition ID |
 | Petitions | `createPetition` | Create a petition | Title |
 | Petitions | `updatePetition` | Update a petition | Petition ID |
-| Petitions | `deletePetition` | Delete a petition | Petition ID |
+| Petitions | `deletePetition` | Delete a petition. Not allowed by Action Network: see [Notes](#notes) | Petition ID |
 | Signatures | `listSignatures` | List the signatures of a petition | Petition ID |
 | Signatures | `getSignature` | Get one signature | Petition ID, Signature ID |
 | Signatures | `createSignature` | Add a signature to a petition | Petition ID, Email |
@@ -202,7 +202,7 @@ A filter has the form `field operator 'value'`. The operators are `eq` (equal to
 | Title | `title` | `string` | Title. Required for `createEvent` |
 | Description | `description` | `string` | Public description |
 | Instructions | `instructions` | `string` | Instructions shown to people who sign up |
-| Start Date | `startDate` | `string` | Start, in UTC and in this format: `2026-06-01T10:00:00Z` |
+| Start Date | `startDate` | `string` | Start, in the local time of the event and in this format: `2026-06-01T10:00:00Z` |
 | End Date | `endDate` | `string` | End, in the same format |
 | Venue | `venue` | `string` | Name of the place |
 | Address Line 1 | `addressLine1` | `string` | Street address |
@@ -210,7 +210,7 @@ A filter has the form `field operator 'value'`. The operators are `eq` (equal to
 | Region / State | `region` | `string` | State or region code |
 | Postal Code | `postalCode` | `string` | Postal code |
 | Country | `country` | `string` | Two-letter country code, such as `MA` |
-| Capacity | `capacity` | `number` | Maximum number of attendees |
+| Capacity | `capacity` | `number` | Maximum number of attendees. See [Notes](#notes) |
 
 ### Attendance Data (`attendanceData`)
 
@@ -256,7 +256,9 @@ A filter has the form `field operator 'value'`. The operators are `eq` (equal to
 
 ### Notes
 
-- **Dates:** End the date with `Z`. For an event at 18:00 in a UTC+1 country, enter `17:00:00Z`.
+- **Dates:** End the date with `Z`, but type the local time of the place. For an event at 18:00 in Rabat, enter `18:00:00Z`.
+- **Capacity:** Action Network sets this value itself and can ignore the one you type.
+- **Deletion:** Action Network does not allow people, events and petitions to be deleted through its API. `deletePerson`, `deleteEvent` and `deletePetition` return an error: delete them on its site.
 - **Event address:** Fill in at least the venue, the address line or the city. You can then add the region, postal code and country.
 - **Updates:** Fill in only the fields you want to change. The others keep their current value.
 
@@ -311,16 +313,7 @@ A filter has the form `field operator 'value'`. The operators are `eq` (equal to
 
 **Get, create and update operations** return the resource itself, with the same fields as an item in the list.
 
-**Delete operations** return a confirmation with the ID you entered:
-
-```json
-{
-  "success": true,
-  "eventId": "8a625981-67a4-4457-8b55-2e30b267b2c2"
-}
-```
-
-`removeTagFromPerson` returns `success`, `personId` and `taggingId`.
+**`removeTagFromPerson`** returns `success`, `personId` and `taggingId`.
 
 <!-- /SECTION: inputs-outputs -->
 
@@ -358,8 +351,7 @@ These examples show the values to enter, using the names from the **Name** colum
     "endDate": "2027-02-01T20:00:00Z",
     "venue": "City Library",
     "city": "Rabat",
-    "country": "MA",
-    "capacity": 50
+    "country": "MA"
   }
 }
 ```
@@ -489,6 +481,7 @@ All messages from an operation start with `Action Network operation failed:`.
 | `Event title is required`, `Petition title is required` | The title is empty | Fill in the title |
 | `Attendee email is required`, `Signer email is required` | The email is empty | Fill in the email |
 | `eventData.startDate: Invalid format` | The date is not in the expected format | Use a date such as `2026-06-01T10:00:00Z` |
+| `Action Network API error (…)` with `deletePerson`, `deleteEvent` or `deletePetition` | Action Network does not allow this through its API | Delete it on the Action Network site |
 | `fetch failed` | Network problem | Check that the server running Fusion can reach `actionnetwork.org` |
 
 <!-- /SECTION: troubleshooting -->
