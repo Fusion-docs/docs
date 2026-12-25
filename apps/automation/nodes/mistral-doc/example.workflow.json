@@ -1,0 +1,143 @@
+{
+  "name": "Mistral OCR of a PDF",
+  "variables": {},
+  "secretNames": [],
+  "nodes": [
+    {
+      "position": {
+        "x": 120,
+        "y": 120
+      },
+      "width": 72,
+      "height": 72,
+      "measured": {
+        "width": 72,
+        "height": 72
+      },
+      "id": "447c00e3d0226fa1e3330156",
+      "type": "trigger",
+      "data": {
+        "description": "Triggers the workflow manually.",
+        "showRunningStatus": false,
+        "name": "manual-trigger",
+        "label": "Manual Trigger",
+        "inputs": {},
+        "outputs": {
+          "success": {
+            "label": "Success",
+            "isConnectable": null
+          },
+          "error": {
+            "label": "Error",
+            "isConnectable": null
+          }
+        },
+        "parameters": {},
+        "defaultOutput": null
+      },
+      "inputs": null,
+      "outputs": null
+    },
+    {
+      "position": {
+        "x": 320,
+        "y": 120
+      },
+      "width": 72,
+      "height": 72,
+      "measured": {
+        "width": 72,
+        "height": 72
+      },
+      "id": "fb97011b0cb9f947df10f670",
+      "type": "action",
+      "data": {
+        "description": "OCR, Layout Annotations, and Q&A for PDFs and Images via Mistral.",
+        "showRunningStatus": true,
+        "name": "mistral-doc",
+        "label": "Mistral Document AI",
+        "inputs": {
+          "input": {
+            "label": "Input"
+          }
+        },
+        "outputs": {
+          "success": {
+            "label": "Success",
+            "isConnectable": null
+          },
+          "error": {
+            "label": "Error",
+            "isConnectable": null
+          }
+        },
+        "parameters": {
+          "apiKey": "",
+          "operation": "ocr",
+          "inputType": "url",
+          "documentUrl": "https://arxiv.org/pdf/2201.04234",
+          "ocrModel": "mistral-ocr-latest",
+          "includeImageBase64": false,
+          "tableFormat": "markdown",
+          "confidenceGranularity": "page"
+        },
+        "defaultOutput": null
+      },
+      "inputs": null,
+      "outputs": null
+    },
+    {
+      "position": {
+        "x": 520,
+        "y": 110
+      },
+      "dragHandle": ".drag-handle__custom",
+      "measured": {
+        "width": 352,
+        "height": 87
+      },
+      "id": "38ac4685f39e7462c56a1a51",
+      "type": "display",
+      "data": {
+        "description": "Logs the input data to the console.",
+        "showRunningStatus": false,
+        "name": "log",
+        "label": "Log",
+        "inputs": {
+          "input": {
+            "label": "Input"
+          }
+        },
+        "outputs": {
+          "success": {
+            "label": "Success",
+            "isConnectable": false
+          }
+        },
+        "parameters": {},
+        "defaultOutput": null
+      },
+      "inputs": null,
+      "outputs": null
+    }
+  ],
+  "connections": [
+    {
+      "type": "directed",
+      "id": "xy-edge__447c00e3d0226fa1e3330156success-fb97011b0cb9f947df10f670input",
+      "source": "447c00e3d0226fa1e3330156",
+      "target": "fb97011b0cb9f947df10f670",
+      "sourceHandle": "success",
+      "targetHandle": "input"
+    },
+    {
+      "type": "directed",
+      "id": "xy-edge__fb97011b0cb9f947df10f670success-38ac4685f39e7462c56a1a51input",
+      "source": "fb97011b0cb9f947df10f670",
+      "target": "38ac4685f39e7462c56a1a51",
+      "sourceHandle": "success",
+      "targetHandle": "input"
+    }
+  ],
+  "tracingEnabled": true
+}
