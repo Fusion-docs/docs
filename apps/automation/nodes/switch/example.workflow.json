@@ -1,16 +1,25 @@
 {
   "name": "Switch",
+  "variables": {},
+  "secretNames": [],
   "nodes": [
     {
-      "id": "n3",
-      "type": "utility",
       "position": {
-        "x": 242,
-        "y": 0
+        "x": 493.5,
+        "y": 384
       },
       "width": 72,
       "height": 72,
+      "measured": {
+        "width": 72,
+        "height": 72
+      },
+      "selected": false,
+      "id": "c88c0t0szb3ph08f23966ev9",
+      "type": "utility",
       "data": {
+        "description": "Sends data out through the case it matches",
+        "showRunningStatus": true,
         "name": "switch",
         "label": "Switch",
         "inputs": {
@@ -20,27 +29,47 @@
         },
         "outputs": {
           "express": {
-            "label": "express"
+            "label": "express",
+            "isConnectable": null
           },
           "default": {
-            "label": "default"
+            "label": "default",
+            "isConnectable": null
           },
           "error": {
-            "label": "Error"
+            "label": "Error",
+            "isConnectable": null
           }
-        }
-      }
+        },
+        "parameters": {
+          "conditions": [
+            {
+              "outputId": "express",
+              "condition": "input.route === \"express\";"
+            }
+          ]
+        },
+        "defaultOutput": null
+      },
+      "inputs": null,
+      "outputs": null
     },
     {
-      "id": "n5",
-      "type": "display",
       "position": {
-        "x": 364,
-        "y": 178
+        "x": 614.5,
+        "y": 562
       },
-      "width": 72,
-      "height": 72,
+      "dragHandle": ".drag-handle__custom",
+      "measured": {
+        "width": 352,
+        "height": 163
+      },
+      "selected": false,
+      "id": "j347m801p5h3wxi86k0s0zqp",
+      "type": "display",
       "data": {
+        "description": "Logs the input data to the console.",
+        "showRunningStatus": false,
         "name": "log",
         "label": "Log",
         "inputs": {
@@ -50,21 +79,33 @@
         },
         "outputs": {
           "success": {
-            "label": "Success"
+            "label": "Success",
+            "isConnectable": false
           }
-        }
-      }
+        },
+        "parameters": {},
+        "defaultOutput": null
+      },
+      "inputs": null,
+      "outputs": null
     },
     {
-      "id": "n2",
-      "type": "action",
       "position": {
-        "x": 122,
-        "y": 2
+        "x": 372.5,
+        "y": 386
       },
       "width": 72,
       "height": 72,
+      "measured": {
+        "width": 72,
+        "height": 72
+      },
+      "selected": true,
+      "id": "ylhvhubur9sv561n3urnut0e",
+      "type": "action",
       "data": {
+        "description": "Executes custom JavaScript code on the input data.",
+        "showRunningStatus": true,
         "name": "function",
         "label": "Function",
         "inputs": {
@@ -74,47 +115,74 @@
         },
         "outputs": {
           "success": {
-            "label": "Success"
+            "label": "Success",
+            "isConnectable": null
           },
           "error": {
-            "label": "Error"
+            "label": "Error",
+            "isConnectable": null
           }
-        }
-      }
+        },
+        "parameters": {
+          "code": "return { route: \"express\", orderId: 101 };"
+        },
+        "defaultOutput": null
+      },
+      "inputs": null,
+      "outputs": null
     },
     {
-      "id": "n1",
-      "type": "trigger",
       "position": {
-        "x": 0,
-        "y": 0
+        "x": 251,
+        "y": 384.5
       },
       "width": 72,
       "height": 72,
+      "measured": {
+        "width": 72,
+        "height": 72
+      },
+      "selected": false,
+      "id": "cyms9aipb8c1nhxu8yis3mxo",
+      "type": "trigger",
       "data": {
+        "description": "Starts the workflow exactly once, then stops.",
+        "showRunningStatus": true,
         "name": "once",
         "label": "Once",
         "inputs": {},
         "outputs": {
           "success": {
-            "label": "Success"
+            "label": "Success",
+            "isConnectable": null
           },
           "error": {
-            "label": "Error"
+            "label": "Error",
+            "isConnectable": null
           }
-        }
-      }
+        },
+        "parameters": {},
+        "defaultOutput": null
+      },
+      "inputs": null,
+      "outputs": null
     },
     {
-      "id": "n4",
-      "type": "display",
       "position": {
-        "x": 364,
-        "y": 12
+        "x": 614.5,
+        "y": 396
       },
-      "width": 72,
-      "height": 72,
+      "dragHandle": ".drag-handle__custom",
+      "measured": {
+        "width": 352,
+        "height": 87
+      },
+      "selected": false,
+      "id": "sk5nkx13tnnwzuo8zw12jfcn",
+      "type": "display",
       "data": {
+        "description": "Logs the input data to the console.",
+        "showRunningStatus": false,
         "name": "log",
         "label": "Log1",
         "inputs": {
@@ -124,44 +192,62 @@
         },
         "outputs": {
           "success": {
-            "label": "Success"
+            "label": "Success",
+            "isConnectable": false
           }
-        }
-      }
+        },
+        "parameters": {},
+        "defaultOutput": null
+      },
+      "inputs": null,
+      "outputs": null
     }
   ],
   "connections": [
     {
-      "id": "edge-1",
       "type": "directed",
-      "source": "n2",
-      "target": "n3",
+      "id": "xy-edge__ylhvhubur9sv561n3urnut0esuccess-c88c0t0szb3ph08f23966ev9input",
+      "data": {
+        "isAnimated": false
+      },
+      "source": "ylhvhubur9sv561n3urnut0e",
+      "target": "c88c0t0szb3ph08f23966ev9",
       "sourceHandle": "success",
       "targetHandle": "input"
     },
     {
-      "id": "edge-2",
       "type": "directed",
-      "source": "n3",
-      "target": "n4",
+      "id": "xy-edge__c88c0t0szb3ph08f23966ev9express-sk5nkx13tnnwzuo8zw12jfcninput",
+      "data": {
+        "isAnimated": false
+      },
+      "source": "c88c0t0szb3ph08f23966ev9",
+      "target": "sk5nkx13tnnwzuo8zw12jfcn",
       "sourceHandle": "express",
       "targetHandle": "input"
     },
     {
-      "id": "edge-3",
       "type": "directed",
-      "source": "n1",
-      "target": "n2",
+      "id": "xy-edge__cyms9aipb8c1nhxu8yis3mxosuccess-ylhvhubur9sv561n3urnut0einput",
+      "data": {
+        "isAnimated": false
+      },
+      "source": "cyms9aipb8c1nhxu8yis3mxo",
+      "target": "ylhvhubur9sv561n3urnut0e",
       "sourceHandle": "success",
       "targetHandle": "input"
     },
     {
-      "id": "edge-4",
       "type": "directed",
-      "source": "n3",
-      "target": "n5",
+      "id": "xy-edge__c88c0t0szb3ph08f23966ev9default-j347m801p5h3wxi86k0s0zqpinput",
+      "data": {
+        "isAnimated": false
+      },
+      "source": "c88c0t0szb3ph08f23966ev9",
+      "target": "j347m801p5h3wxi86k0s0zqp",
       "sourceHandle": "default",
       "targetHandle": "input"
     }
-  ]
+  ],
+  "tracingEnabled": false
 }
