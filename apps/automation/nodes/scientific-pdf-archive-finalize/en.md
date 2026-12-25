@@ -6,7 +6,7 @@ category: "scientific-research"
 subcategory: "research-workflow"
 version: "1.0.0"
 language: "en"
-last_updated: "2026-08-11"
+last_updated: "2026-12-25"
 author: "Fusion Team"
 tags:
   - scientific-research
@@ -40,8 +40,8 @@ Attach Drive metadata or preserve the article when PDF archival is unavailable o
 <!-- SECTION: inputs-outputs -->
 ## Inputs & Outputs
 
-- **Input:** Google Drive upload output, PDF unavailable output, or an error response.
-- **Output:** The original article enriched with PDF status and Drive metadata, with base64 removed.
+- **Input:** Google Drive upload output, Fusion Data Platform document upload output, PDF unavailable output, or an error response.
+- **Output:** The original article enriched with PDF status and Drive (`driveFileId`, `driveUrl`) or Data Platform (`dataPlatformDocumentId`, `sourceUrl`) metadata, with base64 removed. If `status` is `archived` but no file or document ID is found, the status is recorded as `upload-error`.
 <!-- /SECTION: inputs-outputs -->
 
 <!-- SECTION: behavior -->
@@ -49,4 +49,15 @@ Attach Drive metadata or preserve the article when PDF archival is unavailable o
 
 Use this node on every PDF branch so an unavailable file never blocks article metadata storage.
 <!-- /SECTION: behavior -->
+
+<!-- SECTION: workflow-example -->
+## Workflow Example
+
+```fusion-workflow
+src: example.workflow.json
+title: Record an unavailable PDF for an article
+```
+
+The example marks an article as `unavailable` with a reason. In a real research workflow, put this node after the PDF upload step and after the "PDF unavailable" branch, and pass the article with an expression.
+<!-- /SECTION: workflow-example -->
 
