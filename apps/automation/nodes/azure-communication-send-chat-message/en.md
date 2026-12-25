@@ -166,9 +166,12 @@ Type your connection string in the **ACS Auth** node, and your address in the tw
 |------------------|-------|----------|
 | `endpoint and userToken are required` | **Endpoint** or **User Token** is empty | Fill in both |
 | `connectionString is required` | `connectionString` is chosen and the field is empty | Choose `userToken` |
-| `Unauthorized`, `401` | The token is wrong or too old | Get a new token with **ACS Auth** |
-| `Forbidden`, `403` | The user is not in the thread, or the token does not allow `chat` | Add the user to the thread, or use another token |
-| `404` | The thread does not exist in this resource | Check **Thread ID** and **Endpoint** |
+
+When Azure refuses the message, the node shows the text sent by Azure. This text can be empty. Check these points in order:
+
+1. The token is not too old. Get a new one with **ACS Auth**.
+2. The token allows `chat`, and its user is in the thread.
+3. **Thread ID** and **Endpoint** belong to the same resource.
 
 <!-- /SECTION: troubleshooting -->
 
