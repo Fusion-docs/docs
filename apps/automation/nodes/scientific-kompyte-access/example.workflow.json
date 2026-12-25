@@ -1,0 +1,153 @@
+{
+  "name": "Search Kompyte through its API",
+  "variables": {},
+  "secretNames": [],
+  "nodes": [
+    {
+      "position": {
+        "x": 120,
+        "y": 120
+      },
+      "width": 72,
+      "height": 72,
+      "measured": {
+        "width": 72,
+        "height": 72
+      },
+      "id": "5c5ddaa2bd59fca705c30c87",
+      "type": "trigger",
+      "data": {
+        "description": "Triggers the workflow manually.",
+        "showRunningStatus": false,
+        "name": "manual-trigger",
+        "label": "Manual Trigger",
+        "inputs": {},
+        "outputs": {
+          "success": {
+            "label": "Success",
+            "isConnectable": null
+          },
+          "error": {
+            "label": "Error",
+            "isConnectable": null
+          }
+        },
+        "parameters": {},
+        "defaultOutput": null
+      },
+      "inputs": null,
+      "outputs": null
+    },
+    {
+      "position": {
+        "x": 320,
+        "y": 120
+      },
+      "width": 72,
+      "height": 72,
+      "measured": {
+        "width": 72,
+        "height": 72
+      },
+      "id": "9d8ab6f1863eba1353aa3519",
+      "type": "action",
+      "data": {
+        "description": "Connect to Kompyte only with the final user's own Kompyte/Semrush API or integration access. Enter apiBaseUrl and API key/token from the user's account.",
+        "showRunningStatus": true,
+        "name": "scientific-kompyte-access",
+        "label": "Kompyte Access",
+        "inputs": {
+          "input": {
+            "label": "Input"
+          }
+        },
+        "outputs": {
+          "success": {
+            "label": "Success",
+            "isConnectable": null
+          },
+          "error": {
+            "label": "Error",
+            "isConnectable": null
+          }
+        },
+        "parameters": {
+          "retryAttempts": 4,
+          "retryBaseDelayMs": 3000,
+          "retryMaxDelayMs": 30000,
+          "query": "Acme Corp",
+          "limit": 10,
+          "apiBaseUrl": "https://<your-kompyte-api-host>",
+          "endpointPath": "/<search-path>",
+          "method": "GET",
+          "authType": "apiKeyHeader",
+          "accessToken": "",
+          "apiKey": "",
+          "authHeaderName": "X-API-Key",
+          "authQueryName": "api_key",
+          "queryParamName": "q",
+          "limitParamName": "limit",
+          "additionalParamsJson": "",
+          "bodyJson": "",
+          "resultsPath": "results"
+        },
+        "defaultOutput": null
+      },
+      "inputs": null,
+      "outputs": null
+    },
+    {
+      "position": {
+        "x": 520,
+        "y": 110
+      },
+      "dragHandle": ".drag-handle__custom",
+      "measured": {
+        "width": 352,
+        "height": 87
+      },
+      "id": "7b9ed6aefdc4b8cd55c13636",
+      "type": "display",
+      "data": {
+        "description": "Logs the input data to the console.",
+        "showRunningStatus": false,
+        "name": "log",
+        "label": "Log",
+        "inputs": {
+          "input": {
+            "label": "Input"
+          }
+        },
+        "outputs": {
+          "success": {
+            "label": "Success",
+            "isConnectable": false
+          }
+        },
+        "parameters": {},
+        "defaultOutput": null
+      },
+      "inputs": null,
+      "outputs": null
+    }
+  ],
+  "connections": [
+    {
+      "type": "directed",
+      "id": "xy-edge__5c5ddaa2bd59fca705c30c87success-9d8ab6f1863eba1353aa3519input",
+      "source": "5c5ddaa2bd59fca705c30c87",
+      "target": "9d8ab6f1863eba1353aa3519",
+      "sourceHandle": "success",
+      "targetHandle": "input"
+    },
+    {
+      "type": "directed",
+      "id": "xy-edge__9d8ab6f1863eba1353aa3519success-7b9ed6aefdc4b8cd55c13636input",
+      "source": "9d8ab6f1863eba1353aa3519",
+      "target": "7b9ed6aefdc4b8cd55c13636",
+      "sourceHandle": "success",
+      "targetHandle": "input"
+    }
+  ],
+  "tracingEnabled": true
+}
