@@ -1,0 +1,147 @@
+{
+  "name": "Delete files from S3",
+  "variables": {},
+  "secretNames": [],
+  "nodes": [
+    {
+      "position": {
+        "x": 120,
+        "y": 120
+      },
+      "width": 72,
+      "height": 72,
+      "measured": {
+        "width": 72,
+        "height": 72
+      },
+      "id": "b39664220ee9a2029233ef72",
+      "type": "trigger",
+      "data": {
+        "description": "Triggers the workflow manually.",
+        "showRunningStatus": false,
+        "name": "manual-trigger",
+        "label": "Manual Trigger",
+        "inputs": {},
+        "outputs": {
+          "success": {
+            "label": "Success",
+            "isConnectable": null
+          },
+          "error": {
+            "label": "Error",
+            "isConnectable": null
+          }
+        },
+        "parameters": {},
+        "defaultOutput": null
+      },
+      "inputs": null,
+      "outputs": null
+    },
+    {
+      "position": {
+        "x": 320,
+        "y": 120
+      },
+      "width": 72,
+      "height": 72,
+      "measured": {
+        "width": 72,
+        "height": 72
+      },
+      "id": "12deb8ac6484ccc00bea0fab",
+      "type": "action",
+      "data": {
+        "description": "Delete multiple objects from S3-compatible storage",
+        "showRunningStatus": true,
+        "name": "s3-delete-file",
+        "label": "S3 Delete Files",
+        "inputs": {
+          "input": {
+            "label": "Input"
+          }
+        },
+        "outputs": {
+          "success": {
+            "label": "Success",
+            "isConnectable": null
+          },
+          "error": {
+            "label": "Error",
+            "isConnectable": null
+          }
+        },
+        "parameters": {
+          "endpoint": "",
+          "forcePathStyle": false,
+          "profile": "",
+          "region": "eu-west-3",
+          "accessKeyId": "",
+          "secretAccessKey": "",
+          "sessionToken": "",
+          "bucketName": "my-company-files",
+          "keys": [
+            "reports/old.pdf",
+            "tmp/data.csv"
+          ]
+        },
+        "defaultOutput": null
+      },
+      "inputs": null,
+      "outputs": null
+    },
+    {
+      "position": {
+        "x": 520,
+        "y": 110
+      },
+      "dragHandle": ".drag-handle__custom",
+      "measured": {
+        "width": 352,
+        "height": 87
+      },
+      "id": "1db679e88ddb23e86244d92c",
+      "type": "display",
+      "data": {
+        "description": "Logs the input data to the console.",
+        "showRunningStatus": false,
+        "name": "log",
+        "label": "Log",
+        "inputs": {
+          "input": {
+            "label": "Input"
+          }
+        },
+        "outputs": {
+          "success": {
+            "label": "Success",
+            "isConnectable": false
+          }
+        },
+        "parameters": {},
+        "defaultOutput": null
+      },
+      "inputs": null,
+      "outputs": null
+    }
+  ],
+  "connections": [
+    {
+      "type": "directed",
+      "id": "xy-edge__b39664220ee9a2029233ef72success-12deb8ac6484ccc00bea0fabinput",
+      "source": "b39664220ee9a2029233ef72",
+      "target": "12deb8ac6484ccc00bea0fab",
+      "sourceHandle": "success",
+      "targetHandle": "input"
+    },
+    {
+      "type": "directed",
+      "id": "xy-edge__12deb8ac6484ccc00bea0fabsuccess-1db679e88ddb23e86244d92cinput",
+      "source": "12deb8ac6484ccc00bea0fab",
+      "target": "1db679e88ddb23e86244d92c",
+      "sourceHandle": "success",
+      "targetHandle": "input"
+    }
+  ],
+  "tracingEnabled": true
+}
