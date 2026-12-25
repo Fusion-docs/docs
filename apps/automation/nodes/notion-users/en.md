@@ -46,9 +46,9 @@ Read Notion user details or identify the bot behind an integration token.
 <!-- SECTION: workflow-example -->
 ## Example Workflow
 
-Once starts the run and Notion Users performs the read. Log shows the integration’s bot user. The example does not list workspace members.
+The Integration Token field uses your own Notion integration token with Read content access, saved in Fusion Secrets as `NOTION_TOKEN`. The workflow imports that secret.
 
-The example uses a read-only integration secret.
+Once starts the run and Notion Users performs the read. Log shows the integration’s bot user. The example does not list workspace members.
 
 ```fusion-workflow
 src: example.workflow.json
