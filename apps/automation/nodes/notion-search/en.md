@@ -46,9 +46,9 @@ Search the pages and data sources a Notion integration can access.
 <!-- SECTION: workflow-example -->
 ## Example Workflow
 
-Once starts the run. Function supplies the sample query to Notion Search. Log shows the pages and data sources returned for the sample query “Sample table”.
+The Integration Token field uses your own Notion integration token with Read content access, saved in Fusion Secrets as `NOTION_TOKEN`. The workflow imports that secret. “Sample table” is the title of a test database shared with the integration. A different title goes in the Function node’s query.
 
-The example uses a read-only integration secret.
+Once starts the run. Function supplies the sample query to Notion Search. Log shows the pages and data sources returned for the sample query “Sample table”.
 
 ```fusion-workflow
 src: example.workflow.json
