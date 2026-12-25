@@ -4,9 +4,9 @@ title: "Event Hub Admin"
 description: "Manage Azure Event Hubs and Consumer Groups — list, get, create, and delete hubs and consumer groups via the Azure Resource Manager API"
 category: "integrations"
 subcategory: "messaging"
-version: "1.0.0"
+version: "1.0.1"
 language: "en"
-last_updated: "2026-03-10"
+last_updated: "2026-12-25"
 author: "Fusion Team"
 tags:
   - azure
@@ -116,7 +116,9 @@ This node uses `DefaultAzureCredential`, which automatically resolves credential
 4. Azure CLI (`az login`)
 5. Azure PowerShell
 
-No explicit credentials are needed in the node configuration if running inside an Azure environment with the appropriate RBAC role (`Azure Event Hubs Data Owner` or `Contributor`).
+The node has **no credential fields**: it always uses the identity of the server that runs Fusion. If the server has no Azure identity (no environment variables, no managed identity…), every run fails with an authentication error, whatever the node settings.
+
+This node uses the Azure **management** API (Azure Resource Manager). The identity needs a management role on the namespace or resource group, such as **`Contributor`** (or **`Reader`** for the `list` and `get` operations only). `Azure Event Hubs Data Owner` is a data role (send / receive events) and does **not** allow creating or deleting event hubs or consumer groups.
 
 <!-- /SECTION: configuration -->
 
@@ -135,7 +137,7 @@ No explicit credentials are needed in the node configuration if running inside a
 
 | Output | Type | Description |
 |--------|------|-------------|
-| `output` | `object` or `array` | Result of the operation |
+| `success` | `object` or `array` | Result of the operation |
 | `error` | `Error` | Emitted if the operation fails |
 
 ### Output Schemas by Operation
@@ -275,6 +277,13 @@ No explicit credentials are needed in the node configuration if running inside a
 <!-- SECTION: workflow-example -->
 ## Workflow Integration
 
+### Example Workflow
+
+```fusion-workflow
+src: example.workflow.json
+title: List the event hubs of a namespace
+```
+
 ### Sample Workflow: Service Onboarding — Provision Event Hub Infrastructure
 
 When a new microservice is registered in the platform, automatically provision its Event Hub and consumer group.
@@ -367,7 +376,7 @@ When a new microservice is registered in the platform, automatically provision i
 | Error | Cause | Solution |
 |-------|-------|----------|
 | `ResourceNotFound` | Hub, namespace, or resource group does not exist | Verify names in the Azure portal |
-| `AuthorizationFailed` | Insufficient RBAC permissions | Assign `Azure Event Hubs Data Owner` or `Contributor` role |
+| `AuthorizationFailed` | Insufficient RBAC permissions | Assign a management role such as `Contributor` on the namespace or resource group |
 | `SubscriptionNotFound` | `subscriptionId` is incorrect | Double-check the subscription ID |
 
 <!-- /SECTION: troubleshooting -->
@@ -389,6 +398,7 @@ When a new microservice is registered in the platform, automatically provision i
 
 | Version | Date | Changes |
 |---------|------|---------|
+| 1.0.1 | 2026-12-25 | Fixed output name, clarified server-side authentication and required RBAC role |
 | 1.0.0 | 2026-03-10 | Initial release |
 
 <!-- /SECTION: changelog -->

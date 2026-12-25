@@ -4,9 +4,9 @@ title: "Event Hub Send"
 description: "Publish events to an Azure Event Hub using the producer client — supports custom partition keys, message properties, and dynamic event body"
 category: "integrations"
 subcategory: "messaging"
-version: "1.0.0"
+version: "1.0.1"
 language: "en"
-last_updated: "2026-03-10"
+last_updated: "2026-12-25"
 author: "Fusion Team"
 tags:
   - azure
@@ -70,7 +70,7 @@ If `body` is not explicitly configured, the node forwards the **entire incoming 
 | `eventHubName` | `string` | ✅ Yes | — | Name of the Event Hub to publish to |
 | `body` | `any` | ❌ No | *(upstream input)* | Event body to send. If omitted, the upstream workflow data is used |
 | `partitionKey` | `string` | ❌ No | — | Partition key — events with the same key are routed to the same partition |
-| `properties` | `object` | ❌ No | — | Optional message-level metadata (see structure below) |
+| `properties` | `object` | ❌ No | — | Two fixed fields sent as event properties (see below). Custom properties are not supported |
 
 ### `properties` Structure
 
@@ -80,6 +80,8 @@ If `body` is not explicitly configured, the node forwards the **entire incoming 
   "partitionCount": 1
 }
 ```
+
+> **Note:** `properties` only accepts these two fields. They are attached to the event as application properties (readers see them in `properties`). They do **not** change the retention or the number of partitions of the hub: use the **Event Hub Admin** node for that. You cannot add your own properties (e.g. `source`, `type`) with this node.
 
 ### Connection String Format
 
@@ -108,7 +110,7 @@ You can also use a namespace-level connection string and specify `eventHubName` 
 
 | Output | Type | Description |
 |--------|------|-------------|
-| `output` | `object` | Confirmation of the sent event |
+| `success` | `object` | Confirmation of the sent event |
 | `error` | `Error` | Emitted if the send fails or the batch is too large |
 
 ### Output Schema
@@ -195,6 +197,13 @@ Receive an HTTP webhook and forward the raw payload to Event Hubs.
 
 <!-- SECTION: workflow-example -->
 ## Workflow Integration
+
+### Example Workflow
+
+```fusion-workflow
+src: example.workflow.json
+title: Send an event to Azure Event Hubs
+```
 
 ### Sample Workflow: Scheduled ETL → Event Hub → Stream Analytics
 
@@ -291,6 +300,7 @@ Run a scheduled database query and publish each row as an event for stream proce
 
 | Version | Date | Changes |
 |---------|------|---------|
+| 1.0.1 | 2026-12-25 | Fixed output name and clarified what properties does |
 | 1.0.0 | 2026-03-10 | Initial release |
 
 <!-- /SECTION: changelog -->

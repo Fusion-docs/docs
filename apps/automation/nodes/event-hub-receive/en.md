@@ -4,9 +4,9 @@ title: "Event Hub Receive"
 description: "Trigger workflows when events arrive in an Azure Event Hub — real-time consumer with configurable starting position, batch size, and consumer group"
 category: "integrations"
 subcategory: "messaging"
-version: "1.0.0"
+version: "1.0.1"
 language: "en"
-last_updated: "2026-03-10"
+last_updated: "2026-12-25"
 author: "Fusion Team"
 tags:
   - azure
@@ -79,6 +79,15 @@ The node supports two starting positions — `latest` (only new events after the
 Consumer groups allow multiple independent readers of the same Event Hub, each maintaining their own offset. Create additional consumer groups in the Azure portal or via the [Event Hub Admin](./event-hub-admin.md) node.
 
 > **Important:** A consumer group can only have one active reader per partition. If two Fusion workflows use the same `eventHubName` + `consumerGroup`, they will conflict. Use separate consumer groups for separate workflows.
+
+### No checkpointing
+
+The node does **not** save its reading position (no checkpoint store). Each time the workflow starts or resumes:
+
+- with `latest`, it reads only events that arrive **after** that moment, so events sent while the workflow was stopped are **missed**;
+- with `earliest`, it reads **all** events still kept in the hub again, so events already processed are **received twice**.
+
+If you need exactly-once processing, make the next steps idempotent (e.g. skip an event whose `sequenceNumber` + `partitionId` you already stored).
 
 <!-- /SECTION: configuration -->
 
@@ -197,6 +206,13 @@ Backfill a database by reading all retained events from the beginning.
 <!-- SECTION: workflow-example -->
 ## Workflow Integration
 
+### Example Workflow
+
+```fusion-workflow
+src: example.workflow.json
+title: Log events received from Azure Event Hubs
+```
+
 ### Sample Workflow: Event Hub → Enrich → Store
 
 Receive sensor events, enrich with a database lookup, and insert into MongoDB.
@@ -269,6 +285,12 @@ Receive sensor events, enrich with a database lookup, and insert into MongoDB.
 
 **Solution:** This is handled internally — the node logs a warning and skips re-subscription. Check for duplicate workflow executions.
 
+#### Events missed or received twice after a restart
+
+**Cause:** The node does not checkpoint its position (see Configuration → No checkpointing).
+
+**Solution:** Use `latest` if missing events during downtime is acceptable, or `earliest` with de-duplication on `sequenceNumber` + `partitionId`.
+
 #### Events not received after connection
 
 **Cause:** `startingPosition` is `latest` and no new events have been published yet.
@@ -309,6 +331,7 @@ Receive sensor events, enrich with a database lookup, and insert into MongoDB.
 
 | Version | Date | Changes |
 |---------|------|---------|
+| 1.0.1 | 2026-12-25 | Documented missing checkpointing (missed or duplicate events after restart) |
 | 1.0.0 | 2026-03-10 | Initial release |
 
 <!-- /SECTION: changelog -->
