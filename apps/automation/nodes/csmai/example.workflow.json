@@ -1,0 +1,107 @@
+{
+  "name": "Structure of an old CSM.ai workflow",
+  "nodes": [
+    {
+      "id": "ee11241e43d3dfd344fa7b65",
+      "type": "trigger",
+      "position": {
+        "x": 120,
+        "y": 120
+      },
+      "data": {
+        "name": "manual-trigger",
+        "label": "Manual Trigger",
+        "description": "Triggers the workflow manually.",
+        "showRunningStatus": false,
+        "inputs": {},
+        "outputs": {
+          "success": {
+            "label": "Success"
+          },
+          "error": {
+            "label": "Error"
+          }
+        },
+        "parameters": {}
+      }
+    },
+    {
+      "id": "c8d16541106e8000ee85a7bf",
+      "type": "action",
+      "position": {
+        "x": 320,
+        "y": 120
+      },
+      "data": {
+        "name": "csmai",
+        "label": "CSM.ai: Image to 3D",
+        "description": "Convert images to 3D models using CSM.ai API.",
+        "showRunningStatus": true,
+        "inputs": {
+          "input": {
+            "label": "Input"
+          }
+        },
+        "outputs": {
+          "success": {
+            "label": "Success"
+          },
+          "error": {
+            "label": "Error"
+          }
+        },
+        "parameters": {
+          "apiKey": "YOUR_CSM_API_KEY",
+          "imageUrl": "https://picsum.photos/id/237/600/400.jpg",
+          "modelType": "1.2",
+          "format": "glb"
+        }
+      }
+    },
+    {
+      "id": "03fa049a4532f93e0d2fb760",
+      "type": "display",
+      "position": {
+        "x": 520,
+        "y": 128
+      },
+      "dragHandle": ".drag-handle__custom",
+      "data": {
+        "name": "log",
+        "label": "Log",
+        "description": "Logs the input data to the console.",
+        "showRunningStatus": false,
+        "inputs": {
+          "input": {
+            "label": "Input"
+          }
+        },
+        "outputs": {
+          "success": {
+            "label": "Success",
+            "isConnectable": false
+          }
+        },
+        "parameters": {}
+      }
+    }
+  ],
+  "connections": [
+    {
+      "id": "xy-edge__ee11241e43d3dfd344fa7b65success-c8d16541106e8000ee85a7bfinput",
+      "type": "directed",
+      "source": "ee11241e43d3dfd344fa7b65",
+      "target": "c8d16541106e8000ee85a7bf",
+      "sourceHandle": "success",
+      "targetHandle": "input"
+    },
+    {
+      "id": "xy-edge__c8d16541106e8000ee85a7bfsuccess-03fa049a4532f93e0d2fb760input",
+      "type": "directed",
+      "source": "c8d16541106e8000ee85a7bf",
+      "target": "03fa049a4532f93e0d2fb760",
+      "sourceHandle": "success",
+      "targetHandle": "input"
+    }
+  ]
+}
