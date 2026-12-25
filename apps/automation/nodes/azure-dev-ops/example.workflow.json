@@ -1,0 +1,107 @@
+{
+  "name": "Structure of an old Azure DevOps workflow",
+  "nodes": [
+    {
+      "id": "aa2a25ee01c1b0c454c759a2",
+      "type": "trigger",
+      "position": {
+        "x": 120,
+        "y": 120
+      },
+      "data": {
+        "name": "manual-trigger",
+        "label": "Manual Trigger",
+        "description": "Triggers the workflow manually.",
+        "showRunningStatus": false,
+        "inputs": {},
+        "outputs": {
+          "success": {
+            "label": "Success"
+          },
+          "error": {
+            "label": "Error"
+          }
+        },
+        "parameters": {}
+      }
+    },
+    {
+      "id": "aa422924035877939c058814",
+      "type": "action",
+      "position": {
+        "x": 320,
+        "y": 120
+      },
+      "data": {
+        "name": "azure-dev-ops",
+        "label": "Azure DevOps",
+        "description": "Manage Azure DevOps pipelines and operations",
+        "showRunningStatus": true,
+        "inputs": {
+          "input": {
+            "label": "Input"
+          }
+        },
+        "outputs": {
+          "success": {
+            "label": "Success"
+          },
+          "error": {
+            "label": "Error"
+          }
+        },
+        "parameters": {
+          "accessToken": "YOUR_ACCESS_TOKEN",
+          "subscriptionId": "YOUR_SUBSCRIPTION_ID",
+          "operation": "listPipelines",
+          "resourceGroupName": "my-group"
+        }
+      }
+    },
+    {
+      "id": "2445a91aee918ec00999c1a7",
+      "type": "display",
+      "position": {
+        "x": 520,
+        "y": 128
+      },
+      "dragHandle": ".drag-handle__custom",
+      "data": {
+        "name": "log",
+        "label": "Log",
+        "description": "Logs the input data to the console.",
+        "showRunningStatus": false,
+        "inputs": {
+          "input": {
+            "label": "Input"
+          }
+        },
+        "outputs": {
+          "success": {
+            "label": "Success",
+            "isConnectable": false
+          }
+        },
+        "parameters": {}
+      }
+    }
+  ],
+  "connections": [
+    {
+      "id": "xy-edge__aa2a25ee01c1b0c454c759a2success-aa422924035877939c058814input",
+      "type": "directed",
+      "source": "aa2a25ee01c1b0c454c759a2",
+      "target": "aa422924035877939c058814",
+      "sourceHandle": "success",
+      "targetHandle": "input"
+    },
+    {
+      "id": "xy-edge__aa422924035877939c058814success-2445a91aee918ec00999c1a7input",
+      "type": "directed",
+      "source": "aa422924035877939c058814",
+      "target": "2445a91aee918ec00999c1a7",
+      "sourceHandle": "success",
+      "targetHandle": "input"
+    }
+  ]
+}
