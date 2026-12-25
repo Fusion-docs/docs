@@ -1,70 +1,55 @@
 ---
 node_id: "adalo-action"
 title: "Adalo"
-description: "Manage records in Adalo no-code app collections via the Adalo REST API with full support for CRUD operations, pagination, and dynamic expression mapping."
-category: "peer-only"
-subcategory: "integrations"
+description: "Read, add, change and delete the records of an Adalo app."
+category: "Business & Commerce"
+subcategory: "Business Apps"
 version: "1.0.0"
 language: "en"
-last_updated: "2026-10-08"
+last_updated: "2026-12-25"
 author: "Fusion Team"
 tags:
   - adalo
   - no-code
+  - app
   - database
-  - crud
-  - rest-api
   - records
-  - collections
-  - integration
 related_nodes:
   - function
   - manual-trigger
-  - webhook
   - log
-  - if
+  - if-else
+---
+
+<!-- SECTION: header -->
+# Adalo
+
+> **Category:** Business & Commerce | **Subcategory:** Business Apps | **Type:** Action Node
+
+Read, add, change and delete the records of an app made with [Adalo](https://www.adalo.com), a tool to build apps without code.
+
+<!-- /SECTION: header -->
+
 ---
 
 <!-- SECTION: overview -->
-# Adalo
+## Overview
 
-> **Category:** Peer-only Integrations&nbsp;&nbsp;|&nbsp;&nbsp;**Type:** Action Node
+An Adalo app keeps its data in collections. A collection is like a table: `Users` or `Orders`, for example. Each line of the table is a record.
 
-Manage records in **Adalo** no-code app collections via the Adalo REST API.
-
-The **Adalo** node enables automated data workflows between Adalo apps and external services. It provides complete CRUD (Create, Read, Update, Delete) support for any collection in your Adalo apps, allowing you to list records with pagination, fetch specific records by ID, create new records with custom JSON payloads, update existing entries, and delete obsolete data.
+You choose one **Operation**, and the node runs it on one collection.
 
 ### Key Features
 
-- **Complete CRUD Suite:** Supports `listRecords`, `getRecord`, `createRecord`, `updateRecord`, and `deleteRecord`.
-- **Flexible Field Mapping:** Pass record fields as JSON strings to create or modify custom schema attributes dynamically.
-- **Configurable Pagination:** Query record collections with custom `limit` parameters to control payload size.
-- **Dynamic Expressions:** Every parameter supports dynamic data binding (`expression: true`) to seamlessly pass outputs from triggers and upstream nodes.
-- **Secure URL Encoding:** Automatically applies `encodeURIComponent` to app IDs, collection IDs, and record IDs to prevent request failures.
-- **JSON Syntax Validation:** Validates JSON syntax in `fields` payloads before submission to prevent malformed API requests.
-
-### Prerequisites
-
-To use this node, you need the following details from your Adalo app:
-
-1. **App ID (`appId`)**:
-   * Found directly in your browser's address bar when editing your app:
-   * `https://app.adalo.com/apps/<appId>/screens`
-   * Example: `3c3bd2cb-c2e5-4c4f-bde7-f568d5b3c27e`
-2. **API Key (`apiKey`)**:
-   * In Adalo, open the left sidebar and navigate to **Settings ⚙️** > **App Access**.
-   * Under the **API Key** section, click **Generate Key** and copy the generated bearer token.
-3. **Collection ID (`collectionId`)**:
-   * In Adalo, open the left sidebar and click **Database 🗄️**.
-   * Click the three dots (**...**) next to the target collection (e.g. *Users*, *Tasks*) and select **`<> API Documentation`**.
-   * Copy the internal collection ID from the endpoint URL (typically starts with `t_`, e.g. `t_31acb5f8f06a4a28882e419610685a6b`).
+- **Five operations:** List, read, create, update and delete records
+- **Your own columns:** The names of the columns are those of your collection
+- **Dynamic values:** Every field can use the result of an earlier step
 
 ### Use Cases
 
-- **User Onboarding & Sync:** Automatically register new users in Adalo collections when they sign up on a website or CRM.
-- **Task & Inventory Automation:** Fetch pending tasks or products from Adalo, process them with AI or backend logic, and update their statuses.
-- **Data Cleanup:** Periodically archive or delete expired records and test data from Adalo tables.
-- **Cross-Platform Integration:** Sync records between Adalo and external platforms (e.g. Mattermost, Slack, Google Sheets, or SQL databases).
+- Add a user to your app when a form is filled in
+- Send the new orders of the app to a team channel
+- Change the status of an order when it is delivered
 
 <!-- /SECTION: overview -->
 
@@ -73,47 +58,49 @@ To use this node, you need the following details from your Adalo app:
 <!-- SECTION: configuration -->
 ## Configuration
 
+1. Drag a **Manual Trigger**, an **Adalo** node and a **Log** node to the canvas, and connect them in this order. Connect the `success` output to **Log**.
+2. Open the **Adalo** node and fill in **ApiKey**, **AppId** and **CollectionId**, as explained below. Keep the operation `listRecords`.
+3. Save, start the workflow, then click the **Manual Trigger**. The records appear in the **Log** node.
+
+### What You Need from Adalo
+
+The API of Adalo needs a Team or Business plan.
+
+| Value | Where to find it |
+|-------|------------------|
+| **ApiKey** | In the Adalo editor, open **Settings** (the gear), then **App Access**, and click **Generate API Key** |
+| **AppId** | In the address of the editor: `https://app.adalo.com/apps/<AppId>/screens` |
+| **CollectionId** | Open **Database**, click the three dots next to the collection, then **API Documentation**. The ID is in the address of the requests and starts with `t_` |
+
+### Operations
+
+| Operation | What it does | Fields to fill in |
+|-----------|--------------|-------------------|
+| `listRecords` | Return the records of the collection | **Limit**, if you want |
+| `getRecord` | Return one record | **RecordId** |
+| `createRecord` | Add a record | **Fields** |
+| `updateRecord` | Change a record | **RecordId**, **Fields** |
+| `deleteRecord` | Delete a record | **RecordId** |
+
 ### Parameters
 
-| Parameter | Type | Required | Default | Description |
-|-----------|------|----------|---------|-------------|
-| `operation` | `enum` | ✅ Yes | `listRecords` | The operation to perform: `listRecords`, `getRecord`, `createRecord`, `updateRecord`, or `deleteRecord`. |
-| `apiKey` | `string` | ✅ Yes | — | Adalo secret API key (Bearer token). Supports expressions. |
-| `appId` | `string` | ✅ Yes | — | Adalo Application UUID. Supports expressions. |
-| `collectionId` | `string` | ✅ Yes | — | Target collection ID (e.g. `t_31acb5f8f...`). Supports expressions. |
-| `recordId` | `string` | ⚠️ Conditional | — | Record identifier. **Required** for `getRecord`, `updateRecord`, and `deleteRecord`. Supports expressions. |
-| `fields` | `string` | ⚠️ Conditional | — | JSON string representing the column key-value pairs to set. **Required** for `createRecord` and `updateRecord`. Supports expressions. |
-| `limit` | `string` | ❌ No | `"20"` | Maximum number of records to return when using `listRecords`. Supports expressions. |
+| Field in the form | Name | Type | Required | Default | Description |
+|-------------------|------|------|----------|---------|-------------|
+| Operation | `operation` | `string` | ✅ Yes | `listRecords` | What to do: see the table above |
+| ApiKey | `apiKey` | `string` | ✅ Yes | — | The API key of your app |
+| AppId | `appId` | `string` | ✅ Yes | — | The ID of your app |
+| CollectionId | `collectionId` | `string` | ✅ Yes | — | The ID of the collection, not its name |
+| RecordId | `recordId` | `string` | See the table above | — | The ID of the record, such as `6` |
+| Fields | `fields` | `string` | See the table above | — | The values of the record, in JSON: see below |
+| Limit | `limit` | `string` | ❌ No | `20` | The maximum number of records for `listRecords` |
 
----
+### Fields
 
-### Operations Reference
+Type a JSON object. The names are the columns of your collection, with the same capital letters and spaces:
 
-#### 1. `listRecords`
-Fetches a list of records from the specified collection.
-* **HTTP Endpoint:** `GET https://api.adalo.com/v0/apps/{appId}/collections/{collectionId}?limit={limit}`
-* **Required Parameters:** `apiKey`, `appId`, `collectionId`
-* **Optional Parameters:** `limit` (default: `20`)
-
-#### 2. `getRecord`
-Retrieves a single record by its unique ID.
-* **HTTP Endpoint:** `GET https://api.adalo.com/v0/apps/{appId}/collections/{collectionId}/{recordId}`
-* **Required Parameters:** `apiKey`, `appId`, `collectionId`, `recordId`
-
-#### 3. `createRecord`
-Inserts a new record into the collection with the supplied fields.
-* **HTTP Endpoint:** `POST https://api.adalo.com/v0/apps/{appId}/collections/{collectionId}`
-* **Required Parameters:** `apiKey`, `appId`, `collectionId`, `fields`
-
-#### 4. `updateRecord`
-Modifies an existing record in the collection.
-* **HTTP Endpoint:** `PUT https://api.adalo.com/v0/apps/{appId}/collections/{collectionId}/{recordId}`
-* **Required Parameters:** `apiKey`, `appId`, `collectionId`, `recordId`, `fields`
-
-#### 5. `deleteRecord`
-Permanently removes a record from the collection.
-* **HTTP Endpoint:** `DELETE https://api.adalo.com/v0/apps/{appId}/collections/{collectionId}/{recordId}`
-* **Required Parameters:** `apiKey`, `appId`, `collectionId`, `recordId`
+```json
+{ "Email": "sara@example.com", "Username": "sara", "Full Name": "Sara Alami" }
+```
 
 <!-- /SECTION: configuration -->
 
@@ -126,115 +113,106 @@ Permanently removes a record from the collection.
 
 | Input | Type | Description |
 |-------|------|-------------|
-| `input` | `any` | Upstream data stream. Values can be mapped dynamically into `recordId`, `fields`, or other parameters using expressions. |
+| `input` | `any` | Starts the node. The values are read from the fields, and a field can use the result of the previous step with **Expression** |
 
 ### Outputs
 
 | Output | Type | Description |
 |--------|------|-------------|
-| `success` | `object` | Emitted when the Adalo API returns a successful response (HTTP 200 or 204). |
-| `error` | `object` | Emitted when validation, authentication, network, or Adalo API errors occur. |
+| `success` | `object` | The answer of Adalo |
+| `error` | `Error` | A field is not correct, or Adalo refused the request |
 
----
+### Output Structure
 
-### Output Schemas
-
-#### `listRecords` Output
+**`listRecords`:** the list is in `records`.
 
 ```json
 {
   "records": [
     {
       "id": 1,
-      "Email": "alice.smith@example.com",
-      "Username": "alice",
-      "Full Name": "Alice Smith",
+      "Email": "sara@example.com",
+      "Username": "sara",
+      "Full Name": "Sara Alami",
       "created_at": "2026-10-08T12:49:00.563Z",
       "updated_at": "2026-10-08T12:49:00.563Z"
-    },
-    {
-      "id": 2,
-      "Email": "bob.jones@example.org",
-      "Username": "bobj",
-      "Full Name": "Bob Jones",
-      "created_at": "2026-10-08T12:49:00.900Z",
-      "updated_at": "2026-10-08T12:49:00.900Z"
     }
   ]
 }
 ```
 
-#### `getRecord`, `createRecord`, and `updateRecord` Output
+**`getRecord`, `createRecord` and `updateRecord`:** the record itself.
 
 ```json
 {
   "id": 6,
-  "Email": "test.automation@example.com",
-  "Username": "testuser",
-  "Full Name": "Test Automation User",
+  "Email": "omar@example.com",
+  "Username": "omar",
+  "Full Name": "Omar Idrissi",
   "created_at": "2026-10-08T15:13:48.247Z",
   "updated_at": "2026-10-08T15:13:48.247Z"
 }
 ```
 
-#### `deleteRecord` Output
+**`deleteRecord`:**
 
 ```json
-{
-  "success": true
-}
+{ "success": true }
 ```
+
+| Field | Description |
+|-------|-------------|
+| `id` | The ID of the record, to use in **RecordId** |
+| `created_at`, `updated_at` | The dates of creation and of the last change, in UTC |
+
+<!-- /SECTION: inputs-outputs -->
 
 ---
 
-### Configuration Examples
+<!-- SECTION: examples -->
+## Examples
 
-#### 1. List Records with Pagination
+### Example: Create a User
+
+| Field | Value |
+|-------|-------|
+| Operation | `createRecord` |
+| Fields | `{ "Email": "sara@example.com", "Username": "sara" }` |
+
+---
+
+### Example: Create a Record from the Previous Step
+
+The previous step returns this customer:
+
 ```json
-{
-  "operation": "listRecords",
-  "apiKey": "YOUR_ADALO_API_KEY",
-  "appId": "3c3bd2cb-c2e5-4c4f-bde7-f568d5b3c27e",
-  "collectionId": "t_31acb5f8f06a4a28882e419610685a6b",
-  "limit": "10"
-}
+{ "email": "sara@example.com", "name": "Sara Alami" }
 ```
 
-#### 2. Create a Record
-```json
-{
-  "operation": "createRecord",
-  "apiKey": "YOUR_ADALO_API_KEY",
-  "appId": "3c3bd2cb-c2e5-4c4f-bde7-f568d5b3c27e",
-  "collectionId": "t_31acb5f8f06a4a28882e419610685a6b",
-  "fields": "{\n  \"Email\": \"user@example.com\",\n  \"Username\": \"johndoe\",\n  \"Full Name\": \"John Doe\"\n}"
-}
+1. Add a **Function** node before **Adalo**. It writes the values as a JSON text:
+
+```javascript
+return { fields: JSON.stringify({ Email: input.email, "Full Name": input.name }) };
 ```
 
-#### 3. Update a Record Dynamically
-```json
-{
-  "operation": "updateRecord",
-  "apiKey": "YOUR_ADALO_API_KEY",
-  "appId": "3c3bd2cb-c2e5-4c4f-bde7-f568d5b3c27e",
-  "collectionId": "t_31acb5f8f06a4a28882e419610685a6b",
-  "recordId": "{{ $json.userId }}",
-  "fields": "{\n  \"Full Name\": \"John Doe Updated\"\n}"
-}
+2. In **Adalo**, next to **Fields**, click **Expression**, open **Function**, then `success`, and choose `fields`.
+
+---
+
+### Example: Change the First Record of a List
+
+**RecordId** needs a text, and the `id` of a record is a number. Convert it first:
+
+1. Add an **Adalo** node with `listRecords`.
+2. Add a **Function** node after it:
+
+```javascript
+return { id: String(input.records[0].id) };
 ```
 
-#### 4. Delete a Record
-```json
-{
-  "operation": "deleteRecord",
-  "apiKey": "YOUR_ADALO_API_KEY",
-  "appId": "3c3bd2cb-c2e5-4c4f-bde7-f568d5b3c27e",
-  "collectionId": "t_31acb5f8f06a4a28882e419610685a6b",
-  "recordId": "6"
-}
-```
+3. Add a second **Adalo** node with `updateRecord`. In **RecordId**, choose `id` of the **Function** node with **Expression**. In **Fields**, type the new values: `{ "Full Name": "Sara Idrissi" }`.
 
-<!-- /SECTION: inputs-outputs -->
+<!-- /SECTION: examples -->
 
 ---
 
@@ -245,52 +223,15 @@ Permanently removes a record from the collection.
 
 ```fusion-workflow
 src: example.workflow.json
-title: Retrieve and log Adalo records
+title: List the records of an Adalo collection
 ```
 
-### Sample Workflow: Fetch User from Adalo and Log Details
+Fill in your own **ApiKey**, **AppId** and **CollectionId**, then start the workflow and click the **Manual Trigger**. The **Function** node keeps the number of records and the first one, and the **Log** node shows them.
 
-In this workflow, a **Manual Trigger** initiates execution, the **Adalo** node queries the `Users` collection using `getRecord`, and a **Log** node records the returned user profile:
+### Common Patterns
 
-```json
-{
-  "nodes": [
-    {
-      "id": "trigger",
-      "type": "manual-trigger"
-    },
-    {
-      "id": "function",
-      "type": "function",
-      "config": {
-        "code": "return {\n  userId: \"1\"\n};"
-      }
-    },
-    {
-      "id": "adalo",
-      "type": "adalo-action",
-      "config": {
-        "operation": "getRecord",
-        "apiKey": "YOUR_ADALO_API_KEY",
-        "appId": "3c3bd2cb-c2e5-4c4f-bde7-f568d5b3c27e",
-        "collectionId": "t_31acb5f8f06a4a28882e419610685a6b",
-        "recordId": "{{ $json.userId }}"
-      }
-    },
-    {
-      "id": "log",
-      "type": "log"
-    }
-  ]
-}
-```
-
-### Execution Flow
-
-1. **Manual Trigger** kicks off the workflow.
-2. **Function** node prepares target record parameters (e.g. `userId: "1"`).
-3. **Adalo** node resolves the `recordId` expression, sends a secure authenticated `GET` request to Adalo's REST API, and receives the JSON record object.
-4. **Log** node captures the record fields (`Email`, `Full Name`, timestamps) for inspection and downstream workflow routing.
+- **New user:** Webhook Trigger → Function → Adalo (`createRecord`)
+- **Daily report:** Schedule → Adalo (`listRecords`) → Function → message to the team
 
 <!-- /SECTION: workflow-example -->
 
@@ -301,40 +242,31 @@ In this workflow, a **Manual Trigger** initiates execution, the **Adalo** node q
 
 ### Common Issues
 
-#### `Adalo API error 404: Request failed with status code 404`
-**Cause:** The `collectionId` or `appId` does not exist in Adalo, or the collection name was entered instead of the technical ID.
-**Solution:**
-- Do not use the plain collection name (e.g. `"Users"`). Use the technical ID found in **Database > ... > API Documentation** (e.g. `t_31acb5f8f...`).
-- Verify that `appId` matches the UUID in your Adalo app URL.
+#### Adalo does not find the collection
 
-#### `Adalo API error 401: Unauthorized`
-**Cause:** The provided `apiKey` is invalid, expired, or missing.
-**Solution:**
-- Go to **Settings > App Access** in Adalo and generate a new API key.
-- Ensure the API key is passed without extra whitespace or quotes.
+**Cause:** The name of the collection is typed in **CollectionId**.
 
-#### `Validation failed with 1 error(s) - recordId: Invalid string`
-**Cause:** A numeric type was passed to `recordId` instead of a string.
-**Solution:**
-- Ensure expressions or input parameters provide `recordId` as a string value (e.g. `"1"` instead of `1`).
+**Solution:** Use the ID that starts with `t_`, from **API Documentation**.
 
-#### `fields must be a valid JSON string`
-**Cause:** The JSON supplied in the `fields` parameter contains a syntax error (e.g. missing double quotes, unclosed braces).
-**Solution:**
-- Format `fields` as valid JSON: `{"PropertyName": "Value"}`.
+#### Some records are missing in the list
 
----
+**Cause:** `listRecords` returns 20 records by default.
 
-### Error Codes
+**Solution:** Type a larger number in **Limit**.
 
-| Error | Cause | Solution |
-|-------|-------|----------|
-| `apiKey is required` | The `apiKey` field was left blank | Supply your Adalo API Key. |
-| `appId is required` | The `appId` field was left blank | Supply your Adalo App UUID. |
-| `collectionId is required` | The `collectionId` field was left blank | Supply the technical Collection ID (`t_...`). |
-| `recordId is required for <operation>` | An operation requiring a specific record was executed without `recordId` | Provide a valid `recordId`. |
-| `fields is required for <operation>` | `createRecord` or `updateRecord` was called without payload data | Provide valid JSON fields. |
-| `Adalo API error 404` | Non-existent app or collection endpoint | Verify `appId` and `collectionId`. |
+### Error Reference
+
+| Message | Cause | Solution |
+|---------|-------|----------|
+| `Adalo API error 401: {"error":"Invalid access token"}` | **ApiKey** is not correct, or belongs to another app | Copy the key again from **App Access** |
+| `Adalo API error 404` | The app, the collection or the record does not exist | Check **AppId**, **CollectionId** and **RecordId** |
+| `Adalo API error 429` | More than 5 requests in one second | Add a **Delay** node between the requests |
+| `collectionId is required` | **CollectionId** is empty | Type the ID of the collection |
+| `recordId is required for getRecord` | **RecordId** is empty. The same message exists for `updateRecord` and `deleteRecord` | Type the ID of the record |
+| `fields is required for createRecord` | **Fields** is empty. The same message exists for `updateRecord` | Type the values in JSON |
+| `fields must be a valid JSON string` | A quote, a comma or a brace is missing in **Fields** | Compare with the model in **Configuration** |
+| `recordId: Invalid string` | The value chosen with **Expression** is a number | Convert it with `String(…)` in a **Function** node |
+| `fields: Invalid string` | The value chosen with **Expression** is an object | Convert it with `JSON.stringify(…)` in a **Function** node |
 
 <!-- /SECTION: troubleshooting -->
 
@@ -343,7 +275,10 @@ In this workflow, a **Manual Trigger** initiates execution, the **Adalo** node q
 <!-- SECTION: related -->
 ## Related
 
-- [Function](/docs/function) – Prepare and format dynamic payloads and record IDs for Adalo
+- [Function](/docs/function) - Prepare the values for Adalo
+- [If-Else](/docs/if-else) - Continue only when a condition is true
+- [Manual Trigger](/docs/manual-trigger) - Start the workflow with a click
+- [Log](/docs/log) - Show the result
 
 <!-- /SECTION: related -->
 
@@ -354,6 +289,6 @@ In this workflow, a **Manual Trigger** initiates execution, the **Adalo** node q
 
 | Version | Date | Changes |
 |---------|------|---------|
-| 1.0.0 | 2026-10-08 | Initial release with full CRUD support (`listRecords`, `getRecord`, `createRecord`, `updateRecord`, `deleteRecord`), dynamic expression mapping, JSON payload validation, and responsive SVG branding. |
+| 1.0.0 | 2026-10-08 | Initial release |
 
 <!-- /SECTION: changelog -->

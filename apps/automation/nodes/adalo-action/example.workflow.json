@@ -1,16 +1,18 @@
 {
-  "name": "Use Adalo",
+  "name": "List the records of an Adalo collection",
   "nodes": [
     {
-      "id": "trigger",
+      "id": "36e0804dcdcc819bbbdfa893",
       "type": "trigger",
       "position": {
-        "x": 80,
-        "y": 160
+        "x": 120,
+        "y": 120
       },
       "data": {
         "name": "manual-trigger",
-        "label": "Run",
+        "label": "Manual Trigger",
+        "description": "Triggers the workflow manually.",
+        "showRunningStatus": false,
         "inputs": {},
         "outputs": {
           "success": {
@@ -19,19 +21,22 @@
           "error": {
             "label": "Error"
           }
-        }
+        },
+        "parameters": {}
       }
     },
     {
-      "id": "integration",
+      "id": "53d0649a0e3f63420c35390f",
       "type": "action",
       "position": {
-        "x": 300,
-        "y": 160
+        "x": 320,
+        "y": 120
       },
       "data": {
         "name": "adalo-action",
         "label": "Adalo",
+        "description": "Manage records in Adalo no-code app collections via the Adalo REST API.",
+        "showRunningStatus": true,
         "inputs": {
           "input": {
             "label": "Input"
@@ -44,19 +49,28 @@
           "error": {
             "label": "Error"
           }
+        },
+        "parameters": {
+          "operation": "listRecords",
+          "apiKey": "YOUR_ADALO_API_KEY",
+          "appId": "YOUR_APP_ID",
+          "collectionId": "YOUR_COLLECTION_ID",
+          "limit": "20"
         }
       }
     },
     {
-      "id": "output",
-      "type": "display",
+      "id": "4bfd345dd97cc2c8334a825d",
+      "type": "action",
       "position": {
         "x": 520,
-        "y": 160
+        "y": 120
       },
       "data": {
-        "name": "log",
-        "label": "Result",
+        "name": "function",
+        "label": "Function",
+        "description": "Executes custom JavaScript code on the input data.",
+        "showRunningStatus": true,
         "inputs": {
           "input": {
             "label": "Input"
@@ -65,25 +79,66 @@
         "outputs": {
           "success": {
             "label": "Success"
+          },
+          "error": {
+            "label": "Error"
           }
+        },
+        "parameters": {
+          "code": "return { count: input.records.length, first: input.records[0] };"
         }
+      }
+    },
+    {
+      "id": "98684340f61ae80388a75b6e",
+      "type": "display",
+      "position": {
+        "x": 720,
+        "y": 128
+      },
+      "dragHandle": ".drag-handle__custom",
+      "data": {
+        "name": "log",
+        "label": "Log",
+        "description": "Logs the input data to the console.",
+        "showRunningStatus": false,
+        "inputs": {
+          "input": {
+            "label": "Input"
+          }
+        },
+        "outputs": {
+          "success": {
+            "label": "Success",
+            "isConnectable": false
+          }
+        },
+        "parameters": {}
       }
     }
   ],
   "connections": [
     {
-      "id": "trigger-integration",
+      "id": "xy-edge__36e0804dcdcc819bbbdfa893success-53d0649a0e3f63420c35390finput",
       "type": "directed",
-      "source": "trigger",
-      "target": "integration",
+      "source": "36e0804dcdcc819bbbdfa893",
+      "target": "53d0649a0e3f63420c35390f",
       "sourceHandle": "success",
       "targetHandle": "input"
     },
     {
-      "id": "integration-output",
+      "id": "xy-edge__53d0649a0e3f63420c35390fsuccess-4bfd345dd97cc2c8334a825dinput",
       "type": "directed",
-      "source": "integration",
-      "target": "output",
+      "source": "53d0649a0e3f63420c35390f",
+      "target": "4bfd345dd97cc2c8334a825d",
+      "sourceHandle": "success",
+      "targetHandle": "input"
+    },
+    {
+      "id": "xy-edge__4bfd345dd97cc2c8334a825dsuccess-98684340f61ae80388a75b6einput",
+      "type": "directed",
+      "source": "4bfd345dd97cc2c8334a825d",
+      "target": "98684340f61ae80388a75b6e",
       "sourceHandle": "success",
       "targetHandle": "input"
     }
