@@ -46,6 +46,8 @@ Retrieves the result of an existing urlscan scan. It does not submit a new scan.
 <!-- SECTION: workflow-example -->
 ## Workflow Integration
 
+The example uses your urlscan.io API key, saved in Fusion Secrets as `URLSCAN_TEST`. The workflow imports that secret for the API Key field. It only needs access to the public scan result.
+
 ```fusion-workflow
 src: example.workflow.json
 title: Read an existing urlscan result
