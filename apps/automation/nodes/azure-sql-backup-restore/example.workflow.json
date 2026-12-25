@@ -1,0 +1,146 @@
+{
+  "name": "Azure SQL restore point",
+  "variables": {},
+  "secretNames": [],
+  "nodes": [
+    {
+      "position": {
+        "x": 120,
+        "y": 120
+      },
+      "width": 72,
+      "height": 72,
+      "measured": {
+        "width": 72,
+        "height": 72
+      },
+      "id": "665ea82da66d872124f38b2c",
+      "type": "trigger",
+      "data": {
+        "description": "Triggers the workflow manually.",
+        "showRunningStatus": false,
+        "name": "manual-trigger",
+        "label": "Manual Trigger",
+        "inputs": {},
+        "outputs": {
+          "success": {
+            "label": "Success",
+            "isConnectable": null
+          },
+          "error": {
+            "label": "Error",
+            "isConnectable": null
+          }
+        },
+        "parameters": {},
+        "defaultOutput": null
+      },
+      "inputs": null,
+      "outputs": null
+    },
+    {
+      "position": {
+        "x": 320,
+        "y": 120
+      },
+      "width": 72,
+      "height": 72,
+      "measured": {
+        "width": 72,
+        "height": 72
+      },
+      "id": "9131ba5aa0c710eb1a78f758",
+      "type": "action",
+      "data": {
+        "description": "Creates restore points or restores databases/long-term backups.",
+        "showRunningStatus": true,
+        "name": "azure-sql-backup-restore",
+        "label": "Azure SQL Backup / Restore",
+        "inputs": {
+          "input": {
+            "label": "Input"
+          }
+        },
+        "outputs": {
+          "success": {
+            "label": "Success",
+            "isConnectable": null
+          },
+          "error": {
+            "label": "Error",
+            "isConnectable": null
+          }
+        },
+        "parameters": {
+          "subscriptionId": "",
+          "credentials": {
+            "tenantId": "",
+            "clientId": "",
+            "clientSecret": ""
+          },
+          "resourceGroupName": "data-rg",
+          "serverName": "sales-sql",
+          "databaseName": "sales-dw",
+          "action": "createRestorePoint",
+          "restorePointLabel": "before-import"
+        },
+        "defaultOutput": null
+      },
+      "inputs": null,
+      "outputs": null
+    },
+    {
+      "position": {
+        "x": 520,
+        "y": 110
+      },
+      "dragHandle": ".drag-handle__custom",
+      "measured": {
+        "width": 352,
+        "height": 87
+      },
+      "id": "24607b418e2937d7eb4c2717",
+      "type": "display",
+      "data": {
+        "description": "Logs the input data to the console.",
+        "showRunningStatus": false,
+        "name": "log",
+        "label": "Log",
+        "inputs": {
+          "input": {
+            "label": "Input"
+          }
+        },
+        "outputs": {
+          "success": {
+            "label": "Success",
+            "isConnectable": false
+          }
+        },
+        "parameters": {},
+        "defaultOutput": null
+      },
+      "inputs": null,
+      "outputs": null
+    }
+  ],
+  "connections": [
+    {
+      "type": "directed",
+      "id": "xy-edge__665ea82da66d872124f38b2csuccess-9131ba5aa0c710eb1a78f758input",
+      "source": "665ea82da66d872124f38b2c",
+      "target": "9131ba5aa0c710eb1a78f758",
+      "sourceHandle": "success",
+      "targetHandle": "input"
+    },
+    {
+      "type": "directed",
+      "id": "xy-edge__9131ba5aa0c710eb1a78f758success-24607b418e2937d7eb4c2717input",
+      "source": "9131ba5aa0c710eb1a78f758",
+      "target": "24607b418e2937d7eb4c2717",
+      "sourceHandle": "success",
+      "targetHandle": "input"
+    }
+  ],
+  "tracingEnabled": true
+}
