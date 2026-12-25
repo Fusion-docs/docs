@@ -1,0 +1,143 @@
+{
+  "name": "List the names of the contact attributes",
+  "nodes": [
+    {
+      "id": "a969be03ee2bf6704b88101c",
+      "type": "trigger",
+      "position": {
+        "x": 120,
+        "y": 120
+      },
+      "data": {
+        "name": "manual-trigger",
+        "label": "Manual Trigger",
+        "description": "Triggers the workflow manually.",
+        "showRunningStatus": false,
+        "inputs": {},
+        "outputs": {
+          "success": {
+            "label": "Success"
+          },
+          "error": {
+            "label": "Error"
+          }
+        },
+        "parameters": {}
+      }
+    },
+    {
+      "id": "9316560c16069f57eb03ceba",
+      "type": "action",
+      "position": {
+        "x": 320,
+        "y": 120
+      },
+      "data": {
+        "name": "brevo-contact-attribute-action",
+        "label": "Brevo Contact Attribute",
+        "description": "Manage Brevo contact attributes",
+        "showRunningStatus": true,
+        "inputs": {
+          "input": {
+            "label": "Input"
+          }
+        },
+        "outputs": {
+          "success": {
+            "label": "Success"
+          },
+          "error": {
+            "label": "Error"
+          }
+        },
+        "parameters": {
+          "apiKey": "YOUR_BREVO_API_KEY",
+          "operation": "Get Many"
+        }
+      }
+    },
+    {
+      "id": "5a79aed1ffc8250379ac1595",
+      "type": "action",
+      "position": {
+        "x": 520,
+        "y": 120
+      },
+      "data": {
+        "name": "function",
+        "label": "Function",
+        "description": "Executes custom JavaScript code on the input data.",
+        "showRunningStatus": true,
+        "inputs": {
+          "input": {
+            "label": "Input"
+          }
+        },
+        "outputs": {
+          "success": {
+            "label": "Success"
+          },
+          "error": {
+            "label": "Error"
+          }
+        },
+        "parameters": {
+          "code": "return { names: input.attributes.map((attribute) => attribute.name) };"
+        }
+      }
+    },
+    {
+      "id": "0c9a5f11f2b72d2b20b9130c",
+      "type": "display",
+      "position": {
+        "x": 720,
+        "y": 128
+      },
+      "dragHandle": ".drag-handle__custom",
+      "data": {
+        "name": "log",
+        "label": "Log",
+        "description": "Logs the input data to the console.",
+        "showRunningStatus": false,
+        "inputs": {
+          "input": {
+            "label": "Input"
+          }
+        },
+        "outputs": {
+          "success": {
+            "label": "Success",
+            "isConnectable": false
+          }
+        },
+        "parameters": {}
+      }
+    }
+  ],
+  "connections": [
+    {
+      "id": "xy-edge__a969be03ee2bf6704b88101csuccess-9316560c16069f57eb03cebainput",
+      "type": "directed",
+      "source": "a969be03ee2bf6704b88101c",
+      "target": "9316560c16069f57eb03ceba",
+      "sourceHandle": "success",
+      "targetHandle": "input"
+    },
+    {
+      "id": "xy-edge__9316560c16069f57eb03cebasuccess-5a79aed1ffc8250379ac1595input",
+      "type": "directed",
+      "source": "9316560c16069f57eb03ceba",
+      "target": "5a79aed1ffc8250379ac1595",
+      "sourceHandle": "success",
+      "targetHandle": "input"
+    },
+    {
+      "id": "xy-edge__5a79aed1ffc8250379ac1595success-0c9a5f11f2b72d2b20b9130cinput",
+      "type": "directed",
+      "source": "5a79aed1ffc8250379ac1595",
+      "target": "0c9a5f11f2b72d2b20b9130c",
+      "sourceHandle": "success",
+      "targetHandle": "input"
+    }
+  ]
+}
