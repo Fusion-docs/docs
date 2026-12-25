@@ -1,0 +1,148 @@
+{
+  "name": "Notion Users",
+  "variables": {},
+  "secretNames": [
+    "NOTION_TOKEN"
+  ],
+  "nodes": [
+    {
+      "position": {
+        "x": 593.5,
+        "y": 419
+      },
+      "width": 72,
+      "height": 72,
+      "measured": {
+        "width": 72,
+        "height": 72
+      },
+      "id": "mq0x4bshv7jnzrngw6c81lb1",
+      "type": "action",
+      "data": {
+        "description": "List users and retrieve Notion users or the bot user",
+        "showRunningStatus": true,
+        "name": "notion-users",
+        "label": "Notion Users",
+        "inputs": {
+          "input": {
+            "label": "Input"
+          }
+        },
+        "outputs": {
+          "success": {
+            "label": "Success",
+            "isConnectable": null
+          },
+          "error": {
+            "label": "Error",
+            "isConnectable": null
+          }
+        },
+        "parameters": {
+          "action": "Retrieve your token's bot user",
+          "integrationToken": {
+            "$expr": "secret",
+            "path": "NOTION_TOKEN"
+          }
+        },
+        "defaultOutput": null
+      },
+      "inputs": null,
+      "outputs": null
+    },
+    {
+      "position": {
+        "x": 475.5,
+        "y": 419
+      },
+      "width": 72,
+      "height": 72,
+      "measured": {
+        "width": 72,
+        "height": 72
+      },
+      "id": "mjw1vyn7eqxqhzg38wa2adf0",
+      "type": "trigger",
+      "data": {
+        "description": "Starts the workflow exactly once, then stops.",
+        "showRunningStatus": true,
+        "name": "once",
+        "label": "Once",
+        "inputs": {},
+        "outputs": {
+          "success": {
+            "label": "Success",
+            "isConnectable": null
+          },
+          "error": {
+            "label": "Error",
+            "isConnectable": null
+          }
+        },
+        "parameters": {},
+        "defaultOutput": null
+      },
+      "inputs": null,
+      "outputs": null
+    },
+    {
+      "position": {
+        "x": 704.5,
+        "y": 470
+      },
+      "dragHandle": ".drag-handle__custom",
+      "measured": {
+        "width": 352,
+        "height": 87
+      },
+      "id": "fv05ylu8fn1m2e0bwkpu3wr1",
+      "type": "display",
+      "data": {
+        "description": "Logs the input data to the console.",
+        "showRunningStatus": false,
+        "name": "log",
+        "label": "Log",
+        "inputs": {
+          "input": {
+            "label": "Input"
+          }
+        },
+        "outputs": {
+          "success": {
+            "label": "Success",
+            "isConnectable": false
+          }
+        },
+        "parameters": {},
+        "defaultOutput": null
+      },
+      "inputs": null,
+      "outputs": null
+    }
+  ],
+  "connections": [
+    {
+      "type": "directed",
+      "id": "xy-edge__mjw1vyn7eqxqhzg38wa2adf0success-mq0x4bshv7jnzrngw6c81lb1input",
+      "data": {
+        "isAnimated": false
+      },
+      "source": "mjw1vyn7eqxqhzg38wa2adf0",
+      "target": "mq0x4bshv7jnzrngw6c81lb1",
+      "sourceHandle": "success",
+      "targetHandle": "input"
+    },
+    {
+      "type": "directed",
+      "id": "xy-edge__mq0x4bshv7jnzrngw6c81lb1success-fv05ylu8fn1m2e0bwkpu3wr1input",
+      "data": {
+        "isAnimated": false
+      },
+      "source": "mq0x4bshv7jnzrngw6c81lb1",
+      "target": "fv05ylu8fn1m2e0bwkpu3wr1",
+      "sourceHandle": "success",
+      "targetHandle": "input"
+    }
+  ],
+  "tracingEnabled": false
+}
