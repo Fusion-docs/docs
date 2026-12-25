@@ -255,7 +255,7 @@ Use an **HTTP Request** node, with the same email and token:
 |-------|-------|
 | URL | `https://api.bitbucket.org/2.0/repositories/my-workspace?pagelen=50` |
 | Method | `GET` |
-| Auth Type | `basic` |
+| Authentication | `basic` |
 | Username | Your Atlassian email |
 | Password | Your API token |
 
