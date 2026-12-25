@@ -1,0 +1,143 @@
+{
+  "name": "News Article Parser",
+  "variables": {},
+  "secretNames": [],
+  "nodes": [
+    {
+      "position": {
+        "x": 475.5,
+        "y": 419
+      },
+      "width": 72,
+      "height": 72,
+      "measured": {
+        "width": 72,
+        "height": 72
+      },
+      "id": "e1ymjvfu3qas4pjbukqcr12e",
+      "type": "trigger",
+      "data": {
+        "description": "Starts the workflow exactly once, then stops.",
+        "showRunningStatus": true,
+        "name": "once",
+        "label": "Once",
+        "inputs": {},
+        "outputs": {
+          "success": {
+            "label": "Success",
+            "isConnectable": null
+          },
+          "error": {
+            "label": "Error",
+            "isConnectable": null
+          }
+        },
+        "parameters": {},
+        "defaultOutput": null
+      },
+      "inputs": null,
+      "outputs": null
+    },
+    {
+      "position": {
+        "x": 632.5,
+        "y": 419
+      },
+      "width": 72,
+      "height": 72,
+      "measured": {
+        "width": 72,
+        "height": 72
+      },
+      "id": "u95a4cc7jxittaozyvj9u2id",
+      "type": "action",
+      "data": {
+        "description": "Extract and parse news articles from URLs using article-extractor.",
+        "showRunningStatus": true,
+        "name": "news-article",
+        "label": "News Article Parser",
+        "inputs": {
+          "input": {
+            "label": "Input"
+          }
+        },
+        "outputs": {
+          "success": {
+            "label": "Success",
+            "isConnectable": null
+          },
+          "error": {
+            "label": "Error",
+            "isConnectable": null
+          }
+        },
+        "parameters": {
+          "url": "https://science.nasa.gov/blogs/perseverance-mars-rover/2021/02/18/blog-nasas-perseverance-has-landed/",
+          "includeMarkdown": true
+        },
+        "defaultOutput": null
+      },
+      "inputs": null,
+      "outputs": null
+    },
+    {
+      "position": {
+        "x": 789.5,
+        "y": 443
+      },
+      "dragHandle": ".drag-handle__custom",
+      "measured": {
+        "width": 352,
+        "height": 87
+      },
+      "id": "dnpu1pmcbxvw6cl3q1nxvakf",
+      "type": "display",
+      "data": {
+        "description": "Logs the input data to the console.",
+        "showRunningStatus": false,
+        "name": "log",
+        "label": "Log",
+        "inputs": {
+          "input": {
+            "label": "Input"
+          }
+        },
+        "outputs": {
+          "success": {
+            "label": "Success",
+            "isConnectable": false
+          }
+        },
+        "parameters": {},
+        "defaultOutput": null
+      },
+      "inputs": null,
+      "outputs": null
+    }
+  ],
+  "connections": [
+    {
+      "type": "directed",
+      "id": "xy-edge__e1ymjvfu3qas4pjbukqcr12esuccess-u95a4cc7jxittaozyvj9u2idinput",
+      "data": {
+        "isAnimated": false
+      },
+      "source": "e1ymjvfu3qas4pjbukqcr12e",
+      "target": "u95a4cc7jxittaozyvj9u2id",
+      "sourceHandle": "success",
+      "targetHandle": "input"
+    },
+    {
+      "type": "directed",
+      "id": "xy-edge__u95a4cc7jxittaozyvj9u2idsuccess-dnpu1pmcbxvw6cl3q1nxvakfinput",
+      "data": {
+        "isAnimated": false
+      },
+      "source": "u95a4cc7jxittaozyvj9u2id",
+      "target": "dnpu1pmcbxvw6cl3q1nxvakf",
+      "sourceHandle": "success",
+      "targetHandle": "input"
+    }
+  ],
+  "tracingEnabled": false
+}
