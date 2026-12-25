@@ -47,9 +47,9 @@ Read an individual Notion block.
 <!-- SECTION: workflow-example -->
 ## Example Workflow
 
-Once starts the run and Notion Blocks performs the read. Log shows the requested block, including its ID and block type.
+The Integration Token field uses your own Notion integration token with Read content access, saved in Fusion Secrets as `NOTION_TOKEN`. The workflow imports that secret. The Block ID is a placeholder for a block on a page shared with the integration.
 
-The example uses a read-only integration secret. The sample ID represents an object that the integration can read.
+Once starts the run and Notion Blocks performs the read. Log shows the requested block, including its ID and block type.
 
 ```fusion-workflow
 src: example.workflow.json
