@@ -224,9 +224,10 @@ Type your connection string, your sender address and your own email address. Sta
 |------------------|-------|----------|
 | `connectionString is required` | **Connection String** is empty | Fill it in |
 | `endpoint and userToken are required` | **Endpoint** or **User Token** is empty | Fill in both, or choose `connectionString` |
-| `Failed to send email` with `Denied` or `Unauthorized` | The connection string or the token is wrong | Copy the connection string again |
+| `Failed to send email: Denied by the resource provider` | The connection string or the token is wrong | Copy the connection string again |
+| `contentType cannot be null or undefined` | An attachment has no **Content Type** | Fill it in, for example `application/pdf` |
 | `Failed to send email` with `domain` | The domain of **Sender** is not connected to the resource | Connect the domain in the Azure portal |
-| `Failed to send email` with `TooManyRequests` | You reached the limit of emails | Wait, then try again |
+| `Failed to send email` with another text | Azure refused the email, for example because you reached the limit of emails | Read the end of the message |
 
 <!-- /SECTION: troubleshooting -->
 
