@@ -47,9 +47,9 @@ Read a Notion database and its details.
 <!-- SECTION: workflow-example -->
 ## Example Workflow
 
-Once starts the run and Notion Databases performs the read. Log shows the requested database and its ID.
+The Integration Token field uses your own Notion integration token with Read content access, saved in Fusion Secrets as `NOTION_TOKEN`. The workflow imports that secret. The Database ID is a placeholder for a database shared with the integration.
 
-The example uses a read-only integration secret. The sample ID represents an object that the integration can read.
+Once starts the run and Notion Databases performs the read. Log shows the requested database and its ID.
 
 ```fusion-workflow
 src: example.workflow.json
