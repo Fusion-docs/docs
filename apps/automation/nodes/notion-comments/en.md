@@ -47,9 +47,9 @@ Read comments on a Notion page or block.
 <!-- SECTION: workflow-example -->
 ## Example Workflow
 
-Once starts the run. Function provides a small page size and Notion Comments reads the test page. Log shows a list of comments. An empty list is expected if the test page has no comments.
+The Integration Token field uses your own Notion integration token with Read content access, saved in Fusion Secrets as `NOTION_TOKEN`. The workflow imports that secret. The Block ID is a placeholder. The example needs the ID of a page or block shared with the integration and the Read comments capability.
 
-The example uses a read-only integration secret. The sample ID represents an object that the integration can read.
+Once starts the run. Function provides a small page size and Notion Comments reads the test page. Log shows a list of comments. An empty list is expected if the test page has no comments.
 
 ```fusion-workflow
 src: example.workflow.json
