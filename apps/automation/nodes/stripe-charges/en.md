@@ -42,6 +42,8 @@ Stripe's charge operations read charge records linked to Stripe payments. This e
 <!-- SECTION: workflow-example -->
 ## Workflow Integration
 
+The example uses your Stripe sandbox key with read access to charges, saved in Fusion Secrets as `STRIPE_TEST`. The workflow imports that secret for Secret Key. The Payment Intent ID field uses the `pi_…` ID of one of your completed sandbox payments in place of the placeholder.
+
 ```fusion-workflow
 src: example.workflow.json
 title: List charges for a Stripe test payment
