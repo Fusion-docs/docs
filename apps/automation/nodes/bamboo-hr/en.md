@@ -311,7 +311,7 @@ The number of the new employee is in `data.id`.
 |-------|-------|
 | URL | `https://yourcompany.bamboohr.com/api/v1/custom-reports/legacy-id-map` |
 | Method | `GET` |
-| Auth Type | `basic` |
+| Authentication | `basic` |
 | Username | Your API key |
 | Password | `x` |
 
