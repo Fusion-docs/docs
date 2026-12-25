@@ -1,16 +1,24 @@
 {
   "name": "Log",
+  "variables": {},
+  "secretNames": [],
   "nodes": [
     {
-      "id": "n3",
-      "type": "display",
       "position": {
-        "x": 243,
-        "y": 11
+        "x": 486.5,
+        "y": 367
       },
-      "width": 72,
-      "height": 72,
+      "dragHandle": ".drag-handle__custom",
+      "measured": {
+        "width": 352,
+        "height": 87
+      },
+      "selected": false,
+      "id": "ux8yh6y2pkksc7bo9dayag8c",
+      "type": "display",
       "data": {
+        "description": "Logs the input data to the console.",
+        "showRunningStatus": false,
         "name": "log",
         "label": "Log",
         "inputs": {
@@ -20,21 +28,34 @@
         },
         "outputs": {
           "success": {
-            "label": "Success"
+            "label": "Success",
+            "isConnectable": false
           }
-        }
-      }
+        },
+        "parameters": {},
+        "defaultOutput": null
+      },
+      "inputs": null,
+      "outputs": null
     },
     {
-      "id": "n2",
-      "type": "action",
       "position": {
-        "x": 121,
-        "y": 0
+        "x": 364.5,
+        "y": 356
       },
       "width": 72,
       "height": 72,
+      "measured": {
+        "width": 72,
+        "height": 72
+      },
+      "selected": false,
+      "id": "nddew1jkv7z9hmcfaiygs6a2",
+      "type": "action",
       "data": {
+        "description": "Executes custom JavaScript code on the input data.",
+        "showRunningStatus": true,
+        "_morphing": false,
         "name": "function",
         "label": "Function",
         "inputs": {
@@ -44,54 +65,83 @@
         },
         "outputs": {
           "success": {
-            "label": "Success"
+            "label": "Success",
+            "isConnectable": null
           },
           "error": {
-            "label": "Error"
+            "label": "Error",
+            "isConnectable": null
           }
-        }
-      }
+        },
+        "parameters": {
+          "code": "return { message: \"Order received\", orderId: 101 };"
+        },
+        "defaultOutput": null
+      },
+      "inputs": null,
+      "outputs": null
     },
     {
-      "id": "n1",
-      "type": "trigger",
       "position": {
-        "x": 0,
-        "y": 0
+        "x": 243.5,
+        "y": 356
       },
       "width": 72,
       "height": 72,
+      "measured": {
+        "width": 72,
+        "height": 72
+      },
+      "selected": true,
+      "id": "t9icacld9c4ebxy3t4nevrsd",
+      "type": "trigger",
       "data": {
+        "description": "Starts the workflow exactly once, then stops.",
+        "showRunningStatus": true,
+        "_morphing": false,
         "name": "once",
         "label": "Once",
         "inputs": {},
         "outputs": {
           "success": {
-            "label": "Success"
+            "label": "Success",
+            "isConnectable": null
           },
           "error": {
-            "label": "Error"
+            "label": "Error",
+            "isConnectable": null
           }
-        }
-      }
+        },
+        "parameters": {},
+        "defaultOutput": null
+      },
+      "inputs": null,
+      "outputs": null
     }
   ],
   "connections": [
     {
-      "id": "edge-1",
       "type": "directed",
-      "source": "n2",
-      "target": "n3",
+      "id": "xy-edge__nddew1jkv7z9hmcfaiygs6a2success-ux8yh6y2pkksc7bo9dayag8cinput",
+      "data": {
+        "isAnimated": false
+      },
+      "source": "nddew1jkv7z9hmcfaiygs6a2",
+      "target": "ux8yh6y2pkksc7bo9dayag8c",
       "sourceHandle": "success",
       "targetHandle": "input"
     },
     {
-      "id": "edge-2",
       "type": "directed",
-      "source": "n1",
-      "target": "n2",
+      "id": "xy-edge__t9icacld9c4ebxy3t4nevrsdsuccess-nddew1jkv7z9hmcfaiygs6a2input",
+      "data": {
+        "isAnimated": false
+      },
+      "source": "t9icacld9c4ebxy3t4nevrsd",
+      "target": "nddew1jkv7z9hmcfaiygs6a2",
       "sourceHandle": "success",
       "targetHandle": "input"
     }
-  ]
+  ],
+  "tracingEnabled": false
 }
