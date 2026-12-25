@@ -1,0 +1,153 @@
+{
+  "name": "Search Klue through its API",
+  "variables": {},
+  "secretNames": [],
+  "nodes": [
+    {
+      "position": {
+        "x": 120,
+        "y": 120
+      },
+      "width": 72,
+      "height": 72,
+      "measured": {
+        "width": 72,
+        "height": 72
+      },
+      "id": "e361a5361ea7abc82e93c7b3",
+      "type": "trigger",
+      "data": {
+        "description": "Triggers the workflow manually.",
+        "showRunningStatus": false,
+        "name": "manual-trigger",
+        "label": "Manual Trigger",
+        "inputs": {},
+        "outputs": {
+          "success": {
+            "label": "Success",
+            "isConnectable": null
+          },
+          "error": {
+            "label": "Error",
+            "isConnectable": null
+          }
+        },
+        "parameters": {},
+        "defaultOutput": null
+      },
+      "inputs": null,
+      "outputs": null
+    },
+    {
+      "position": {
+        "x": 320,
+        "y": 120
+      },
+      "width": 72,
+      "height": 72,
+      "measured": {
+        "width": 72,
+        "height": 72
+      },
+      "id": "3d78f992313779aa03c5e6fb",
+      "type": "action",
+      "data": {
+        "description": "Connect to Klue only with the final user's own Klue API/integration access. Enter apiBaseUrl and API key/token from the user's Klue account.",
+        "showRunningStatus": true,
+        "name": "scientific-klue-access",
+        "label": "Klue Access",
+        "inputs": {
+          "input": {
+            "label": "Input"
+          }
+        },
+        "outputs": {
+          "success": {
+            "label": "Success",
+            "isConnectable": null
+          },
+          "error": {
+            "label": "Error",
+            "isConnectable": null
+          }
+        },
+        "parameters": {
+          "retryAttempts": 4,
+          "retryBaseDelayMs": 3000,
+          "retryMaxDelayMs": 30000,
+          "query": "Acme Corp",
+          "limit": 10,
+          "apiBaseUrl": "https://<your-klue-api-host>",
+          "endpointPath": "/<search-path>",
+          "method": "GET",
+          "authType": "bearer",
+          "accessToken": "",
+          "apiKey": "",
+          "authHeaderName": "Authorization",
+          "authQueryName": "api_key",
+          "queryParamName": "q",
+          "limitParamName": "limit",
+          "additionalParamsJson": "",
+          "bodyJson": "",
+          "resultsPath": "data"
+        },
+        "defaultOutput": null
+      },
+      "inputs": null,
+      "outputs": null
+    },
+    {
+      "position": {
+        "x": 520,
+        "y": 110
+      },
+      "dragHandle": ".drag-handle__custom",
+      "measured": {
+        "width": 352,
+        "height": 87
+      },
+      "id": "57acb833d77603d488b6b247",
+      "type": "display",
+      "data": {
+        "description": "Logs the input data to the console.",
+        "showRunningStatus": false,
+        "name": "log",
+        "label": "Log",
+        "inputs": {
+          "input": {
+            "label": "Input"
+          }
+        },
+        "outputs": {
+          "success": {
+            "label": "Success",
+            "isConnectable": false
+          }
+        },
+        "parameters": {},
+        "defaultOutput": null
+      },
+      "inputs": null,
+      "outputs": null
+    }
+  ],
+  "connections": [
+    {
+      "type": "directed",
+      "id": "xy-edge__e361a5361ea7abc82e93c7b3success-3d78f992313779aa03c5e6fbinput",
+      "source": "e361a5361ea7abc82e93c7b3",
+      "target": "3d78f992313779aa03c5e6fb",
+      "sourceHandle": "success",
+      "targetHandle": "input"
+    },
+    {
+      "type": "directed",
+      "id": "xy-edge__3d78f992313779aa03c5e6fbsuccess-57acb833d77603d488b6b247input",
+      "source": "3d78f992313779aa03c5e6fb",
+      "target": "57acb833d77603d488b6b247",
+      "sourceHandle": "success",
+      "targetHandle": "input"
+    }
+  ],
+  "tracingEnabled": true
+}
