@@ -1,0 +1,153 @@
+{
+  "name": "Search Google Scholar through an API",
+  "variables": {},
+  "secretNames": [],
+  "nodes": [
+    {
+      "position": {
+        "x": 120,
+        "y": 120
+      },
+      "width": 72,
+      "height": 72,
+      "measured": {
+        "width": 72,
+        "height": 72
+      },
+      "id": "2a7a4ac510070d0cea74ee71",
+      "type": "trigger",
+      "data": {
+        "description": "Triggers the workflow manually.",
+        "showRunningStatus": false,
+        "name": "manual-trigger",
+        "label": "Manual Trigger",
+        "inputs": {},
+        "outputs": {
+          "success": {
+            "label": "Success",
+            "isConnectable": null
+          },
+          "error": {
+            "label": "Error",
+            "isConnectable": null
+          }
+        },
+        "parameters": {},
+        "defaultOutput": null
+      },
+      "inputs": null,
+      "outputs": null
+    },
+    {
+      "position": {
+        "x": 320,
+        "y": 120
+      },
+      "width": 72,
+      "height": 72,
+      "measured": {
+        "width": 72,
+        "height": 72
+      },
+      "id": "5fb2fbe45ea3a79d0bbd61e0",
+      "type": "action",
+      "data": {
+        "description": "Connect to a final-user-provided authorized Google Scholar-compatible API endpoint. Google Scholar has no official public results API, and this node does not scrape Google Scholar.",
+        "showRunningStatus": true,
+        "name": "scientific-google-scholar-access",
+        "label": "Google Scholar Access",
+        "inputs": {
+          "input": {
+            "label": "Input"
+          }
+        },
+        "outputs": {
+          "success": {
+            "label": "Success",
+            "isConnectable": null
+          },
+          "error": {
+            "label": "Error",
+            "isConnectable": null
+          }
+        },
+        "parameters": {
+          "retryAttempts": 4,
+          "retryBaseDelayMs": 3000,
+          "retryMaxDelayMs": 30000,
+          "query": "large language models in medicine",
+          "limit": 10,
+          "apiBaseUrl": "https://serpapi.com",
+          "endpointPath": "/search.json",
+          "method": "GET",
+          "authType": "apiKeyQuery",
+          "accessToken": "",
+          "apiKey": "",
+          "authHeaderName": "Authorization",
+          "authQueryName": "api_key",
+          "queryParamName": "q",
+          "limitParamName": "num",
+          "additionalParamsJson": "{\"engine\":\"google_scholar\"}",
+          "bodyJson": "",
+          "resultsPath": "organic_results"
+        },
+        "defaultOutput": null
+      },
+      "inputs": null,
+      "outputs": null
+    },
+    {
+      "position": {
+        "x": 520,
+        "y": 110
+      },
+      "dragHandle": ".drag-handle__custom",
+      "measured": {
+        "width": 352,
+        "height": 87
+      },
+      "id": "91e1f1f22e78f95ca8870e51",
+      "type": "display",
+      "data": {
+        "description": "Logs the input data to the console.",
+        "showRunningStatus": false,
+        "name": "log",
+        "label": "Log",
+        "inputs": {
+          "input": {
+            "label": "Input"
+          }
+        },
+        "outputs": {
+          "success": {
+            "label": "Success",
+            "isConnectable": false
+          }
+        },
+        "parameters": {},
+        "defaultOutput": null
+      },
+      "inputs": null,
+      "outputs": null
+    }
+  ],
+  "connections": [
+    {
+      "type": "directed",
+      "id": "xy-edge__2a7a4ac510070d0cea74ee71success-5fb2fbe45ea3a79d0bbd61e0input",
+      "source": "2a7a4ac510070d0cea74ee71",
+      "target": "5fb2fbe45ea3a79d0bbd61e0",
+      "sourceHandle": "success",
+      "targetHandle": "input"
+    },
+    {
+      "type": "directed",
+      "id": "xy-edge__5fb2fbe45ea3a79d0bbd61e0success-91e1f1f22e78f95ca8870e51input",
+      "source": "5fb2fbe45ea3a79d0bbd61e0",
+      "target": "91e1f1f22e78f95ca8870e51",
+      "sourceHandle": "success",
+      "targetHandle": "input"
+    }
+  ],
+  "tracingEnabled": true
+}
