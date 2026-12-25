@@ -6,7 +6,7 @@ category: "integrations"
 subcategory: "azure"
 version: "1.0.0"
 language: "en"
-last_updated: "2026-03-11"
+last_updated: "2026-12-25"
 author: "Fusion Team"
 tags:
   - integration
@@ -36,3 +36,12 @@ Sends a cloud-to-device message via IoT Hub service SDK.
 
 Output:
 `{ messageId, status: "sent", raw }`
+
+> **Note:** `properties` and `expirySeconds` are currently **not applied**. The node looks for a `Message` class in the `azure-iothub` package, which does not export it, so it falls back to sending the plain payload. Objects in `message` are sent as JSON text.
+
+## Workflow Example
+
+```fusion-workflow
+src: example.workflow.json
+title: Send a cloud-to-device message
+```
