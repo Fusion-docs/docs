@@ -1,0 +1,160 @@
+{
+  "name": "Bulk insert into Azure SQL",
+  "variables": {},
+  "secretNames": [],
+  "nodes": [
+    {
+      "position": {
+        "x": 120,
+        "y": 120
+      },
+      "width": 72,
+      "height": 72,
+      "measured": {
+        "width": 72,
+        "height": 72
+      },
+      "id": "373e8a97d2b9a63cbf8e9ce1",
+      "type": "trigger",
+      "data": {
+        "description": "Triggers the workflow manually.",
+        "showRunningStatus": false,
+        "name": "manual-trigger",
+        "label": "Manual Trigger",
+        "inputs": {},
+        "outputs": {
+          "success": {
+            "label": "Success",
+            "isConnectable": null
+          },
+          "error": {
+            "label": "Error",
+            "isConnectable": null
+          }
+        },
+        "parameters": {},
+        "defaultOutput": null
+      },
+      "inputs": null,
+      "outputs": null
+    },
+    {
+      "position": {
+        "x": 320,
+        "y": 120
+      },
+      "width": 72,
+      "height": 72,
+      "measured": {
+        "width": 72,
+        "height": 72
+      },
+      "id": "dc292a6bcf1e7d58d55919df",
+      "type": "action",
+      "data": {
+        "description": "Performs high-throughput insertions into Azure SQL tables using bulk operations.",
+        "showRunningStatus": true,
+        "name": "azure-sql-bulk-insert",
+        "label": "Azure SQL Bulk Insert",
+        "inputs": {
+          "input": {
+            "label": "Input"
+          }
+        },
+        "outputs": {
+          "success": {
+            "label": "Success",
+            "isConnectable": null
+          },
+          "error": {
+            "label": "Error",
+            "isConnectable": null
+          }
+        },
+        "parameters": {
+          "connectionString": "",
+          "tableName": "dbo.Tags",
+          "tableColumns": [
+            {
+              "name": "Name",
+              "type": "NVarChar",
+              "length": 50,
+              "nullable": false
+            }
+          ],
+          "rows": [
+            {
+              "key": "Name",
+              "value": "urgent"
+            },
+            {
+              "key": "Name",
+              "value": "billing"
+            },
+            {
+              "key": "Name",
+              "value": "support"
+            }
+          ],
+          "keepNulls": false
+        },
+        "defaultOutput": null
+      },
+      "inputs": null,
+      "outputs": null
+    },
+    {
+      "position": {
+        "x": 520,
+        "y": 110
+      },
+      "dragHandle": ".drag-handle__custom",
+      "measured": {
+        "width": 352,
+        "height": 87
+      },
+      "id": "a9b54e71217fe5340d59f6b8",
+      "type": "display",
+      "data": {
+        "description": "Logs the input data to the console.",
+        "showRunningStatus": false,
+        "name": "log",
+        "label": "Log",
+        "inputs": {
+          "input": {
+            "label": "Input"
+          }
+        },
+        "outputs": {
+          "success": {
+            "label": "Success",
+            "isConnectable": false
+          }
+        },
+        "parameters": {},
+        "defaultOutput": null
+      },
+      "inputs": null,
+      "outputs": null
+    }
+  ],
+  "connections": [
+    {
+      "type": "directed",
+      "id": "xy-edge__373e8a97d2b9a63cbf8e9ce1success-dc292a6bcf1e7d58d55919dfinput",
+      "source": "373e8a97d2b9a63cbf8e9ce1",
+      "target": "dc292a6bcf1e7d58d55919df",
+      "sourceHandle": "success",
+      "targetHandle": "input"
+    },
+    {
+      "type": "directed",
+      "id": "xy-edge__dc292a6bcf1e7d58d55919dfsuccess-a9b54e71217fe5340d59f6b8input",
+      "source": "dc292a6bcf1e7d58d55919df",
+      "target": "a9b54e71217fe5340d59f6b8",
+      "sourceHandle": "success",
+      "targetHandle": "input"
+    }
+  ],
+  "tracingEnabled": true
+}
