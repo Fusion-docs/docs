@@ -47,9 +47,9 @@ List and manage file uploads made through a Notion integration.
 <!-- SECTION: workflow-example -->
 ## Example Workflow
 
-Once starts the run. Function provides a small page size and Notion File Uploads lists the test bot’s pending uploads. Log shows the integration’s pending uploads. If it has none, the list is empty. The example does not upload a file.
+The Integration Token field uses your own Notion integration token with Read content access, saved in Fusion Secrets as `NOTION_TOKEN`. The workflow imports that secret.
 
-The example uses a read-only integration secret.
+Once starts the run. Function provides a small page size and Notion File Uploads lists the test bot’s pending uploads. Log shows the integration’s pending uploads. If it has none, the list is empty. The example does not upload a file.
 
 ```fusion-workflow
 src: example.workflow.json
