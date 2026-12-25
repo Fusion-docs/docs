@@ -1,0 +1,117 @@
+{
+  "name": "Read each task that is completed in Asana",
+  "nodes": [
+    {
+      "id": "ab084bd286eda28cf95ecf80",
+      "type": "trigger",
+      "position": {
+        "x": 120,
+        "y": 120
+      },
+      "data": {
+        "name": "asana-trigger",
+        "label": "Asana Trigger",
+        "description": "Triggers workflow when events occur in Asana (tasks, projects, etc.)",
+        "showRunningStatus": true,
+        "inputs": {},
+        "outputs": {
+          "success": {
+            "label": "Success"
+          },
+          "error": {
+            "label": "Error"
+          }
+        },
+        "parameters": {
+          "accessToken": "YOUR_ASANA_TOKEN",
+          "resourceGid": "YOUR_PROJECT_ID",
+          "eventTypes": [
+            "task:completed"
+          ]
+        }
+      }
+    },
+    {
+      "id": "13791c9dc880ae13fbc6c455",
+      "type": "action",
+      "position": {
+        "x": 320,
+        "y": 120
+      },
+      "data": {
+        "name": "asana",
+        "label": "Asana",
+        "description": "Interact with Asana to manage tasks, subtasks, projects, comments, tags, workspaces, and users",
+        "showRunningStatus": true,
+        "inputs": {
+          "input": {
+            "label": "Input"
+          }
+        },
+        "outputs": {
+          "success": {
+            "label": "Success"
+          },
+          "error": {
+            "label": "Error"
+          }
+        },
+        "parameters": {
+          "accessToken": "YOUR_ASANA_TOKEN",
+          "operation": "getTask",
+          "taskGid": {
+            "$expr": "output",
+            "node": "Asana Trigger",
+            "outputId": "success",
+            "path": "resource.gid"
+          }
+        }
+      }
+    },
+    {
+      "id": "28dd9e241670e330f3fde67e",
+      "type": "display",
+      "position": {
+        "x": 520,
+        "y": 128
+      },
+      "dragHandle": ".drag-handle__custom",
+      "data": {
+        "name": "log",
+        "label": "Log",
+        "description": "Logs the input data to the console.",
+        "showRunningStatus": false,
+        "inputs": {
+          "input": {
+            "label": "Input"
+          }
+        },
+        "outputs": {
+          "success": {
+            "label": "Success",
+            "isConnectable": false
+          }
+        },
+        "parameters": {}
+      }
+    }
+  ],
+  "connections": [
+    {
+      "id": "xy-edge__ab084bd286eda28cf95ecf80success-13791c9dc880ae13fbc6c455input",
+      "type": "directed",
+      "source": "ab084bd286eda28cf95ecf80",
+      "target": "13791c9dc880ae13fbc6c455",
+      "sourceHandle": "success",
+      "targetHandle": "input"
+    },
+    {
+      "id": "xy-edge__13791c9dc880ae13fbc6c455success-28dd9e241670e330f3fde67einput",
+      "type": "directed",
+      "source": "13791c9dc880ae13fbc6c455",
+      "target": "28dd9e241670e330f3fde67e",
+      "sourceHandle": "success",
+      "targetHandle": "input"
+    }
+  ]
+}
