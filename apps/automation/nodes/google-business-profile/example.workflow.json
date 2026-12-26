@@ -1,0 +1,153 @@
+{
+  "name": "Find the bad reviews without an answer",
+  "nodes": [
+    {
+      "id": "dee3b86cf392b30ea7604bb4",
+      "type": "trigger",
+      "position": {
+        "x": 120,
+        "y": 120
+      },
+      "data": {
+        "name": "manual-trigger",
+        "label": "Manual Trigger",
+        "description": "Triggers the workflow manually.",
+        "showRunningStatus": false,
+        "inputs": {},
+        "outputs": {
+          "success": {
+            "label": "Success"
+          },
+          "error": {
+            "label": "Error"
+          }
+        },
+        "parameters": {}
+      }
+    },
+    {
+      "id": "7f0210f31358eaa731b77da3",
+      "type": "action",
+      "position": {
+        "x": 320,
+        "y": 120
+      },
+      "data": {
+        "name": "google-business-profile",
+        "label": "Google Business Profile",
+        "description": "Manage Google Business Profile accounts, locations, reviews, questions, and get insights",
+        "showRunningStatus": true,
+        "inputs": {
+          "input": {
+            "label": "Input"
+          }
+        },
+        "outputs": {
+          "success": {
+            "label": "Success"
+          },
+          "error": {
+            "label": "Error"
+          }
+        },
+        "parameters": {
+          "clientId": "YOUR_CLIENT_ID",
+          "clientSecret": "YOUR_CLIENT_SECRET",
+          "refreshToken": "YOUR_REFRESH_TOKEN",
+          "operation": "batchGetReviews",
+          "accountName": "accounts/123456789",
+          "reviewBatchGetParams": {
+            "locationNames": [
+              "accounts/123456789/locations/987654321"
+            ],
+            "pageSize": 50,
+            "orderBy": "updateTime desc"
+          }
+        }
+      }
+    },
+    {
+      "id": "598364f40b8da83498e9fcdb",
+      "type": "action",
+      "position": {
+        "x": 520,
+        "y": 120
+      },
+      "data": {
+        "name": "function",
+        "label": "Function",
+        "description": "Executes custom JavaScript code on the input data.",
+        "showRunningStatus": true,
+        "inputs": {
+          "input": {
+            "label": "Input"
+          }
+        },
+        "outputs": {
+          "success": {
+            "label": "Success"
+          },
+          "error": {
+            "label": "Error"
+          }
+        },
+        "parameters": {
+          "code": "return (input.locationReviews ?? [])\n  .map((item) => item.review)\n  .filter((review) => [\"ONE\", \"TWO\"].includes(review.starRating) && !review.reviewReply)\n  .map((review) => ({ name: review.name, stars: review.starRating, comment: review.comment ?? \"\" }));"
+        }
+      }
+    },
+    {
+      "id": "6882a5c642d005566f3bc1c4",
+      "type": "display",
+      "position": {
+        "x": 720,
+        "y": 128
+      },
+      "dragHandle": ".drag-handle__custom",
+      "data": {
+        "name": "log",
+        "label": "Log",
+        "description": "Logs the input data to the console.",
+        "showRunningStatus": false,
+        "inputs": {
+          "input": {
+            "label": "Input"
+          }
+        },
+        "outputs": {
+          "success": {
+            "label": "Success",
+            "isConnectable": false
+          }
+        },
+        "parameters": {}
+      }
+    }
+  ],
+  "connections": [
+    {
+      "id": "xy-edge__dee3b86cf392b30ea7604bb4success-7f0210f31358eaa731b77da3input",
+      "type": "directed",
+      "source": "dee3b86cf392b30ea7604bb4",
+      "target": "7f0210f31358eaa731b77da3",
+      "sourceHandle": "success",
+      "targetHandle": "input"
+    },
+    {
+      "id": "xy-edge__7f0210f31358eaa731b77da3success-598364f40b8da83498e9fcdbinput",
+      "type": "directed",
+      "source": "7f0210f31358eaa731b77da3",
+      "target": "598364f40b8da83498e9fcdb",
+      "sourceHandle": "success",
+      "targetHandle": "input"
+    },
+    {
+      "id": "xy-edge__598364f40b8da83498e9fcdbsuccess-6882a5c642d005566f3bc1c4input",
+      "type": "directed",
+      "source": "598364f40b8da83498e9fcdb",
+      "target": "6882a5c642d005566f3bc1c4",
+      "sourceHandle": "success",
+      "targetHandle": "input"
+    }
+  ]
+}
