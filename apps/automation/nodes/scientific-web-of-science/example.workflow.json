@@ -1,0 +1,146 @@
+{
+  "name": "Search Web of Science",
+  "nodes": [
+    {
+      "id": "b286f54a3e98f2897815785a",
+      "type": "trigger",
+      "position": {
+        "x": 120,
+        "y": 120
+      },
+      "data": {
+        "name": "manual-trigger",
+        "label": "Manual Trigger",
+        "description": "Triggers the workflow manually.",
+        "showRunningStatus": false,
+        "inputs": {},
+        "outputs": {
+          "success": {
+            "label": "Success"
+          },
+          "error": {
+            "label": "Error"
+          }
+        },
+        "parameters": {}
+      }
+    },
+    {
+      "id": "ba38938988a942e9f7cac1b2",
+      "type": "action",
+      "position": {
+        "x": 320,
+        "y": 120
+      },
+      "data": {
+        "name": "scientific-web-of-science",
+        "label": "Web of Science",
+        "description": "Search the Web of Science Starter API. Requires a Clarivate API key and subscription entitlement.",
+        "showRunningStatus": true,
+        "inputs": {
+          "input": {
+            "label": "Input"
+          }
+        },
+        "outputs": {
+          "success": {
+            "label": "Success"
+          },
+          "error": {
+            "label": "Error"
+          }
+        },
+        "parameters": {
+          "query": "TS=(crispr AND rice) AND PY=2024",
+          "apiKey": "YOUR_API_KEY",
+          "limit": 10,
+          "databaseId": "WOS",
+          "enrichMissingFields": true
+        }
+      }
+    },
+    {
+      "id": "9e8a29841b87dea543c950a3",
+      "type": "action",
+      "position": {
+        "x": 520,
+        "y": 120
+      },
+      "data": {
+        "name": "function",
+        "label": "Function",
+        "description": "Executes custom JavaScript code on the input data.",
+        "showRunningStatus": true,
+        "inputs": {
+          "input": {
+            "label": "Input"
+          }
+        },
+        "outputs": {
+          "success": {
+            "label": "Success"
+          },
+          "error": {
+            "label": "Error"
+          }
+        },
+        "parameters": {
+          "code": "return input.results.map((paper) => ({ title: paper.title, journal: paper.venue, year: paper.year, citations: paper.citationCount, doi: paper.doi }));"
+        }
+      }
+    },
+    {
+      "id": "558a507657c927266108b74e",
+      "type": "display",
+      "position": {
+        "x": 720,
+        "y": 128
+      },
+      "dragHandle": ".drag-handle__custom",
+      "data": {
+        "name": "log",
+        "label": "Log",
+        "description": "Logs the input data to the console.",
+        "showRunningStatus": false,
+        "inputs": {
+          "input": {
+            "label": "Input"
+          }
+        },
+        "outputs": {
+          "success": {
+            "label": "Success",
+            "isConnectable": false
+          }
+        },
+        "parameters": {}
+      }
+    }
+  ],
+  "connections": [
+    {
+      "id": "xy-edge__b286f54a3e98f2897815785asuccess-ba38938988a942e9f7cac1b2input",
+      "type": "directed",
+      "source": "b286f54a3e98f2897815785a",
+      "target": "ba38938988a942e9f7cac1b2",
+      "sourceHandle": "success",
+      "targetHandle": "input"
+    },
+    {
+      "id": "xy-edge__ba38938988a942e9f7cac1b2success-9e8a29841b87dea543c950a3input",
+      "type": "directed",
+      "source": "ba38938988a942e9f7cac1b2",
+      "target": "9e8a29841b87dea543c950a3",
+      "sourceHandle": "success",
+      "targetHandle": "input"
+    },
+    {
+      "id": "xy-edge__9e8a29841b87dea543c950a3success-558a507657c927266108b74einput",
+      "type": "directed",
+      "source": "9e8a29841b87dea543c950a3",
+      "target": "558a507657c927266108b74e",
+      "sourceHandle": "success",
+      "targetHandle": "input"
+    }
+  ]
+}
