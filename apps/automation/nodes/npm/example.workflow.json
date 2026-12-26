@@ -1,0 +1,149 @@
+{
+  "name": "Weekly downloads of an npm package",
+  "nodes": [
+    {
+      "id": "12db27162d33b09334cbecd8",
+      "type": "trigger",
+      "position": {
+        "x": 120,
+        "y": 120
+      },
+      "data": {
+        "name": "manual-trigger",
+        "label": "Manual Trigger",
+        "description": "Triggers the workflow manually.",
+        "showRunningStatus": false,
+        "inputs": {},
+        "outputs": {
+          "success": {
+            "label": "Success"
+          },
+          "error": {
+            "label": "Error"
+          }
+        },
+        "parameters": {}
+      }
+    },
+    {
+      "id": "79f76bd529bbbfa582134a28",
+      "type": "action",
+      "position": {
+        "x": 320,
+        "y": 120
+      },
+      "data": {
+        "name": "npm",
+        "label": "NPM Registry",
+        "description": "Fetch NPM package metadata, versions, search results, and distribution tags.",
+        "showRunningStatus": true,
+        "inputs": {
+          "input": {
+            "label": "Input"
+          }
+        },
+        "outputs": {
+          "success": {
+            "label": "Success"
+          },
+          "error": {
+            "label": "Error"
+          }
+        },
+        "parameters": {
+          "resource": "Download",
+          "downloadOperation": "Get Package Downloads",
+          "data": {
+            "download": {
+              "packageName": "dayjs",
+              "period": "last-week"
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "56b9e5accf1ed9178af232e5",
+      "type": "action",
+      "position": {
+        "x": 520,
+        "y": 120
+      },
+      "data": {
+        "name": "function",
+        "label": "Function",
+        "description": "Executes custom JavaScript code on the input data.",
+        "showRunningStatus": true,
+        "inputs": {
+          "input": {
+            "label": "Input"
+          }
+        },
+        "outputs": {
+          "success": {
+            "label": "Success"
+          },
+          "error": {
+            "label": "Error"
+          }
+        },
+        "parameters": {
+          "code": "return { package: input.packageName, downloads: input.downloads.toLocaleString(\"en-US\"), from: input.start, to: input.end };"
+        }
+      }
+    },
+    {
+      "id": "b8b5b2f98b6252e433a8e1b7",
+      "type": "display",
+      "position": {
+        "x": 720,
+        "y": 128
+      },
+      "dragHandle": ".drag-handle__custom",
+      "data": {
+        "name": "log",
+        "label": "Log",
+        "description": "Logs the input data to the console.",
+        "showRunningStatus": false,
+        "inputs": {
+          "input": {
+            "label": "Input"
+          }
+        },
+        "outputs": {
+          "success": {
+            "label": "Success",
+            "isConnectable": false
+          }
+        },
+        "parameters": {}
+      }
+    }
+  ],
+  "connections": [
+    {
+      "id": "xy-edge__12db27162d33b09334cbecd8success-79f76bd529bbbfa582134a28input",
+      "type": "directed",
+      "source": "12db27162d33b09334cbecd8",
+      "target": "79f76bd529bbbfa582134a28",
+      "sourceHandle": "success",
+      "targetHandle": "input"
+    },
+    {
+      "id": "xy-edge__79f76bd529bbbfa582134a28success-56b9e5accf1ed9178af232e5input",
+      "type": "directed",
+      "source": "79f76bd529bbbfa582134a28",
+      "target": "56b9e5accf1ed9178af232e5",
+      "sourceHandle": "success",
+      "targetHandle": "input"
+    },
+    {
+      "id": "xy-edge__56b9e5accf1ed9178af232e5success-b8b5b2f98b6252e433a8e1b7input",
+      "type": "directed",
+      "source": "56b9e5accf1ed9178af232e5",
+      "target": "b8b5b2f98b6252e433a8e1b7",
+      "sourceHandle": "success",
+      "targetHandle": "input"
+    }
+  ]
+}
