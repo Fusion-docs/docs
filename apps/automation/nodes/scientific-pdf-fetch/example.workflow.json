@@ -1,0 +1,189 @@
+{
+  "name": "Find an arXiv article and download its PDF",
+  "nodes": [
+    {
+      "id": "77a794b53cb6a0254ca8efe0",
+      "type": "trigger",
+      "position": {
+        "x": 120,
+        "y": 120
+      },
+      "data": {
+        "name": "manual-trigger",
+        "label": "Manual Trigger",
+        "description": "Triggers the workflow manually.",
+        "showRunningStatus": false,
+        "inputs": {},
+        "outputs": {
+          "success": {
+            "label": "Success"
+          },
+          "error": {
+            "label": "Error"
+          }
+        },
+        "parameters": {}
+      }
+    },
+    {
+      "id": "b76d717c166f42f75a7b0445",
+      "type": "action",
+      "position": {
+        "x": 320,
+        "y": 120
+      },
+      "data": {
+        "name": "scientific-arxiv",
+        "label": "arXiv Research",
+        "description": "Search arXiv preprints and return normalized records with abstracts, authors, categories, and PDF links.",
+        "showRunningStatus": true,
+        "inputs": {
+          "input": {
+            "label": "Input"
+          }
+        },
+        "outputs": {
+          "success": {
+            "label": "Success"
+          },
+          "error": {
+            "label": "Error"
+          }
+        },
+        "parameters": {
+          "query": "attention is all you need",
+          "limit": 1
+        }
+      }
+    },
+    {
+      "id": "dc0c266558d628e249e2e2dc",
+      "type": "action",
+      "position": {
+        "x": 520,
+        "y": 120
+      },
+      "data": {
+        "name": "function",
+        "label": "Function",
+        "description": "Executes custom JavaScript code on the input data.",
+        "showRunningStatus": true,
+        "inputs": {
+          "input": {
+            "label": "Input"
+          }
+        },
+        "outputs": {
+          "success": {
+            "label": "Success"
+          },
+          "error": {
+            "label": "Error"
+          }
+        },
+        "parameters": {
+          "code": "return { article: input.results[0] };"
+        }
+      }
+    },
+    {
+      "id": "f2d5cfbb2596b1fe2bddf484",
+      "type": "action",
+      "position": {
+        "x": 720,
+        "y": 120
+      },
+      "data": {
+        "name": "scientific-pdf-fetch",
+        "label": "Scientific PDF Fetch",
+        "description": "Resolve an open PDF link from a normalized research article and download the PDF as base64 for downstream file storage.",
+        "showRunningStatus": true,
+        "inputs": {
+          "input": {
+            "label": "Input"
+          }
+        },
+        "outputs": {
+          "success": {
+            "label": "Success"
+          },
+          "file": {
+            "label": "PDF File"
+          },
+          "unavailable": {
+            "label": "Unavailable"
+          },
+          "error": {
+            "label": "Error"
+          }
+        },
+        "parameters": {
+          "maxSizeMb": 25,
+          "timeoutMs": 30000,
+          "strict": false
+        }
+      }
+    },
+    {
+      "id": "42d17680c014fd3e7813c6b2",
+      "type": "display",
+      "position": {
+        "x": 920,
+        "y": 128
+      },
+      "dragHandle": ".drag-handle__custom",
+      "data": {
+        "name": "log",
+        "label": "Log",
+        "description": "Logs the input data to the console.",
+        "showRunningStatus": false,
+        "inputs": {
+          "input": {
+            "label": "Input"
+          }
+        },
+        "outputs": {
+          "success": {
+            "label": "Success",
+            "isConnectable": false
+          }
+        },
+        "parameters": {}
+      }
+    }
+  ],
+  "connections": [
+    {
+      "id": "xy-edge__77a794b53cb6a0254ca8efe0success-b76d717c166f42f75a7b0445input",
+      "type": "directed",
+      "source": "77a794b53cb6a0254ca8efe0",
+      "target": "b76d717c166f42f75a7b0445",
+      "sourceHandle": "success",
+      "targetHandle": "input"
+    },
+    {
+      "id": "xy-edge__b76d717c166f42f75a7b0445success-dc0c266558d628e249e2e2dcinput",
+      "type": "directed",
+      "source": "b76d717c166f42f75a7b0445",
+      "target": "dc0c266558d628e249e2e2dc",
+      "sourceHandle": "success",
+      "targetHandle": "input"
+    },
+    {
+      "id": "xy-edge__dc0c266558d628e249e2e2dcsuccess-f2d5cfbb2596b1fe2bddf484input",
+      "type": "directed",
+      "source": "dc0c266558d628e249e2e2dc",
+      "target": "f2d5cfbb2596b1fe2bddf484",
+      "sourceHandle": "success",
+      "targetHandle": "input"
+    },
+    {
+      "id": "xy-edge__f2d5cfbb2596b1fe2bddf484success-42d17680c014fd3e7813c6b2input",
+      "type": "directed",
+      "source": "f2d5cfbb2596b1fe2bddf484",
+      "target": "42d17680c014fd3e7813c6b2",
+      "sourceHandle": "success",
+      "targetHandle": "input"
+    }
+  ]
+}
