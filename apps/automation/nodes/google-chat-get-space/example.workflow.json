@@ -1,0 +1,145 @@
+{
+  "name": "Read a Google Chat space",
+  "nodes": [
+    {
+      "id": "c8462650696976f233bfc8be",
+      "type": "trigger",
+      "position": {
+        "x": 120,
+        "y": 120
+      },
+      "data": {
+        "name": "manual-trigger",
+        "label": "Manual Trigger",
+        "description": "Triggers the workflow manually.",
+        "showRunningStatus": false,
+        "inputs": {},
+        "outputs": {
+          "success": {
+            "label": "Success"
+          },
+          "error": {
+            "label": "Error"
+          }
+        },
+        "parameters": {}
+      }
+    },
+    {
+      "id": "d9ee6237725314e6669fa181",
+      "type": "action",
+      "position": {
+        "x": 320,
+        "y": 120
+      },
+      "data": {
+        "name": "google-chat-get-space",
+        "label": "Get Space",
+        "description": "Retrieve a space resource by name",
+        "showRunningStatus": true,
+        "inputs": {
+          "input": {
+            "label": "Input"
+          }
+        },
+        "outputs": {
+          "success": {
+            "label": "Success"
+          },
+          "error": {
+            "label": "Error"
+          }
+        },
+        "parameters": {
+          "clientId": "YOUR_CLIENT_ID",
+          "clientSecret": "YOUR_CLIENT_SECRET",
+          "refreshToken": "YOUR_REFRESH_TOKEN",
+          "name": "spaces/AAAAxyz"
+        }
+      }
+    },
+    {
+      "id": "8a3eea2933e891560bb247bd",
+      "type": "action",
+      "position": {
+        "x": 520,
+        "y": 120
+      },
+      "data": {
+        "name": "function",
+        "label": "Function",
+        "description": "Executes custom JavaScript code on the input data.",
+        "showRunningStatus": true,
+        "inputs": {
+          "input": {
+            "label": "Input"
+          }
+        },
+        "outputs": {
+          "success": {
+            "label": "Success"
+          },
+          "error": {
+            "label": "Error"
+          }
+        },
+        "parameters": {
+          "code": "return {\n  space: input.name,\n  title: input.displayName || \"Private conversation\",\n};"
+        }
+      }
+    },
+    {
+      "id": "9d2d014128808fe1ad201a45",
+      "type": "display",
+      "position": {
+        "x": 720,
+        "y": 128
+      },
+      "dragHandle": ".drag-handle__custom",
+      "data": {
+        "name": "log",
+        "label": "Log",
+        "description": "Logs the input data to the console.",
+        "showRunningStatus": false,
+        "inputs": {
+          "input": {
+            "label": "Input"
+          }
+        },
+        "outputs": {
+          "success": {
+            "label": "Success",
+            "isConnectable": false
+          }
+        },
+        "parameters": {}
+      }
+    }
+  ],
+  "connections": [
+    {
+      "id": "xy-edge__c8462650696976f233bfc8besuccess-d9ee6237725314e6669fa181input",
+      "type": "directed",
+      "source": "c8462650696976f233bfc8be",
+      "target": "d9ee6237725314e6669fa181",
+      "sourceHandle": "success",
+      "targetHandle": "input"
+    },
+    {
+      "id": "xy-edge__d9ee6237725314e6669fa181success-8a3eea2933e891560bb247bdinput",
+      "type": "directed",
+      "source": "d9ee6237725314e6669fa181",
+      "target": "8a3eea2933e891560bb247bd",
+      "sourceHandle": "success",
+      "targetHandle": "input"
+    },
+    {
+      "id": "xy-edge__8a3eea2933e891560bb247bdsuccess-9d2d014128808fe1ad201a45input",
+      "type": "directed",
+      "source": "8a3eea2933e891560bb247bd",
+      "target": "9d2d014128808fe1ad201a45",
+      "sourceHandle": "success",
+      "targetHandle": "input"
+    }
+  ]
+}
