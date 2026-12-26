@@ -1,0 +1,205 @@
+{
+  "name": "Create a meeting in Google Calendar",
+  "nodes": [
+    {
+      "id": "d787168b74e3d2f379c7bd56",
+      "type": "trigger",
+      "position": {
+        "x": 120,
+        "y": 120
+      },
+      "data": {
+        "name": "manual-trigger",
+        "label": "Manual Trigger",
+        "description": "Triggers the workflow manually.",
+        "showRunningStatus": false,
+        "inputs": {},
+        "outputs": {
+          "success": {
+            "label": "Success"
+          },
+          "error": {
+            "label": "Error"
+          }
+        },
+        "parameters": {}
+      }
+    },
+    {
+      "id": "a91726ba5b48405c6ddca9c4",
+      "type": "action",
+      "position": {
+        "x": 320,
+        "y": 120
+      },
+      "data": {
+        "name": "function",
+        "label": "Prepare Meeting",
+        "description": "Executes custom JavaScript code on the input data.",
+        "showRunningStatus": true,
+        "inputs": {
+          "input": {
+            "label": "Input"
+          }
+        },
+        "outputs": {
+          "success": {
+            "label": "Success"
+          },
+          "error": {
+            "label": "Error"
+          }
+        },
+        "parameters": {
+          "code": "const start = new Date(Date.now() + 24 * 60 * 60 * 1000);\nconst day = start.toISOString().slice(0, 10);\nreturn { summary: \"Team meeting\", start: `${day}T10:00:00`, end: `${day}T11:00:00` };"
+        }
+      }
+    },
+    {
+      "id": "2da0075e58a241ce0693c3d9",
+      "type": "action",
+      "position": {
+        "x": 520,
+        "y": 120
+      },
+      "data": {
+        "name": "google-calendar",
+        "label": "Google Calendar",
+        "description": "Interact with Google Calendar API: manage calendars, events, and query free/busy times",
+        "showRunningStatus": true,
+        "inputs": {
+          "input": {
+            "label": "Input"
+          }
+        },
+        "outputs": {
+          "success": {
+            "label": "Success"
+          },
+          "error": {
+            "label": "Error"
+          }
+        },
+        "parameters": {
+          "clientId": "YOUR_CLIENT_ID",
+          "clientSecret": "YOUR_CLIENT_SECRET",
+          "refreshToken": "YOUR_REFRESH_TOKEN",
+          "operation": "createEvent",
+          "calendarId": "primary",
+          "eventData": {
+            "summary": {
+              "$expr": "output",
+              "node": "Prepare Meeting",
+              "outputId": "success",
+              "path": "summary"
+            },
+            "startDateTime": {
+              "$expr": "output",
+              "node": "Prepare Meeting",
+              "outputId": "success",
+              "path": "start"
+            },
+            "endDateTime": {
+              "$expr": "output",
+              "node": "Prepare Meeting",
+              "outputId": "success",
+              "path": "end"
+            },
+            "timeZone": "Africa/Casablanca"
+          }
+        }
+      }
+    },
+    {
+      "id": "69b9861a6b9c7e4a0301db87",
+      "type": "action",
+      "position": {
+        "x": 720,
+        "y": 120
+      },
+      "data": {
+        "name": "function",
+        "label": "Function",
+        "description": "Executes custom JavaScript code on the input data.",
+        "showRunningStatus": true,
+        "inputs": {
+          "input": {
+            "label": "Input"
+          }
+        },
+        "outputs": {
+          "success": {
+            "label": "Success"
+          },
+          "error": {
+            "label": "Error"
+          }
+        },
+        "parameters": {
+          "code": "return { title: input.summary, start: input.start.dateTime, link: input.htmlLink };"
+        }
+      }
+    },
+    {
+      "id": "58e535bf376958e7fd5beea9",
+      "type": "display",
+      "position": {
+        "x": 920,
+        "y": 128
+      },
+      "dragHandle": ".drag-handle__custom",
+      "data": {
+        "name": "log",
+        "label": "Log",
+        "description": "Logs the input data to the console.",
+        "showRunningStatus": false,
+        "inputs": {
+          "input": {
+            "label": "Input"
+          }
+        },
+        "outputs": {
+          "success": {
+            "label": "Success",
+            "isConnectable": false
+          }
+        },
+        "parameters": {}
+      }
+    }
+  ],
+  "connections": [
+    {
+      "id": "xy-edge__d787168b74e3d2f379c7bd56success-a91726ba5b48405c6ddca9c4input",
+      "type": "directed",
+      "source": "d787168b74e3d2f379c7bd56",
+      "target": "a91726ba5b48405c6ddca9c4",
+      "sourceHandle": "success",
+      "targetHandle": "input"
+    },
+    {
+      "id": "xy-edge__a91726ba5b48405c6ddca9c4success-2da0075e58a241ce0693c3d9input",
+      "type": "directed",
+      "source": "a91726ba5b48405c6ddca9c4",
+      "target": "2da0075e58a241ce0693c3d9",
+      "sourceHandle": "success",
+      "targetHandle": "input"
+    },
+    {
+      "id": "xy-edge__2da0075e58a241ce0693c3d9success-69b9861a6b9c7e4a0301db87input",
+      "type": "directed",
+      "source": "2da0075e58a241ce0693c3d9",
+      "target": "69b9861a6b9c7e4a0301db87",
+      "sourceHandle": "success",
+      "targetHandle": "input"
+    },
+    {
+      "id": "xy-edge__69b9861a6b9c7e4a0301db87success-58e535bf376958e7fd5beea9input",
+      "type": "directed",
+      "source": "69b9861a6b9c7e4a0301db87",
+      "target": "58e535bf376958e7fd5beea9",
+      "sourceHandle": "success",
+      "targetHandle": "input"
+    }
+  ]
+}
