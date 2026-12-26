@@ -1,0 +1,150 @@
+{
+  "name": "List the books of a Google Books shelf",
+  "nodes": [
+    {
+      "id": "384a713ec33d337bdba1d6bb",
+      "type": "trigger",
+      "position": {
+        "x": 120,
+        "y": 120
+      },
+      "data": {
+        "name": "manual-trigger",
+        "label": "Manual Trigger",
+        "description": "Triggers the workflow manually.",
+        "showRunningStatus": false,
+        "inputs": {},
+        "outputs": {
+          "success": {
+            "label": "Success"
+          },
+          "error": {
+            "label": "Error"
+          }
+        },
+        "parameters": {}
+      }
+    },
+    {
+      "id": "fc0d7d52c7374894c3fed735",
+      "type": "action",
+      "position": {
+        "x": 320,
+        "y": 120
+      },
+      "data": {
+        "name": "google-books-action",
+        "label": "Google Books",
+        "description": "Node for action on the Google Books Api",
+        "showRunningStatus": true,
+        "inputs": {
+          "input": {
+            "label": "Input"
+          }
+        },
+        "outputs": {
+          "success": {
+            "label": "Success"
+          },
+          "error": {
+            "label": "Error"
+          }
+        },
+        "parameters": {
+          "clientId": "YOUR_CLIENT_ID",
+          "clientSecret": "YOUR_CLIENT_SECRET",
+          "refreshToken": "YOUR_REFRESH_TOKEN",
+          "resource": "Bookshelf Volume",
+          "bookshelfVolumeOperation": "Get Many",
+          "bookshelfVolumeMyLibrary": "true",
+          "bookshelfVolumeBookshelfId": "2",
+          "bookshelfVolumeReturnAll": "false",
+          "bookshelfVolumeLimit": 40
+        }
+      }
+    },
+    {
+      "id": "dc00628da98ace5f03d239fd",
+      "type": "action",
+      "position": {
+        "x": 520,
+        "y": 120
+      },
+      "data": {
+        "name": "function",
+        "label": "Function",
+        "description": "Executes custom JavaScript code on the input data.",
+        "showRunningStatus": true,
+        "inputs": {
+          "input": {
+            "label": "Input"
+          }
+        },
+        "outputs": {
+          "success": {
+            "label": "Success"
+          },
+          "error": {
+            "label": "Error"
+          }
+        },
+        "parameters": {
+          "code": "return (input.items ?? []).map((book) => ({\n  title: book.volumeInfo.title,\n  authors: (book.volumeInfo.authors ?? []).join(\", \"),\n}));"
+        }
+      }
+    },
+    {
+      "id": "0091ff955f16d76545162260",
+      "type": "display",
+      "position": {
+        "x": 720,
+        "y": 128
+      },
+      "dragHandle": ".drag-handle__custom",
+      "data": {
+        "name": "log",
+        "label": "Log",
+        "description": "Logs the input data to the console.",
+        "showRunningStatus": false,
+        "inputs": {
+          "input": {
+            "label": "Input"
+          }
+        },
+        "outputs": {
+          "success": {
+            "label": "Success",
+            "isConnectable": false
+          }
+        },
+        "parameters": {}
+      }
+    }
+  ],
+  "connections": [
+    {
+      "id": "xy-edge__384a713ec33d337bdba1d6bbsuccess-fc0d7d52c7374894c3fed735input",
+      "type": "directed",
+      "source": "384a713ec33d337bdba1d6bb",
+      "target": "fc0d7d52c7374894c3fed735",
+      "sourceHandle": "success",
+      "targetHandle": "input"
+    },
+    {
+      "id": "xy-edge__fc0d7d52c7374894c3fed735success-dc00628da98ace5f03d239fdinput",
+      "type": "directed",
+      "source": "fc0d7d52c7374894c3fed735",
+      "target": "dc00628da98ace5f03d239fd",
+      "sourceHandle": "success",
+      "targetHandle": "input"
+    },
+    {
+      "id": "xy-edge__dc00628da98ace5f03d239fdsuccess-0091ff955f16d76545162260input",
+      "type": "directed",
+      "source": "dc00628da98ace5f03d239fd",
+      "target": "0091ff955f16d76545162260",
+      "sourceHandle": "success",
+      "targetHandle": "input"
+    }
+  ]
+}
