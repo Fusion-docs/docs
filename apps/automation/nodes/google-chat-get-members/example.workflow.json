@@ -1,0 +1,146 @@
+{
+  "name": "Count the members of a Google Chat space",
+  "nodes": [
+    {
+      "id": "de2e9b3831a86bd4e6fc1742",
+      "type": "trigger",
+      "position": {
+        "x": 120,
+        "y": 120
+      },
+      "data": {
+        "name": "manual-trigger",
+        "label": "Manual Trigger",
+        "description": "Triggers the workflow manually.",
+        "showRunningStatus": false,
+        "inputs": {},
+        "outputs": {
+          "success": {
+            "label": "Success"
+          },
+          "error": {
+            "label": "Error"
+          }
+        },
+        "parameters": {}
+      }
+    },
+    {
+      "id": "f875a9765374b38738821e1d",
+      "type": "action",
+      "position": {
+        "x": 320,
+        "y": 120
+      },
+      "data": {
+        "name": "google-chat-get-members",
+        "label": "List Members",
+        "description": "List members for a space (paginated)",
+        "showRunningStatus": true,
+        "inputs": {
+          "input": {
+            "label": "Input"
+          }
+        },
+        "outputs": {
+          "success": {
+            "label": "Success"
+          },
+          "error": {
+            "label": "Error"
+          }
+        },
+        "parameters": {
+          "clientId": "YOUR_CLIENT_ID",
+          "clientSecret": "YOUR_CLIENT_SECRET",
+          "refreshToken": "YOUR_REFRESH_TOKEN",
+          "space": "spaces/AAAAxyz",
+          "pageSize": 1000
+        }
+      }
+    },
+    {
+      "id": "e201f7484908481317e5f0df",
+      "type": "action",
+      "position": {
+        "x": 520,
+        "y": 120
+      },
+      "data": {
+        "name": "function",
+        "label": "Function",
+        "description": "Executes custom JavaScript code on the input data.",
+        "showRunningStatus": true,
+        "inputs": {
+          "input": {
+            "label": "Input"
+          }
+        },
+        "outputs": {
+          "success": {
+            "label": "Success"
+          },
+          "error": {
+            "label": "Error"
+          }
+        },
+        "parameters": {
+          "code": "const members = input.memberships ?? [];\nreturn {\n  members: members.length,\n  managers: members.filter((m) => m.role !== \"ROLE_MEMBER\").length,\n};"
+        }
+      }
+    },
+    {
+      "id": "d4a61d0cea4ae382eeaba2e4",
+      "type": "display",
+      "position": {
+        "x": 720,
+        "y": 128
+      },
+      "dragHandle": ".drag-handle__custom",
+      "data": {
+        "name": "log",
+        "label": "Log",
+        "description": "Logs the input data to the console.",
+        "showRunningStatus": false,
+        "inputs": {
+          "input": {
+            "label": "Input"
+          }
+        },
+        "outputs": {
+          "success": {
+            "label": "Success",
+            "isConnectable": false
+          }
+        },
+        "parameters": {}
+      }
+    }
+  ],
+  "connections": [
+    {
+      "id": "xy-edge__de2e9b3831a86bd4e6fc1742success-f875a9765374b38738821e1dinput",
+      "type": "directed",
+      "source": "de2e9b3831a86bd4e6fc1742",
+      "target": "f875a9765374b38738821e1d",
+      "sourceHandle": "success",
+      "targetHandle": "input"
+    },
+    {
+      "id": "xy-edge__f875a9765374b38738821e1dsuccess-e201f7484908481317e5f0dfinput",
+      "type": "directed",
+      "source": "f875a9765374b38738821e1d",
+      "target": "e201f7484908481317e5f0df",
+      "sourceHandle": "success",
+      "targetHandle": "input"
+    },
+    {
+      "id": "xy-edge__e201f7484908481317e5f0dfsuccess-d4a61d0cea4ae382eeaba2e4input",
+      "type": "directed",
+      "source": "e201f7484908481317e5f0df",
+      "target": "d4a61d0cea4ae382eeaba2e4",
+      "sourceHandle": "success",
+      "targetHandle": "input"
+    }
+  ]
+}
