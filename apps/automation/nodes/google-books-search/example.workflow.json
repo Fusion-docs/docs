@@ -1,0 +1,143 @@
+{
+  "name": "Find a book by ISBN",
+  "nodes": [
+    {
+      "id": "933cbfc80b903c181db57f27",
+      "type": "trigger",
+      "position": {
+        "x": 120,
+        "y": 120
+      },
+      "data": {
+        "name": "manual-trigger",
+        "label": "Manual Trigger",
+        "description": "Triggers the workflow manually.",
+        "showRunningStatus": false,
+        "inputs": {},
+        "outputs": {
+          "success": {
+            "label": "Success"
+          },
+          "error": {
+            "label": "Error"
+          }
+        },
+        "parameters": {}
+      }
+    },
+    {
+      "id": "154d975b8017a917dd9257f2",
+      "type": "action",
+      "position": {
+        "x": 320,
+        "y": 120
+      },
+      "data": {
+        "name": "google-books-search",
+        "label": "Google Books Search",
+        "description": "Search for books using the Google Books API.",
+        "showRunningStatus": true,
+        "inputs": {
+          "input": {
+            "label": "Input"
+          }
+        },
+        "outputs": {
+          "success": {
+            "label": "Success"
+          },
+          "error": {
+            "label": "Error"
+          }
+        },
+        "parameters": {
+          "q": "isbn:9780132350884",
+          "key": "YOUR_API_KEY"
+        }
+      }
+    },
+    {
+      "id": "c8ca2dc3a0bb3dc4be012a8a",
+      "type": "action",
+      "position": {
+        "x": 520,
+        "y": 120
+      },
+      "data": {
+        "name": "function",
+        "label": "Function",
+        "description": "Executes custom JavaScript code on the input data.",
+        "showRunningStatus": true,
+        "inputs": {
+          "input": {
+            "label": "Input"
+          }
+        },
+        "outputs": {
+          "success": {
+            "label": "Success"
+          },
+          "error": {
+            "label": "Error"
+          }
+        },
+        "parameters": {
+          "code": "return input.results.map((book) => ({\n  title: book.title,\n  authors: (book.authors ?? []).join(\", \"),\n  isbn: book.isbn_13,\n  cover: book.images?.thumbnail,\n}));"
+        }
+      }
+    },
+    {
+      "id": "d2b3e176cdf40a610eea5a17",
+      "type": "display",
+      "position": {
+        "x": 720,
+        "y": 128
+      },
+      "dragHandle": ".drag-handle__custom",
+      "data": {
+        "name": "log",
+        "label": "Log",
+        "description": "Logs the input data to the console.",
+        "showRunningStatus": false,
+        "inputs": {
+          "input": {
+            "label": "Input"
+          }
+        },
+        "outputs": {
+          "success": {
+            "label": "Success",
+            "isConnectable": false
+          }
+        },
+        "parameters": {}
+      }
+    }
+  ],
+  "connections": [
+    {
+      "id": "xy-edge__933cbfc80b903c181db57f27success-154d975b8017a917dd9257f2input",
+      "type": "directed",
+      "source": "933cbfc80b903c181db57f27",
+      "target": "154d975b8017a917dd9257f2",
+      "sourceHandle": "success",
+      "targetHandle": "input"
+    },
+    {
+      "id": "xy-edge__154d975b8017a917dd9257f2success-c8ca2dc3a0bb3dc4be012a8ainput",
+      "type": "directed",
+      "source": "154d975b8017a917dd9257f2",
+      "target": "c8ca2dc3a0bb3dc4be012a8a",
+      "sourceHandle": "success",
+      "targetHandle": "input"
+    },
+    {
+      "id": "xy-edge__c8ca2dc3a0bb3dc4be012a8asuccess-d2b3e176cdf40a610eea5a17input",
+      "type": "directed",
+      "source": "c8ca2dc3a0bb3dc4be012a8a",
+      "target": "d2b3e176cdf40a610eea5a17",
+      "sourceHandle": "success",
+      "targetHandle": "input"
+    }
+  ]
+}
