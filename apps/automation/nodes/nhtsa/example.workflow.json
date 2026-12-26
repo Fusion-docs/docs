@@ -1,0 +1,142 @@
+{
+  "name": "Decode a VIN with NHTSA",
+  "nodes": [
+    {
+      "id": "c704c6d3ea37f4b6a1fda1fc",
+      "type": "trigger",
+      "position": {
+        "x": 120,
+        "y": 120
+      },
+      "data": {
+        "name": "manual-trigger",
+        "label": "Manual Trigger",
+        "description": "Triggers the workflow manually.",
+        "showRunningStatus": false,
+        "inputs": {},
+        "outputs": {
+          "success": {
+            "label": "Success"
+          },
+          "error": {
+            "label": "Error"
+          }
+        },
+        "parameters": {}
+      }
+    },
+    {
+      "id": "e516021ba4309073bd686be6",
+      "type": "action",
+      "position": {
+        "x": 320,
+        "y": 120
+      },
+      "data": {
+        "name": "nhtsa",
+        "label": "NHTSA VIN Decoder",
+        "description": "Decode VIN numbers and get car specs/safety ratings using the official US government NHTSA API.",
+        "showRunningStatus": true,
+        "inputs": {
+          "input": {
+            "label": "Input"
+          }
+        },
+        "outputs": {
+          "success": {
+            "label": "Success"
+          },
+          "error": {
+            "label": "Error"
+          }
+        },
+        "parameters": {
+          "vin": "1HGCM82633A004352"
+        }
+      }
+    },
+    {
+      "id": "7ba2d0914461be57312d2e40",
+      "type": "action",
+      "position": {
+        "x": 520,
+        "y": 120
+      },
+      "data": {
+        "name": "function",
+        "label": "Function",
+        "description": "Executes custom JavaScript code on the input data.",
+        "showRunningStatus": true,
+        "inputs": {
+          "input": {
+            "label": "Input"
+          }
+        },
+        "outputs": {
+          "success": {
+            "label": "Success"
+          },
+          "error": {
+            "label": "Error"
+          }
+        },
+        "parameters": {
+          "code": "const car = input.decoded;\nreturn { vin: input.vin, car: `${car.modelYear} ${car.make} ${car.model}`, body: car.bodyClass, fuel: car.fuelTypePrimary, plant: car.plantCountry };"
+        }
+      }
+    },
+    {
+      "id": "e9adf2d63141ff95f7677ec6",
+      "type": "display",
+      "position": {
+        "x": 720,
+        "y": 128
+      },
+      "dragHandle": ".drag-handle__custom",
+      "data": {
+        "name": "log",
+        "label": "Log",
+        "description": "Logs the input data to the console.",
+        "showRunningStatus": false,
+        "inputs": {
+          "input": {
+            "label": "Input"
+          }
+        },
+        "outputs": {
+          "success": {
+            "label": "Success",
+            "isConnectable": false
+          }
+        },
+        "parameters": {}
+      }
+    }
+  ],
+  "connections": [
+    {
+      "id": "xy-edge__c704c6d3ea37f4b6a1fda1fcsuccess-e516021ba4309073bd686be6input",
+      "type": "directed",
+      "source": "c704c6d3ea37f4b6a1fda1fc",
+      "target": "e516021ba4309073bd686be6",
+      "sourceHandle": "success",
+      "targetHandle": "input"
+    },
+    {
+      "id": "xy-edge__e516021ba4309073bd686be6success-7ba2d0914461be57312d2e40input",
+      "type": "directed",
+      "source": "e516021ba4309073bd686be6",
+      "target": "7ba2d0914461be57312d2e40",
+      "sourceHandle": "success",
+      "targetHandle": "input"
+    },
+    {
+      "id": "xy-edge__7ba2d0914461be57312d2e40success-e9adf2d63141ff95f7677ec6input",
+      "type": "directed",
+      "source": "7ba2d0914461be57312d2e40",
+      "target": "e9adf2d63141ff95f7677ec6",
+      "sourceHandle": "success",
+      "targetHandle": "input"
+    }
+  ]
+}
