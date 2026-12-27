@@ -1,0 +1,149 @@
+{
+  "name": "Notion Blocks",
+  "variables": {},
+  "secretNames": [
+    "NOTION_TOKEN"
+  ],
+  "nodes": [
+    {
+      "position": {
+        "x": 593.5,
+        "y": 419
+      },
+      "width": 72,
+      "height": 72,
+      "measured": {
+        "width": 72,
+        "height": 72
+      },
+      "id": "wssz17f031mujithxvj4m1tc",
+      "type": "action",
+      "data": {
+        "description": "Retrieve, append, update, and delete Notion blocks",
+        "showRunningStatus": true,
+        "name": "notion-blocks",
+        "label": "Notion Blocks",
+        "inputs": {
+          "input": {
+            "label": "Input"
+          }
+        },
+        "outputs": {
+          "success": {
+            "label": "Success",
+            "isConnectable": null
+          },
+          "error": {
+            "label": "Error",
+            "isConnectable": null
+          }
+        },
+        "parameters": {
+          "action": "Retrieve a block",
+          "integrationToken": {
+            "$expr": "secret",
+            "path": "NOTION_TOKEN"
+          },
+          "blockId": "00000000-0000-4000-8000-000000000001"
+        },
+        "defaultOutput": null
+      },
+      "inputs": null,
+      "outputs": null
+    },
+    {
+      "position": {
+        "x": 475.5,
+        "y": 419
+      },
+      "width": 72,
+      "height": 72,
+      "measured": {
+        "width": 72,
+        "height": 72
+      },
+      "id": "zphqtv4gkma8g9u2f5k7kyru",
+      "type": "trigger",
+      "data": {
+        "description": "Starts the workflow exactly once, then stops.",
+        "showRunningStatus": true,
+        "name": "once",
+        "label": "Once",
+        "inputs": {},
+        "outputs": {
+          "success": {
+            "label": "Success",
+            "isConnectable": null
+          },
+          "error": {
+            "label": "Error",
+            "isConnectable": null
+          }
+        },
+        "parameters": {},
+        "defaultOutput": null
+      },
+      "inputs": null,
+      "outputs": null
+    },
+    {
+      "position": {
+        "x": 704.5,
+        "y": 470
+      },
+      "dragHandle": ".drag-handle__custom",
+      "measured": {
+        "width": 352,
+        "height": 87
+      },
+      "id": "yt2k21lssjutfsjg385eynaf",
+      "type": "display",
+      "data": {
+        "description": "Logs the input data to the console.",
+        "showRunningStatus": false,
+        "name": "log",
+        "label": "Log",
+        "inputs": {
+          "input": {
+            "label": "Input"
+          }
+        },
+        "outputs": {
+          "success": {
+            "label": "Success",
+            "isConnectable": false
+          }
+        },
+        "parameters": {},
+        "defaultOutput": null
+      },
+      "inputs": null,
+      "outputs": null
+    }
+  ],
+  "connections": [
+    {
+      "type": "directed",
+      "id": "xy-edge__zphqtv4gkma8g9u2f5k7kyrusuccess-wssz17f031mujithxvj4m1tcinput",
+      "data": {
+        "isAnimated": false
+      },
+      "source": "zphqtv4gkma8g9u2f5k7kyru",
+      "target": "wssz17f031mujithxvj4m1tc",
+      "sourceHandle": "success",
+      "targetHandle": "input"
+    },
+    {
+      "type": "directed",
+      "id": "xy-edge__wssz17f031mujithxvj4m1tcsuccess-yt2k21lssjutfsjg385eynafinput",
+      "data": {
+        "isAnimated": false
+      },
+      "source": "wssz17f031mujithxvj4m1tc",
+      "target": "yt2k21lssjutfsjg385eynaf",
+      "sourceHandle": "success",
+      "targetHandle": "input"
+    }
+  ],
+  "tracingEnabled": false
+}
