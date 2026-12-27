@@ -25,7 +25,7 @@ Retrieves the result of an existing urlscan scan. It does not submit a new scan.
 
 | Setting | Description |
 | --- | --- |
-| Scan UUID | The ID shown in the urlscan result URL. The example uses an existing public scan of “example.com”. |
+| Scan UUID | The ID shown in the urlscan result URL. The example uses an existing public scan whose final page is “example.com”. |
 | API Key | The API Key field uses your urlscan.io API key. In Fusion Secrets, it is named `URLSCAN_TEST`, and the example imports that secret. The key only needs access to the public result. |
 <!-- /SECTION: configuration -->
 
@@ -53,5 +53,5 @@ src: example.workflow.json
 title: Read an existing urlscan result
 ```
 
-Once starts the lookup for the public scan identified by `01a06de6-7c04-70c8-8c6f-3e14c0265573`. Log shows “example.com” as the page domain. The workflow reads the existing report; it does not submit a scan.
+Once starts the lookup for the public scan identified by `01a06de6-7c04-70c8-8c6f-3e14c0265573`. Log shows “example.com” as the final page domain after a redirect. The `scanned_url` field shows the original URL. The workflow reads the existing report; it does not submit a scan.
 <!-- /SECTION: workflow-example -->
