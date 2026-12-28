@@ -1983,6 +1983,7 @@
           "invoice-ninja-tasks",
           "profitwell",
           "quickbooks",
+          "freshbooks",
           "wise"
         ],
         "subgroups": []

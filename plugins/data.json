@@ -6525,6 +6525,19 @@
     }
   },
   {
+    "id": "freshbooks",
+    "name": "FreshBooks",
+    "type": "tool",
+    "description": "Manage FreshBooks clients, invoices, estimates, payments, expenses, bills, projects, time entries and reports.",
+    "slogan": "freshbooks",
+    "icon": "icons/freshbooks.svg",
+    "integrations": {
+      "automation": [
+        "freshbooks"
+      ]
+    }
+  },
+  {
     "id": "freshservice",
     "name": "Freshservice",
     "type": "tool",
