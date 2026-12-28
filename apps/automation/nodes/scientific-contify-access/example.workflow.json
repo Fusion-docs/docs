@@ -1,0 +1,153 @@
+{
+  "name": "Read Contify news updates",
+  "variables": {},
+  "secretNames": [],
+  "nodes": [
+    {
+      "position": {
+        "x": 120,
+        "y": 120
+      },
+      "width": 72,
+      "height": 72,
+      "measured": {
+        "width": 72,
+        "height": 72
+      },
+      "id": "n46e7c1bb4da9bf464de17fb",
+      "type": "trigger",
+      "data": {
+        "description": "Triggers the workflow manually.",
+        "showRunningStatus": false,
+        "name": "manual-trigger",
+        "label": "Manual Trigger",
+        "inputs": {},
+        "outputs": {
+          "success": {
+            "label": "Success",
+            "isConnectable": null
+          },
+          "error": {
+            "label": "Error",
+            "isConnectable": null
+          }
+        },
+        "parameters": {},
+        "defaultOutput": null
+      },
+      "inputs": null,
+      "outputs": null
+    },
+    {
+      "position": {
+        "x": 320,
+        "y": 120
+      },
+      "width": 72,
+      "height": 72,
+      "measured": {
+        "width": 72,
+        "height": 72
+      },
+      "id": "nf700bdd06279fd2ddedde98",
+      "type": "action",
+      "data": {
+        "description": "Call the Contify API.",
+        "showRunningStatus": true,
+        "name": "scientific-contify-access",
+        "label": "Contify News Updates",
+        "inputs": {
+          "input": {
+            "label": "Input"
+          }
+        },
+        "outputs": {
+          "success": {
+            "label": "Success",
+            "isConnectable": null
+          },
+          "error": {
+            "label": "Error",
+            "isConnectable": null
+          }
+        },
+        "parameters": {
+          "apiBaseUrl": "https://api.contify.com",
+          "endpointPath": "/v4.1/updates",
+          "method": "GET",
+          "authType": "apiKeyHeader",
+          "accessToken": "",
+          "apiKey": "",
+          "authHeaderName": "Authorization",
+          "authQueryName": "api_key",
+          "query": "",
+          "limit": 10,
+          "queryParamName": "q",
+          "limitParamName": "limit",
+          "additionalParamsJson": "",
+          "bodyJson": "",
+          "resultsPath": "",
+          "retryAttempts": 4,
+          "retryBaseDelayMs": 3000,
+          "retryMaxDelayMs": 30000
+        },
+        "defaultOutput": null
+      },
+      "inputs": null,
+      "outputs": null
+    },
+    {
+      "position": {
+        "x": 520,
+        "y": 128
+      },
+      "dragHandle": ".drag-handle__custom",
+      "measured": {
+        "width": 352,
+        "height": 87
+      },
+      "id": "nbf4a3fa1c4c22074b95dcab",
+      "type": "display",
+      "data": {
+        "description": "Logs the input data to the console.",
+        "showRunningStatus": false,
+        "name": "log",
+        "label": "Log",
+        "inputs": {
+          "input": {
+            "label": "Input"
+          }
+        },
+        "outputs": {
+          "success": {
+            "label": "Success",
+            "isConnectable": false
+          }
+        },
+        "parameters": {},
+        "defaultOutput": null
+      },
+      "inputs": null,
+      "outputs": null
+    }
+  ],
+  "connections": [
+    {
+      "type": "directed",
+      "id": "xy-edge__n46e7c1bb4da9bf464de17fbsuccess-nf700bdd06279fd2ddedde98input",
+      "source": "n46e7c1bb4da9bf464de17fb",
+      "target": "nf700bdd06279fd2ddedde98",
+      "sourceHandle": "success",
+      "targetHandle": "input"
+    },
+    {
+      "type": "directed",
+      "id": "xy-edge__nf700bdd06279fd2ddedde98success-nbf4a3fa1c4c22074b95dcabinput",
+      "source": "nf700bdd06279fd2ddedde98",
+      "target": "nbf4a3fa1c4c22074b95dcab",
+      "sourceHandle": "success",
+      "targetHandle": "input"
+    }
+  ],
+  "tracingEnabled": true
+}
