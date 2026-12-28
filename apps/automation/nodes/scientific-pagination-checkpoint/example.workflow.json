@@ -1,0 +1,163 @@
+{
+  "name": "Compute a research pagination checkpoint",
+  "variables": {},
+  "secretNames": [],
+  "nodes": [
+    {
+      "position": {
+        "x": 120,
+        "y": 120
+      },
+      "width": 72,
+      "height": 72,
+      "measured": {
+        "width": 72,
+        "height": 72
+      },
+      "id": "488634330a2bc1a0ece1a20a",
+      "type": "trigger",
+      "data": {
+        "description": "Triggers the workflow manually.",
+        "showRunningStatus": false,
+        "name": "manual-trigger",
+        "label": "Manual Trigger",
+        "inputs": {},
+        "outputs": {
+          "success": {
+            "label": "Success",
+            "isConnectable": null
+          },
+          "error": {
+            "label": "Error",
+            "isConnectable": null
+          }
+        },
+        "parameters": {},
+        "defaultOutput": null
+      },
+      "inputs": null,
+      "outputs": null
+    },
+    {
+      "position": {
+        "x": 320,
+        "y": 120
+      },
+      "width": 72,
+      "height": 72,
+      "measured": {
+        "width": 72,
+        "height": 72
+      },
+      "id": "de66343b6a22ae9969c4b900",
+      "type": "action",
+      "data": {
+        "description": "Create SearchState rows after the current provider pages are safely handled.",
+        "showRunningStatus": true,
+        "name": "scientific-pagination-checkpoint",
+        "label": "Scientific Pagination Checkpoint",
+        "inputs": {
+          "input": {
+            "label": "Input"
+          }
+        },
+        "outputs": {
+          "success": {
+            "label": "Success",
+            "isConnectable": null
+          },
+          "error": {
+            "label": "Error",
+            "isConnectable": null
+          }
+        },
+        "parameters": {
+          "preparedState": {
+            "queryKey": "llm medicine|2023",
+            "limit": 10,
+            "stateRows": [],
+            "existingKeys": [],
+            "datasetMetadata": {}
+          },
+          "arxivPagination": {
+            "offset": 10,
+            "returned": 10,
+            "limit": 10,
+            "hasMore": true
+          },
+          "crossrefPagination": {
+            "offset": 15,
+            "returned": 10,
+            "nextOffset": 25,
+            "limit": 10,
+            "hasMore": true
+          },
+          "savedCount": 7,
+          "articles": [
+            {
+              "doi": "10.1038/s41591-023-00000-0",
+              "source": "crossref",
+              "title": "Example article"
+            }
+          ]
+        },
+        "defaultOutput": null
+      },
+      "inputs": null,
+      "outputs": null
+    },
+    {
+      "position": {
+        "x": 520,
+        "y": 110
+      },
+      "dragHandle": ".drag-handle__custom",
+      "measured": {
+        "width": 352,
+        "height": 87
+      },
+      "id": "d1d4079ff98209b3b8a6ac51",
+      "type": "display",
+      "data": {
+        "description": "Logs the input data to the console.",
+        "showRunningStatus": false,
+        "name": "log",
+        "label": "Log",
+        "inputs": {
+          "input": {
+            "label": "Input"
+          }
+        },
+        "outputs": {
+          "success": {
+            "label": "Success",
+            "isConnectable": false
+          }
+        },
+        "parameters": {},
+        "defaultOutput": null
+      },
+      "inputs": null,
+      "outputs": null
+    }
+  ],
+  "connections": [
+    {
+      "type": "directed",
+      "id": "xy-edge__488634330a2bc1a0ece1a20asuccess-de66343b6a22ae9969c4b900input",
+      "source": "488634330a2bc1a0ece1a20a",
+      "target": "de66343b6a22ae9969c4b900",
+      "sourceHandle": "success",
+      "targetHandle": "input"
+    },
+    {
+      "type": "directed",
+      "id": "xy-edge__de66343b6a22ae9969c4b900success-d1d4079ff98209b3b8a6ac51input",
+      "source": "de66343b6a22ae9969c4b900",
+      "target": "d1d4079ff98209b3b8a6ac51",
+      "sourceHandle": "success",
+      "targetHandle": "input"
+    }
+  ],
+  "tracingEnabled": true
+}
