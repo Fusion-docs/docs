@@ -57,3 +57,18 @@ Folder operations in Drive: `create`, `get`, and `delete`.
 | `delete`  | Google API delete response |
 
 <!-- /SECTION: configuration -->
+
+---
+
+<!-- SECTION: workflow-example -->
+
+## Workflow Integration
+
+### Example Workflow
+
+```fusion-workflow
+src: example.workflow.json
+title: Work with a folder in Google Drive
+```
+
+<!-- /SECTION: workflow-example -->
