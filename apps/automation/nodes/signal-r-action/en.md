@@ -4,9 +4,9 @@ title: "SignalR Action"
 description: "Manage Azure SignalR connections, groups, users, and broadcast real-time messages via the SignalR REST API with Entra authentication"
 category: "Communication & Messaging"
 subcategory: "Chat & Collaboration"
-version: "1.0.1"
+version: "1.0.2"
 language: "en"
-last_updated: "2026-12-25"
+last_updated: "2026-12-28"
 author: "Fusion Team"
 tags:
   - signalr
@@ -185,6 +185,8 @@ All operations return the same envelope:
 <!-- SECTION: examples -->
 ## Examples
 
+> **Values from another node:** a value that starts with `outputs.` is an expression. Click **Expression** next to the field, then type it in the form `outputs.<node label>.success.<field>`. Do not use `{{ }}`: this syntax is deprecated and is kept as plain text.
+
 ### Example: Broadcast to All Clients
 
 Push a live price update to every client connected to the `market` hub.
@@ -220,10 +222,10 @@ Send an order status notification to a specific user.
   "clientSecret": "...",
   "hub": "orders",
   "operation": "sendToUser",
-  "user": "{{input.userId}}",
+  "user": "outputs.Webhook.success.body.userId",
   "payload": {
     "target": "orderStatusChanged",
-    "arguments": ["{{input.orderId}}", "{{input.status}}"]
+    "arguments": ["outputs.Webhook.success.body.orderId", "outputs.Webhook.success.body.status"]
   }
 }
 ```
@@ -239,7 +241,7 @@ Move a connection into a broadcast group when a user subscribes.
 {
   "hub": "dashboard",
   "operation": "addConnectionToGroup",
-  "connectionId": "{{input.connectionId}}",
+  "connectionId": "outputs.Webhook.success.body.connectionId",
   "group": "admins"
 }
 ```
@@ -255,7 +257,7 @@ Verify a connection before sending a critical message.
 {
   "hub": "alerts",
   "operation": "checkConnection",
-  "connectionId": "{{input.connectionId}}"
+  "connectionId": "outputs.Webhook.success.body.connectionId"
 }
 ```
 
@@ -325,7 +327,7 @@ All the clients that listen for `newMessage` on this hub should receive the text
 
 **Cause:** Either `group` or `connectionId` is empty or not resolved from an expression.
 
-**Solution:** Check that upstream nodes are emitting the expected fields and that expressions like `{{input.connectionId}}` resolve to non-empty values.
+**Solution:** Check that upstream nodes are emitting the expected fields and that the expressions, such as `outputs.Webhook.success.body.connectionId`, give a value.
 
 #### HTTP 404 on `checkConnection` or `sendToConnection`
 
@@ -363,6 +365,7 @@ All the clients that listen for `newMessage` on this hub should receive the text
 
 | Version | Date | Changes |
 |---------|------|---------|
+| 1.0.2 | 2026-12-28 | Replaced the deprecated `{{ }}` syntax with Expression mode in the examples |
 | 1.0.1 | 2026-12-25 | Corrected the output name, the Azure role and the category. Added an example workflow |
 | 1.0.0 | 2026-03-10 | Initial release |
 
