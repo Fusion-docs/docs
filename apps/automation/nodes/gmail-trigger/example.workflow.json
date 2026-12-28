@@ -1,0 +1,97 @@
+{
+  "name": "Start when a Gmail message arrives",
+  "variables": {},
+  "secretNames": [],
+  "nodes": [
+    {
+      "position": {
+        "x": 120,
+        "y": 120
+      },
+      "width": 72,
+      "height": 72,
+      "measured": {
+        "width": 72,
+        "height": 72
+      },
+      "id": "nc70cabc8aefc2359833c20c",
+      "type": "trigger",
+      "data": {
+        "description": "Poll Gmail for new messages and emit them.",
+        "showRunningStatus": true,
+        "name": "gmail-trigger",
+        "label": "Gmail - New Message Trigger",
+        "inputs": {},
+        "outputs": {
+          "success": {
+            "label": "Success",
+            "isConnectable": null
+          },
+          "error": {
+            "label": "Error",
+            "isConnectable": null
+          }
+        },
+        "parameters": {
+          "clientId": "",
+          "clientSecret": "",
+          "refreshToken": "",
+          "userId": "me",
+          "labelIds": [
+            "INBOX"
+          ],
+          "q": "subject:fusion-test",
+          "intervalMs": 15000
+        },
+        "defaultOutput": null
+      },
+      "inputs": null,
+      "outputs": null
+    },
+    {
+      "position": {
+        "x": 320,
+        "y": 128
+      },
+      "dragHandle": ".drag-handle__custom",
+      "measured": {
+        "width": 352,
+        "height": 87
+      },
+      "id": "n6ff324db6a9eae637e0f59f",
+      "type": "display",
+      "data": {
+        "description": "Logs the input data to the console.",
+        "showRunningStatus": false,
+        "name": "log",
+        "label": "Log",
+        "inputs": {
+          "input": {
+            "label": "Input"
+          }
+        },
+        "outputs": {
+          "success": {
+            "label": "Success",
+            "isConnectable": false
+          }
+        },
+        "parameters": {},
+        "defaultOutput": null
+      },
+      "inputs": null,
+      "outputs": null
+    }
+  ],
+  "connections": [
+    {
+      "type": "directed",
+      "id": "xy-edge__nc70cabc8aefc2359833c20csuccess-n6ff324db6a9eae637e0f59finput",
+      "source": "nc70cabc8aefc2359833c20c",
+      "target": "n6ff324db6a9eae637e0f59f",
+      "sourceHandle": "success",
+      "targetHandle": "input"
+    }
+  ],
+  "tracingEnabled": true
+}
