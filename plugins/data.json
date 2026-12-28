@@ -2725,6 +2725,19 @@
     }
   },
   {
+    "id": "datadog",
+    "name": "Datadog",
+    "type": "tool",
+    "description": "Send logs, metrics, events and service checks to Datadog, search logs and events, query metrics, and manage monitors and downtimes.",
+    "slogan": "datadog",
+    "icon": "icons/Datadog.svg",
+    "integrations": {
+      "automation": [
+        "datadog"
+      ]
+    }
+  },
+  {
     "id": "datamuse",
     "name": "Datamuse",
     "type": "tool",

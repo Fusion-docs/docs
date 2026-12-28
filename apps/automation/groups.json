@@ -1132,6 +1132,7 @@
         "name": "Monitoring",
         "nodes": [
           "grafana",
+          "datadog",
           "uptimerobot",
           "pagerduty",
           "sentryio",
