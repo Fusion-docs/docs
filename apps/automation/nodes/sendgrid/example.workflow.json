@@ -1,0 +1,144 @@
+{
+  "name": "Check an email with SendGrid",
+  "variables": {},
+  "secretNames": [],
+  "nodes": [
+    {
+      "position": {
+        "x": 120,
+        "y": 120
+      },
+      "width": 72,
+      "height": 72,
+      "measured": {
+        "width": 72,
+        "height": 72
+      },
+      "id": "nee9b2b3aff5b9326593a093",
+      "type": "trigger",
+      "data": {
+        "description": "Triggers the workflow manually.",
+        "showRunningStatus": false,
+        "name": "manual-trigger",
+        "label": "Manual Trigger",
+        "inputs": {},
+        "outputs": {
+          "success": {
+            "label": "Success",
+            "isConnectable": null
+          },
+          "error": {
+            "label": "Error",
+            "isConnectable": null
+          }
+        },
+        "parameters": {},
+        "defaultOutput": null
+      },
+      "inputs": null,
+      "outputs": null
+    },
+    {
+      "position": {
+        "x": 320,
+        "y": 120
+      },
+      "width": 72,
+      "height": 72,
+      "measured": {
+        "width": 72,
+        "height": 72
+      },
+      "id": "n78624755cd3123dc921ba06",
+      "type": "action",
+      "data": {
+        "description": "Send emails and manage scheduled sends, batches, validations, and statistics with SendGrid.",
+        "showRunningStatus": true,
+        "name": "sendgrid",
+        "label": "SendGrid",
+        "inputs": {
+          "input": {
+            "label": "Input"
+          }
+        },
+        "outputs": {
+          "success": {
+            "label": "Success",
+            "isConnectable": null
+          },
+          "error": {
+            "label": "Error",
+            "isConnectable": null
+          }
+        },
+        "parameters": {
+          "apiKey": "",
+          "operation": "Send Email",
+          "fromEmail": "sender@example.com",
+          "fromName": "Fusion",
+          "toEmails": "recipient@example.com",
+          "subject": "Hello from Fusion",
+          "htmlContent": "<p>This is a test email.</p>",
+          "textContent": "This is a test email.",
+          "sandboxMode": true
+        },
+        "defaultOutput": null
+      },
+      "inputs": null,
+      "outputs": null
+    },
+    {
+      "position": {
+        "x": 520,
+        "y": 128
+      },
+      "dragHandle": ".drag-handle__custom",
+      "measured": {
+        "width": 352,
+        "height": 87
+      },
+      "id": "nb0f6d375b476fdb5d2a7b85",
+      "type": "display",
+      "data": {
+        "description": "Logs the input data to the console.",
+        "showRunningStatus": false,
+        "name": "log",
+        "label": "Log",
+        "inputs": {
+          "input": {
+            "label": "Input"
+          }
+        },
+        "outputs": {
+          "success": {
+            "label": "Success",
+            "isConnectable": false
+          }
+        },
+        "parameters": {},
+        "defaultOutput": null
+      },
+      "inputs": null,
+      "outputs": null
+    }
+  ],
+  "connections": [
+    {
+      "type": "directed",
+      "id": "xy-edge__nee9b2b3aff5b9326593a093success-n78624755cd3123dc921ba06input",
+      "source": "nee9b2b3aff5b9326593a093",
+      "target": "n78624755cd3123dc921ba06",
+      "sourceHandle": "success",
+      "targetHandle": "input"
+    },
+    {
+      "type": "directed",
+      "id": "xy-edge__n78624755cd3123dc921ba06success-nb0f6d375b476fdb5d2a7b85input",
+      "source": "n78624755cd3123dc921ba06",
+      "target": "nb0f6d375b476fdb5d2a7b85",
+      "sourceHandle": "success",
+      "targetHandle": "input"
+    }
+  ],
+  "tracingEnabled": true
+}
