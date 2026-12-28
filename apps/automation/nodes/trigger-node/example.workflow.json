@@ -1,39 +1,64 @@
 {
   "name": "Listen for Airtable record changes",
+  "variables": {},
+  "secretNames": [],
   "nodes": [
     {
-      "id": "trigger",
-      "type": "trigger",
       "position": {
-        "x": 80,
-        "y": 200
+        "x": 120,
+        "y": 120
       },
-      "width": 64,
-      "height": 64,
+      "width": 72,
+      "height": 72,
+      "measured": {
+        "width": 72,
+        "height": 72
+      },
+      "id": "n49be26cbbfc67bd0327dce7",
+      "type": "trigger",
       "data": {
+        "description": "Triggers when Airtable records are created, updated or deleted.",
+        "showRunningStatus": true,
         "name": "trigger-node",
         "label": "Airtable Trigger",
         "inputs": {},
         "outputs": {
           "success": {
-            "label": "Success"
+            "label": "Success",
+            "isConnectable": null
           },
           "error": {
-            "label": "Error"
+            "label": "Error",
+            "isConnectable": null
           }
-        }
-      }
+        },
+        "parameters": {
+          "apiKey": "",
+          "baseId": "appXXXXXXXXXXXXXX",
+          "tableName": "Leads",
+          "triggerOn": "new_record",
+          "pollingInterval": 60
+        },
+        "defaultOutput": null
+      },
+      "inputs": null,
+      "outputs": null
     },
     {
-      "id": "log",
-      "type": "display",
       "position": {
-        "x": 280,
-        "y": 180
+        "x": 320,
+        "y": 128
       },
-      "width": 256,
-      "height": 100,
+      "dragHandle": ".drag-handle__custom",
+      "measured": {
+        "width": 352,
+        "height": 87
+      },
+      "id": "n2f227ba743dd59a27937e1d",
+      "type": "display",
       "data": {
+        "description": "Logs the input data to the console.",
+        "showRunningStatus": false,
         "name": "log",
         "label": "Log",
         "inputs": {
@@ -43,20 +68,26 @@
         },
         "outputs": {
           "success": {
-            "label": "Success"
+            "label": "Success",
+            "isConnectable": false
           }
-        }
-      }
+        },
+        "parameters": {},
+        "defaultOutput": null
+      },
+      "inputs": null,
+      "outputs": null
     }
   ],
   "connections": [
     {
-      "id": "xy-edge__triggersuccess-loginput",
       "type": "directed",
-      "source": "trigger",
-      "target": "log",
+      "id": "xy-edge__n49be26cbbfc67bd0327dce7success-n2f227ba743dd59a27937e1dinput",
+      "source": "n49be26cbbfc67bd0327dce7",
+      "target": "n2f227ba743dd59a27937e1d",
       "sourceHandle": "success",
       "targetHandle": "input"
     }
-  ]
+  ],
+  "tracingEnabled": true
 }
