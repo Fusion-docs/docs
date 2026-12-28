@@ -2,11 +2,11 @@
 node_id: "trigger-node"
 title: "Airtable Trigger"
 description: "Trigger workflow execution when records are created, updated, or deleted in an Airtable table — uses polling with change detection"
-category: "triggers"
-subcategory: "airtable"
-version: "1.0.0"
+category: "Triggers & Ingress"
+subcategory: "App & SaaS Webhooks"
+version: "1.0.1"
 language: "en"
-last_updated: "2026-03-10"
+last_updated: "2026-12-28"
 author: "Fusion Team"
 tags:
   - airtable
@@ -25,9 +25,11 @@ related_nodes:
 <!-- SECTION: header -->
 # Airtable Trigger
 
-> **Category:** Triggers | **Type:** Trigger Node
+> **Category:** Triggers & Ingress | **Subcategory:** App & SaaS Webhooks | **Type:** Trigger Node
 
 Poll an Airtable table at a configurable interval and trigger a workflow when records are created, updated, or deleted. Uses hash-based change detection to identify what changed between polls.
+
+> ⚠️ **This node was not tested with a real Airtable account.** This page describes its settings.
 
 <!-- /SECTION: header -->
 
@@ -279,6 +281,12 @@ src: example.workflow.json
 title: Listen for Airtable record changes
 ```
 
+1. Open the **Airtable Trigger** node and fill in `apiKey`, `baseId` and `tableName`.
+2. Save the workflow and start it.
+3. Add a record to your table.
+
+The **Log** node should show the new record after the next check, about 60 seconds later.
+
 ### Sample Workflow: New Lead → Send Welcome Email
 
 Trigger a welcome email workflow whenever a new lead is added to an Airtable table.
@@ -403,6 +411,7 @@ Trigger a welcome email workflow whenever a new lead is added to an Airtable tab
 
 | Version | Date | Changes |
 |---------|------|---------|
+| 1.0.1 | 2026-12-28 | Corrected the category. Added the settings to the example |
 | 1.0.0 | 2026-03-10 | Initial release |
 
 <!-- /SECTION: changelog -->
