@@ -1,0 +1,144 @@
+{
+  "name": "Send a test email",
+  "variables": {},
+  "secretNames": [],
+  "nodes": [
+    {
+      "position": {
+        "x": 120,
+        "y": 120
+      },
+      "width": 72,
+      "height": 72,
+      "measured": {
+        "width": 72,
+        "height": 72
+      },
+      "id": "neeeab745c24535167567a32",
+      "type": "trigger",
+      "data": {
+        "description": "Triggers the workflow manually.",
+        "showRunningStatus": false,
+        "name": "manual-trigger",
+        "label": "Manual Trigger",
+        "inputs": {},
+        "outputs": {
+          "success": {
+            "label": "Success",
+            "isConnectable": null
+          },
+          "error": {
+            "label": "Error",
+            "isConnectable": null
+          }
+        },
+        "parameters": {},
+        "defaultOutput": null
+      },
+      "inputs": null,
+      "outputs": null
+    },
+    {
+      "position": {
+        "x": 320,
+        "y": 120
+      },
+      "width": 72,
+      "height": 72,
+      "measured": {
+        "width": 72,
+        "height": 72
+      },
+      "id": "n83d580aa3b00427f325131a",
+      "type": "action",
+      "data": {
+        "description": "Send an email with Amazon SES.",
+        "showRunningStatus": true,
+        "name": "aws-ses",
+        "label": "SES Send Test",
+        "inputs": {
+          "input": {
+            "label": "Input"
+          }
+        },
+        "outputs": {
+          "success": {
+            "label": "Success",
+            "isConnectable": null
+          },
+          "error": {
+            "label": "Error",
+            "isConnectable": null
+          }
+        },
+        "parameters": {
+          "accessKeyId": "",
+          "secretAccessKey": "",
+          "bodyHtml": "",
+          "configurationSetName": "",
+          "region": "us-east-1",
+          "fromEmail": "sender@example.com",
+          "toAddresses": "recipient@example.com",
+          "subject": "Fusion Automation SES test",
+          "bodyText": "Hello! This is a test email from Fusion Automation."
+        },
+        "defaultOutput": null
+      },
+      "inputs": null,
+      "outputs": null
+    },
+    {
+      "position": {
+        "x": 520,
+        "y": 128
+      },
+      "dragHandle": ".drag-handle__custom",
+      "measured": {
+        "width": 352,
+        "height": 87
+      },
+      "id": "n05088b8a69367edb6f383d2",
+      "type": "display",
+      "data": {
+        "description": "Logs the input data to the console.",
+        "showRunningStatus": false,
+        "name": "log",
+        "label": "Log",
+        "inputs": {
+          "input": {
+            "label": "Input"
+          }
+        },
+        "outputs": {
+          "success": {
+            "label": "Success",
+            "isConnectable": false
+          }
+        },
+        "parameters": {},
+        "defaultOutput": null
+      },
+      "inputs": null,
+      "outputs": null
+    }
+  ],
+  "connections": [
+    {
+      "type": "directed",
+      "id": "xy-edge__neeeab745c24535167567a32success-n83d580aa3b00427f325131ainput",
+      "source": "neeeab745c24535167567a32",
+      "target": "n83d580aa3b00427f325131a",
+      "sourceHandle": "success",
+      "targetHandle": "input"
+    },
+    {
+      "type": "directed",
+      "id": "xy-edge__n83d580aa3b00427f325131asuccess-n05088b8a69367edb6f383d2input",
+      "source": "n83d580aa3b00427f325131a",
+      "target": "n05088b8a69367edb6f383d2",
+      "sourceHandle": "success",
+      "targetHandle": "input"
+    }
+  ],
+  "tracingEnabled": true
+}
