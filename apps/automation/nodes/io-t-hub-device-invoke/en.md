@@ -35,3 +35,14 @@ Calls a direct method on a device.
 
 Output:
 `{ status, payload, raw }`
+
+---
+
+## Workflow Integration
+
+### Example Workflow
+
+```fusion-workflow
+src: example.workflow.json
+title: Call a method on an IoT device
+```
