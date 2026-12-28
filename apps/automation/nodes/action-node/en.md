@@ -4,7 +4,7 @@ title: "Airtable Action"
 description: "Create, read, update, delete, and list records in Airtable tables using the official Airtable API"
 category: "Databases & Memory"
 subcategory: "Data Platforms"
-version: "1.0.1"
+version: "1.0.2"
 language: "en"
 last_updated: "2026-12-28"
 author: "Fusion Team"
@@ -182,6 +182,8 @@ Returns the updated record as a flat object:
 <!-- SECTION: examples -->
 ## Examples
 
+> **Values from another node:** a value that starts with `outputs.` is an expression. Click **Expression** next to the field, then type it in the form `outputs.<node label>.success.<field>`. Do not use `{{ }}`: this syntax is deprecated and is kept as plain text.
+
 ### Example: Append a New Record
 
 Create a new lead in an Airtable CRM table from a webhook payload.
@@ -194,10 +196,10 @@ Create a new lead in an Airtable CRM table from a webhook payload.
   "tableName": "Leads",
   "operation": "Append data to table",
   "recordData": [
-    { "fieldName": "Name", "fieldValue": "{{input.name}}" },
-    { "fieldName": "Email", "fieldValue": "{{input.email}}" },
+    { "fieldName": "Name", "fieldValue": "outputs.Webhook.success.body.name" },
+    { "fieldName": "Email", "fieldValue": "outputs.Webhook.success.body.email" },
     { "fieldName": "Source", "fieldValue": "Webhook" },
-    { "fieldName": "Score", "fieldValue": "{{input.score}}" }
+    { "fieldName": "Score", "fieldValue": "outputs.Webhook.success.body.score" }
   ]
 }
 ```
@@ -228,10 +230,10 @@ Mark a lead as converted after a sale.
   "baseId": "appXXXXXXXXXXXXXX",
   "tableName": "Leads",
   "operation": "Update data in table",
-  "recordId": "{{input.recordId}}",
+  "recordId": "outputs.Webhook.success.body.recordId",
   "recordData": [
     { "fieldName": "Status", "fieldValue": "Converted" },
-    { "fieldName": "Converted Date", "fieldValue": "{{new Date().toISOString().slice(0,10)}}" }
+    { "fieldName": "Converted Date", "fieldValue": "2026-03-10" }
   ]
 }
 ```
@@ -339,7 +341,7 @@ The new record should appear in your table. The **Log** node shows it too.
 
 ### Sample Workflow: Sync External API Data to Airtable
 
-Fetch product data from an API every hour and append new records to Airtable.
+Fetch a product from an API every hour and add it to Airtable. The values that start with `outputs.` are expressions.
 
 ```json
 {
@@ -369,9 +371,9 @@ Fetch product data from an API every hour and append new records to Airtable.
         "tableName": "Products",
         "operation": "Append data to table",
         "recordData": [
-          { "fieldName": "SKU", "fieldValue": "{{input.sku}}" },
-          { "fieldName": "Name", "fieldValue": "{{input.name}}" },
-          { "fieldName": "Price", "fieldValue": "{{input.price}}" }
+          { "fieldName": "SKU", "fieldValue": "outputs.HTTP Request.success.body.sku" },
+          { "fieldName": "Name", "fieldValue": "outputs.HTTP Request.success.body.name" },
+          { "fieldName": "Price", "fieldValue": "outputs.HTTP Request.success.body.price" }
         ]
       }
     }
@@ -412,7 +414,7 @@ Fetch product data from an API every hour and append new records to Airtable.
 
 **Cause:** The `Update data in table` operation was selected but `recordId` was not provided.
 
-**Solution:** Provide the `recordId` field. Use a prior `Read data from table` or `List data from table` operation to obtain it, then pass it via expression: `{{input.recordId}}`.
+**Solution:** Provide the `recordId` field. Use a prior `Read data from table` or `List data from table` operation to obtain it, then switch `recordId` to **Expression** and type the path to it, for example `outputs.Webhook.success.body.recordId`.
 
 #### `At least one field is required` on Append / Update
 
@@ -456,6 +458,7 @@ Fetch product data from an API every hour and append new records to Airtable.
 
 | Version | Date | Changes |
 |---------|------|---------|
+| 1.0.2 | 2026-12-28 | Replaced the deprecated `{{ }}` syntax with Expression mode in the examples |
 | 1.0.1 | 2026-12-28 | Corrected the category and the output name. Replaced the example with a small one that has its settings |
 | 1.0.0 | 2026-03-10 | Initial release |
 
