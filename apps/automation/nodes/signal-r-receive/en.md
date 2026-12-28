@@ -1,12 +1,12 @@
 ---
 node_id: "signal-r-receive"
-title: "SignalR Trigger"
+title: "SignalR Receive"
 description: "Listen for real-time messages from Azure SignalR Service — triggers when registered events are received on a hub connection"
-category: "integrations"
-subcategory: "messaging"
-version: "1.0.0"
+category: "Triggers & Ingress"
+subcategory: "Webhooks & API Ingress"
+version: "1.0.1"
 language: "en"
-last_updated: "2026-03-10"
+last_updated: "2026-12-25"
 author: "Fusion Team"
 tags:
   - signalr
@@ -17,15 +17,16 @@ tags:
 related_nodes:
   - signal-r-action
   - event-hub-receive
-  - webhook-trigger
 ---
 
 <!-- SECTION: header -->
-# SignalR Trigger
+# SignalR Receive
 
-> **Category:** Integrations | **Type:** Trigger Node
+> **Category:** Triggers & Ingress | **Subcategory:** Webhooks & API Ingress | **Type:** Trigger Node
 
 Connect to an Azure SignalR hub as a client and trigger a workflow whenever a registered event is received. Supports automatic reconnection with exponential backoff and graceful pause/resume.
+
+> ⚠️ **Azure needs a billing account.** This page describes the settings of the node, but the node was not tested with a real Azure account.
 
 <!-- /SECTION: header -->
 
@@ -34,9 +35,9 @@ Connect to an Azure SignalR hub as a client and trigger a workflow whenever a re
 <!-- SECTION: overview -->
 ## Overview
 
-The **SignalR Trigger** node establishes a persistent WebSocket connection to an Azure SignalR hub using the `@microsoft/signalr` client SDK. It registers one or more named event handlers and emits a workflow trigger payload whenever any of those events fires.
+The **SignalR Receive** node establishes a persistent WebSocket connection to an Azure SignalR hub using the `@microsoft/signalr` client SDK. It registers one or more named event handlers and emits a workflow trigger payload whenever any of those events fires.
 
-Authentication uses the **AccessKey** from the connection string to generate a short-lived HS256 JWT (1-hour TTL) for the client connection. This is distinct from the [SignalR Action](./signal-r-action.md) node, which uses Entra ID app credentials for REST management calls.
+Authentication uses the **AccessKey** from the connection string to generate a short-lived HS256 JWT (1-hour TTL) for the client connection. This is distinct from the [SignalR Action](/docs/signal-r-action) node, which uses Entra ID app credentials for REST management calls.
 
 ### Key Features
 
@@ -244,50 +245,19 @@ Listen to a single `dashboardRefresh` event and fan out into multiple downstream
 <!-- SECTION: workflow-example -->
 ## Workflow Integration
 
-### Sample Workflow: SignalR Event → Jira Issue → Slack Notification
+### Example Workflow
 
-When a client emits a `reportBug` event on the `support` hub, automatically create a Jira issue and notify the team on Slack.
-
-```json
-{
-  "nodes": [
-    {
-      "id": "signalr-listener",
-      "type": "signal-r-receive",
-      "config": {
-        "connectionString": "Endpoint=https://my-signalr.service.signalr.net;AccessKey=...;Version=1.0;",
-        "hub": "support",
-        "events": ["reportBug"],
-        "userId": "triage-bot"
-      }
-    },
-    {
-      "id": "create-jira-issue",
-      "type": "jira",
-      "config": {
-        "operation": "createIssue",
-        "projectKey": "BUGS",
-        "issueData": {
-          "summary": "{{input.data.payload.title}}",
-          "description": "{{input.data.payload.description}}",
-          "issuetype": { "name": "Bug" },
-          "priority": { "name": "High" }
-        }
-      }
-    },
-    {
-      "id": "notify-slack",
-      "type": "slack-action",
-      "config": {
-        "operation": "message",
-        "messageOperation": "send",
-        "messageChannelId": "C08XXXXXXXX",
-        "text": "🐛 New bug reported via SignalR: *{{input.data.payload.title}}* → {{input.key}}"
-      }
-    }
-  ]
-}
+```fusion-workflow
+src: example.workflow.json
+title: Start when a SignalR message arrives
 ```
+
+1. Open the **SignalR Receive** node and fill in `connectionString`.
+2. Change `hub` and `events` to match your app.
+3. Save and start the workflow.
+4. Send a `newMessage` event on this hub, for example with the [SignalR Action](/docs/signal-r-action) node.
+
+The **Log** node should show the message.
 
 ### Common Patterns
 
@@ -358,6 +328,7 @@ When a client emits a `reportBug` event on the `support` hub, automatically crea
 
 | Version | Date | Changes |
 |---------|------|---------|
+| 1.0.1 | 2026-12-25 | Corrected the name and the category. Added an example workflow |
 | 1.0.0 | 2026-03-10 | Initial release |
 
 <!-- /SECTION: changelog -->
