@@ -55,3 +55,18 @@ Search Drive files with `q` and advanced list options.
 - Returned shape is always `{ files, nextPageToken }`.
 
 <!-- /SECTION: configuration -->
+
+---
+
+<!-- SECTION: workflow-example -->
+
+## Workflow Integration
+
+### Example Workflow
+
+```fusion-workflow
+src: example.workflow.json
+title: Search files in Google Drive
+```
+
+<!-- /SECTION: workflow-example -->
