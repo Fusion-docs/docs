@@ -1,0 +1,146 @@
+{
+  "name": "Send a WhatsApp message",
+  "variables": {},
+  "secretNames": [],
+  "nodes": [
+    {
+      "position": {
+        "x": 120,
+        "y": 120
+      },
+      "width": 72,
+      "height": 72,
+      "measured": {
+        "width": 72,
+        "height": 72
+      },
+      "id": "290496472f1cace6d1034564",
+      "type": "trigger",
+      "data": {
+        "description": "Triggers the workflow manually.",
+        "showRunningStatus": false,
+        "name": "manual-trigger",
+        "label": "Manual Trigger",
+        "inputs": {},
+        "outputs": {
+          "success": {
+            "label": "Success",
+            "isConnectable": null
+          },
+          "error": {
+            "label": "Error",
+            "isConnectable": null
+          }
+        },
+        "parameters": {},
+        "defaultOutput": null
+      },
+      "inputs": null,
+      "outputs": null
+    },
+    {
+      "position": {
+        "x": 320,
+        "y": 120
+      },
+      "width": 72,
+      "height": 72,
+      "measured": {
+        "width": 72,
+        "height": 72
+      },
+      "id": "0d77cfaeaa97c310d5dfac73",
+      "type": "action",
+      "data": {
+        "description": "Send WhatsApp messages using Meta WhatsApp Business API. Supports text, template, image, document, audio, video, sticker, location, and contacts message types.",
+        "showRunningStatus": true,
+        "name": "whatsapp",
+        "label": "WhatsApp",
+        "inputs": {
+          "input": {
+            "label": "Input"
+          }
+        },
+        "outputs": {
+          "success": {
+            "label": "Success",
+            "isConnectable": null
+          },
+          "error": {
+            "label": "Error",
+            "isConnectable": null
+          }
+        },
+        "parameters": {
+          "accessToken": "",
+          "phoneNumberId": "",
+          "apiVersion": "v22.0",
+          "to": "212600000000",
+          "type": "template",
+          "template": {
+            "name": "hello_world",
+            "language": {
+              "code": "en_US"
+            }
+          }
+        },
+        "defaultOutput": null
+      },
+      "inputs": null,
+      "outputs": null
+    },
+    {
+      "position": {
+        "x": 520,
+        "y": 110
+      },
+      "dragHandle": ".drag-handle__custom",
+      "measured": {
+        "width": 352,
+        "height": 87
+      },
+      "id": "df5d11ef7df4d51cd36379e8",
+      "type": "display",
+      "data": {
+        "description": "Logs the input data to the console.",
+        "showRunningStatus": false,
+        "name": "log",
+        "label": "Log",
+        "inputs": {
+          "input": {
+            "label": "Input"
+          }
+        },
+        "outputs": {
+          "success": {
+            "label": "Success",
+            "isConnectable": false
+          }
+        },
+        "parameters": {},
+        "defaultOutput": null
+      },
+      "inputs": null,
+      "outputs": null
+    }
+  ],
+  "connections": [
+    {
+      "type": "directed",
+      "id": "xy-edge__290496472f1cace6d1034564success-0d77cfaeaa97c310d5dfac73input",
+      "source": "290496472f1cace6d1034564",
+      "target": "0d77cfaeaa97c310d5dfac73",
+      "sourceHandle": "success",
+      "targetHandle": "input"
+    },
+    {
+      "type": "directed",
+      "id": "xy-edge__0d77cfaeaa97c310d5dfac73success-df5d11ef7df4d51cd36379e8input",
+      "source": "0d77cfaeaa97c310d5dfac73",
+      "target": "df5d11ef7df4d51cd36379e8",
+      "sourceHandle": "success",
+      "targetHandle": "input"
+    }
+  ],
+  "tracingEnabled": true
+}
