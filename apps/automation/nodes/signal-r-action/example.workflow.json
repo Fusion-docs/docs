@@ -1,0 +1,147 @@
+{
+  "name": "Send a message to all SignalR clients",
+  "variables": {},
+  "secretNames": [],
+  "nodes": [
+    {
+      "position": {
+        "x": 120,
+        "y": 120
+      },
+      "width": 72,
+      "height": 72,
+      "measured": {
+        "width": 72,
+        "height": 72
+      },
+      "id": "n0323225f7ca0e968e4c5d42",
+      "type": "trigger",
+      "data": {
+        "description": "Triggers the workflow manually.",
+        "showRunningStatus": false,
+        "name": "manual-trigger",
+        "label": "Manual Trigger",
+        "inputs": {},
+        "outputs": {
+          "success": {
+            "label": "Success",
+            "isConnectable": null
+          },
+          "error": {
+            "label": "Error",
+            "isConnectable": null
+          }
+        },
+        "parameters": {},
+        "defaultOutput": null
+      },
+      "inputs": null,
+      "outputs": null
+    },
+    {
+      "position": {
+        "x": 320,
+        "y": 120
+      },
+      "width": 72,
+      "height": 72,
+      "measured": {
+        "width": 72,
+        "height": 72
+      },
+      "id": "n4c719c7945c08b620f8b45c",
+      "type": "action",
+      "data": {
+        "description": "Performs REST API operations on Azure SignalR (connections, groups, users, broadcast).",
+        "showRunningStatus": true,
+        "name": "signal-r-action",
+        "label": "SignalR Action",
+        "inputs": {
+          "input": {
+            "label": "Input"
+          }
+        },
+        "outputs": {
+          "success": {
+            "label": "Success",
+            "isConnectable": null
+          },
+          "error": {
+            "label": "Error",
+            "isConnectable": null
+          }
+        },
+        "parameters": {
+          "connectionString": "",
+          "tenantId": "",
+          "clientId": "",
+          "clientSecret": "",
+          "hub": "news",
+          "operation": "broadcast",
+          "payload": {
+            "target": "newMessage",
+            "arguments": [
+              "Hello from Fusion"
+            ]
+          }
+        },
+        "defaultOutput": null
+      },
+      "inputs": null,
+      "outputs": null
+    },
+    {
+      "position": {
+        "x": 520,
+        "y": 128
+      },
+      "dragHandle": ".drag-handle__custom",
+      "measured": {
+        "width": 352,
+        "height": 87
+      },
+      "id": "n2dbf068759e9652b5ec40d3",
+      "type": "display",
+      "data": {
+        "description": "Logs the input data to the console.",
+        "showRunningStatus": false,
+        "name": "log",
+        "label": "Log",
+        "inputs": {
+          "input": {
+            "label": "Input"
+          }
+        },
+        "outputs": {
+          "success": {
+            "label": "Success",
+            "isConnectable": false
+          }
+        },
+        "parameters": {},
+        "defaultOutput": null
+      },
+      "inputs": null,
+      "outputs": null
+    }
+  ],
+  "connections": [
+    {
+      "type": "directed",
+      "id": "xy-edge__n0323225f7ca0e968e4c5d42success-n4c719c7945c08b620f8b45cinput",
+      "source": "n0323225f7ca0e968e4c5d42",
+      "target": "n4c719c7945c08b620f8b45c",
+      "sourceHandle": "success",
+      "targetHandle": "input"
+    },
+    {
+      "type": "directed",
+      "id": "xy-edge__n4c719c7945c08b620f8b45csuccess-n2dbf068759e9652b5ec40d3input",
+      "source": "n4c719c7945c08b620f8b45c",
+      "target": "n2dbf068759e9652b5ec40d3",
+      "sourceHandle": "success",
+      "targetHandle": "input"
+    }
+  ],
+  "tracingEnabled": true
+}
