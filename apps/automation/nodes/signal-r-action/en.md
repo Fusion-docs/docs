@@ -2,11 +2,11 @@
 node_id: "signal-r-action"
 title: "SignalR Action"
 description: "Manage Azure SignalR connections, groups, users, and broadcast real-time messages via the SignalR REST API with Entra authentication"
-category: "integrations"
-subcategory: "messaging"
-version: "1.0.0"
+category: "Communication & Messaging"
+subcategory: "Chat & Collaboration"
+version: "1.0.1"
 language: "en"
-last_updated: "2026-03-10"
+last_updated: "2026-12-25"
 author: "Fusion Team"
 tags:
   - signalr
@@ -19,15 +19,16 @@ related_nodes:
   - signal-r-receive
   - event-hub-send
   - slack-action
-  - webhook-trigger
 ---
 
 <!-- SECTION: header -->
 # SignalR Action
 
-> **Category:** Integrations | **Type:** Action Node
+> **Category:** Communication & Messaging | **Subcategory:** Chat & Collaboration | **Type:** Action Node
 
 Perform REST management operations on Azure SignalR Service — check and close connections, manage group memberships, and send real-time messages to specific connections, groups, users, or all connected clients.
+
+> ⚠️ **Azure needs a billing account.** This page describes the settings of the node, but the node was not tested with a real Azure account.
 
 <!-- /SECTION: header -->
 
@@ -38,7 +39,7 @@ Perform REST management operations on Azure SignalR Service — check and close 
 
 The **SignalR Action** node authenticates to Azure SignalR using **Azure Entra ID** (formerly Azure Active Directory) via a client credentials flow (`ClientSecretCredential`). It acquires a Bearer token scoped to `https://signalr.azure.com/.default` and calls the SignalR REST Management API v1.
 
-This node is the **server-side push** counterpart to the [SignalR Trigger](./signal-r-receive.md) receiver. Use it to send events from your workflow into SignalR clients in real time.
+This node is the **server-side push** counterpart to the [SignalR Receive](/docs/signal-r-receive) receiver. Use it to send events from your workflow into SignalR clients in real time.
 
 ### Key Features
 
@@ -151,7 +152,7 @@ Used by `sendToConnection`, `sendToGroup`, `sendToUser`, and `broadcast`:
 
 | Output | Type | Description |
 |--------|------|-------------|
-| `output` | `object` | Result of the operation |
+| `success` | `object` | Result of the operation |
 | `error` | `Error` | Emitted if the operation or authentication fails |
 
 ### Output Schema
@@ -278,40 +279,18 @@ Verify a connection before sending a critical message.
 <!-- SECTION: workflow-example -->
 ## Workflow Integration
 
-### Sample Workflow: Data Pipeline Completion → Real-Time Dashboard Broadcast
+### Example Workflow
 
-After a batch data processing workflow finishes, broadcast the result to all dashboard clients.
-
-```json
-{
-  "nodes": [
-    {
-      "id": "etl-complete",
-      "type": "cron",
-      "config": { "expression": "0 * * * *" }
-    },
-    {
-      "id": "run-etl",
-      "type": "function",
-      "config": {
-        "code": "return { summary: computeSummary(), updatedAt: new Date().toISOString() };"
-      }
-    },
-    {
-      "id": "broadcast-update",
-      "type": "signal-r-action",
-      "config": {
-        "hub": "dashboard",
-        "operation": "broadcast",
-        "payload": {
-          "target": "dashboardRefresh",
-          "arguments": ["{{input.summary}}", "{{input.updatedAt}}"]
-        }
-      }
-    }
-  ]
-}
+```fusion-workflow
+src: example.workflow.json
+title: Send a message to all SignalR clients
 ```
+
+1. Open the **SignalR Action** node and fill in `connectionString`, `tenantId`, `clientId` and `clientSecret`.
+2. Change `hub` to the name of your hub.
+3. Save the workflow, start it and fire the **Manual Trigger**.
+
+All the clients that listen for `newMessage` on this hub should receive the text. The **Log** node shows the answer.
 
 ### Common Patterns
 
@@ -332,9 +311,9 @@ After a batch data processing workflow finishes, broadcast the result to all das
 
 #### `Failed to acquire Entra access token`
 
-**Cause:** `tenantId`, `clientId`, or `clientSecret` is incorrect, or the app registration lacks the `Azure SignalR Service` API permission.
+**Cause:** `tenantId`, `clientId`, or `clientSecret` is incorrect, or the client secret has expired.
 
-**Solution:** Verify app registration credentials in the Azure portal. Ensure the app has the `Azure SignalR Service > SignalR App Server` role assignment on the SignalR resource.
+**Solution:** Verify app registration credentials in the Azure portal. Create a new client secret if the old one has expired.
 
 #### `Invalid SignalR connection string: missing Endpoint`
 
@@ -359,7 +338,7 @@ After a batch data processing workflow finishes, broadcast the result to all das
 | Code | Meaning | Solution |
 |------|---------|----------|
 | `401` | Entra token rejected | Verify `clientId`, `clientSecret`, `tenantId` |
-| `403` | Insufficient permissions | Assign the `SignalR App Server` role to the app registration |
+| `403` | Insufficient permissions | Give the app the [`SignalR REST API Owner`](https://learn.microsoft.com/en-us/azure/azure-signalr/signalr-concept-authorize-azure-active-directory) role on the SignalR resource |
 | `404` | Connection / group / user not found | Verify IDs; connection may have dropped |
 | `413` | Payload too large | Reduce `arguments` size |
 | `0` (Network Error) | Cannot reach SignalR endpoint | Check `connectionString` and network access |
@@ -371,7 +350,7 @@ After a batch data processing workflow finishes, broadcast the result to all das
 <!-- SECTION: related -->
 ## Related
 
-- [SignalR Trigger](/docs/signal-r-receive) - Receive real-time events from SignalR clients
+- [SignalR Receive](/docs/signal-r-receive) - Receive real-time events from SignalR clients
 - [Event Hub Send](/docs/event-hub-send) - Send events to Azure Event Hubs for large-scale ingestion
 - [Slack Action](/docs/slack-action) - Alternative messaging channel for human-readable notifications
 
@@ -384,6 +363,7 @@ After a batch data processing workflow finishes, broadcast the result to all das
 
 | Version | Date | Changes |
 |---------|------|---------|
+| 1.0.1 | 2026-12-25 | Corrected the output name, the Azure role and the category. Added an example workflow |
 | 1.0.0 | 2026-03-10 | Initial release |
 
 <!-- /SECTION: changelog -->
