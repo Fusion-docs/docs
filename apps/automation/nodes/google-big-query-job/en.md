@@ -104,7 +104,7 @@ While the consent screen is in **Testing** mode, the refresh token expires after
 | `getJob` | Returns the details and the state of one job | — |
 | `insertJob` | Submits a new job | `jobData` |
 | `cancelJob` | Asks BigQuery to cancel a job. A finished job does not change | — |
-| `deleteJob` | Deletes the record of a job. This operation was not tested, because it permanently removes the job record from the project | — |
+| `deleteJob` | Permanently deletes the record of a job. The job then no longer appears in `listJobs` | — |
 
 ### `jobListParams`
 
@@ -163,7 +163,7 @@ While the consent screen is in **Testing** mode, the refresh token expires after
 
 `status.state` is `PENDING`, `RUNNING` or `DONE`. A job that failed is also `DONE`, and has a `status.errorResult`.
 
-**`listJobs`** returns the jobs in `jobs`. **`cancelJob`** returns the job in `job`. **`deleteJob`** should return `{ "success": true }`.
+**`listJobs`** returns the jobs in `jobs`. **`cancelJob`** returns the job in `job`. **`deleteJob`** returns `{ "success": true }`.
 
 <!-- /SECTION: inputs-outputs -->
 
