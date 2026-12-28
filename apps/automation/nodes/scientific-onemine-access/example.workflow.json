@@ -1,0 +1,153 @@
+{
+  "name": "Search OneMine through its API",
+  "variables": {},
+  "secretNames": [],
+  "nodes": [
+    {
+      "position": {
+        "x": 120,
+        "y": 120
+      },
+      "width": 72,
+      "height": 72,
+      "measured": {
+        "width": 72,
+        "height": 72
+      },
+      "id": "bacbd88b355479e3ac77a1bd",
+      "type": "trigger",
+      "data": {
+        "description": "Triggers the workflow manually.",
+        "showRunningStatus": false,
+        "name": "manual-trigger",
+        "label": "Manual Trigger",
+        "inputs": {},
+        "outputs": {
+          "success": {
+            "label": "Success",
+            "isConnectable": null
+          },
+          "error": {
+            "label": "Error",
+            "isConnectable": null
+          }
+        },
+        "parameters": {},
+        "defaultOutput": null
+      },
+      "inputs": null,
+      "outputs": null
+    },
+    {
+      "position": {
+        "x": 320,
+        "y": 120
+      },
+      "width": 72,
+      "height": 72,
+      "measured": {
+        "width": 72,
+        "height": 72
+      },
+      "id": "a43e25844d4f30371656f630",
+      "type": "action",
+      "data": {
+        "description": "Connect to OneMine only with the final user's own OneMine/subscription API access. Enter apiBaseUrl and API key/token from the user's account.",
+        "showRunningStatus": true,
+        "name": "scientific-onemine-access",
+        "label": "OneMine Access",
+        "inputs": {
+          "input": {
+            "label": "Input"
+          }
+        },
+        "outputs": {
+          "success": {
+            "label": "Success",
+            "isConnectable": null
+          },
+          "error": {
+            "label": "Error",
+            "isConnectable": null
+          }
+        },
+        "parameters": {
+          "retryAttempts": 4,
+          "retryBaseDelayMs": 3000,
+          "retryMaxDelayMs": 30000,
+          "query": "copper flotation",
+          "limit": 10,
+          "apiBaseUrl": "https://<your-onemine-api-host>",
+          "endpointPath": "/<search-path>",
+          "method": "GET",
+          "authType": "bearer",
+          "accessToken": "",
+          "apiKey": "",
+          "authHeaderName": "Authorization",
+          "authQueryName": "api_key",
+          "queryParamName": "q",
+          "limitParamName": "limit",
+          "additionalParamsJson": "",
+          "bodyJson": "",
+          "resultsPath": "results"
+        },
+        "defaultOutput": null
+      },
+      "inputs": null,
+      "outputs": null
+    },
+    {
+      "position": {
+        "x": 520,
+        "y": 110
+      },
+      "dragHandle": ".drag-handle__custom",
+      "measured": {
+        "width": 352,
+        "height": 87
+      },
+      "id": "2f9949183e8bf3aa50ac1893",
+      "type": "display",
+      "data": {
+        "description": "Logs the input data to the console.",
+        "showRunningStatus": false,
+        "name": "log",
+        "label": "Log",
+        "inputs": {
+          "input": {
+            "label": "Input"
+          }
+        },
+        "outputs": {
+          "success": {
+            "label": "Success",
+            "isConnectable": false
+          }
+        },
+        "parameters": {},
+        "defaultOutput": null
+      },
+      "inputs": null,
+      "outputs": null
+    }
+  ],
+  "connections": [
+    {
+      "type": "directed",
+      "id": "xy-edge__bacbd88b355479e3ac77a1bdsuccess-a43e25844d4f30371656f630input",
+      "source": "bacbd88b355479e3ac77a1bd",
+      "target": "a43e25844d4f30371656f630",
+      "sourceHandle": "success",
+      "targetHandle": "input"
+    },
+    {
+      "type": "directed",
+      "id": "xy-edge__a43e25844d4f30371656f630success-2f9949183e8bf3aa50ac1893input",
+      "source": "a43e25844d4f30371656f630",
+      "target": "2f9949183e8bf3aa50ac1893",
+      "sourceHandle": "success",
+      "targetHandle": "input"
+    }
+  ],
+  "tracingEnabled": true
+}
