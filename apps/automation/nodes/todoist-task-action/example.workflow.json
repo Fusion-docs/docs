@@ -1,0 +1,143 @@
+{
+  "name": "Create a Todoist task",
+  "variables": {},
+  "secretNames": [],
+  "nodes": [
+    {
+      "position": {
+        "x": 120,
+        "y": 120
+      },
+      "width": 72,
+      "height": 72,
+      "measured": {
+        "width": 72,
+        "height": 72
+      },
+      "id": "d7220231c7e01f70d5dd2b19",
+      "type": "trigger",
+      "data": {
+        "description": "Triggers the workflow manually.",
+        "showRunningStatus": false,
+        "name": "manual-trigger",
+        "label": "Manual Trigger",
+        "inputs": {},
+        "outputs": {
+          "success": {
+            "label": "Success",
+            "isConnectable": null
+          },
+          "error": {
+            "label": "Error",
+            "isConnectable": null
+          }
+        },
+        "parameters": {},
+        "defaultOutput": null
+      },
+      "inputs": null,
+      "outputs": null
+    },
+    {
+      "position": {
+        "x": 320,
+        "y": 120
+      },
+      "width": 72,
+      "height": 72,
+      "measured": {
+        "width": 72,
+        "height": 72
+      },
+      "id": "a1321b04878726f5b2ac8a13",
+      "type": "action",
+      "data": {
+        "description": "Create and manage Todoist tasks, including quick add, moving tasks, due dates, priorities, and advanced task options.",
+        "showRunningStatus": true,
+        "name": "todoist-task-action",
+        "label": "Todoist Task Action",
+        "inputs": {
+          "input": {
+            "label": "Input"
+          }
+        },
+        "outputs": {
+          "success": {
+            "label": "Success",
+            "isConnectable": null
+          },
+          "error": {
+            "label": "Error",
+            "isConnectable": null
+          }
+        },
+        "parameters": {
+          "token": "",
+          "operation": "Create",
+          "content": "Prepare the monthly report",
+          "projectId": "",
+          "labelNames": "urgent",
+          "additionalFields": "Show",
+          "dueString": "tomorrow",
+          "priority": 4
+        },
+        "defaultOutput": null
+      },
+      "inputs": null,
+      "outputs": null
+    },
+    {
+      "position": {
+        "x": 520,
+        "y": 110
+      },
+      "dragHandle": ".drag-handle__custom",
+      "measured": {
+        "width": 352,
+        "height": 87
+      },
+      "id": "6993fcd0b4a25e1440046141",
+      "type": "display",
+      "data": {
+        "description": "Logs the input data to the console.",
+        "showRunningStatus": false,
+        "name": "log",
+        "label": "Log",
+        "inputs": {
+          "input": {
+            "label": "Input"
+          }
+        },
+        "outputs": {
+          "success": {
+            "label": "Success",
+            "isConnectable": false
+          }
+        },
+        "parameters": {},
+        "defaultOutput": null
+      },
+      "inputs": null,
+      "outputs": null
+    }
+  ],
+  "connections": [
+    {
+      "type": "directed",
+      "id": "xy-edge__d7220231c7e01f70d5dd2b19success-a1321b04878726f5b2ac8a13input",
+      "source": "d7220231c7e01f70d5dd2b19",
+      "target": "a1321b04878726f5b2ac8a13",
+      "sourceHandle": "success",
+      "targetHandle": "input"
+    },
+    {
+      "type": "directed",
+      "id": "xy-edge__a1321b04878726f5b2ac8a13success-6993fcd0b4a25e1440046141input",
+      "source": "a1321b04878726f5b2ac8a13",
+      "target": "6993fcd0b4a25e1440046141",
+      "sourceHandle": "success",
+      "targetHandle": "input"
+    }
+  ],
+  "tracingEnabled": true
+}
