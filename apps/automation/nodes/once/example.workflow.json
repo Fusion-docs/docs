@@ -1,39 +1,62 @@
 {
   "name": "Once",
+  "variables": {},
+  "secretNames": [],
   "nodes": [
     {
-      "id": "n1",
-      "type": "trigger",
       "position": {
         "x": 0,
-        "y": 0
+        "y": 124
       },
       "width": 72,
       "height": 72,
+      "measured": {
+        "width": 72,
+        "height": 72
+      },
+      "selected": false,
+      "draggable": true,
+      "id": "n2z9npqq2vnt3gpv0frv913h",
+      "type": "trigger",
       "data": {
+        "description": "Starts the workflow exactly once, then stops.",
+        "showRunningStatus": true,
         "name": "once",
         "label": "Once",
         "inputs": {},
         "outputs": {
           "success": {
-            "label": "Success"
+            "label": "Success",
+            "isConnectable": null
           },
           "error": {
-            "label": "Error"
+            "label": "Error",
+            "isConnectable": null
           }
-        }
-      }
+        },
+        "parameters": {},
+        "defaultOutput": null
+      },
+      "inputs": null,
+      "outputs": null
     },
     {
-      "id": "n2",
-      "type": "display",
       "position": {
         "x": 124,
-        "y": 10
+        "y": 134
       },
-      "width": 72,
-      "height": 72,
+      "dragHandle": ".drag-handle__custom",
+      "measured": {
+        "width": 352,
+        "height": 87
+      },
+      "selected": true,
+      "draggable": true,
+      "id": "olw1js71cv86ezp8gy97k4u6",
+      "type": "display",
       "data": {
+        "description": "Logs the input data to the console.",
+        "showRunningStatus": false,
         "name": "log",
         "label": "Log",
         "inputs": {
@@ -43,20 +66,29 @@
         },
         "outputs": {
           "success": {
-            "label": "Success"
+            "label": "Success",
+            "isConnectable": false
           }
-        }
-      }
+        },
+        "parameters": {},
+        "defaultOutput": null
+      },
+      "inputs": null,
+      "outputs": null
     }
   ],
   "connections": [
     {
-      "id": "edge-1",
       "type": "directed",
-      "source": "n1",
-      "target": "n2",
+      "id": "xy-edge__n2z9npqq2vnt3gpv0frv913hsuccess-olw1js71cv86ezp8gy97k4u6input",
+      "data": {
+        "isAnimated": false
+      },
+      "source": "n2z9npqq2vnt3gpv0frv913h",
+      "target": "olw1js71cv86ezp8gy97k4u6",
       "sourceHandle": "success",
       "targetHandle": "input"
     }
-  ]
+  ],
+  "tracingEnabled": false
 }
