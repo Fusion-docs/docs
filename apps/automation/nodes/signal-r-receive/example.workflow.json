@@ -1,0 +1,94 @@
+{
+  "name": "Start when a SignalR message arrives",
+  "variables": {},
+  "secretNames": [],
+  "nodes": [
+    {
+      "position": {
+        "x": 120,
+        "y": 120
+      },
+      "width": 72,
+      "height": 72,
+      "measured": {
+        "width": 72,
+        "height": 72
+      },
+      "id": "n5fd4bf221b56c6b9337e94d",
+      "type": "trigger",
+      "data": {
+        "description": "Triggers when messages are received from Azure SignalR.",
+        "showRunningStatus": true,
+        "name": "signal-r-receive",
+        "label": "SignalR Receive",
+        "inputs": {},
+        "outputs": {
+          "success": {
+            "label": "Success",
+            "isConnectable": null
+          },
+          "error": {
+            "label": "Error",
+            "isConnectable": null
+          }
+        },
+        "parameters": {
+          "connectionString": "",
+          "hub": "news",
+          "events": [
+            "newMessage"
+          ],
+          "userId": "fusion-workflow"
+        },
+        "defaultOutput": null
+      },
+      "inputs": null,
+      "outputs": null
+    },
+    {
+      "position": {
+        "x": 320,
+        "y": 128
+      },
+      "dragHandle": ".drag-handle__custom",
+      "measured": {
+        "width": 352,
+        "height": 87
+      },
+      "id": "n76fe2c8f149ed001bf396bd",
+      "type": "display",
+      "data": {
+        "description": "Logs the input data to the console.",
+        "showRunningStatus": false,
+        "name": "log",
+        "label": "Log",
+        "inputs": {
+          "input": {
+            "label": "Input"
+          }
+        },
+        "outputs": {
+          "success": {
+            "label": "Success",
+            "isConnectable": false
+          }
+        },
+        "parameters": {},
+        "defaultOutput": null
+      },
+      "inputs": null,
+      "outputs": null
+    }
+  ],
+  "connections": [
+    {
+      "type": "directed",
+      "id": "xy-edge__n5fd4bf221b56c6b9337e94dsuccess-n76fe2c8f149ed001bf396bdinput",
+      "source": "n5fd4bf221b56c6b9337e94d",
+      "target": "n76fe2c8f149ed001bf396bd",
+      "sourceHandle": "success",
+      "targetHandle": "input"
+    }
+  ],
+  "tracingEnabled": true
+}
