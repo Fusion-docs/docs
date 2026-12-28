@@ -6889,6 +6889,21 @@
     }
   },
   {
+    "id": "tally",
+    "name": "Tally",
+    "type": "tool",
+    "description": "List, read and delete Tally forms and submissions, and start a workflow on every new form submission.",
+    "slogan": "tally",
+    "icon": "icons/tally.svg",
+    "integrations": {
+      "automation": [
+        "tally-trigger",
+        "tally-form",
+        "tally-submission"
+      ]
+    }
+  },
+  {
     "id": "tapfiliate",
     "name": "Tapfiliate",
     "type": "tool",

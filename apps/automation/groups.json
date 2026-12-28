@@ -2194,6 +2194,15 @@
         "subgroups": []
       },
       {
+        "name": "Forms & Surveys",
+        "nodes": [
+          "tally-trigger",
+          "tally-form",
+          "tally-submission"
+        ],
+        "subgroups": []
+      },
+      {
         "name": "CMS & Publishing",
         "nodes": [
           "wordpress",
