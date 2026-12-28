@@ -72,7 +72,8 @@
           }
         },
         "parameters": {
-          "city": "Casablanca"
+          "city": "Casablanca",
+          "format": "j1"
         },
         "defaultOutput": null
       },
