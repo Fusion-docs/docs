@@ -1,0 +1,148 @@
+{
+  "name": "S3 Upload File",
+  "nodes": [
+    {
+      "id": "start",
+      "type": "trigger",
+      "position": {
+        "x": 0,
+        "y": 20
+      },
+      "data": {
+        "name": "once",
+        "label": "Once",
+        "inputs": {},
+        "outputs": {
+          "success": {
+            "label": "Success"
+          },
+          "error": {
+            "label": "Error"
+          }
+        },
+        "description": "Starts the workflow once.",
+        "parameters": {}
+      }
+    },
+    {
+      "id": "write",
+      "type": "action",
+      "position": {
+        "x": 175,
+        "y": 20
+      },
+      "data": {
+        "name": "s3-upload-file",
+        "label": "S3 Upload File",
+        "inputs": {
+          "input": {
+            "label": "Input"
+          }
+        },
+        "outputs": {
+          "success": {
+            "label": "Success"
+          },
+          "error": {
+            "label": "Error"
+          }
+        },
+        "metadata": {
+          "body": "text"
+        },
+        "description": "Uploads a small text object to S3-compatible storage.",
+        "parameters": {}
+      }
+    },
+    {
+      "id": "read",
+      "type": "action",
+      "position": {
+        "x": 350,
+        "y": 20
+      },
+      "data": {
+        "name": "s3-download-file",
+        "label": "S3 Download File",
+        "inputs": {
+          "input": {
+            "label": "Input"
+          }
+        },
+        "outputs": {
+          "success": {
+            "label": "Success"
+          },
+          "error": {
+            "label": "Error"
+          }
+        },
+        "description": "Downloads the same object for verification.",
+        "parameters": {}
+      }
+    },
+    {
+      "id": "report",
+      "type": "display",
+      "position": {
+        "x": 525,
+        "y": 20
+      },
+      "data": {
+        "name": "log",
+        "label": "Log",
+        "inputs": {
+          "input": {
+            "label": "Input"
+          }
+        },
+        "outputs": {
+          "success": {
+            "label": "Success"
+          },
+          "error": {
+            "label": "Error"
+          }
+        },
+        "description": "Shows the storage key and returned bytes.",
+        "parameters": {}
+      }
+    }
+  ],
+  "connections": [
+    {
+      "id": "e0",
+      "type": "directed",
+      "source": "start",
+      "target": "write",
+      "sourceHandle": "success",
+      "targetHandle": "input",
+      "data": {
+        "isAnimated": false
+      }
+    },
+    {
+      "id": "e1",
+      "type": "directed",
+      "source": "write",
+      "target": "read",
+      "sourceHandle": "success",
+      "targetHandle": "input",
+      "data": {
+        "isAnimated": false
+      }
+    },
+    {
+      "id": "e2",
+      "type": "directed",
+      "source": "read",
+      "target": "report",
+      "sourceHandle": "success",
+      "targetHandle": "input",
+      "data": {
+        "isAnimated": false
+      }
+    }
+  ],
+  "tracingEnabled": false
+}
