@@ -1,0 +1,145 @@
+{
+  "name": "Search publications in Scopus",
+  "variables": {},
+  "secretNames": [],
+  "nodes": [
+    {
+      "position": {
+        "x": 120,
+        "y": 120
+      },
+      "width": 72,
+      "height": 72,
+      "measured": {
+        "width": 72,
+        "height": 72
+      },
+      "id": "n516341f457014c5d5f31436",
+      "type": "trigger",
+      "data": {
+        "description": "Triggers the workflow manually.",
+        "showRunningStatus": false,
+        "name": "manual-trigger",
+        "label": "Manual Trigger",
+        "inputs": {},
+        "outputs": {
+          "success": {
+            "label": "Success",
+            "isConnectable": null
+          },
+          "error": {
+            "label": "Error",
+            "isConnectable": null
+          }
+        },
+        "parameters": {},
+        "defaultOutput": null
+      },
+      "inputs": null,
+      "outputs": null
+    },
+    {
+      "position": {
+        "x": 320,
+        "y": 120
+      },
+      "width": 72,
+      "height": 72,
+      "measured": {
+        "width": 72,
+        "height": 72
+      },
+      "id": "n7ace062140db4f9f7afec22",
+      "type": "action",
+      "data": {
+        "description": "Search scientific publications.",
+        "showRunningStatus": true,
+        "name": "scientific-elsevier",
+        "label": "Elsevier Scopus Search",
+        "inputs": {
+          "input": {
+            "label": "Input"
+          }
+        },
+        "outputs": {
+          "success": {
+            "label": "Success",
+            "isConnectable": null
+          },
+          "error": {
+            "label": "Error",
+            "isConnectable": null
+          }
+        },
+        "parameters": {
+          "operation": "scopusSearch",
+          "query": "TITLE-ABS-KEY(\"renewable energy\")",
+          "limit": 10,
+          "enrichMissingFields": false,
+          "apiKey": "",
+          "instToken": "",
+          "semanticScholarApiKey": "",
+          "retryAttempts": 4,
+          "retryBaseDelayMs": 3000,
+          "retryMaxDelayMs": 30000
+        },
+        "defaultOutput": null
+      },
+      "inputs": null,
+      "outputs": null
+    },
+    {
+      "position": {
+        "x": 520,
+        "y": 128
+      },
+      "dragHandle": ".drag-handle__custom",
+      "measured": {
+        "width": 352,
+        "height": 87
+      },
+      "id": "na74488c0f2ee5b84086acc7",
+      "type": "display",
+      "data": {
+        "description": "Logs the input data to the console.",
+        "showRunningStatus": false,
+        "name": "log",
+        "label": "Log",
+        "inputs": {
+          "input": {
+            "label": "Input"
+          }
+        },
+        "outputs": {
+          "success": {
+            "label": "Success",
+            "isConnectable": false
+          }
+        },
+        "parameters": {},
+        "defaultOutput": null
+      },
+      "inputs": null,
+      "outputs": null
+    }
+  ],
+  "connections": [
+    {
+      "type": "directed",
+      "id": "xy-edge__n516341f457014c5d5f31436success-n7ace062140db4f9f7afec22input",
+      "source": "n516341f457014c5d5f31436",
+      "target": "n7ace062140db4f9f7afec22",
+      "sourceHandle": "success",
+      "targetHandle": "input"
+    },
+    {
+      "type": "directed",
+      "id": "xy-edge__n7ace062140db4f9f7afec22success-na74488c0f2ee5b84086acc7input",
+      "source": "n7ace062140db4f9f7afec22",
+      "target": "na74488c0f2ee5b84086acc7",
+      "sourceHandle": "success",
+      "targetHandle": "input"
+    }
+  ],
+  "tracingEnabled": true
+}
