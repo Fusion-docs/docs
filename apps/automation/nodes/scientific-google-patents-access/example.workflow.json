@@ -1,0 +1,152 @@
+{
+  "name": "Search patents",
+  "variables": {},
+  "secretNames": [],
+  "nodes": [
+    {
+      "position": {
+        "x": 120,
+        "y": 120
+      },
+      "width": 72,
+      "height": 72,
+      "measured": {
+        "width": 72,
+        "height": 72
+      },
+      "id": "nc685d14cb349a66cac4a0b0",
+      "type": "trigger",
+      "data": {
+        "description": "Triggers the workflow manually.",
+        "showRunningStatus": false,
+        "name": "manual-trigger",
+        "label": "Manual Trigger",
+        "inputs": {},
+        "outputs": {
+          "success": {
+            "label": "Success",
+            "isConnectable": null
+          },
+          "error": {
+            "label": "Error",
+            "isConnectable": null
+          }
+        },
+        "parameters": {},
+        "defaultOutput": null
+      },
+      "inputs": null,
+      "outputs": null
+    },
+    {
+      "position": {
+        "x": 320,
+        "y": 120
+      },
+      "width": 72,
+      "height": 72,
+      "measured": {
+        "width": 72,
+        "height": 72
+      },
+      "id": "n5d103befd436dfd462516cd",
+      "type": "action",
+      "data": {
+        "description": "Connect to a final-user-provided authorized Google Patents-compatible API endpoint. This node does not scrape Google Patents; for structured patents prefer Lens or Espacenet when possible.",
+        "showRunningStatus": true,
+        "name": "scientific-google-patents-access",
+        "label": "Google Patents Access",
+        "inputs": {
+          "input": {
+            "label": "Input"
+          }
+        },
+        "outputs": {
+          "success": {
+            "label": "Success",
+            "isConnectable": null
+          },
+          "error": {
+            "label": "Error",
+            "isConnectable": null
+          }
+        },
+        "parameters": {
+          "query": "solar panel",
+          "limit": 10,
+          "apiBaseUrl": "https://www.searchapi.io",
+          "endpointPath": "/api/v1/search",
+          "method": "GET",
+          "authType": "apiKeyQuery",
+          "apiKey": "",
+          "accessToken": "",
+          "authHeaderName": "Authorization",
+          "authQueryName": "api_key",
+          "queryParamName": "q",
+          "limitParamName": "num",
+          "additionalParamsJson": "{\"engine\":\"google_patents\"}",
+          "resultsPath": "organic_results",
+          "retryAttempts": 4,
+          "retryBaseDelayMs": 3000,
+          "retryMaxDelayMs": 30000
+        },
+        "defaultOutput": null
+      },
+      "inputs": null,
+      "outputs": null
+    },
+    {
+      "position": {
+        "x": 520,
+        "y": 128
+      },
+      "dragHandle": ".drag-handle__custom",
+      "measured": {
+        "width": 352,
+        "height": 87
+      },
+      "id": "n7428ee154ceef204f8bef72",
+      "type": "display",
+      "data": {
+        "description": "Logs the input data to the console.",
+        "showRunningStatus": false,
+        "name": "log",
+        "label": "Log",
+        "inputs": {
+          "input": {
+            "label": "Input"
+          }
+        },
+        "outputs": {
+          "success": {
+            "label": "Success",
+            "isConnectable": false
+          }
+        },
+        "parameters": {},
+        "defaultOutput": null
+      },
+      "inputs": null,
+      "outputs": null
+    }
+  ],
+  "connections": [
+    {
+      "type": "directed",
+      "id": "xy-edge__nc685d14cb349a66cac4a0b0success-n5d103befd436dfd462516cdinput",
+      "source": "nc685d14cb349a66cac4a0b0",
+      "target": "n5d103befd436dfd462516cd",
+      "sourceHandle": "success",
+      "targetHandle": "input"
+    },
+    {
+      "type": "directed",
+      "id": "xy-edge__n5d103befd436dfd462516cdsuccess-n7428ee154ceef204f8bef72input",
+      "source": "n5d103befd436dfd462516cd",
+      "target": "n7428ee154ceef204f8bef72",
+      "sourceHandle": "success",
+      "targetHandle": "input"
+    }
+  ],
+  "tracingEnabled": true
+}
