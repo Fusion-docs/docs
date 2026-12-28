@@ -1,0 +1,271 @@
+{
+  "name": "Sign and verify, encrypt and decrypt",
+  "variables": {},
+  "secretNames": [],
+  "nodes": [
+    {
+      "position": {
+        "x": 120,
+        "y": 120
+      },
+      "width": 72,
+      "height": 72,
+      "measured": {
+        "width": 72,
+        "height": 72
+      },
+      "id": "nef329283e8d11e1ef4033e0",
+      "type": "trigger",
+      "data": {
+        "description": "Triggers the workflow manually.",
+        "showRunningStatus": false,
+        "name": "manual-trigger",
+        "label": "Manual Trigger",
+        "inputs": {},
+        "outputs": {
+          "success": {
+            "label": "Success",
+            "isConnectable": null
+          },
+          "error": {
+            "label": "Error",
+            "isConnectable": null
+          }
+        },
+        "parameters": {},
+        "defaultOutput": null
+      },
+      "inputs": null,
+      "outputs": null
+    },
+    {
+      "position": {
+        "x": 320,
+        "y": 120
+      },
+      "width": 72,
+      "height": 72,
+      "measured": {
+        "width": 72,
+        "height": 72
+      },
+      "id": "n2ab216476183689a3fa6316",
+      "type": "action",
+      "data": {
+        "description": "Sign, verify, decode, encrypt and decrypt JSON Web Tokens.",
+        "showRunningStatus": true,
+        "name": "jwt",
+        "label": "JWT-Sign-Token",
+        "inputs": {
+          "input": {
+            "label": "Input"
+          }
+        },
+        "outputs": {
+          "success": {
+            "label": "Success",
+            "isConnectable": null
+          },
+          "error": {
+            "label": "Error",
+            "isConnectable": null
+          }
+        },
+        "parameters": {
+          "operation": "sign",
+          "algorithm": "HS256",
+          "secret": "",
+          "header": {
+            "typ": "JWT"
+          }
+        },
+        "defaultOutput": null
+      },
+      "inputs": null,
+      "outputs": null
+    },
+    {
+      "position": {
+        "x": 520,
+        "y": 120
+      },
+      "width": 72,
+      "height": 72,
+      "measured": {
+        "width": 72,
+        "height": 72
+      },
+      "id": "n36df442b1ad7eed5bf99044",
+      "type": "action",
+      "data": {
+        "description": "Sign, verify, decode, encrypt and decrypt JSON Web Tokens.",
+        "showRunningStatus": true,
+        "name": "jwt",
+        "label": "JWT-Verify-Token",
+        "inputs": {
+          "input": {
+            "label": "Input"
+          }
+        },
+        "outputs": {
+          "success": {
+            "label": "Success",
+            "isConnectable": null
+          },
+          "error": {
+            "label": "Error",
+            "isConnectable": null
+          }
+        },
+        "parameters": {
+          "operation": "verify",
+          "algorithm": "HS256",
+          "secret": "",
+          "token": {
+            "$expr": "output",
+            "node": "JWT-Sign-Token",
+            "outputId": "success",
+            "path": "token"
+          },
+          "typ": "JWT"
+        },
+        "defaultOutput": null
+      },
+      "inputs": null,
+      "outputs": null
+    },
+    {
+      "position": {
+        "x": 320,
+        "y": 280
+      },
+      "width": 72,
+      "height": 72,
+      "measured": {
+        "width": 72,
+        "height": 72
+      },
+      "id": "nfeb39d47fa62afc721eb94c",
+      "type": "action",
+      "data": {
+        "description": "Sign, verify, decode, encrypt and decrypt JSON Web Tokens.",
+        "showRunningStatus": true,
+        "name": "jwt",
+        "label": "JWT-Encrypt",
+        "inputs": {
+          "input": {
+            "label": "Input"
+          }
+        },
+        "outputs": {
+          "success": {
+            "label": "Success",
+            "isConnectable": null
+          },
+          "error": {
+            "label": "Error",
+            "isConnectable": null
+          }
+        },
+        "parameters": {
+          "operation": "encrypt",
+          "keyManagementAlg": "dir",
+          "contentEncryptionAlg": "A256GCM",
+          "secret": "",
+          "header": {
+            "typ": "JWT"
+          }
+        },
+        "defaultOutput": null
+      },
+      "inputs": null,
+      "outputs": null
+    },
+    {
+      "position": {
+        "x": 520,
+        "y": 280
+      },
+      "width": 72,
+      "height": 72,
+      "measured": {
+        "width": 72,
+        "height": 72
+      },
+      "id": "n56546d5136959b053821c97",
+      "type": "action",
+      "data": {
+        "description": "Sign, verify, decode, encrypt and decrypt JSON Web Tokens.",
+        "showRunningStatus": true,
+        "name": "jwt",
+        "label": "JWT-Decrypt",
+        "inputs": {
+          "input": {
+            "label": "Input"
+          }
+        },
+        "outputs": {
+          "success": {
+            "label": "Success",
+            "isConnectable": null
+          },
+          "error": {
+            "label": "Error",
+            "isConnectable": null
+          }
+        },
+        "parameters": {
+          "operation": "decrypt",
+          "keyManagementAlg": "dir",
+          "contentEncryptionAlg": "A256GCM",
+          "secret": "",
+          "token": {
+            "$expr": "output",
+            "node": "JWT-Encrypt",
+            "outputId": "success",
+            "path": "token"
+          },
+          "typ": "JWT"
+        },
+        "defaultOutput": null
+      },
+      "inputs": null,
+      "outputs": null
+    }
+  ],
+  "connections": [
+    {
+      "type": "directed",
+      "id": "xy-edge__nef329283e8d11e1ef4033e0success-n2ab216476183689a3fa6316input",
+      "source": "nef329283e8d11e1ef4033e0",
+      "target": "n2ab216476183689a3fa6316",
+      "sourceHandle": "success",
+      "targetHandle": "input"
+    },
+    {
+      "type": "directed",
+      "id": "xy-edge__n2ab216476183689a3fa6316success-n36df442b1ad7eed5bf99044input",
+      "source": "n2ab216476183689a3fa6316",
+      "target": "n36df442b1ad7eed5bf99044",
+      "sourceHandle": "success",
+      "targetHandle": "input"
+    },
+    {
+      "type": "directed",
+      "id": "xy-edge__nef329283e8d11e1ef4033e0success-nfeb39d47fa62afc721eb94cinput",
+      "source": "nef329283e8d11e1ef4033e0",
+      "target": "nfeb39d47fa62afc721eb94c",
+      "sourceHandle": "success",
+      "targetHandle": "input"
+    },
+    {
+      "type": "directed",
+      "id": "xy-edge__nfeb39d47fa62afc721eb94csuccess-n56546d5136959b053821c97input",
+      "source": "nfeb39d47fa62afc721eb94c",
+      "target": "n56546d5136959b053821c97",
+      "sourceHandle": "success",
+      "targetHandle": "input"
+    }
+  ],
+  "tracingEnabled": true
+}
