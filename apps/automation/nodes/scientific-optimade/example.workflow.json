@@ -1,0 +1,142 @@
+{
+  "name": "Query Materials Project with OPTIMADE",
+  "variables": {},
+  "secretNames": [],
+  "nodes": [
+    {
+      "position": {
+        "x": 120,
+        "y": 120
+      },
+      "width": 72,
+      "height": 72,
+      "measured": {
+        "width": 72,
+        "height": 72
+      },
+      "id": "b97b4df3157fce3fcc192c74",
+      "type": "trigger",
+      "data": {
+        "description": "Triggers the workflow manually.",
+        "showRunningStatus": false,
+        "name": "manual-trigger",
+        "label": "Manual Trigger",
+        "inputs": {},
+        "outputs": {
+          "success": {
+            "label": "Success",
+            "isConnectable": null
+          },
+          "error": {
+            "label": "Error",
+            "isConnectable": null
+          }
+        },
+        "parameters": {},
+        "defaultOutput": null
+      },
+      "inputs": null,
+      "outputs": null
+    },
+    {
+      "position": {
+        "x": 320,
+        "y": 120
+      },
+      "width": 72,
+      "height": 72,
+      "measured": {
+        "width": 72,
+        "height": 72
+      },
+      "id": "40895d93d5a25601c14a9b80",
+      "type": "action",
+      "data": {
+        "description": "Query OPTIMADE-compatible materials databases for structures or references.",
+        "showRunningStatus": true,
+        "name": "scientific-optimade",
+        "label": "OPTIMADE Database",
+        "inputs": {
+          "input": {
+            "label": "Input"
+          }
+        },
+        "outputs": {
+          "success": {
+            "label": "Success",
+            "isConnectable": null
+          },
+          "error": {
+            "label": "Error",
+            "isConnectable": null
+          }
+        },
+        "parameters": {
+          "retryAttempts": 4,
+          "retryBaseDelayMs": 3000,
+          "retryMaxDelayMs": 30000,
+          "baseUrl": "https://optimade.materialsproject.org",
+          "endpoint": "structures",
+          "filter": "elements HAS ALL \"Si\",\"O\" AND nelements=2",
+          "limit": 10
+        },
+        "defaultOutput": null
+      },
+      "inputs": null,
+      "outputs": null
+    },
+    {
+      "position": {
+        "x": 520,
+        "y": 110
+      },
+      "dragHandle": ".drag-handle__custom",
+      "measured": {
+        "width": 352,
+        "height": 87
+      },
+      "id": "90240f9472d527a1c376173b",
+      "type": "display",
+      "data": {
+        "description": "Logs the input data to the console.",
+        "showRunningStatus": false,
+        "name": "log",
+        "label": "Log",
+        "inputs": {
+          "input": {
+            "label": "Input"
+          }
+        },
+        "outputs": {
+          "success": {
+            "label": "Success",
+            "isConnectable": false
+          }
+        },
+        "parameters": {},
+        "defaultOutput": null
+      },
+      "inputs": null,
+      "outputs": null
+    }
+  ],
+  "connections": [
+    {
+      "type": "directed",
+      "id": "xy-edge__b97b4df3157fce3fcc192c74success-40895d93d5a25601c14a9b80input",
+      "source": "b97b4df3157fce3fcc192c74",
+      "target": "40895d93d5a25601c14a9b80",
+      "sourceHandle": "success",
+      "targetHandle": "input"
+    },
+    {
+      "type": "directed",
+      "id": "xy-edge__40895d93d5a25601c14a9b80success-90240f9472d527a1c376173binput",
+      "source": "40895d93d5a25601c14a9b80",
+      "target": "90240f9472d527a1c376173b",
+      "sourceHandle": "success",
+      "targetHandle": "input"
+    }
+  ],
+  "tracingEnabled": true
+}
