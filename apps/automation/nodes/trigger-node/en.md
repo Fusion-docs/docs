@@ -4,7 +4,7 @@ title: "Airtable Trigger"
 description: "Trigger workflow execution when records are created, updated, or deleted in an Airtable table — uses polling with change detection"
 category: "Triggers & Ingress"
 subcategory: "App & SaaS Webhooks"
-version: "1.0.1"
+version: "1.0.2"
 language: "en"
 last_updated: "2026-12-28"
 author: "Fusion Team"
@@ -291,6 +291,8 @@ The **Log** node should show the new record after the next check, about 60 secon
 
 Trigger a welcome email workflow whenever a new lead is added to an Airtable table.
 
+> **Values from another node:** a value that starts with `outputs.` is an expression. Click **Expression** next to the field, then type it in the form `outputs.<node label>.success.<field>`. Do not use `{{ }}`: this syntax is deprecated and is kept as plain text.
+
 ```json
 {
   "nodes": [
@@ -311,8 +313,8 @@ Trigger a welcome email workflow whenever a new lead is added to an Airtable tab
       "type": "email-send",
       "position": { "x": 300, "y": 100 },
       "config": {
-        "to": "{{input.fields.Email}}",
-        "subject": "Welcome, {{input.fields.Name}}!",
+        "to": "outputs.Airtable Trigger.success.fields.Email",
+        "subject": "Welcome!",
         "body": "Thanks for signing up. We'll be in touch soon."
       }
     },
@@ -325,7 +327,7 @@ Trigger a welcome email workflow whenever a new lead is added to an Airtable tab
         "baseId": "appXXXXXXXXXXXXXX",
         "tableName": "Leads",
         "operation": "Update data in table",
-        "recordId": "{{input.recordId}}",
+        "recordId": "outputs.Airtable Trigger.success.recordId",
         "recordData": [
           { "fieldName": "Status", "fieldValue": "Contacted" }
         ]
@@ -411,6 +413,7 @@ Trigger a welcome email workflow whenever a new lead is added to an Airtable tab
 
 | Version | Date | Changes |
 |---------|------|---------|
+| 1.0.2 | 2026-12-28 | Replaced the deprecated `{{ }}` syntax with Expression mode in the examples |
 | 1.0.1 | 2026-12-28 | Corrected the category. Added the settings to the example |
 | 1.0.0 | 2026-03-10 | Initial release |
 
