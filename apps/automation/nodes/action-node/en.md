@@ -4,7 +4,7 @@ title: "Airtable Action"
 description: "Create, read, update, delete, and list records in Airtable tables using the official Airtable API"
 category: "Databases & Memory"
 subcategory: "Data Platforms"
-version: "1.0.2"
+version: "1.0.3"
 language: "en"
 last_updated: "2026-12-28"
 author: "Fusion Team"
@@ -27,8 +27,6 @@ related_nodes:
 > **Category:** Databases & Memory | **Subcategory:** Data Platforms | **Type:** Action Node
 
 Connect to an Airtable base and perform CRUD operations on a table — create, read, update, delete, and list records. Uses the official Airtable API with `typecast` enabled for flexible field value handling.
-
-> ⚠️ **This node was not tested with a real Airtable account.** This page describes its settings.
 
 <!-- /SECTION: header -->
 
@@ -67,7 +65,7 @@ The **Airtable Action** node connects to the Airtable API using a personal acces
 | Parameter | Type | Required | Description |
 |-----------|------|----------|-------------|
 | `apiKey` | `string` | ✅ Yes | Airtable personal access token — generate from **airtable.com/create/tokens** |
-| `baseId` | `string` | ✅ Yes | Airtable Base ID — found in the base URL: `airtable.com/{baseId}/{tableId}` |
+| `baseId` | `string` | ✅ Yes | Airtable Base ID — found in the base URL: `airtable.com/{baseId}/{tableId}`. Copy only the part that starts with `app`, not the whole address |
 | `tableName` | `string` | ✅ Yes | Name of the table to operate on (must match exactly as shown in the UI) |
 
 ### Operation Parameters
@@ -111,6 +109,8 @@ The **Airtable Action** node connects to the Airtable API using a personal acces
 | `error` | `Error` | Emitted if the Airtable API call fails |
 
 ### Output Schemas by Operation
+
+The column names of your table become the field names. A column that is empty in a record is left out.
 
 **`Append data to table`**
 
@@ -404,11 +404,11 @@ Fetch a product from an API every hour and add it to Airtable. The values that s
 
 **Solution:** Generate a new personal access token at **airtable.com/create/tokens**. Ensure the token includes the `data.records:read` and `data.records:write` scopes for the target base.
 
-#### `Airtable API error: 404 — Table not found`
+#### `403 - You are not authorized to perform this operation`
 
-**Cause:** The `tableName` does not match any table in the base, or the `baseId` is wrong.
+**Cause:** Airtable sends this error when the table or the record does not exist, and also when the token has no access to the base.
 
-**Solution:** Verify both `baseId` and `tableName` exactly as they appear in Airtable. Both are case-sensitive. The `baseId` starts with `app` and the record IDs start with `rec`.
+**Solution:** Check that `tableName` is written exactly as in Airtable, with the same capitals. Check that the record in `recordId` still exists. Then check that the token has access to the base and has the right scopes.
 
 #### `recordId is required for update operation`
 
@@ -433,7 +433,8 @@ Fetch a product from an API every hour and add it to Airtable. The values that s
 | Code | Message | Solution |
 |------|---------|----------|
 | `401` | Unauthorized | Check API token and scopes |
-| `404` | Not found | Verify `baseId` and `tableName` |
+| `403` | Not authorized | Check `tableName`, `recordId` and the access of the token |
+| `404` | Not found | Check `baseId` |
 | `422` | Unprocessable entity | Invalid field name or value format |
 | `429` | Rate limited | Reduce request frequency — Airtable limits to 5 req/sec per base |
 | `ECONNREFUSED` | Connection refused | Check network access to `api.airtable.com` |
@@ -458,6 +459,7 @@ Fetch a product from an API every hour and add it to Airtable. The values that s
 
 | Version | Date | Changes |
 |---------|------|---------|
+| 1.0.3 | 2026-12-28 | Tested on Fusion. Corrected the errors and explained the base ID |
 | 1.0.2 | 2026-12-28 | Replaced the deprecated `{{ }}` syntax with Expression mode in the examples |
 | 1.0.1 | 2026-12-28 | Corrected the category and the output name. Replaced the example with a small one that has its settings |
 | 1.0.0 | 2026-03-10 | Initial release |
