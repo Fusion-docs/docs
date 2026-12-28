@@ -4,7 +4,7 @@ title: "Airtable Trigger"
 description: "Trigger workflow execution when records are created, updated, or deleted in an Airtable table — uses polling with change detection"
 category: "Triggers & Ingress"
 subcategory: "App & SaaS Webhooks"
-version: "1.0.2"
+version: "1.0.3"
 language: "en"
 last_updated: "2026-12-28"
 author: "Fusion Team"
@@ -28,8 +28,6 @@ related_nodes:
 > **Category:** Triggers & Ingress | **Subcategory:** App & SaaS Webhooks | **Type:** Trigger Node
 
 Poll an Airtable table at a configurable interval and trigger a workflow when records are created, updated, or deleted. Uses hash-based change detection to identify what changed between polls.
-
-> ⚠️ **This node was not tested with a real Airtable account.** This page describes its settings.
 
 <!-- /SECTION: header -->
 
@@ -71,7 +69,7 @@ The first poll establishes a baseline and does not fire any triggers. Subsequent
 | Parameter | Type | Required | Description |
 |-----------|------|----------|-------------|
 | `apiKey` | `string` | ✅ Yes | Airtable personal access token — generate from **airtable.com/create/tokens** |
-| `baseId` | `string` | ✅ Yes | Airtable Base ID — found in the base URL: `airtable.com/{baseId}/{tableId}` |
+| `baseId` | `string` | ✅ Yes | Airtable Base ID — found in the base URL: `airtable.com/{baseId}/{tableId}`. Copy only the part that starts with `app`, not the whole address |
 | `tableName` | `string` | ✅ Yes | Name of the table to watch (must match exactly as shown in the UI) |
 
 ### Trigger Parameters
@@ -80,6 +78,8 @@ The first poll establishes a baseline and does not fire any triggers. Subsequent
 |-----------|------|----------|---------|-------------|
 | `triggerOn` | `enum` | ✅ Yes | `new_record` | Which change type triggers the workflow (see below) |
 | `pollingInterval` | `number` | ❌ No | `60` | How often to poll the table, in seconds (1–3600) |
+
+> ⚠️ **Airtable limits the number of API calls.** Each check uses at least one call. The Free plan has 1,000 calls per workspace each month, so a check every 60 seconds uses them in less than a day. Use a longer `pollingInterval`, for example `3600`, and stop the workflow when you do not need it.
 
 ### Trigger Event Types
 
@@ -122,7 +122,6 @@ This is a trigger node — it activates automatically on each polling interval. 
     "Score": 85,
     "Created At": "2026-03-10"
   },
-  "createdTime": "2026-03-10T08:00:00.000Z",
   "eventType": "new_record",
   "timestamp": "2026-03-10T08:01:00.000Z"
 }
@@ -142,8 +141,7 @@ This is a trigger node — it activates automatically on each polling interval. 
 | Field | Type | Description |
 |-------|------|-------------|
 | `recordId` | `string` | Airtable record ID (`recXXXXXXXXXXXXXX`) |
-| `fields` | `object` | All field values of the record at the time of detection |
-| `createdTime` | `string` | ISO timestamp when the record was originally created in Airtable |
+| `fields` | `object` | The field values of the record when the change was detected. Empty fields are left out |
 | `eventType` | `string` | One of `new_record`, `updated_record`, `deleted_record` |
 | `timestamp` | `string` | ISO timestamp when the change was detected by the node |
 
@@ -190,7 +188,6 @@ Fire a workflow whenever a new row is added to the table.
     "Status": "New",
     "Score": 72
   },
-  "createdTime": "2026-03-10T10:30:00.000Z",
   "eventType": "new_record",
   "timestamp": "2026-03-10T10:31:00.000Z"
 }
@@ -377,18 +374,19 @@ Trigger a welcome email workflow whenever a new lead is added to an Airtable tab
 
 **Solution:** This is a known limitation of poll-based change detection. Deleted records can only be detected if the node saw them in a previous poll within the same session.
 
-#### `airtable_error: 404 — Table not found`
+#### `403 - You are not authorized to perform this operation`
 
-**Cause:** `tableName` does not match any table in the specified base, or `baseId` is incorrect.
+**Cause:** Airtable sends this error when the table or the record does not exist, and also when the token has no access to the base.
 
-**Solution:** Verify `baseId` and `tableName` exactly as they appear in Airtable. Both are case-sensitive.
+**Solution:** Check that `tableName` is written exactly as in Airtable, with the same capitals. Then check that the token has access to the base and has the right scopes.
 
 ### Error Codes
 
 | Code | Message | Solution |
 |------|---------|----------|
 | `401` | Unauthorized | Check API token and scopes |
-| `404` | Not found | Verify `baseId` and `tableName` |
+| `403` | Not authorized | Check `tableName` and the access of the token |
+| `404` | Not found | Check `baseId` |
 | `429` | Rate limited | Increase `pollingInterval` |
 | `ECONNREFUSED` | Connection refused | Check network access to `api.airtable.com` |
 
@@ -413,6 +411,7 @@ Trigger a welcome email workflow whenever a new lead is added to an Airtable tab
 
 | Version | Date | Changes |
 |---------|------|---------|
+| 1.0.3 | 2026-12-28 | Tested on Fusion. Corrected the output and the errors, and added the Airtable call limit |
 | 1.0.2 | 2026-12-28 | Replaced the deprecated `{{ }}` syntax with Expression mode in the examples |
 | 1.0.1 | 2026-12-28 | Corrected the category. Added the settings to the example |
 | 1.0.0 | 2026-03-10 | Initial release |
