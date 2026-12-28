@@ -2,11 +2,11 @@
 node_id: "action-node"
 title: "Airtable Action"
 description: "Create, read, update, delete, and list records in Airtable tables using the official Airtable API"
-category: "data"
-subcategory: "databases"
-version: "1.0.0"
+category: "Databases & Memory"
+subcategory: "Data Platforms"
+version: "1.0.1"
 language: "en"
-last_updated: "2026-03-10"
+last_updated: "2026-12-28"
 author: "Fusion Team"
 tags:
   - airtable
@@ -24,9 +24,11 @@ related_nodes:
 <!-- SECTION: header -->
 # Airtable Action
 
-> **Category:** Data | **Type:** Action Node
+> **Category:** Databases & Memory | **Subcategory:** Data Platforms | **Type:** Action Node
 
 Connect to an Airtable base and perform CRUD operations on a table — create, read, update, delete, and list records. Uses the official Airtable API with `typecast` enabled for flexible field value handling.
+
+> ⚠️ **This node was not tested with a real Airtable account.** This page describes its settings.
 
 <!-- /SECTION: header -->
 
@@ -105,7 +107,7 @@ The **Airtable Action** node connects to the Airtable API using a personal acces
 
 | Output | Type | Description |
 |--------|------|-------------|
-| `output` | `object \| array` | Result of the executed operation |
+| `success` | `object \| array` | Result of the executed operation |
 | `error` | `Error` | Emitted if the Airtable API call fails |
 
 ### Output Schemas by Operation
@@ -326,8 +328,14 @@ Remove a record from the table.
 
 ```fusion-workflow
 src: example.workflow.json
-title: Append and inspect records in Airtable
+title: Add a record to Airtable
 ```
+
+1. Open the **Airtable Action** node and fill in `apiKey`, `baseId` and `tableName`.
+2. Change `recordData` to match the fields of your table, and save.
+3. Start the workflow and fire the **Manual Trigger**.
+
+The new record should appear in your table. The **Log** node shows it too.
 
 ### Sample Workflow: Sync External API Data to Airtable
 
@@ -448,6 +456,7 @@ Fetch product data from an API every hour and append new records to Airtable.
 
 | Version | Date | Changes |
 |---------|------|---------|
+| 1.0.1 | 2026-12-28 | Corrected the category and the output name. Replaced the example with a small one that has its settings |
 | 1.0.0 | 2026-03-10 | Initial release |
 
 <!-- /SECTION: changelog -->
