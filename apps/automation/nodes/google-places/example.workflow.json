@@ -1,0 +1,149 @@
+{
+  "name": "Search museums in Rabat",
+  "variables": {},
+  "secretNames": [],
+  "nodes": [
+    {
+      "position": {
+        "x": 120,
+        "y": 120
+      },
+      "width": 72,
+      "height": 72,
+      "measured": {
+        "width": 72,
+        "height": 72
+      },
+      "id": "na066b98dbf67a0f1221a807",
+      "type": "trigger",
+      "data": {
+        "description": "Triggers the workflow manually.",
+        "showRunningStatus": false,
+        "name": "manual-trigger",
+        "label": "Manual Trigger",
+        "inputs": {},
+        "outputs": {
+          "success": {
+            "label": "Success",
+            "isConnectable": null
+          },
+          "error": {
+            "label": "Error",
+            "isConnectable": null
+          }
+        },
+        "parameters": {},
+        "defaultOutput": null
+      },
+      "inputs": null,
+      "outputs": null
+    },
+    {
+      "position": {
+        "x": 320,
+        "y": 120
+      },
+      "width": 72,
+      "height": 72,
+      "measured": {
+        "width": 72,
+        "height": 72
+      },
+      "id": "n95d275bf8d4b7886cc73542",
+      "type": "action",
+      "data": {
+        "description": "Search places with Google Places.",
+        "showRunningStatus": true,
+        "name": "google-places",
+        "label": "Search Museums",
+        "inputs": {
+          "input": {
+            "label": "Input"
+          }
+        },
+        "outputs": {
+          "success": {
+            "label": "Success",
+            "isConnectable": null
+          },
+          "error": {
+            "label": "Error",
+            "isConnectable": null
+          }
+        },
+        "parameters": {
+          "clientId": "",
+          "clientSecret": "",
+          "redirectUri": "http://localhost",
+          "refreshToken": "",
+          "accessToken": "",
+          "operation": "searchText",
+          "searchTextQuery": "Museums in Rabat, Morocco",
+          "searchTextData": {
+            "includedType": "museum",
+            "maxResultCount": 5,
+            "languageCode": "en",
+            "regionCode": "MA",
+            "rankPreference": "RELEVANCE"
+          }
+        },
+        "defaultOutput": null
+      },
+      "inputs": null,
+      "outputs": null
+    },
+    {
+      "position": {
+        "x": 520,
+        "y": 128
+      },
+      "dragHandle": ".drag-handle__custom",
+      "measured": {
+        "width": 352,
+        "height": 87
+      },
+      "id": "n0d3302a77d36ddde7f0ab72",
+      "type": "display",
+      "data": {
+        "description": "Logs the input data to the console.",
+        "showRunningStatus": false,
+        "name": "log",
+        "label": "Log",
+        "inputs": {
+          "input": {
+            "label": "Input"
+          }
+        },
+        "outputs": {
+          "success": {
+            "label": "Success",
+            "isConnectable": false
+          }
+        },
+        "parameters": {},
+        "defaultOutput": null
+      },
+      "inputs": null,
+      "outputs": null
+    }
+  ],
+  "connections": [
+    {
+      "type": "directed",
+      "id": "xy-edge__na066b98dbf67a0f1221a807success-n95d275bf8d4b7886cc73542input",
+      "source": "na066b98dbf67a0f1221a807",
+      "target": "n95d275bf8d4b7886cc73542",
+      "sourceHandle": "success",
+      "targetHandle": "input"
+    },
+    {
+      "type": "directed",
+      "id": "xy-edge__n95d275bf8d4b7886cc73542success-n0d3302a77d36ddde7f0ab72input",
+      "source": "n95d275bf8d4b7886cc73542",
+      "target": "n0d3302a77d36ddde7f0ab72",
+      "sourceHandle": "success",
+      "targetHandle": "input"
+    }
+  ],
+  "tracingEnabled": true
+}
