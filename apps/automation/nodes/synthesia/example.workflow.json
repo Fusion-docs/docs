@@ -1,0 +1,145 @@
+{
+  "name": "Create a test video with Synthesia",
+  "variables": {},
+  "secretNames": [],
+  "nodes": [
+    {
+      "position": {
+        "x": 120,
+        "y": 120
+      },
+      "width": 72,
+      "height": 72,
+      "measured": {
+        "width": 72,
+        "height": 72
+      },
+      "id": "nfcbfcd66b24fd9d493ce1bf",
+      "type": "trigger",
+      "data": {
+        "description": "Triggers the workflow manually.",
+        "showRunningStatus": false,
+        "name": "manual-trigger",
+        "label": "Manual Trigger",
+        "inputs": {},
+        "outputs": {
+          "success": {
+            "label": "Success",
+            "isConnectable": null
+          },
+          "error": {
+            "label": "Error",
+            "isConnectable": null
+          }
+        },
+        "parameters": {},
+        "defaultOutput": null
+      },
+      "inputs": null,
+      "outputs": null
+    },
+    {
+      "position": {
+        "x": 320,
+        "y": 120
+      },
+      "width": 72,
+      "height": 72,
+      "measured": {
+        "width": 72,
+        "height": 72
+      },
+      "id": "n6af5dcc0675f01074f96c19",
+      "type": "action",
+      "data": {
+        "description": "Generate avatar videos using Synthesia API.",
+        "showRunningStatus": true,
+        "name": "synthesia",
+        "label": "Synthesia: Generate Avatar Video",
+        "inputs": {
+          "input": {
+            "label": "Input"
+          }
+        },
+        "outputs": {
+          "success": {
+            "label": "Success",
+            "isConnectable": null
+          },
+          "error": {
+            "label": "Error",
+            "isConnectable": null
+          }
+        },
+        "parameters": {
+          "apiKey": "",
+          "input": [
+            {
+              "scriptText": "Hello and welcome!",
+              "avatar": "anna_costume1_cameraA",
+              "background": "green_screen"
+            }
+          ],
+          "test": true,
+          "title": "Welcome"
+        },
+        "defaultOutput": null
+      },
+      "inputs": null,
+      "outputs": null
+    },
+    {
+      "position": {
+        "x": 520,
+        "y": 128
+      },
+      "dragHandle": ".drag-handle__custom",
+      "measured": {
+        "width": 352,
+        "height": 87
+      },
+      "id": "n5b733e6612a7ea58607c8a6",
+      "type": "display",
+      "data": {
+        "description": "Logs the input data to the console.",
+        "showRunningStatus": false,
+        "name": "log",
+        "label": "Log",
+        "inputs": {
+          "input": {
+            "label": "Input"
+          }
+        },
+        "outputs": {
+          "success": {
+            "label": "Success",
+            "isConnectable": false
+          }
+        },
+        "parameters": {},
+        "defaultOutput": null
+      },
+      "inputs": null,
+      "outputs": null
+    }
+  ],
+  "connections": [
+    {
+      "type": "directed",
+      "id": "xy-edge__nfcbfcd66b24fd9d493ce1bfsuccess-n6af5dcc0675f01074f96c19input",
+      "source": "nfcbfcd66b24fd9d493ce1bf",
+      "target": "n6af5dcc0675f01074f96c19",
+      "sourceHandle": "success",
+      "targetHandle": "input"
+    },
+    {
+      "type": "directed",
+      "id": "xy-edge__n6af5dcc0675f01074f96c19success-n5b733e6612a7ea58607c8a6input",
+      "source": "n6af5dcc0675f01074f96c19",
+      "target": "n5b733e6612a7ea58607c8a6",
+      "sourceHandle": "success",
+      "targetHandle": "input"
+    }
+  ],
+  "tracingEnabled": true
+}
