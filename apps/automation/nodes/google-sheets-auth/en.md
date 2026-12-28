@@ -53,3 +53,18 @@ Validates OAuth credentials and optionally returns token info for the provided a
 `tokenInfo` is `null` when no `accessToken` is provided.
 
 <!-- /SECTION: configuration -->
+
+---
+
+<!-- SECTION: workflow-example -->
+
+## Workflow Integration
+
+### Example Workflow
+
+```fusion-workflow
+src: example.workflow.json
+title: Check the Google credentials
+```
+
+<!-- /SECTION: workflow-example -->
