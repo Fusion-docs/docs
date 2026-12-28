@@ -64,3 +64,18 @@ Polls Google Drive and emits files not seen before by this node instance.
 - `id`, `name`, `mimeType`, `parents`, `createdTime`, `modifiedTime`
 
 <!-- /SECTION: configuration -->
+
+---
+
+<!-- SECTION: workflow-example -->
+
+## Workflow Integration
+
+### Example Workflow
+
+```fusion-workflow
+src: example.workflow.json
+title: Start a workflow on each new Google Drive file
+```
+
+<!-- /SECTION: workflow-example -->
