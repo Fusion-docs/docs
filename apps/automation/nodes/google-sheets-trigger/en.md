@@ -68,3 +68,18 @@ Polls a range and emits new rows appended since the previous poll.
 - Trigger compares current row count vs previous row count to emit only appended rows.
 
 <!-- /SECTION: configuration -->
+
+---
+
+<!-- SECTION: workflow-example -->
+
+## Workflow Integration
+
+### Example Workflow
+
+```fusion-workflow
+src: example.workflow.json
+title: Start a workflow on each new row
+```
+
+<!-- /SECTION: workflow-example -->
