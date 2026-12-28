@@ -6,7 +6,7 @@ category: "actions"
 subcategory: "integrations"
 version: "1.0.0"
 language: "en"
-last_updated: "2026-03-10"
+last_updated: "2026-12-28"
 author: "Fusion Team"
 tags:
   - action
@@ -150,6 +150,17 @@ Add a comment and optionally notify all assignees.
 
 <!-- SECTION: workflow-example -->
 ## Workflow Integration
+
+Once starts a read-only example. ClickUp lists the task names and statuses from a test list, and Log shows the returned tasks.
+
+1. Create a personal API token in ClickUp under **Settings → My Apps**. In Fusion Secrets, save it as `CLICKUP_TEST` and import that secret in the workflow settings. Use an account that can read the test list.
+2. Set **API Token** to `secrets.CLICKUP_TEST`. Choose **Task** as the resource and **Get All** as the operation. Enter the numeric **List ID** of an existing ClickUp test list with a few tasks.
+3. Start the unpublished draft, check Log, then stop the draft. This example does not create or change any tasks.
+
+```fusion-workflow
+src: example.workflow.json
+title: List tasks from a ClickUp list
+```
 
 ### Sample Workflow: Sync Form Submission to Task
 
