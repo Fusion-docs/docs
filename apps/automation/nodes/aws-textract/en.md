@@ -28,6 +28,7 @@ related_nodes:
 
 Extract text, tables, forms, and expense data from scanned documents using AWS Textract.
 
+<!-- SECTION: overview -->
 ### Use Cases
 
 - Extract line-by-line text from scanned forms or receipts.
@@ -157,6 +158,26 @@ Provide **either** `s3Bucket`+`s3Key` **or** `documentBytes` — one of the two 
 ```
 
 <!-- /SECTION: examples -->
+
+---
+
+<!-- SECTION: workflow-example -->
+## Workflow Integration
+
+### Example Workflow
+
+```fusion-workflow
+src: example.workflow.json
+title: Read the text of a document
+```
+
+1. Open the **AWS Textract** node and fill in `accessKeyId` and `secretAccessKey`.
+2. Replace `s3Bucket` and `s3Key` with the location of your own test image.
+3. Save, start the workflow and fire the **Manual Trigger**.
+
+The **Log** node shows the text found. This example was not run, because we had no AWS account.
+
+<!-- /SECTION: workflow-example -->
 
 ---
 
