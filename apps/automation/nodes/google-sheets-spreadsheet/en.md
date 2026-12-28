@@ -69,3 +69,18 @@ Run spreadsheet operations: `createSpreadsheet`, `deleteSpreadsheet`, `addSheet`
 | `deleteDimension`   | `{ replies }`              |
 
 <!-- /SECTION: configuration -->
+
+---
+
+<!-- SECTION: workflow-example -->
+
+## Workflow Integration
+
+### Example Workflow
+
+```fusion-workflow
+src: example.workflow.json
+title: Work with a Google Sheets spreadsheet
+```
+
+<!-- /SECTION: workflow-example -->
