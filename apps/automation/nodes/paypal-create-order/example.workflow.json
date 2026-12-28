@@ -1,0 +1,138 @@
+{
+  "name": "PayPal Create Order example",
+  "nodes": [
+    {
+      "position": {
+        "x": 632.5,
+        "y": 419
+      },
+      "width": 72,
+      "height": 72,
+      "measured": {
+        "width": 72,
+        "height": 72
+      },
+      "id": "a386e4cb-3e78-48f8-806e-16dff6d50e68",
+      "type": "action",
+      "data": {
+        "description": "Creates a PayPal order for payment processing",
+        "showRunningStatus": true,
+        "name": "paypal-create-order",
+        "label": "PayPal Create Order",
+        "inputs": {
+          "input": {
+            "label": "Input"
+          }
+        },
+        "outputs": {
+          "success": {
+            "label": "Success",
+            "isConnectable": null
+          },
+          "error": {
+            "label": "Error",
+            "isConnectable": null
+          }
+        },
+        "parameters": {},
+        "defaultOutput": null
+      },
+      "inputs": null,
+      "outputs": null
+    },
+    {
+      "position": {
+        "x": 475.5,
+        "y": 419
+      },
+      "width": 72,
+      "height": 72,
+      "measured": {
+        "width": 72,
+        "height": 72
+      },
+      "id": "b345dc43-d009-4b0f-bd2a-ecceb156491a",
+      "type": "trigger",
+      "data": {
+        "description": "Starts the workflow exactly once, then stops.",
+        "showRunningStatus": true,
+        "name": "once",
+        "label": "Once",
+        "inputs": {},
+        "outputs": {
+          "success": {
+            "label": "Success",
+            "isConnectable": null
+          },
+          "error": {
+            "label": "Error",
+            "isConnectable": null
+          }
+        },
+        "parameters": {},
+        "defaultOutput": null
+      },
+      "inputs": null,
+      "outputs": null
+    },
+    {
+      "position": {
+        "x": 789.5,
+        "y": 443
+      },
+      "dragHandle": ".drag-handle__custom",
+      "measured": {
+        "width": 352,
+        "height": 87
+      },
+      "id": "98c60365-0fb1-4e71-9c47-2cde2200022f",
+      "type": "display",
+      "data": {
+        "description": "Logs the input data to the console.",
+        "showRunningStatus": false,
+        "name": "log",
+        "label": "Log",
+        "inputs": {
+          "input": {
+            "label": "Input"
+          }
+        },
+        "outputs": {
+          "success": {
+            "label": "Success",
+            "isConnectable": false
+          }
+        },
+        "parameters": {},
+        "defaultOutput": null
+      },
+      "inputs": null,
+      "outputs": null
+    }
+  ],
+  "connections": [
+    {
+      "type": "directed",
+      "id": "xy-edge__w7p98hugnsfjqcq2dtyoif2zsuccess-t27w1rfu81ksds132k22o21oinput",
+      "data": {
+        "isAnimated": false
+      },
+      "source": "b345dc43-d009-4b0f-bd2a-ecceb156491a",
+      "target": "a386e4cb-3e78-48f8-806e-16dff6d50e68",
+      "sourceHandle": "success",
+      "targetHandle": "input"
+    },
+    {
+      "type": "directed",
+      "id": "xy-edge__t27w1rfu81ksds132k22o21osuccess-iursweycbigtksffyo1c9yocinput",
+      "data": {
+        "isAnimated": false
+      },
+      "source": "a386e4cb-3e78-48f8-806e-16dff6d50e68",
+      "target": "98c60365-0fb1-4e71-9c47-2cde2200022f",
+      "sourceHandle": "success",
+      "targetHandle": "input"
+    }
+  ],
+  "tracingEnabled": false
+}
