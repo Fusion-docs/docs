@@ -4,9 +4,9 @@ title: "Wttr.in Weather"
 description: "Get current conditions and weather forecasts for a city using the public wttr.in service."
 category: "Web Search & Information"
 subcategory: "Environment"
-version: "1.0.0"
+version: "1.0.2"
 language: "en"
-last_updated: "2026-08-27"
+last_updated: "2026-12-28"
 author: "Fusion Team"
 tags:
   - weather
@@ -20,7 +20,6 @@ related_nodes:
   - openweathermap
   - weather-search
   - global-solar-atlas
-  - log
 ---
 
 <!-- SECTION: header -->
@@ -44,8 +43,8 @@ The **Wttr.in Weather** node queries wttr.in for a city and returns machine-read
 - **City Weather:** Look up weather using a city name such as `Casablanca`
 - **Current Conditions:** Retrieve temperature, feels-like temperature, humidity, wind, visibility, and weather description when available
 - **Forecast Data:** Return daily and hourly forecast information
-- **JSON Response:** Use wttr.in's machine-readable JSON format for downstream workflow processing
-- **Dynamic Input:** Use a configured `city` or provide a city through the `input` port
+- **JSON Response:** Get JSON that the next nodes can read directly
+- **Dynamic City:** Take the city from another node with an expression
 - **No Credentials Required:** The `wttr` node configuration contains no API key, access token, authorization header, or secret
 
 ### Use Cases
@@ -69,19 +68,29 @@ The **Wttr.in Weather** node queries wttr.in for a city and returns machine-read
 
 | Parameter | Type | Required | Default | Description |
 |-----------|------|----------|---------|-------------|
-| `city` | `string` | Yes | — | City or location to query, for example `Casablanca` |
+| `city` | `string` | Yes | — | City to look up, for example `Casablanca` or `New York` |
+| `format` | `string` | No | `j1` | Answer format. Use `j1` (with the hourly forecast) or `j2` (shorter, without it) |
 
-If `city` is not configured, the node can read a direct string from the incoming `input` value. An incoming object can provide a `city` property.
+`city` cannot be empty: the form does not save without it.
+
+> ⚠️ **Only the JSON formats work.** Text formats of wttr.in, such as `3`, make the node fail, because it can only read JSON.
+
+### Take the City from Another Node
+
+1. Click **Expression** next to `city`.
+2. Type the path to the value, for example `outputs.Pick City.success.city`, where `Pick City` is the label of the other node.
+
+Do not type `{{ input.city }}`: this syntax is deprecated, and the node uses it as plain text. A `city` field in the input does not replace the configured `city`.
 
 ### API Behavior
 
-The node requests the JSON representation of wttr.in weather data:
+The node calls the public wttr.in service:
 
 ```text
-GET https://wttr.in/{city}?format=j1
+GET https://wttr.in/{city}?format={format}
 ```
 
-The `city` value should be URL-encoded when it contains spaces or special characters. No API key or authentication token is required.
+No API key is needed.
 
 <!-- /SECTION: configuration -->
 
@@ -94,49 +103,59 @@ The `city` value should be URL-encoded when it contains spaces or special charac
 
 | Input | Type | Description |
 |-------|------|-------------|
-| `input` | `string` or `object` | A city name or an object containing a `city` field. Used when the configured `city` parameter is empty. |
+| `input` | `any` | Starts the lookup. The content is not used unless an expression reads it. |
 
 ### Success Output
 
-| Output | Type | Description |
-|--------|------|-------------|
-| `success` | `object` | Weather response returned by wttr.in for the requested city |
+| Field | Type | Description |
+|-------|------|-------------|
+| `success` | `boolean` | `true` when the lookup worked |
+| `city` | `string` | The city that was requested |
+| `format` | `string` | The format that was used |
+| `data` | `object` | The weather sent by wttr.in |
 
-Typical JSON response fields include:
+Example (shortened):
 
 ```json
 {
-  "current_condition": [
-    {
-      "temp_C": "22",
-      "temp_F": "72",
-      "FeelsLikeC": "22",
-      "humidity": "45",
-      "weatherDesc": [{ "value": "Partly cloudy" }],
-      "windspeedKmph": "12"
-    }
-  ],
-  "nearest_area": [
-    {
-      "areaName": [{ "value": "Casablanca" }],
-      "country": [{ "value": "Morocco" }]
-    }
-  ],
-  "weather": []
+  "success": true,
+  "city": "Casablanca",
+  "format": "j1",
+  "data": {
+    "current_condition": [
+      {
+        "temp_C": "18",
+        "temp_F": "65",
+        "FeelsLikeC": "17",
+        "humidity": "64",
+        "weatherDesc": [{ "value": "Partly Cloudy " }],
+        "windspeedKmph": "6"
+      }
+    ],
+    "nearest_area": [
+      {
+        "areaName": [{ "value": "Casablanca" }],
+        "country": [{ "value": "Morocco" }]
+      }
+    ],
+    "weather": [
+      {
+        "date": "2026-12-28",
+        "avgtempC": "14"
+      }
+    ]
+  }
 }
 ```
 
-The exact fields and forecast entries depend on the requested location and the upstream response.
+The numbers are sent as text, for example `"18"`.
 
 ### Error Output
 
-Missing or invalid cities, lookup failures, timeouts, and malformed upstream responses are routed to `error`.
-
 ```json
 {
-  "success": false,
-  "error": "Weather lookup failed",
-  "city": "Unknown City"
+  "name": "Error",
+  "message": "Wttr.in request failed: Wttr.in API error: 500"
 }
 ```
 
@@ -163,22 +182,22 @@ Missing or invalid cities, lookup failures, timeouts, and malformed upstream res
 }
 ```
 
-The node handles URL construction for the city value.
+Spaces in the name are accepted.
 
-### Dynamic City from a Previous Node
+### City from Another Node
 
-Pass a city directly through `input`:
-
-```text
-Rabat
-```
-
-Or pass a named object:
+A **Function** node named `Pick City` returns:
 
 ```json
 {
-  "city": "Marrakesh"
+  "city": "Rabat"
 }
+```
+
+In the weather node, switch `city` to **Expression** and type:
+
+```text
+outputs.Pick City.success.city
 ```
 
 ### Extract Current Conditions
@@ -186,7 +205,7 @@ Or pass a named object:
 Use a Function node after the lookup to select a compact weather object:
 
 ```js
-const current = input.current_condition?.[0] || {};
+const current = input.data?.current_condition?.[0] || {};
 return {
   temperatureC: Number(current.temp_C),
   feelsLikeC: Number(current.FeelsLikeC),
@@ -205,9 +224,15 @@ return {
 ### Example Workflow
 
 ```fusion-workflow
-src: example-workflow.json
+src: example.workflow.json
 title: Get weather data for a city
 ```
+
+1. Open the **Wttr.in Weather** node and change `city`.
+2. Save the workflow and start it.
+3. Fire the **Manual Trigger**.
+
+The **Log** node shows the weather. No key is needed.
 
 ### Common Patterns
 
@@ -223,41 +248,35 @@ title: Get weather data for a city
 <!-- SECTION: troubleshooting -->
 ## Troubleshooting
 
-### City is required
+### `Wttr.in API error: 500`
 
-**Cause:** Neither `city` nor a usable incoming `input` value was provided.
+**Cause:** wttr.in does not know the city, or the service has a problem.
 
-**Solution:** Configure a city name, pass a string to `input`, or pass an object with a `city` field.
+**Solution:** Check the spelling of the city. If it is correct, try again later.
 
-### Location not found or ambiguous
+### `Unexpected token ... is not valid JSON`
 
-**Cause:** The city name is misspelled, incomplete, or matches multiple locations.
+**Cause:** `format` is a text format, such as `3`.
 
-**Solution:** Include a country or region when needed, such as `Paris, France` or `Springfield, Illinois`.
+**Solution:** Use `j1` or `j2`.
 
-### Missing forecast fields
+### `city: Invalid string`
 
-**Cause:** The upstream response varies by location and may omit optional fields.
+**Cause:** The expression in `city` did not find a value.
 
-**Solution:** Check that arrays such as `current_condition` and `weather` contain an item before reading nested values.
+**Solution:** Check the node label and the field name in the expression, and check that the other node ran before this one.
 
-### Request failed or timed out
+### The weather is for the wrong place
 
-**Cause:** wttr.in is unavailable, rate-limited, or unreachable from the workflow runtime.
+**Cause:** `{{ ... }}` was typed in `city`, so it was sent as plain text, or several places have the same name.
 
-**Solution:** Retry with backoff, avoid sending bursts of requests, and inspect the `error` output.
+**Solution:** Use **Expression** mode to read a value from another node. For a common name, check `data.nearest_area` in the result.
 
-### Unexpected temperature or numeric values
+### A calculation with the temperature is wrong
 
-**Cause:** wttr.in commonly returns weather measurements as strings, and some fields may be empty.
+**Cause:** wttr.in sends numbers as text.
 
-**Solution:** Convert values explicitly in downstream logic and handle missing or non-numeric fields safely.
-
-### Authentication question
-
-**Cause:** The node appears to require an API credential.
-
-**Solution:** No credential is configured or required for the public wttr.in service.
+**Solution:** Convert them first, for example `Number(current.temp_C)`.
 
 <!-- /SECTION: troubleshooting -->
 
@@ -279,6 +298,8 @@ title: Get weather data for a city
 
 | Version | Date | Changes |
 |---------|------|---------|
+| 1.0.2 | 2026-12-28 | Tested on Fusion. Added the `format` parameter, corrected the output, the errors and how to use a city from another node |
+| 1.0.1 | 2026-12-28 | Replaced the example with a clean one, removed a link to a page that does not exist |
 | 1.0.0 | 2026-08-27 | Initial documentation |
 
 <!-- /SECTION: changelog -->
