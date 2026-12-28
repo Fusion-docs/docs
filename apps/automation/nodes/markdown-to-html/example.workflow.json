@@ -1,0 +1,103 @@
+[
+  {
+    "name": "Markdown to HTML Converter",
+    "variables": {},
+    "secretNames": [],
+    "nodes": [
+      {
+        "position": {
+          "x": 911,
+          "y": 423.5
+        },
+        "width": 72,
+        "height": 72,
+        "measured": {
+          "width": 72,
+          "height": 72
+        },
+        "selected": true,
+        "id": "go39e5v7ij30mpfkl7c6woym",
+        "type": "action",
+        "data": {
+          "description": "Convert Markdown to HTML, with GitHub Flavored Markdown support and HTML sanitization.",
+          "showRunningStatus": true,
+          "name": "markdown-to-html",
+          "label": "Markdown to HTML Converter",
+          "inputs": {
+            "input": {
+              "label": "Input"
+            }
+          },
+          "outputs": {
+            "success": {
+              "label": "Success",
+              "isConnectable": null
+            },
+            "error": {
+              "label": "Error",
+              "isConnectable": null
+            }
+          },
+          "parameters": {
+            "markdown": "# Fusion Automation\n\nThis is a **test document** with *italic text*.\n\n## Features\n\n- Node testing\n- Documentation\n- Workflow validation\n\n| Node | Status |\n| --- | --- |\n| JWT | Done |\n| Markdown | In progress |\n\n[Visit Fusion AI](https://cloud.fusion-ai.com)",
+            "sanitize": true,
+            "gfm": true,
+            "breaks": false
+          },
+          "defaultOutput": null
+        },
+        "inputs": null,
+        "outputs": null
+      },
+      {
+        "position": {
+          "x": 695,
+          "y": 422.5
+        },
+        "width": 72,
+        "height": 72,
+        "measured": {
+          "width": 72,
+          "height": 72
+        },
+        "selected": false,
+        "id": "ddit269drsfmlwn1dadppv3o",
+        "type": "trigger",
+        "data": {
+          "description": "Triggers the workflow manually.",
+          "showRunningStatus": false,
+          "name": "manual-trigger",
+          "label": "Manual Trigger",
+          "inputs": {},
+          "outputs": {
+            "success": {
+              "label": "Success",
+              "isConnectable": null
+            },
+            "error": {
+              "label": "Error",
+              "isConnectable": null
+            }
+          },
+          "parameters": {},
+          "defaultOutput": null
+        },
+        "inputs": null,
+        "outputs": null
+      }
+    ],
+    "connections": [
+      {
+        "type": "directed",
+        "id": "xy-edge__ddit269drsfmlwn1dadppv3osuccess-go39e5v7ij30mpfkl7c6woyminput",
+        "source": "ddit269drsfmlwn1dadppv3o",
+        "target": "go39e5v7ij30mpfkl7c6woym",
+        "sourceHandle": "success",
+        "targetHandle": "input"
+      }
+    ],
+    "tracingEnabled": true,
+    "productionOf": null,
+    "published": null
+  }
+]
