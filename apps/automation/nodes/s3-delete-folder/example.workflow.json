@@ -1,0 +1,118 @@
+{
+  "name": "S3 Delete Folder",
+  "nodes": [
+    {
+      "id": "start",
+      "type": "trigger",
+      "position": {
+        "x": 0,
+        "y": 20
+      },
+      "data": {
+        "name": "once",
+        "label": "Once",
+        "parameters": {},
+        "inputs": {},
+        "outputs": {
+          "success": {
+            "label": "Success"
+          },
+          "error": {
+            "label": "Error"
+          }
+        },
+        "description": "Starts the workflow once."
+      }
+    },
+    {
+      "id": "del",
+      "type": "action",
+      "position": {
+        "x": 175,
+        "y": 20
+      },
+      "data": {
+        "name": "s3-delete-folder",
+        "label": "S3 Delete Folder",
+        "parameters": {},
+        "inputs": {
+          "input": {
+            "label": "Input"
+          }
+        },
+        "outputs": {
+          "success": {
+            "label": "Success"
+          },
+          "error": {
+            "label": "Error"
+          }
+        },
+        "description": "Deletes only the objects under the configured disposable prefix."
+      }
+    },
+    {
+      "id": "log",
+      "type": "display",
+      "position": {
+        "x": 350,
+        "y": 20
+      },
+      "data": {
+        "name": "log",
+        "label": "Show folder deletion result",
+        "parameters": {},
+        "inputs": {
+          "input": {
+            "label": "Input"
+          }
+        },
+        "outputs": {
+          "success": {
+            "label": "Success"
+          },
+          "error": {
+            "label": "Error"
+          }
+        },
+        "description": "Reports how many objects were deleted for the selected prefix."
+      }
+    }
+  ],
+  "connections": [
+    {
+      "id": "e0",
+      "type": "directed",
+      "source": "start",
+      "target": "del",
+      "sourceHandle": "success",
+      "targetHandle": "input",
+      "data": {
+        "isAnimated": false
+      }
+    },
+    {
+      "id": "e1",
+      "type": "directed",
+      "source": "del",
+      "target": "log",
+      "sourceHandle": "success",
+      "targetHandle": "input",
+      "data": {
+        "isAnimated": false
+      }
+    },
+    {
+      "id": "e2",
+      "type": "directed",
+      "source": "del",
+      "target": "log",
+      "sourceHandle": "error",
+      "targetHandle": "input",
+      "data": {
+        "isAnimated": false
+      }
+    }
+  ],
+  "tracingEnabled": false
+}
