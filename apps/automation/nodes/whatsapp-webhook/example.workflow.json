@@ -1,0 +1,89 @@
+{
+  "name": "Receive WhatsApp webhook events",
+  "variables": {},
+  "secretNames": [],
+  "nodes": [
+    {
+      "position": {
+        "x": 120,
+        "y": 120
+      },
+      "width": 72,
+      "height": 72,
+      "measured": {
+        "width": 72,
+        "height": 72
+      },
+      "id": "3e2ab191b5c948a18ebb8a8f",
+      "type": "trigger",
+      "data": {
+        "description": "Receives WhatsApp webhook events from Meta WhatsApp Business API. Handles webhook verification and forwards all incoming webhook payloads.",
+        "showRunningStatus": false,
+        "name": "whatsapp-webhook",
+        "label": "WhatsApp Webhook",
+        "inputs": {},
+        "outputs": {
+          "success": {
+            "label": "Success",
+            "isConnectable": null
+          },
+          "error": {
+            "label": "Error",
+            "isConnectable": null
+          }
+        },
+        "parameters": {
+          "whatsappToken": ""
+        },
+        "defaultOutput": null
+      },
+      "inputs": null,
+      "outputs": null
+    },
+    {
+      "position": {
+        "x": 320,
+        "y": 110
+      },
+      "dragHandle": ".drag-handle__custom",
+      "measured": {
+        "width": 352,
+        "height": 87
+      },
+      "id": "791e6314202ec6ed3bb9e597",
+      "type": "display",
+      "data": {
+        "description": "Logs the input data to the console.",
+        "showRunningStatus": false,
+        "name": "log",
+        "label": "Log",
+        "inputs": {
+          "input": {
+            "label": "Input"
+          }
+        },
+        "outputs": {
+          "success": {
+            "label": "Success",
+            "isConnectable": false
+          }
+        },
+        "parameters": {},
+        "defaultOutput": null
+      },
+      "inputs": null,
+      "outputs": null
+    }
+  ],
+  "connections": [
+    {
+      "type": "directed",
+      "id": "xy-edge__3e2ab191b5c948a18ebb8a8fsuccess-791e6314202ec6ed3bb9e597input",
+      "source": "3e2ab191b5c948a18ebb8a8f",
+      "target": "791e6314202ec6ed3bb9e597",
+      "sourceHandle": "success",
+      "targetHandle": "input"
+    }
+  ],
+  "tracingEnabled": true
+}
