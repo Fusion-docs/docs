@@ -1,0 +1,161 @@
+{
+  "name": "Read a Google Analytics report",
+  "variables": {},
+  "secretNames": [],
+  "nodes": [
+    {
+      "position": {
+        "x": 120,
+        "y": 120
+      },
+      "width": 72,
+      "height": 72,
+      "measured": {
+        "width": 72,
+        "height": 72
+      },
+      "id": "n5eafd3a3f91b68659772b2e",
+      "type": "trigger",
+      "data": {
+        "description": "Triggers the workflow manually.",
+        "showRunningStatus": false,
+        "name": "manual-trigger",
+        "label": "Manual Trigger",
+        "inputs": {},
+        "outputs": {
+          "success": {
+            "label": "Success",
+            "isConnectable": null
+          },
+          "error": {
+            "label": "Error",
+            "isConnectable": null
+          }
+        },
+        "parameters": {},
+        "defaultOutput": null
+      },
+      "inputs": null,
+      "outputs": null
+    },
+    {
+      "position": {
+        "x": 320,
+        "y": 120
+      },
+      "width": 72,
+      "height": 72,
+      "measured": {
+        "width": 72,
+        "height": 72
+      },
+      "id": "ndb48a2ec219c63aae3222cc",
+      "type": "action",
+      "data": {
+        "description": "Access Google Analytics 4 (GA4) report data, run reports, and manage audience exports",
+        "showRunningStatus": true,
+        "name": "google-analytics",
+        "label": "Google Analytics",
+        "inputs": {
+          "input": {
+            "label": "Input"
+          }
+        },
+        "outputs": {
+          "success": {
+            "label": "Success",
+            "isConnectable": null
+          },
+          "error": {
+            "label": "Error",
+            "isConnectable": null
+          }
+        },
+        "parameters": {
+          "clientId": "",
+          "clientSecret": "",
+          "redirectUri": "https://developers.google.com/oauthplayground",
+          "refreshToken": "",
+          "accessToken": "",
+          "operation": "runReport",
+          "property": "properties/123456789",
+          "reportRequest": {
+            "dateRanges": [
+              {
+                "startDate": "7daysAgo",
+                "endDate": "today"
+              }
+            ],
+            "dimensions": [
+              {
+                "name": "country"
+              }
+            ],
+            "metrics": [
+              {
+                "name": "activeUsers"
+              }
+            ],
+            "limit": 10
+          }
+        },
+        "defaultOutput": null
+      },
+      "inputs": null,
+      "outputs": null
+    },
+    {
+      "position": {
+        "x": 520,
+        "y": 128
+      },
+      "dragHandle": ".drag-handle__custom",
+      "measured": {
+        "width": 352,
+        "height": 87
+      },
+      "id": "n1b054a362d300c066dcdea9",
+      "type": "display",
+      "data": {
+        "description": "Logs the input data to the console.",
+        "showRunningStatus": false,
+        "name": "log",
+        "label": "Log",
+        "inputs": {
+          "input": {
+            "label": "Input"
+          }
+        },
+        "outputs": {
+          "success": {
+            "label": "Success",
+            "isConnectable": false
+          }
+        },
+        "parameters": {},
+        "defaultOutput": null
+      },
+      "inputs": null,
+      "outputs": null
+    }
+  ],
+  "connections": [
+    {
+      "type": "directed",
+      "id": "xy-edge__n5eafd3a3f91b68659772b2esuccess-ndb48a2ec219c63aae3222ccinput",
+      "source": "n5eafd3a3f91b68659772b2e",
+      "target": "ndb48a2ec219c63aae3222cc",
+      "sourceHandle": "success",
+      "targetHandle": "input"
+    },
+    {
+      "type": "directed",
+      "id": "xy-edge__ndb48a2ec219c63aae3222ccsuccess-n1b054a362d300c066dcdea9input",
+      "source": "ndb48a2ec219c63aae3222cc",
+      "target": "n1b054a362d300c066dcdea9",
+      "sourceHandle": "success",
+      "targetHandle": "input"
+    }
+  ],
+  "tracingEnabled": true
+}
