@@ -1,0 +1,192 @@
+{
+  "name": "Split a short inventory list",
+  "nodes": [
+    {
+      "position": {
+        "x": 0,
+        "y": 200
+      },
+      "width": 72,
+      "height": 72,
+      "measured": {
+        "width": 72,
+        "height": 72
+      },
+      "id": "4d0cff08-8b28-46bd-94d9-7800e6f4983b",
+      "type": "trigger",
+      "data": {
+        "description": "Starts the workflow exactly once, then stops.",
+        "showRunningStatus": true,
+        "name": "once",
+        "label": "Once",
+        "inputs": {},
+        "outputs": {
+          "success": {
+            "label": "Success",
+            "isConnectable": null
+          },
+          "error": {
+            "label": "Error",
+            "isConnectable": null
+          }
+        },
+        "parameters": {},
+        "defaultOutput": null
+      },
+      "inputs": null,
+      "outputs": null
+    },
+    {
+      "position": {
+        "x": 150,
+        "y": 0
+      },
+      "width": 72,
+      "height": 72,
+      "measured": {
+        "width": 72,
+        "height": 72
+      },
+      "id": "7dd5a302-7c11-4198-85ca-5e7feea459fe",
+      "type": "action",
+      "data": {
+        "description": "Executes custom JavaScript code on the input data.",
+        "showRunningStatus": true,
+        "name": "function",
+        "label": "Inventory item input",
+        "inputs": {
+          "input": {
+            "label": "Input"
+          }
+        },
+        "outputs": {
+          "success": {
+            "label": "Success",
+            "isConnectable": null
+          },
+          "error": {
+            "label": "Error",
+            "isConnectable": null
+          }
+        },
+        "parameters": {},
+        "defaultOutput": null
+      },
+      "inputs": null,
+      "outputs": null
+    },
+    {
+      "position": {
+        "x": 330,
+        "y": 0
+      },
+      "width": 72,
+      "height": 72,
+      "measured": {
+        "width": 72,
+        "height": 72
+      },
+      "id": "06f8c42b-19b4-45ab-b490-ba1760f8983c",
+      "type": "utility",
+      "data": {
+        "description": "Emits each item from an input array in sequence.",
+        "showRunningStatus": true,
+        "name": "split-items",
+        "label": "Inventory item node",
+        "inputs": {
+          "input": {
+            "label": "Input"
+          }
+        },
+        "outputs": {
+          "item": {
+            "label": "Item",
+            "isConnectable": null
+          },
+          "done": {
+            "label": "Done",
+            "isConnectable": null
+          },
+          "error": {
+            "label": "Error",
+            "isConnectable": null
+          }
+        },
+        "parameters": {},
+        "defaultOutput": null
+      },
+      "inputs": null,
+      "outputs": null
+    },
+    {
+      "position": {
+        "x": 530,
+        "y": 0
+      },
+      "dragHandle": ".drag-handle__custom",
+      "measured": {
+        "width": 352,
+        "height": 87
+      },
+      "id": "1d88cb5f-5d5c-49cf-8993-cc5f6595675e",
+      "type": "display",
+      "data": {
+        "description": "Logs the input data to the console.",
+        "showRunningStatus": false,
+        "name": "log",
+        "label": "Inventory records",
+        "inputs": {
+          "input": {
+            "label": "Input"
+          }
+        },
+        "outputs": {
+          "success": {
+            "label": "Success",
+            "isConnectable": false
+          }
+        },
+        "parameters": {},
+        "defaultOutput": null
+      },
+      "inputs": null,
+      "outputs": null
+    }
+  ],
+  "connections": [
+    {
+      "type": "directed",
+      "id": "fcf89044-b37d-4a43-9427-6c648720203c",
+      "data": {
+        "isAnimated": false
+      },
+      "source": "4d0cff08-8b28-46bd-94d9-7800e6f4983b",
+      "target": "7dd5a302-7c11-4198-85ca-5e7feea459fe",
+      "sourceHandle": "success",
+      "targetHandle": "input"
+    },
+    {
+      "type": "directed",
+      "id": "506b48f3-9aff-4760-bd5b-bbe7c3af7a57",
+      "data": {
+        "isAnimated": false
+      },
+      "source": "7dd5a302-7c11-4198-85ca-5e7feea459fe",
+      "target": "06f8c42b-19b4-45ab-b490-ba1760f8983c",
+      "sourceHandle": "success",
+      "targetHandle": "input"
+    },
+    {
+      "type": "directed",
+      "id": "72a32f86-1321-43e5-8678-b6a63c874b82",
+      "data": {
+        "isAnimated": false
+      },
+      "source": "06f8c42b-19b4-45ab-b490-ba1760f8983c",
+      "target": "1d88cb5f-5d5c-49cf-8993-cc5f6595675e",
+      "sourceHandle": "item",
+      "targetHandle": "input"
+    }
+  ],
+  "tracingEnabled": false
+}
