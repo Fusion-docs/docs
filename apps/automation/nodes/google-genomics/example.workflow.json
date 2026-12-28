@@ -1,0 +1,145 @@
+{
+  "name": "List pipeline operations (legacy API)",
+  "variables": {},
+  "secretNames": [],
+  "nodes": [
+    {
+      "position": {
+        "x": 120,
+        "y": 120
+      },
+      "width": 72,
+      "height": 72,
+      "measured": {
+        "width": 72,
+        "height": 72
+      },
+      "id": "n1bde7aa2582ea089b507cf1",
+      "type": "trigger",
+      "data": {
+        "description": "Triggers the workflow manually.",
+        "showRunningStatus": false,
+        "name": "manual-trigger",
+        "label": "Manual Trigger",
+        "inputs": {},
+        "outputs": {
+          "success": {
+            "label": "Success",
+            "isConnectable": null
+          },
+          "error": {
+            "label": "Error",
+            "isConnectable": null
+          }
+        },
+        "parameters": {},
+        "defaultOutput": null
+      },
+      "inputs": null,
+      "outputs": null
+    },
+    {
+      "position": {
+        "x": 320,
+        "y": 120
+      },
+      "width": 72,
+      "height": 72,
+      "measured": {
+        "width": 72,
+        "height": 72
+      },
+      "id": "n6d4a764d7f74a4f92439e2e",
+      "type": "action",
+      "data": {
+        "description": "Manage Google Genomics pipeline operations.",
+        "showRunningStatus": true,
+        "name": "google-genomics",
+        "label": "Genomics List Operations",
+        "inputs": {
+          "input": {
+            "label": "Input"
+          }
+        },
+        "outputs": {
+          "success": {
+            "label": "Success",
+            "isConnectable": null
+          },
+          "error": {
+            "label": "Error",
+            "isConnectable": null
+          }
+        },
+        "parameters": {
+          "clientId": "",
+          "clientSecret": "",
+          "redirectUri": "http://localhost",
+          "refreshToken": "",
+          "accessToken": "",
+          "operation": "listOperations",
+          "operationFilters": {
+            "name": "projects/your-project-id",
+            "pageSize": 10
+          }
+        },
+        "defaultOutput": null
+      },
+      "inputs": null,
+      "outputs": null
+    },
+    {
+      "position": {
+        "x": 520,
+        "y": 128
+      },
+      "dragHandle": ".drag-handle__custom",
+      "measured": {
+        "width": 352,
+        "height": 87
+      },
+      "id": "nb4cea38a279dcf00b974545",
+      "type": "display",
+      "data": {
+        "description": "Logs the input data to the console.",
+        "showRunningStatus": false,
+        "name": "log",
+        "label": "Log",
+        "inputs": {
+          "input": {
+            "label": "Input"
+          }
+        },
+        "outputs": {
+          "success": {
+            "label": "Success",
+            "isConnectable": false
+          }
+        },
+        "parameters": {},
+        "defaultOutput": null
+      },
+      "inputs": null,
+      "outputs": null
+    }
+  ],
+  "connections": [
+    {
+      "type": "directed",
+      "id": "xy-edge__n1bde7aa2582ea089b507cf1success-n6d4a764d7f74a4f92439e2einput",
+      "source": "n1bde7aa2582ea089b507cf1",
+      "target": "n6d4a764d7f74a4f92439e2e",
+      "sourceHandle": "success",
+      "targetHandle": "input"
+    },
+    {
+      "type": "directed",
+      "id": "xy-edge__n6d4a764d7f74a4f92439e2esuccess-nb4cea38a279dcf00b974545input",
+      "source": "n6d4a764d7f74a4f92439e2e",
+      "target": "nb4cea38a279dcf00b974545",
+      "sourceHandle": "success",
+      "targetHandle": "input"
+    }
+  ],
+  "tracingEnabled": true
+}
