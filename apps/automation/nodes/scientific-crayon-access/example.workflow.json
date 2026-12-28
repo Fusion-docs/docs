@@ -1,0 +1,153 @@
+{
+  "name": "Search Crayon insights",
+  "variables": {},
+  "secretNames": [],
+  "nodes": [
+    {
+      "position": {
+        "x": 120,
+        "y": 120
+      },
+      "width": 72,
+      "height": 72,
+      "measured": {
+        "width": 72,
+        "height": 72
+      },
+      "id": "na14272c76ac2e8fe451a96b",
+      "type": "trigger",
+      "data": {
+        "description": "Triggers the workflow manually.",
+        "showRunningStatus": false,
+        "name": "manual-trigger",
+        "label": "Manual Trigger",
+        "inputs": {},
+        "outputs": {
+          "success": {
+            "label": "Success",
+            "isConnectable": null
+          },
+          "error": {
+            "label": "Error",
+            "isConnectable": null
+          }
+        },
+        "parameters": {},
+        "defaultOutput": null
+      },
+      "inputs": null,
+      "outputs": null
+    },
+    {
+      "position": {
+        "x": 320,
+        "y": 120
+      },
+      "width": 72,
+      "height": 72,
+      "measured": {
+        "width": 72,
+        "height": 72
+      },
+      "id": "nb67eed417be4c1af4549dca",
+      "type": "action",
+      "data": {
+        "description": "Call the Crayon API.",
+        "showRunningStatus": true,
+        "name": "scientific-crayon-access",
+        "label": "Crayon Search Insights",
+        "inputs": {
+          "input": {
+            "label": "Input"
+          }
+        },
+        "outputs": {
+          "success": {
+            "label": "Success",
+            "isConnectable": null
+          },
+          "error": {
+            "label": "Error",
+            "isConnectable": null
+          }
+        },
+        "parameters": {
+          "apiBaseUrl": "https://app.crayon.co/papi/v1",
+          "endpointPath": "/insights/",
+          "method": "GET",
+          "authType": "apiKeyHeader",
+          "accessToken": "",
+          "apiKey": "",
+          "authHeaderName": "X-API-KEY",
+          "authQueryName": "api_key",
+          "query": "pricing",
+          "limit": 10,
+          "queryParamName": "query",
+          "limitParamName": "limit",
+          "additionalParamsJson": "",
+          "bodyJson": "",
+          "resultsPath": "",
+          "retryAttempts": 4,
+          "retryBaseDelayMs": 3000,
+          "retryMaxDelayMs": 30000
+        },
+        "defaultOutput": null
+      },
+      "inputs": null,
+      "outputs": null
+    },
+    {
+      "position": {
+        "x": 520,
+        "y": 128
+      },
+      "dragHandle": ".drag-handle__custom",
+      "measured": {
+        "width": 352,
+        "height": 87
+      },
+      "id": "n0a7d242e4da57b4ac13d8e6",
+      "type": "display",
+      "data": {
+        "description": "Logs the input data to the console.",
+        "showRunningStatus": false,
+        "name": "log",
+        "label": "Log",
+        "inputs": {
+          "input": {
+            "label": "Input"
+          }
+        },
+        "outputs": {
+          "success": {
+            "label": "Success",
+            "isConnectable": false
+          }
+        },
+        "parameters": {},
+        "defaultOutput": null
+      },
+      "inputs": null,
+      "outputs": null
+    }
+  ],
+  "connections": [
+    {
+      "type": "directed",
+      "id": "xy-edge__na14272c76ac2e8fe451a96bsuccess-nb67eed417be4c1af4549dcainput",
+      "source": "na14272c76ac2e8fe451a96b",
+      "target": "nb67eed417be4c1af4549dca",
+      "sourceHandle": "success",
+      "targetHandle": "input"
+    },
+    {
+      "type": "directed",
+      "id": "xy-edge__nb67eed417be4c1af4549dcasuccess-n0a7d242e4da57b4ac13d8e6input",
+      "source": "nb67eed417be4c1af4549dca",
+      "target": "n0a7d242e4da57b4ac13d8e6",
+      "sourceHandle": "success",
+      "targetHandle": "input"
+    }
+  ],
+  "tracingEnabled": true
+}
