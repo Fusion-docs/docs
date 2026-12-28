@@ -1,0 +1,147 @@
+{
+  "name": "List leads from Zoho CRM",
+  "variables": {},
+  "secretNames": [],
+  "nodes": [
+    {
+      "position": {
+        "x": 120,
+        "y": 120
+      },
+      "width": 72,
+      "height": 72,
+      "measured": {
+        "width": 72,
+        "height": 72
+      },
+      "id": "n4e877c25d9c82267ec9ad56",
+      "type": "trigger",
+      "data": {
+        "description": "Triggers the workflow manually.",
+        "showRunningStatus": false,
+        "name": "manual-trigger",
+        "label": "Manual Trigger",
+        "inputs": {},
+        "outputs": {
+          "success": {
+            "label": "Success",
+            "isConnectable": null
+          },
+          "error": {
+            "label": "Error",
+            "isConnectable": null
+          }
+        },
+        "parameters": {},
+        "defaultOutput": null
+      },
+      "inputs": null,
+      "outputs": null
+    },
+    {
+      "position": {
+        "x": 320,
+        "y": 120
+      },
+      "width": 72,
+      "height": 72,
+      "measured": {
+        "width": 72,
+        "height": 72
+      },
+      "id": "n19676a3105ff400a8f9402c",
+      "type": "action",
+      "data": {
+        "description": "Read, create, update, delete, and search Zoho CRM records.",
+        "showRunningStatus": true,
+        "name": "zoho-crm",
+        "label": "Zoho CRM",
+        "inputs": {
+          "input": {
+            "label": "Input"
+          }
+        },
+        "outputs": {
+          "success": {
+            "label": "Success",
+            "isConnectable": null
+          },
+          "error": {
+            "label": "Error",
+            "isConnectable": null
+          }
+        },
+        "parameters": {
+          "dataCenter": "US",
+          "apiVersion": "v8",
+          "accessToken": "",
+          "refreshToken": "",
+          "clientId": "",
+          "clientSecret": "",
+          "operation": "Get Many Records",
+          "module": "Leads",
+          "fields": "Last_Name,Company,Email",
+          "page": 1,
+          "perPage": 10,
+          "failOnRecordError": true
+        },
+        "defaultOutput": null
+      },
+      "inputs": null,
+      "outputs": null
+    },
+    {
+      "position": {
+        "x": 520,
+        "y": 128
+      },
+      "dragHandle": ".drag-handle__custom",
+      "measured": {
+        "width": 352,
+        "height": 87
+      },
+      "id": "n6aef5d63faee1f90649a34b",
+      "type": "display",
+      "data": {
+        "description": "Logs the input data to the console.",
+        "showRunningStatus": false,
+        "name": "log",
+        "label": "Log",
+        "inputs": {
+          "input": {
+            "label": "Input"
+          }
+        },
+        "outputs": {
+          "success": {
+            "label": "Success",
+            "isConnectable": false
+          }
+        },
+        "parameters": {},
+        "defaultOutput": null
+      },
+      "inputs": null,
+      "outputs": null
+    }
+  ],
+  "connections": [
+    {
+      "type": "directed",
+      "id": "xy-edge__n4e877c25d9c82267ec9ad56success-n19676a3105ff400a8f9402cinput",
+      "source": "n4e877c25d9c82267ec9ad56",
+      "target": "n19676a3105ff400a8f9402c",
+      "sourceHandle": "success",
+      "targetHandle": "input"
+    },
+    {
+      "type": "directed",
+      "id": "xy-edge__n19676a3105ff400a8f9402csuccess-n6aef5d63faee1f90649a34binput",
+      "source": "n19676a3105ff400a8f9402c",
+      "target": "n6aef5d63faee1f90649a34b",
+      "sourceHandle": "success",
+      "targetHandle": "input"
+    }
+  ],
+  "tracingEnabled": true
+}
