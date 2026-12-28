@@ -1,0 +1,109 @@
+{
+  "name": "example salesforce-user",
+  "variables": {},
+  "secrets": {},
+  "nodes": [
+    {
+      "id": "manual-trigger-1",
+      "position": {
+        "x": 120,
+        "y": 180
+      },
+      "type": "trigger",
+      "width": 64,
+      "height": 64,
+      "data": {
+        "name": "manual-trigger",
+        "label": "Manual Trigger",
+        "inputs": {},
+        "outputs": {
+          "success": {
+            "label": "Success"
+          },
+          "error": {
+            "label": "Error"
+          }
+        },
+        "description": "Triggers the workflow manually.",
+        "showRunningStatus": false,
+        "parameters": {}
+      }
+    },
+    {
+      "id": "salesforce-user-1",
+      "position": {
+        "x": 340,
+        "y": 180
+      },
+      "type": "action",
+      "width": 64,
+      "height": 64,
+      "data": {
+        "name": "salesforce-user",
+        "label": "Salesforce - User",
+        "inputs": {
+          "input": {
+            "label": "Input"
+          }
+        },
+        "outputs": {
+          "success": {
+            "label": "Success"
+          },
+          "error": {
+            "label": "Error"
+          }
+        },
+        "description": "Fetch single users, list users, and view User object summary.",
+        "showRunningStatus": true,
+        "parameters": {}
+      }
+    },
+    {
+      "id": "log-1",
+      "position": {
+        "x": 560,
+        "y": 180
+      },
+      "type": "display",
+      "width": 64,
+      "height": 64,
+      "data": {
+        "name": "log",
+        "label": "Log",
+        "inputs": {
+          "input": {
+            "label": "Input"
+          }
+        },
+        "outputs": {
+          "success": {
+            "label": "Success"
+          }
+        },
+        "description": "Logs the input data to the console.",
+        "showRunningStatus": false,
+        "parameters": {}
+      }
+    }
+  ],
+  "connections": [
+    {
+      "id": "edge-manual-trigger-1-salesforce-user-1",
+      "type": "directed",
+      "source": "manual-trigger-1",
+      "sourceHandle": "success",
+      "target": "salesforce-user-1",
+      "targetHandle": "input"
+    },
+    {
+      "id": "edge-salesforce-user-1-log-1",
+      "type": "directed",
+      "source": "salesforce-user-1",
+      "sourceHandle": "success",
+      "target": "log-1",
+      "targetHandle": "input"
+    }
+  ],
+  "tracingEnabled": true
+}
