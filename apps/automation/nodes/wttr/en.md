@@ -4,9 +4,9 @@ title: "Wttr.in Weather"
 description: "Get current conditions and weather forecasts for a city using the public wttr.in service."
 category: "Web Search & Information"
 subcategory: "Environment"
-version: "1.0.0"
+version: "1.0.1"
 language: "en"
-last_updated: "2026-08-27"
+last_updated: "2026-12-28"
 author: "Fusion Team"
 tags:
   - weather
@@ -20,7 +20,6 @@ related_nodes:
   - openweathermap
   - weather-search
   - global-solar-atlas
-  - log
 ---
 
 <!-- SECTION: header -->
@@ -29,6 +28,8 @@ related_nodes:
 > **Category:** Web Search & Information | **Subcategory:** Environment | **Type:** Action Node
 
 Get current weather conditions and forecast information for a city using the public wttr.in weather service.
+
+> ⚠️ **The example was not run with the current version of this node.**
 
 <!-- /SECTION: header -->
 
@@ -205,9 +206,15 @@ return {
 ### Example Workflow
 
 ```fusion-workflow
-src: example-workflow.json
+src: example.workflow.json
 title: Get weather data for a city
 ```
+
+1. Open the **Wttr.in Weather** node and change `city`.
+2. Save the workflow and start it.
+3. Fire the **Manual Trigger**.
+
+The **Log** node shows the weather. No key is needed.
 
 ### Common Patterns
 
@@ -279,6 +286,7 @@ title: Get weather data for a city
 
 | Version | Date | Changes |
 |---------|------|---------|
+| 1.0.1 | 2026-12-28 | Replaced the example with a clean one, removed a link to a page that does not exist |
 | 1.0.0 | 2026-08-27 | Initial documentation |
 
 <!-- /SECTION: changelog -->
