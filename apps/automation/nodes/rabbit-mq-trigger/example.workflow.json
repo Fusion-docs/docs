@@ -1,0 +1,97 @@
+{
+  "name": "Read messages from RabbitMQ",
+  "variables": {},
+  "secretNames": [],
+  "nodes": [
+    {
+      "position": {
+        "x": 120,
+        "y": 120
+      },
+      "width": 72,
+      "height": 72,
+      "measured": {
+        "width": 72,
+        "height": 72
+      },
+      "id": "n1911ca8b85922fa425b0a85",
+      "type": "trigger",
+      "data": {
+        "description": "Triggers when messages arrive in RabbitMQ queue",
+        "showRunningStatus": true,
+        "name": "rabbit-mq-trigger",
+        "label": "RabbitMQ Trigger",
+        "inputs": {},
+        "outputs": {
+          "success": {
+            "label": "Success",
+            "isConnectable": null
+          },
+          "error": {
+            "label": "Error",
+            "isConnectable": null
+          }
+        },
+        "parameters": {
+          "host": "",
+          "port": 5672,
+          "username": "",
+          "password": "",
+          "queue": "fusion-test",
+          "prefetch": 1,
+          "noAck": false,
+          "autoCreateQueue": true,
+          "durable": true
+        },
+        "defaultOutput": null
+      },
+      "inputs": null,
+      "outputs": null
+    },
+    {
+      "position": {
+        "x": 320,
+        "y": 128
+      },
+      "dragHandle": ".drag-handle__custom",
+      "measured": {
+        "width": 352,
+        "height": 87
+      },
+      "id": "nf4ef1a4045cc6f566dfab92",
+      "type": "display",
+      "data": {
+        "description": "Logs the input data to the console.",
+        "showRunningStatus": false,
+        "name": "log",
+        "label": "Log",
+        "inputs": {
+          "input": {
+            "label": "Input"
+          }
+        },
+        "outputs": {
+          "success": {
+            "label": "Success",
+            "isConnectable": false
+          }
+        },
+        "parameters": {},
+        "defaultOutput": null
+      },
+      "inputs": null,
+      "outputs": null
+    }
+  ],
+  "connections": [
+    {
+      "type": "directed",
+      "id": "xy-edge__n1911ca8b85922fa425b0a85success-nf4ef1a4045cc6f566dfab92input",
+      "source": "n1911ca8b85922fa425b0a85",
+      "target": "nf4ef1a4045cc6f566dfab92",
+      "sourceHandle": "success",
+      "targetHandle": "input"
+    }
+  ],
+  "tracingEnabled": true
+}

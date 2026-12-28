@@ -1,22 +1,22 @@
 ---
 node_id: "rabbit-mq-trigger"
 title: "RabbitMQ Trigger"
-description: "Trigger workflow execution when messages arrive in a RabbitMQ queue — supports prefetch, manual ack, and auto queue creation"
-category: "triggers"
-subcategory: "rabbitmq"
-version: "1.0.0"
+description: "Start a workflow each time a message arrives in a RabbitMQ queue."
+category: "Triggers & Ingress"
+subcategory: "Messaging & Event Ingress"
+version: "1.0.1"
 language: "en"
-last_updated: "2026-03-10"
+last_updated: "2026-12-25"
 author: "Fusion Team"
 tags:
   - rabbitmq
   - trigger
   - messaging
   - amqp
-  - consumer
-  - real-time
+  - queue
 related_nodes:
   - rabbit-mq-action
+  - rabbit-mq-publish
   - kafka-trigger
   - redis-subscribe
 ---
@@ -24,9 +24,9 @@ related_nodes:
 <!-- SECTION: header -->
 # RabbitMQ Trigger
 
-> **Category:** Triggers | **Type:** Trigger Node
+> **Category:** Triggers & Ingress | **Subcategory:** Messaging & Event Ingress | **Type:** Trigger Node
 
-Subscribe to a RabbitMQ queue and trigger a workflow execution for every incoming message. Supports prefetch rate limiting, manual acknowledgment, and automatic queue creation.
+Start a workflow each time a message arrives in a RabbitMQ queue. You need a RabbitMQ server and its login details.
 
 <!-- /SECTION: header -->
 
@@ -35,27 +35,15 @@ Subscribe to a RabbitMQ queue and trigger a workflow execution for every incomin
 <!-- SECTION: overview -->
 ## Overview
 
-The **RabbitMQ Trigger** node connects to a RabbitMQ broker as an AMQP consumer and listens to a named queue. Each incoming message triggers a workflow execution, passing the full message payload including content, AMQP properties, routing fields, and a reception timestamp.
+[RabbitMQ](https://www.rabbitmq.com) passes messages between apps. Messages wait in a **queue** until an app reads them.
 
-The node supports manual acknowledgment (`noAck: false`) which ensures that messages are only removed from the queue after successful processing. On processing error, the message is negatively acknowledged (`nack`) and discarded — it will not be requeued.
-
-### Key Features
-
-- **Single Queue Consumer:** Subscribe to one queue per node instance
-- **Prefetch Rate Limiting:** Control how many unacknowledged messages the broker sends at once
-- **Manual Acknowledgment:** Acknowledge or nack messages explicitly after processing
-- **Auto Queue Creation:** Optionally declare the queue on startup if it does not exist
-- **Durable Queue:** Configurable durability for auto-created queues
-- **JSON Auto-Parsing:** Message content is parsed as JSON when possible, otherwise delivered as a raw string
-- **Pause / Resume:** Cancel and restart the consumer without disconnecting from the broker
+The **RabbitMQ Trigger** node listens to one queue. It runs the workflow once for each message, and removes the message from the queue. When it starts, it first reads the messages that were already waiting.
 
 ### Use Cases
 
-- Process orders, events, or jobs dispatched by backend services
-- Build reliable worker workflows with manual ack to avoid message loss
-- React to messages published by the [RabbitMQ Action](./rabbit-mq-action.md) node
-- Implement rate-limited processing pipelines using `prefetch`
-- Fan-in multiple producer services into a single workflow consumer
+- Process orders sent by another app
+- Do slow tasks one by one
+- Receive the messages sent by the [RabbitMQ Publish](/docs/rabbit-mq-publish) node
 
 <!-- /SECTION: overview -->
 
@@ -64,34 +52,36 @@ The node supports manual acknowledgment (`noAck: false`) which ensures that mess
 <!-- SECTION: configuration -->
 ## Configuration
 
-### Connection Parameters
+### Get a RabbitMQ Server
+
+Use your own server, or create a free one:
+
+1. Sign up on [CloudAMQP](https://customer.cloudamqp.com/signup).
+2. Click **Create New Instance** and choose the free **Little Lemur** plan.
+3. Open the instance to see the host, the user, the password and the vhost.
+
+CloudAMQP also shows one long address. Do not paste it in `host`. Split it like this:
+
+```
+amqps://USER:PASSWORD@HOST/VHOST
+```
+
+> ⚠️ Keep the password private. Do not leave it in a workflow you share.
+
+### Parameters
 
 | Parameter | Type | Required | Default | Description |
 |-----------|------|----------|---------|-------------|
-| `host` | `string` | ✅ Yes | — | RabbitMQ broker hostname or IP address |
-| `port` | `number` | ✅ Yes | `5672` | AMQP port (use `5671` for TLS) |
-| `username` | `string` | ✅ Yes | — | RabbitMQ username |
-| `password` | `string` | ✅ Yes | — | RabbitMQ password |
-| `vhost` | `string` | ❌ No | `/` | Virtual host to connect to |
-
-### Consumer Parameters
-
-| Parameter | Type | Required | Default | Description |
-|-----------|------|----------|---------|-------------|
-| `queue` | `string` | ✅ Yes | — | Name of the queue to consume from |
-| `prefetch` | `number` | ❌ No | `1` | Max number of unacknowledged messages to receive at once |
-| `noAck` | `boolean` | ❌ No | `false` | Automatically acknowledge messages without waiting for workflow completion |
-| `autoCreateQueue` | `boolean` | ❌ No | `true` | Declare the queue on startup if it does not already exist |
-| `durable` | `boolean` | ❌ No | `true` | Make the auto-created queue durable |
-
-### `prefetch` Behavior
-
-| Value | Description |
-|-------|-------------|
-| `1` | Process one message at a time — safest for sequential workflows |
-| `> 1` | Allow parallel message processing up to the set limit |
-
-> **Best practice:** Keep `prefetch: 1` unless your workflow is designed for concurrent execution. Higher values improve throughput but require idempotent workflows.
+| `host` | `string` | ✅ Yes | — | Address of the server, without `amqps://`, e.g. `rabbitmq.example.com` |
+| `port` | `number` | ✅ Yes | — | Port of the server, usually `5672` |
+| `username` | `string` | ✅ Yes | — | RabbitMQ user |
+| `password` | `string` | ✅ Yes | — | Password of the user |
+| `vhost` | `string` | ❌ No | — | Virtual host, starting with `/`, e.g. `/production`. Leave it empty for the default one |
+| `queue` | `string` | ✅ Yes | — | Name of the queue to listen to |
+| `prefetch` | `number` | ✅ Yes | `1` | How many messages to take at once before confirming them |
+| `noAck` | `boolean` | ✅ Yes | `false` | Remove each message as soon as it is delivered, without confirming it. Faster, but a failed run loses the message |
+| `autoCreateQueue` | `boolean` | ✅ Yes | `true` | Create the queue if it does not exist |
+| `durable` | `boolean` | ✅ Yes | `true` | When the queue is created, keep it after the server restarts |
 
 <!-- /SECTION: configuration -->
 
@@ -102,49 +92,28 @@ The node supports manual acknowledgment (`noAck: false`) which ensures that mess
 
 ### Inputs
 
-This is a trigger node — it activates automatically when a message arrives on the subscribed queue. It does not accept inputs from other nodes.
+This node has no input. It starts the workflow when a message arrives.
 
 ### Outputs
 
 | Output | Type | Description |
 |--------|------|-------------|
-| `success` | `object` | Emitted for each received message |
-| `error` | `Error` | Emitted on processing errors (message is nacked and discarded) |
+| `success` | `object` | The message received |
+| `error` | `Error` | An error happened |
 
-### Output Schema (`success`)
-
-```json
-{
-  "queue": "orders",
-  "message": {
-    "orderId": "4521",
-    "customerId": "usr-99",
-    "amount": 149.99,
-    "status": "created"
-  },
-  "properties": {
-    "contentType": "application/json",
-    "deliveryMode": 2,
-    "headers": {},
-    "messageId": "msg-abc-123"
-  },
-  "fields": {
-    "deliveryTag": 1,
-    "exchange": "events",
-    "routingKey": "order.created",
-    "redelivered": false
-  },
-  "timestamp": 1741600000123
-}
-```
+### Fields of `success`
 
 | Field | Type | Description |
 |-------|------|-------------|
-| `queue` | `string` | Name of the queue the message was consumed from |
-| `message` | `any` | Message content — auto-parsed as JSON if valid, otherwise raw string |
-| `properties` | `object` | AMQP message properties (`contentType`, `deliveryMode`, `headers`, `messageId`, etc.) |
-| `fields` | `object` | AMQP delivery fields (`deliveryTag`, `exchange`, `routingKey`, `redelivered`) |
-| `timestamp` | `number` | Unix timestamp (ms) when the message was received by the node |
+| `queue` | `string` | Name of the queue |
+| `message` | `any` | The message. JSON is turned into an object, other text stays text |
+| `properties` | `object` | Details set by the sender. `deliveryMode` is `2` for a persistent message |
+| `fields.exchange` | `string` | Exchange the message came through. Empty if it was sent straight to the queue |
+| `fields.routingKey` | `string` | Routing key of the message |
+| `fields.deliveryTag` | `number` | Number of the message since the node started |
+| `fields.redelivered` | `boolean` | `true` if the message was already delivered before |
+| `fields.consumerTag` | `string` | Id of the connection to the queue |
+| `timestamp` | `number` | When the node received the message, in milliseconds |
 
 <!-- /SECTION: inputs-outputs -->
 
@@ -153,19 +122,11 @@ This is a trigger node — it activates automatically when a message arrives on 
 <!-- SECTION: examples -->
 ## Examples
 
-### Example: Basic Consumer — Process One at a Time
+The settings are the same in each example:
 
-Consume from the `orders` queue with manual ack and prefetch of 1.
-
-**Configuration:**
 ```json
 {
-  "host": "rabbitmq.example.com",
-  "port": 5672,
-  "username": "fusion",
-  "password": "secret",
-  "vhost": "/",
-  "queue": "orders",
+  "queue": "fusion-test",
   "prefetch": 1,
   "noAck": false,
   "autoCreateQueue": true,
@@ -173,57 +134,56 @@ Consume from the `orders` queue with manual ack and prefetch of 1.
 }
 ```
 
-**Output (on message received):**
+### Example 1: Receive a Text Message
+
+**Message sent:** `Hello through an exchange`, through an exchange.
+
+**Result:**
+
 ```json
 {
-  "queue": "orders",
-  "message": { "orderId": "4521", "status": "created", "amount": 149.99 },
-  "properties": { "deliveryMode": 2, "contentType": "application/json" },
-  "fields": { "deliveryTag": 1, "routingKey": "orders", "redelivered": false },
-  "timestamp": 1741600000123
+  "queue": "fusion-test",
+  "message": "Hello through an exchange",
+  "properties": {
+    "headers": {},
+    "deliveryMode": 2
+  },
+  "fields": {
+    "consumerTag": "amq.ctag-SlHnB2ZaSAmIMHtoiPiPNQ",
+    "deliveryTag": 2,
+    "redelivered": false,
+    "exchange": "fusion-test",
+    "routingKey": "orders.created"
+  },
+  "timestamp": 1798198016939
 }
 ```
 
----
+### Example 2: Receive a JSON Message
 
-### Example: High-Throughput Consumer
+**Message sent:** `{"orderId":"4521","status":"created"}`, straight to the queue.
 
-Process up to 5 messages in parallel.
+**Result:**
 
-**Configuration:**
 ```json
 {
-  "host": "rabbitmq.example.com",
-  "port": 5672,
-  "username": "fusion",
-  "password": "secret",
-  "queue": "notifications",
-  "prefetch": 5,
-  "noAck": true,
-  "autoCreateQueue": false
-}
-```
-
-> **Note:** With `noAck: true`, messages are acknowledged immediately upon delivery and will not be redelivered on failure. Use only for non-critical, idempotent operations.
-
----
-
-### Example: Consumer with Specific vhost
-
-Connect to a non-default virtual host.
-
-**Configuration:**
-```json
-{
-  "host": "rabbitmq.example.com",
-  "port": 5672,
-  "username": "fusion",
-  "password": "secret",
-  "vhost": "production",
-  "queue": "audit-log",
-  "prefetch": 1,
-  "noAck": false,
-  "durable": true
+  "queue": "fusion-test",
+  "message": {
+    "orderId": "4521",
+    "status": "created"
+  },
+  "properties": {
+    "headers": {},
+    "deliveryMode": 2
+  },
+  "fields": {
+    "consumerTag": "amq.ctag-SlHnB2ZaSAmIMHtoiPiPNQ",
+    "deliveryTag": 3,
+    "redelivered": false,
+    "exchange": "",
+    "routingKey": "fusion-test"
+  },
+  "timestamp": 1798198086686
 }
 ```
 
@@ -234,65 +194,17 @@ Connect to a non-default virtual host.
 <!-- SECTION: workflow-example -->
 ## Workflow Integration
 
-### Sample Workflow: Order Processing Pipeline
+### Example Workflow
 
-Consume orders from RabbitMQ, validate, and save to PostgreSQL.
-
-```json
-{
-  "nodes": [
-    {
-      "id": "mq-consumer",
-      "type": "rabbit-mq-trigger",
-      "position": { "x": 100, "y": 100 },
-      "config": {
-        "host": "rabbitmq.example.com",
-        "port": 5672,
-        "username": "fusion",
-        "password": "secret",
-        "queue": "orders",
-        "prefetch": 1,
-        "noAck": false
-      }
-    },
-    {
-      "id": "validate",
-      "type": "function",
-      "position": { "x": 300, "y": 100 },
-      "config": {
-        "code": "const order = input.message; if (!order.orderId) throw new Error('Missing orderId'); return order;"
-      }
-    },
-    {
-      "id": "save-order",
-      "type": "postgres-action",
-      "position": { "x": 500, "y": 100 },
-      "config": {
-        "host": "db.example.com",
-        "database": "myapp",
-        "tableName": "orders",
-        "operation": "Insert",
-        "insertParams": {
-          "rows": [
-            { "rowName": "order_id", "rowValue": "{{input.orderId}}" },
-            { "rowName": "customer_id", "rowValue": "{{input.customerId}}" },
-            { "rowName": "amount", "rowValue": "{{input.amount}}" },
-            { "rowName": "status", "rowValue": "{{input.status}}" }
-          ]
-        }
-      }
-    }
-  ]
-}
+```fusion-workflow
+src: example.workflow.json
+title: Read messages from RabbitMQ
 ```
 
-### Common Patterns
-
-- **Reliable Worker:** RabbitMQ Trigger (noAck: false) → Process → Ack on success / Nack on error
-- **Rate-Limited Pipeline:** RabbitMQ Trigger (prefetch: 1) → Slow external API call → Continue
-- **Fan-In:** Multiple producers → Single RabbitMQ Trigger → Unified processing workflow
-- **Dead Letter Queue:** Error output → [RabbitMQ Action](./rabbit-mq-action.md) (publish to DLQ)
-- **Chained Workflows:** [RabbitMQ Action](./rabbit-mq-action.md) publish → RabbitMQ Trigger consume
+1. Open the **RabbitMQ Trigger** node, fill in `host`, `username`, `password` and `vhost`, and save.
+2. Start the workflow. The node creates the `fusion-test` queue if it does not exist.
+3. Send a message to `fusion-test`, for example with the [RabbitMQ Publish](/docs/rabbit-mq-publish) node.
+4. The **Log** node shows the message.
 
 <!-- /SECTION: workflow-example -->
 
@@ -303,44 +215,17 @@ Consume orders from RabbitMQ, validate, and save to PostgreSQL.
 
 ### Common Issues
 
-#### `Failed to initialize RabbitMQ`
+#### The node cannot connect
 
-**Cause:** Broker unreachable, wrong credentials, or vhost does not exist.
+**Cause:** The address, the login details or the virtual host are wrong.
 
-**Solution:** Verify `host`, `port`, `username`, `password`, and `vhost`. Confirm the user has permission on the vhost with `rabbitmqctl list_permissions -p <vhost>`.
+**Solution:** Put only the server name in `host`, without `amqps://` and without the password. Check that `vhost` starts with `/`. On CloudAMQP it is `/` followed by the vhost name, not `/` alone.
 
-#### Node starts but never triggers
+#### The node starts but no message arrives
 
-**Cause:** No messages are being published to the subscribed queue.
+**Cause:** Nothing was sent to this queue, the message expired, or another app already read it.
 
-**Solution:** Use the [RabbitMQ Action](./rabbit-mq-action.md) node with `publish` to send a test message. Use `getQueueInfo` to confirm the queue has messages and that the consumer is connected.
-
-#### Messages pile up in the queue
-
-**Cause:** `prefetch` is set to `1` and the workflow takes too long to process each message.
-
-**Solution:** Increase `prefetch` if the workflow is safe to run concurrently. Or optimize the downstream nodes to reduce processing time.
-
-#### Message delivered with `redelivered: true`
-
-**Cause:** A previous consumer received the message but did not acknowledge it (e.g. the node crashed mid-processing).
-
-**Solution:** This is expected behavior with `noAck: false`. Add idempotency logic in a Function node (e.g. check if the order ID already exists before inserting) to safely handle redelivered messages.
-
-#### `message` is a raw string instead of an object
-
-**Cause:** The producer sent a non-JSON payload.
-
-**Solution:** Use a Function node after the trigger to parse the format manually (e.g. CSV, XML, plain text).
-
-### Error Codes
-
-| Code | Message | Solution |
-|------|---------|----------|
-| `ECONNREFUSED` | Connection refused | Check broker host, port, and firewall |
-| `ACCESS_REFUSED` | Authentication failed | Verify credentials and vhost permissions |
-| `NOT_FOUND` | Queue does not exist | Enable `autoCreateQueue: true` or create the queue manually |
-| `PRECONDITION_FAILED` | Queue redeclaration conflict | The existing queue has different parameters — match them or delete and recreate |
+**Solution:** Check the name in `queue`, then send a test message with [RabbitMQ Publish](/docs/rabbit-mq-publish). If you made a mistake in the name, `autoCreateQueue` creates a new empty queue with the wrong name.
 
 <!-- /SECTION: troubleshooting -->
 
@@ -349,9 +234,10 @@ Consume orders from RabbitMQ, validate, and save to PostgreSQL.
 <!-- SECTION: related -->
 ## Related
 
-- [RabbitMQ Action](/docs/rabbit-mq-action) - Publish messages and manage queues/exchanges
-- [Kafka Trigger](/docs/kafka-trigger) - Consumer trigger for Apache Kafka
-- [Redis Subscribe](/docs/redis-subscribe) - Lightweight Pub/Sub trigger
+- [RabbitMQ Action](/docs/rabbit-mq-action) - Create and manage queues and exchanges
+- [RabbitMQ Publish](/docs/rabbit-mq-publish) - Send a message to a queue or exchange
+- [Kafka Trigger](/docs/kafka-trigger) - Start a workflow from Kafka messages
+- [Redis Subscribe](/docs/redis-subscribe) - Start a workflow from Redis messages
 
 <!-- /SECTION: related -->
 
@@ -362,6 +248,7 @@ Consume orders from RabbitMQ, validate, and save to PostgreSQL.
 
 | Version | Date | Changes |
 |---------|------|---------|
+| 1.0.1 | 2026-12-25 | Updated the page for RabbitMQ Publish. Added an example workflow and real results |
 | 1.0.0 | 2026-03-10 | Initial release |
 
 <!-- /SECTION: changelog -->
