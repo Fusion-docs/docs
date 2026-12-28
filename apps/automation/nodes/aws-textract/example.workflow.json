@@ -1,5 +1,5 @@
 {
-  "name": "Read the text of a document",
+  "name": "Textract-Detect-Text-Test",
   "variables": {},
   "secretNames": [],
   "nodes": [
@@ -52,10 +52,10 @@
       "id": "n9b82471080f61cdaf482541",
       "type": "action",
       "data": {
-        "description": "Extract text from documents with AWS Textract.",
+        "description": "Extract text from a synthetic one-page document.",
         "showRunningStatus": true,
         "name": "aws-textract",
-        "label": "Textract Detect Text",
+        "label": "Textract-Detect-Text-Test",
         "inputs": {
           "input": {
             "label": "Input"
@@ -72,48 +72,16 @@
           }
         },
         "parameters": {
+          "operation": "detectText",
           "region": "us-east-1",
           "accessKeyId": "",
           "secretAccessKey": "",
           "sessionToken": "",
-          "operation": "detectText",
-          "s3Bucket": "your-test-bucket",
-          "s3Key": "test/sample.png"
+          "s3Bucket": "<AUTHORIZED_PRIVATE_TEST_BUCKET>",
+          "s3Key": "fusion-tests/textract-sample.png",
+          "documentBytes": "",
+          "featureTypes": ""
         },
-        "defaultOutput": null
-      },
-      "inputs": null,
-      "outputs": null
-    },
-    {
-      "position": {
-        "x": 520,
-        "y": 128
-      },
-      "dragHandle": ".drag-handle__custom",
-      "measured": {
-        "width": 352,
-        "height": 87
-      },
-      "id": "n61e6bf8693e00bf43699adf",
-      "type": "display",
-      "data": {
-        "description": "Logs the input data to the console.",
-        "showRunningStatus": false,
-        "name": "log",
-        "label": "Log",
-        "inputs": {
-          "input": {
-            "label": "Input"
-          }
-        },
-        "outputs": {
-          "success": {
-            "label": "Success",
-            "isConnectable": false
-          }
-        },
-        "parameters": {},
         "defaultOutput": null
       },
       "inputs": null,
@@ -126,14 +94,6 @@
       "id": "xy-edge__n8a3bbbb0ef20eaf2b3ec11dsuccess-n9b82471080f61cdaf482541input",
       "source": "n8a3bbbb0ef20eaf2b3ec11d",
       "target": "n9b82471080f61cdaf482541",
-      "sourceHandle": "success",
-      "targetHandle": "input"
-    },
-    {
-      "type": "directed",
-      "id": "xy-edge__n9b82471080f61cdaf482541success-n61e6bf8693e00bf43699adfinput",
-      "source": "n9b82471080f61cdaf482541",
-      "target": "n61e6bf8693e00bf43699adf",
       "sourceHandle": "success",
       "targetHandle": "input"
     }

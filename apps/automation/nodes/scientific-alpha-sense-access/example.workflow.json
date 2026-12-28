@@ -1,5 +1,5 @@
 {
-  "name": "Look up one AlphaSense document",
+  "name": "AlphaSense-Document-Lookup",
   "variables": {},
   "secretNames": [],
   "nodes": [
@@ -52,10 +52,10 @@
       "id": "n98fbe52cad3974a7a04992c",
       "type": "action",
       "data": {
-        "description": "Call the AlphaSense API.",
+        "description": "Retrieve authorized test document metadata.",
         "showRunningStatus": true,
         "name": "scientific-alpha-sense-access",
-        "label": "AlphaSense Document Lookup",
+        "label": "AlphaSense-Document-Lookup",
         "inputs": {
           "input": {
             "label": "Input"
@@ -77,54 +77,11 @@
           "method": "POST",
           "authType": "bearer",
           "accessToken": "",
-          "apiKey": "",
           "authHeaderName": "Authorization",
-          "authQueryName": "api_key",
           "query": "",
-          "limit": 10,
-          "queryParamName": "q",
-          "limitParamName": "limit",
-          "additionalParamsJson": "",
-          "bodyJson": "{\"query\": \"query { searchByDocId(id: \\\"TEST_DOCUMENT_ID\\\") { id } }\"}",
-          "resultsPath": "",
-          "retryAttempts": 4,
-          "retryBaseDelayMs": 3000,
-          "retryMaxDelayMs": 30000
+          "bodyJson": "{\"query\":\"query { searchByDocId(id: \\\"TEST_DOCUMENT_ID\\\") { id } }\"}",
+          "resultsPath": ""
         },
-        "defaultOutput": null
-      },
-      "inputs": null,
-      "outputs": null
-    },
-    {
-      "position": {
-        "x": 520,
-        "y": 128
-      },
-      "dragHandle": ".drag-handle__custom",
-      "measured": {
-        "width": 352,
-        "height": 87
-      },
-      "id": "nbeac2d33570c15de9ac849d",
-      "type": "display",
-      "data": {
-        "description": "Logs the input data to the console.",
-        "showRunningStatus": false,
-        "name": "log",
-        "label": "Log",
-        "inputs": {
-          "input": {
-            "label": "Input"
-          }
-        },
-        "outputs": {
-          "success": {
-            "label": "Success",
-            "isConnectable": false
-          }
-        },
-        "parameters": {},
         "defaultOutput": null
       },
       "inputs": null,
@@ -137,14 +94,6 @@
       "id": "xy-edge__n664e00405e3641268a56689success-n98fbe52cad3974a7a04992cinput",
       "source": "n664e00405e3641268a56689",
       "target": "n98fbe52cad3974a7a04992c",
-      "sourceHandle": "success",
-      "targetHandle": "input"
-    },
-    {
-      "type": "directed",
-      "id": "xy-edge__n98fbe52cad3974a7a04992csuccess-nbeac2d33570c15de9ac849dinput",
-      "source": "n98fbe52cad3974a7a04992c",
-      "target": "nbeac2d33570c15de9ac849d",
       "sourceHandle": "success",
       "targetHandle": "input"
     }

@@ -1,5 +1,5 @@
 {
-  "name": "Read Contify news updates",
+  "name": "Contify-News-Updates",
   "variables": {},
   "secretNames": [],
   "nodes": [
@@ -52,10 +52,10 @@
       "id": "nf700bdd06279fd2ddedde98",
       "type": "action",
       "data": {
-        "description": "Call the Contify API.",
+        "description": "Retrieve business news for a test feed.",
         "showRunningStatus": true,
         "name": "scientific-contify-access",
-        "label": "Contify News Updates",
+        "label": "Contify-News-Updates",
         "inputs": {
           "input": {
             "label": "Input"
@@ -75,56 +75,12 @@
           "apiBaseUrl": "https://api.contify.com",
           "endpointPath": "/v4.1/updates",
           "method": "GET",
-          "authType": "apiKeyHeader",
-          "accessToken": "",
           "apiKey": "",
-          "authHeaderName": "Authorization",
-          "authQueryName": "api_key",
+          "accessToken": "",
           "query": "",
-          "limit": 10,
-          "queryParamName": "q",
-          "limitParamName": "limit",
-          "additionalParamsJson": "",
           "bodyJson": "",
-          "resultsPath": "",
-          "retryAttempts": 4,
-          "retryBaseDelayMs": 3000,
-          "retryMaxDelayMs": 30000
+          "resultsPath": ""
         },
-        "defaultOutput": null
-      },
-      "inputs": null,
-      "outputs": null
-    },
-    {
-      "position": {
-        "x": 520,
-        "y": 128
-      },
-      "dragHandle": ".drag-handle__custom",
-      "measured": {
-        "width": 352,
-        "height": 87
-      },
-      "id": "nbf4a3fa1c4c22074b95dcab",
-      "type": "display",
-      "data": {
-        "description": "Logs the input data to the console.",
-        "showRunningStatus": false,
-        "name": "log",
-        "label": "Log",
-        "inputs": {
-          "input": {
-            "label": "Input"
-          }
-        },
-        "outputs": {
-          "success": {
-            "label": "Success",
-            "isConnectable": false
-          }
-        },
-        "parameters": {},
         "defaultOutput": null
       },
       "inputs": null,
@@ -137,14 +93,6 @@
       "id": "xy-edge__n46e7c1bb4da9bf464de17fbsuccess-nf700bdd06279fd2ddedde98input",
       "source": "n46e7c1bb4da9bf464de17fb",
       "target": "nf700bdd06279fd2ddedde98",
-      "sourceHandle": "success",
-      "targetHandle": "input"
-    },
-    {
-      "type": "directed",
-      "id": "xy-edge__nf700bdd06279fd2ddedde98success-nbf4a3fa1c4c22074b95dcabinput",
-      "source": "nf700bdd06279fd2ddedde98",
-      "target": "nbf4a3fa1c4c22074b95dcab",
       "sourceHandle": "success",
       "targetHandle": "input"
     }

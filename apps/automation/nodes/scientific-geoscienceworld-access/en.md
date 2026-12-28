@@ -1,210 +1,154 @@
 ---
 node_id: "scientific-geoscienceworld-access"
-title: "GeoScienceWorld Access"
-description: "Send requests to a GeoScienceWorld API with your own access."
+title: "GeoScienceWorld Access node"
+description: "The GeoScienceWorld Access node is designed to connect to an authorized GeoScienceWorld (GSW) API using the final user’s own access."
 category: "Web Search & Information"
 subcategory: "Scientific Research"
-version: "1.0.0"
 language: "en"
-last_updated: "2026-12-28"
-author: "Fusion Team"
-tags:
-  - geoscienceworld
-  - geoscience
-  - literature
-  - research
-  - api
-related_nodes:
-  - scientific-google-patents-access
-  - split-out
 ---
 
-<!-- SECTION: header -->
-# GeoScienceWorld Access
+# GeoScienceWorld Access node
 
-> **Category:** Web Search & Information | **Subcategory:** Scientific Research | **Type:** Action Node
+Fusion Automation | Technical documentation and example workflow
 
-Send requests to a GeoScienceWorld API with your own access.
+## 1. Overview
 
-> ⚠️ **This node was not tested.** We found no public search API for GeoScienceWorld and had no API access. The settings below come from the node form, and no result from Fusion is shown. The address in the example is a placeholder.
+The GeoScienceWorld Access node is designed to connect to an authorized GeoScienceWorld (GSW) API using the final user’s own access. GSW provides scholarly journals, eBooks and geoscience literature discovery through its GeoRef integration. The node exposes configurable HTTP requests, authentication, request parameters and result extraction.
 
-<!-- /SECTION: header -->
-
----
-
-<!-- SECTION: overview -->
-## Overview
-
-The **GeoScienceWorld Access** node sends an HTTP request to an API that GeoScienceWorld gave you. You choose the address and the request.
-
-### Use Cases
-
-- Read publication metadata, if your agreement includes an API
-- Search earth science literature
-
-<!-- /SECTION: overview -->
-
----
-
-<!-- SECTION: configuration -->
-## Configuration
-
-### Get Access
-
-Ask GeoScienceWorld for programmatic access. A [subscription](https://pubs.geoscienceworld.org/pages/subscribe) to the website does not mean that you have API access.
-
-### Request
-
-| Parameter | Type | Required | Default | Description |
-|---|---|---|---|---|
-| `apiBaseUrl` | `string` | ✅ Yes | — | Address of the GeoScienceWorld API |
-| `endpointPath` | `string` | ❌ No | — | Path of the request |
-| `method` | `enum` | ❌ No | `GET` | `GET` or `POST` |
-| `query` | `string` | ❌ No | — | Words to search for |
-| `limit` | `number` | ❌ No | `10` | Number of results asked for |
-| `queryParamName` | `string` | ❌ No | `q` | Name of the search parameter |
-| `limitParamName` | `string` | ❌ No | `limit` | Name of the limit parameter |
-| `additionalParamsJson` | `string` | ❌ No | — | Other parameters, as JSON |
-| `bodyJson` | `string` | ❌ No | — | Body of a `POST`, as JSON |
-| `resultsPath` | `string` | ❌ No | — | Place of the results in the answer |
-
-### Authentication
-
-| Parameter | Type | Required | Default | Description |
-|---|---|---|---|---|
-| `authType` | `enum` | ❌ No | `bearer` | How to send the credential, see below |
-| `accessToken` | `string` | ❌ No | — | Access token |
-| `apiKey` | `string` | ❌ No | — | API key |
-| `authHeaderName` | `string` | ❌ No | `Authorization` | Name of the header |
-| `authQueryName` | `string` | ❌ No | `api_key` | Name of the address parameter |
-
-| authType | What it does |
+| Property | Value |
 |---|---|
-| `none` | Sends no credential |
-| `bearer` | Sends a bearer token |
-| `apiKeyHeader` | Sends the key in a header |
-| `apiKeyQuery` | Sends the key in the address |
-| `customHeader` | Sends it in a header with your own name |
+| Package | peer-only |
+| Folder | scientific-research |
+| Node ID | scientific-geoscienceworld-access |
+| Documentation status | Partially complete — API access and live validation pending |
 
-> ⚠️ Keep your credentials private, and send them only to addresses given by your provider.
+### Request methods
 
-### Retries
+| Method | Purpose |
+|---|---|
+| GET | Retrieve authorized data from a supported endpoint. |
+| POST | Submit an approved query or request body if the API supports it. |
 
-| Parameter | Type | Required | Default | Description |
-|---|---|---|---|---|
-| `retryAttempts` | `number` | ❌ No | `4` | Number of attempts |
-| `retryBaseDelayMs` | `number` | ❌ No | `3000` | First waiting time between attempts, in milliseconds |
-| `retryMaxDelayMs` | `number` | ❌ No | `30000` | Longest waiting time, in milliseconds |
+The node has no fixed search-operation selector. Its behavior depends on the endpoint, credential and request parameters configured.
 
-<!-- /SECTION: configuration -->
+### Subscription and API access
 
----
+GSW offers paid academic and corporate subscriptions, journal access and eBook purchase options. See the [GSW subscription page](https://pubs.geoscienceworld.org/pages/subscribe). Its [access FAQ](https://pubs.geoscienceworld.org/pages/help) distinguishes open-access and subscribed content and describes institutional authentication. A website subscription is not proof of API entitlement; confirm authorized programmatic access and applicable billing directly with GSW.
 
-<!-- SECTION: inputs-outputs -->
-## Inputs & Outputs
+### API reference limitation
 
-### Inputs
+No public scholarly-content search API specification, base URL or credential procedure was verified. A [COUNTER registry entry](https://registry.countermetrics.org/platform/5c6cf954-7dc4-4986-b14f-dc3b752608ce) lists a GSW SUSHI reporting service for institutional usage statistics, not literature search. It is not used as a substitute for a content API in this guide.
 
-| Input | Type | Description |
+### Use cases — subject to confirmed API support
+
+- Retrieve authorized geoscience publication metadata for research workflows.
+- Search for earth science literature by topic or keyword.
+- Organize permitted records into an internal research index.
+
+## 2. Configuration
+
+The following parameter names, selector choices and defaults are taken from the supplied form. Runtime behavior is not independently verified.
+
+| Parameter | Required in UI | Description / displayed default |
 |---|---|---|
-| `input` | `any` | Starts the node. The settings can use its data with an expression |
+| label | Yes | Display name of the node. |
+| description | Yes | Description of the connection task. |
+| apiBaseUrl | Yes | Approved GeoScienceWorld API base URL. |
+| endpointPath | No | Relative endpoint path. Default: empty. |
+| method | Selector | GET or POST. Default: GET. |
+| authType | Selector | Credential delivery mode. Default: bearer. |
+| accessToken | No | Authorized access token. |
+| apiKey | No | Authorized API key or custom credential, as applicable. |
+| authHeaderName | No | Authentication header name. Default: Authorization. |
+| authQueryName | No | Query credential name. Default: api_key. |
+| query | No | Search term or request query value, where applicable. |
+| limit | No | Requested result count. Default: 10. |
+| queryParamName | No | Query parameter name. Default: q. |
+| limitParamName | No | Limit parameter name. Default: limit. |
+| additionalParamsJson | No | Additional request parameters, expected JSON. |
+| bodyJson | No | Request body, expected JSON; used for POST as applicable. |
+| resultsPath | No | Selection path for extracting results; syntax unverified. |
+| retryAttempts | No | Retry setting. Default: 4. |
+| retryBaseDelayMs | No | Initial retry delay in ms. Default: 3000. |
+| retryMaxDelayMs | No | Maximum retry delay in ms. Default: 30000. |
 
-### Outputs
+Expression mode is available for the parameters. JSON parsing, empty-field handling, merge precedence, path syntax and retry semantics require runtime confirmation.
 
-| Output | Type | Description |
-|---|---|---|
-| `success` | `object` | The answer of the API |
-| `error` | `Error` | The request failed or a setting is wrong |
-
-The content of the answer could not be checked. Use the **Log** node to see it.
-
-<!-- /SECTION: inputs-outputs -->
-
----
-
-<!-- SECTION: examples -->
-## Examples
-
-### Example: Search Records
-
-`https://api.example.com/search` is **not** a GeoScienceWorld address. Replace it with the one you were given.
-
-```json
-{
-  "apiBaseUrl": "https://api.example.com",
-  "endpointPath": "/search",
-  "method": "GET",
-  "query": "sedimentary basins",
-  "limit": 10
-}
-```
-
-<!-- /SECTION: examples -->
-
----
-
-<!-- SECTION: workflow-example -->
-## Workflow Integration
-
-### Example Workflow
+## 3. Authentication and example workflow
 
 ```fusion-workflow
 src: example.workflow.json
-title: Search geoscience literature
 ```
 
-1. Get the address, path and login method from GeoScienceWorld.
-2. Replace `apiBaseUrl` and `endpointPath`.
-3. Open the node and enter your credential in `apiKey` or `accessToken`.
-4. Save, start the workflow and fire the **Manual Trigger**.
-5. The **Log** node shows the answer.
+### Authentication modes
 
-<!-- /SECTION: workflow-example -->
+| authType | Intended credential delivery |
+|---|---|
+| none | No credentials; only for a provider-approved endpoint not requiring authentication. |
+| bearer | Bearer token, normally sent in Authorization. |
+| apiKeyHeader | API key in a provider-specified header. |
+| apiKeyQuery | Credential in a query parameter, only if explicitly required. |
+| customHeader | Custom credential header; confirm which field supplies its value. |
 
----
+### Prerequisites
 
-<!-- SECTION: troubleshooting -->
-## Troubleshooting
+- Authorized GSW API or integration access, with subscription or license as applicable.
+- Provider-confirmed API URL, endpoint, supported methods and credential instructions.
+- Permission to retrieve and reuse the requested scholarly metadata.
 
-### Common Issues
+### Example workflow — conditional literature search
 
-#### Access is refused
+Objective: retrieve a small set of geoscience records about sedimentary basins, if a supported search endpoint is available.
 
-**Cause:** The key or token is wrong, or your account has no API access.
+| Manual Trigger | GeoScienceWorld Access |
+|---|---|
+| Start execution on demand. | GET — retrieve authorized research metadata. |
 
-**Solution:** Check the credential and ask your provider about your access.
+### Proposed request configuration
 
-#### The example address does not answer
+| Field | Value |
+|---|---|
+| label | GSW-Literature-Search |
+| description | Search geoscience records on sedimentary basins. |
+| apiBaseUrl | &lt;GSW_APPROVED_API_BASE_URL&gt; |
+| endpointPath | &lt;APPROVED_SEARCH_ENDPOINT&gt; |
+| method | GET, only if supported by the endpoint. |
+| authType / authHeaderName | Provider-specified authentication mode and header. |
+| apiKey / accessToken | Reference the approved stored GSW credential. |
+| query / queryParamName | sedimentary basins / &lt;documented query parameter&gt; |
+| limit / limitParamName | 10 / &lt;documented count parameter&gt; |
+| additionalParamsJson | Leave blank unless documented filters are required. |
+| bodyJson / resultsPath | Leave blank for initial GET and response inspection. |
 
-**Cause:** It is a placeholder.
+Angle-bracket values are placeholders, not actual GeoScienceWorld endpoints or parameters. Obtain authoritative settings from GSW before execution. Do not send credentials to an unverified host.
 
-**Solution:** Use the address given by GeoScienceWorld.
+## 4. Execution and validation
 
-#### The results are empty or not where you expect
+### Execution steps — after prerequisites are met
 
-**Cause:** `resultsPath` or a parameter name does not match the API.
+1. Obtain confirmation of the API product, access entitlement, base URL, method and endpoint.
+2. Connect a Manual Trigger to GeoScienceWorld Access. Replace all placeholders with approved API settings, select the credential mode and use secure secret references.
+3. Run one authorized read-only request. Inspect the response structure and record count; capture evidence of the actual output.
 
-**Solution:** Leave `resultsPath` empty, read the full answer in the **Log** node, then set it.
+### Expected result
 
-<!-- /SECTION: troubleshooting -->
+If the authorized endpoint supports literature search, a successful response should contain matching metadata or an empty result. Possible fields include publication title, authors, DOI and source, depending on the endpoint. Exact response fields, pagination, limit mapping and Fusion output wrapper are unknown until API documentation and runtime evidence are available.
 
----
+### Validation and error handling
 
-<!-- SECTION: related -->
-## Related
+| Scenario | Expected behavior (not tested) |
+|---|---|
+| Valid entitlement, endpoint and query | Authorized results or empty collection. |
+| Invalid credential or missing entitlement | Access rejected. |
+| Unsupported endpoint or method | Provider rejects request. |
+| Invalid parameter or request body | Provider validation failure. |
+| Quota or rate limit exceeded | Provider may throttle or reject requests. |
+| Temporary provider failure | Verify retry timing and error output. |
 
-- [Google Patents Access](/docs/scientific-google-patents-access) - Search patents
-- [Split Out](/docs/split-out) - Handle the results one by one
+### Security and licensing
 
-<!-- /SECTION: related -->
+Store credentials securely and use only approved endpoints. Confirm programmatic access rights before retrieval or redistribution; do not treat web login credentials or public web search pages as an API. Review the [GSW terms and conditions](https://pubs.geoscienceworld.org/pages/terms-and-conditions) and the applicable institutional agreement. Confirm retry behavior and quota implications before any write or chargeable operation.
 
----
+### Completion status
 
-<!-- SECTION: changelog -->
-## Changelog
-
-| Version | Date | Changes |
-|---|---|---|
-| 1.0.0 | 2026-12-28 | Initial release |
-
-<!-- /SECTION: changelog -->
+Done partiel — all displayed configuration fields and a conditional example workflow documented. Live testing requires authorized GeoScienceWorld API access and an applicable subscription or license, plus confirmation of the content API endpoint and credentials. No API response has been captured.

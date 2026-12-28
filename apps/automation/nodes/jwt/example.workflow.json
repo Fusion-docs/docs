@@ -1,12 +1,12 @@
 {
-  "name": "Sign and verify, encrypt and decrypt",
+  "name": "JWT-01 - Generate Signed Token",
   "variables": {},
   "secretNames": [],
   "nodes": [
     {
       "position": {
-        "x": 120,
-        "y": 120
+        "x": 408,
+        "y": -46
       },
       "width": 72,
       "height": 72,
@@ -14,45 +14,11 @@
         "width": 72,
         "height": 72
       },
-      "id": "nef329283e8d11e1ef4033e0",
-      "type": "trigger",
-      "data": {
-        "description": "Triggers the workflow manually.",
-        "showRunningStatus": false,
-        "name": "manual-trigger",
-        "label": "Manual Trigger",
-        "inputs": {},
-        "outputs": {
-          "success": {
-            "label": "Success",
-            "isConnectable": null
-          },
-          "error": {
-            "label": "Error",
-            "isConnectable": null
-          }
-        },
-        "parameters": {},
-        "defaultOutput": null
-      },
-      "inputs": null,
-      "outputs": null
-    },
-    {
-      "position": {
-        "x": 320,
-        "y": 120
-      },
-      "width": 72,
-      "height": 72,
-      "measured": {
-        "width": 72,
-        "height": 72
-      },
-      "id": "n2ab216476183689a3fa6316",
+      "selected": true,
+      "id": "1b901458-b96a-4aee-88f9-32508e2fa9ef",
       "type": "action",
       "data": {
-        "description": "Sign, verify, decode, encrypt and decrypt JSON Web Tokens.",
+        "description": "Generate a signed JSON Web Token using the HS256 algorithm.",
         "showRunningStatus": true,
         "name": "jwt",
         "label": "JWT-Sign-Token",
@@ -74,7 +40,14 @@
         "parameters": {
           "operation": "sign",
           "algorithm": "HS256",
-          "secret": "",
+          "secret": "ZTt1AK/Cf2qF/K1M4cYt7pNM64Gi3oDKn4kawCO4das=",
+          "payload": {
+            "sub": "user_001",
+            "iss": "fusion-automation",
+            "aud": "demo-application",
+            "name": "Demo User",
+            "role": "viewer"
+          },
           "header": {
             "typ": "JWT"
           }
@@ -86,8 +59,8 @@
     },
     {
       "position": {
-        "x": 520,
-        "y": 120
+        "x": 180,
+        "y": 250.25
       },
       "width": 72,
       "height": 72,
@@ -95,13 +68,51 @@
         "width": 72,
         "height": 72
       },
-      "id": "n36df442b1ad7eed5bf99044",
+      "selected": false,
+      "id": "q3ruhwla5zo3s492550u63fk",
+      "type": "trigger",
+      "data": {
+        "description": "Triggers the workflow manually.",
+        "showRunningStatus": false,
+        "_morphing": false,
+        "name": "manual-trigger",
+        "label": "Manual Trigger",
+        "inputs": {},
+        "outputs": {
+          "success": {
+            "label": "Success",
+            "isConnectable": null
+          },
+          "error": {
+            "label": "Error",
+            "isConnectable": null
+          }
+        },
+        "parameters": {},
+        "defaultOutput": null
+      },
+      "inputs": null,
+      "outputs": null
+    },
+    {
+      "position": {
+        "x": 645.6883624679108,
+        "y": 17.129521469571444
+      },
+      "width": 72,
+      "height": 72,
+      "measured": {
+        "width": 72,
+        "height": 72
+      },
+      "selected": false,
+      "id": "c42vjcw53kzt4iil5vjvxaiz",
       "type": "action",
       "data": {
-        "description": "Sign, verify, decode, encrypt and decrypt JSON Web Tokens.",
+        "description": "Generate a signed JSON Web Token using the HS256 algorithm.",
         "showRunningStatus": true,
         "name": "jwt",
-        "label": "JWT-Verify-Token",
+        "label": "JWT-verify-token",
         "inputs": {
           "input": {
             "label": "Input"
@@ -120,13 +131,8 @@
         "parameters": {
           "operation": "verify",
           "algorithm": "HS256",
-          "secret": "",
-          "token": {
-            "$expr": "output",
-            "node": "JWT-Sign-Token",
-            "outputId": "success",
-            "path": "token"
-          },
+          "secret": "ZTt1AK/Cf2qF/K1M4cYt7pNM64Gi3oDKn4kawCO4das=",
+          "token": "eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJ0aWNrIjoyLCJ0aW1lc3RhbXAiOjE3OTgyMDM2MjE3ODl9.jVmhVosutDW7I65EUm2w8Wl3votVjYMoMJmGt4wJVyM",
           "typ": "JWT"
         },
         "defaultOutput": null
@@ -136,8 +142,8 @@
     },
     {
       "position": {
-        "x": 320,
-        "y": 280
+        "x": 906.7234652168913,
+        "y": 17.924967475145138
       },
       "width": 72,
       "height": 72,
@@ -145,10 +151,59 @@
         "width": 72,
         "height": 72
       },
-      "id": "nfeb39d47fa62afc721eb94c",
+      "selected": false,
+      "id": "iy4k8fyn4gnqrv5y875vt38p",
       "type": "action",
       "data": {
-        "description": "Sign, verify, decode, encrypt and decrypt JSON Web Tokens.",
+        "description": "Generate a signed JSON Web Token using the HS256 algorithm.",
+        "showRunningStatus": true,
+        "name": "jwt",
+        "label": "JWT-Decode",
+        "inputs": {
+          "input": {
+            "label": "Input"
+          }
+        },
+        "outputs": {
+          "success": {
+            "label": "Success",
+            "isConnectable": null
+          },
+          "error": {
+            "label": "Error",
+            "isConnectable": null
+          }
+        },
+        "parameters": {
+          "operation": "decode",
+          "token": {
+            "$expr": "output",
+            "node": "JWT-Sign-Token",
+            "outputId": "success",
+            "path": "token"
+          }
+        },
+        "defaultOutput": null
+      },
+      "inputs": null,
+      "outputs": null
+    },
+    {
+      "position": {
+        "x": 404.1648725323887,
+        "y": 407.3171556746772
+      },
+      "width": 72,
+      "height": 72,
+      "measured": {
+        "width": 72,
+        "height": 72
+      },
+      "selected": false,
+      "id": "j14t6d4oq62b02q9aey6tp7u",
+      "type": "action",
+      "data": {
+        "description": "Generate a signed JSON Web Token using the HS256 algorithm.",
         "showRunningStatus": true,
         "name": "jwt",
         "label": "JWT-Encrypt",
@@ -169,12 +224,12 @@
         },
         "parameters": {
           "operation": "encrypt",
-          "keyManagementAlg": "dir",
-          "contentEncryptionAlg": "A256GCM",
-          "secret": "",
+          "secret": "0123456789abcdef0123456789abcdef",
           "header": {
             "typ": "JWT"
-          }
+          },
+          "keyManagementAlg": "dir",
+          "contentEncryptionAlg": "A256GCM"
         },
         "defaultOutput": null
       },
@@ -183,8 +238,8 @@
     },
     {
       "position": {
-        "x": 520,
-        "y": 280
+        "x": 588.1648725323887,
+        "y": 413.3171556746772
       },
       "width": 72,
       "height": 72,
@@ -192,10 +247,11 @@
         "width": 72,
         "height": 72
       },
-      "id": "n56546d5136959b053821c97",
+      "selected": false,
+      "id": "b9ep7fbhdx5lw218arxq9qng",
       "type": "action",
       "data": {
-        "description": "Sign, verify, decode, encrypt and decrypt JSON Web Tokens.",
+        "description": "Decrypt a JWE token using AES-256-GCM and recover its original payload.",
         "showRunningStatus": true,
         "name": "jwt",
         "label": "JWT-Decrypt",
@@ -216,9 +272,9 @@
         },
         "parameters": {
           "operation": "decrypt",
+          "secret": "0123456789abcdef0123456789abcdee",
           "keyManagementAlg": "dir",
           "contentEncryptionAlg": "A256GCM",
-          "secret": "",
           "token": {
             "$expr": "output",
             "node": "JWT-Encrypt",
@@ -236,33 +292,56 @@
   "connections": [
     {
       "type": "directed",
-      "id": "xy-edge__nef329283e8d11e1ef4033e0success-n2ab216476183689a3fa6316input",
-      "source": "nef329283e8d11e1ef4033e0",
-      "target": "n2ab216476183689a3fa6316",
+      "id": "xy-edge__q3ruhwla5zo3s492550u63fksuccess-1b901458-b96a-4aee-88f9-32508e2fa9efinput",
+      "data": {
+        "isAnimated": false
+      },
+      "source": "q3ruhwla5zo3s492550u63fk",
+      "target": "1b901458-b96a-4aee-88f9-32508e2fa9ef",
       "sourceHandle": "success",
       "targetHandle": "input"
     },
     {
       "type": "directed",
-      "id": "xy-edge__n2ab216476183689a3fa6316success-n36df442b1ad7eed5bf99044input",
-      "source": "n2ab216476183689a3fa6316",
-      "target": "n36df442b1ad7eed5bf99044",
+      "id": "xy-edge__c42vjcw53kzt4iil5vjvxaizsuccess-iy4k8fyn4gnqrv5y875vt38pinput",
+      "data": {
+        "isAnimated": false
+      },
+      "source": "c42vjcw53kzt4iil5vjvxaiz",
+      "target": "iy4k8fyn4gnqrv5y875vt38p",
       "sourceHandle": "success",
       "targetHandle": "input"
     },
     {
       "type": "directed",
-      "id": "xy-edge__nef329283e8d11e1ef4033e0success-nfeb39d47fa62afc721eb94cinput",
-      "source": "nef329283e8d11e1ef4033e0",
-      "target": "nfeb39d47fa62afc721eb94c",
+      "id": "xy-edge__q3ruhwla5zo3s492550u63fksuccess-j14t6d4oq62b02q9aey6tp7uinput",
+      "data": {
+        "isAnimated": false
+      },
+      "source": "q3ruhwla5zo3s492550u63fk",
+      "target": "j14t6d4oq62b02q9aey6tp7u",
       "sourceHandle": "success",
       "targetHandle": "input"
     },
     {
       "type": "directed",
-      "id": "xy-edge__nfeb39d47fa62afc721eb94csuccess-n56546d5136959b053821c97input",
-      "source": "nfeb39d47fa62afc721eb94c",
-      "target": "n56546d5136959b053821c97",
+      "id": "xy-edge__j14t6d4oq62b02q9aey6tp7usuccess-b9ep7fbhdx5lw218arxq9qnginput",
+      "data": {
+        "isAnimated": false
+      },
+      "source": "j14t6d4oq62b02q9aey6tp7u",
+      "target": "b9ep7fbhdx5lw218arxq9qng",
+      "sourceHandle": "success",
+      "targetHandle": "input"
+    },
+    {
+      "type": "directed",
+      "data": {
+        "isAnimated": false
+      },
+      "id": "xy-edge__q3ruhwla5zo3s492550u63fksuccess-c42vjcw53kzt4iil5vjvxaizinput",
+      "source": "q3ruhwla5zo3s492550u63fk",
+      "target": "c42vjcw53kzt4iil5vjvxaiz",
       "sourceHandle": "success",
       "targetHandle": "input"
     }

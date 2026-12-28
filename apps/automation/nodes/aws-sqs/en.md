@@ -1,206 +1,147 @@
 ---
 node_id: "aws-sqs"
-title: "AWS SQS"
-description: "Send, receive and delete messages in Amazon SQS queues."
+title: "AWS SQS node"
+description: "The AWS SQS node interacts with Amazon Simple Queue Service, a managed message queue for asynchronous communication."
 category: "Communication & Messaging"
 subcategory: "Queues & Event Streams"
-version: "1.0.0"
 language: "en"
-last_updated: "2026-12-28"
-author: "Fusion Team"
-tags:
-  - aws
-  - sqs
-  - queue
-  - messages
-  - messaging
-related_nodes:
-  - aws-sns
-  - if-else
 ---
 
-<!-- SECTION: header -->
-# AWS SQS
+# AWS SQS node
 
-> **Category:** Communication & Messaging | **Subcategory:** Queues & Event Streams | **Type:** Action Node
+Fusion Automation | Technical documentation and example workflow
 
-Send, receive and delete messages in Amazon SQS queues.
+## 1. Overview
 
-> ⚠️ **This node was not tested.** We had no AWS account for this test. No message was sent. The settings below come from the node form, and no result from Fusion is shown.
+The AWS SQS node interacts with Amazon Simple Queue Service, a managed message queue for asynchronous communication. Producers send messages to a queue, consumers receive and process them, and a successfully processed message can be deleted using its receipt handle.
 
-<!-- /SECTION: header -->
-
----
-
-<!-- SECTION: overview -->
-## Overview
-
-The **AWS SQS** node works with Amazon Simple Queue Service. One side puts messages in a **queue**; another side reads them and then deletes them.
-
-### Use Cases
-
-- Keep events for later processing
-- Separate the steps that produce work from the steps that do it
-
-<!-- /SECTION: overview -->
-
----
-
-<!-- SECTION: configuration -->
-## Configuration
-
-### Login
-
-| Parameter | Type | Required | Default | Description |
-|---|---|---|---|---|
-| `accessKeyId` | `string` | ✅ Yes | — | AWS access key ID |
-| `secretAccessKey` | `string` | ✅ Yes | — | AWS secret access key |
-| `region` | `string` | ❌ No | `us-east-1` | Region of the queue |
-
-> ⚠️ Keep your keys private. Never use the keys of the root account, and remove them before you export or share the workflow.
-
-### Operation
-
-| Parameter | Type | Required | Default | Description |
-|---|---|---|---|---|
-| `operation` | `enum` | ❌ No | `sendMessage` | What to do. See the list below |
-| `queueUrl` | `string` | ⚠️ Depends | — | Full URL of the queue, not its ARN |
-| `messageBody` | `string` | ⚠️ Depends | — | Text to send |
-| `receiptHandle` | `string` | ⚠️ Depends | — | To delete: the handle of the received message |
-| `queueName` | `string` | ⚠️ Depends | — | For `createQueue` |
-
-| Operation | Needs |
+| Property | Value |
 |---|---|
-| `sendMessage` | `queueUrl`, `messageBody` |
-| `receiveMessage` | `queueUrl` |
-| `deleteMessage` | `queueUrl`, `receiptHandle` |
-| `listQueues` | — |
-| `createQueue` | `queueName` |
-| `getQueueAttributes` | `queueUrl` |
+| Package | aws |
+| Node ID | aws-sqs |
+| Documentation status | Partially complete — AWS account access and live validation pending |
 
-> **Note:** A `MessageId` is not a receipt handle. Use the `ReceiptHandle` of the latest receive. See [DeleteMessage](https://docs.aws.amazon.com/AWSSimpleQueueService/latest/APIReference/API_DeleteMessage.html) and [pricing](https://aws.amazon.com/sqs/pricing/).
+### Supported operations
 
-<!-- /SECTION: configuration -->
+| Operation | Purpose |
+|---|---|
+| sendMessage | Send a message to an existing queue. |
+| receiveMessage | Retrieve available messages from a queue. |
+| deleteMessage | Delete a specific received message using its receipt handle. |
+| listQueues | List queues in the selected region. |
+| createQueue | Create a named queue, subject to permission. |
+| getQueueAttributes | Retrieve selected queue configuration or approximate metrics. |
 
----
+See the AWS API documentation for [SendMessage](https://docs.aws.amazon.com/AWSSimpleQueueService/latest/APIReference/API_SendMessage.html), [ReceiveMessage](https://docs.aws.amazon.com/AWSSimpleQueueService/latest/APIReference/API_ReceiveMessage.html), [DeleteMessage](https://docs.aws.amazon.com/AWSSimpleQueueService/latest/APIReference/API_DeleteMessage.html) and [GetQueueAttributes](https://docs.aws.amazon.com/AWSSimpleQueueService/latest/APIReference/API_GetQueueAttributes.html).
 
-<!-- SECTION: inputs-outputs -->
-## Inputs & Outputs
+### Use cases
 
-### Inputs
+- Queue events for asynchronous workflow processing.
+- Decouple producers and consumers of background tasks.
+- Inspect a dedicated test queue and acknowledge processed messages.
 
-| Input | Type | Description |
+### Billing and access
+
+AWS SQS charges by request and payload size, with rates depending on the queue type. AWS advertises one million free SQS requests per month for all customers; KMS, data transfer and related services can cost extra. See [Amazon SQS pricing](https://aws.amazon.com/sqs/pricing/). Check account usage and the approved budget. No queue or message was created for this guide.
+
+## 2. Configuration
+
+The fields below are taken from the supplied form with sendMessage selected. Additional operation-specific fields, if any, have not been inspected.
+
+| Parameter | Required in UI | Description / displayed default |
 |---|---|---|
-| `input` | `any` | Starts the node. The settings can use its data with an expression |
+| label | Yes | Display name of the node. |
+| description | Yes | Description of the queue task. |
+| accessKeyId | Yes | Approved AWS access key identifier. |
+| secretAccessKey | Yes | Matching AWS secret access key. |
+| region | No | AWS region. Displayed default: us-east-1. |
+| operation | Selector | sendMessage (default), receiveMessage, deleteMessage, listQueues, createQueue, getQueueAttributes. |
+| queueUrl | No | Full URL of the target SQS queue, not the ARN. |
+| messageBody | No | Message text; required by AWS SendMessage. |
+| receiptHandle | No | Handle returned by the most recent receive; required to delete a message. |
+| queueName | No | Name for the createQueue operation. |
 
-### Outputs
+### Authentication and permissions
 
-| Output | Type | Description |
-|---|---|---|
-| `success` | `object` | The answer of SQS |
-| `error` | `Error` | The request failed or a setting is wrong |
+Grant only the SQS actions required for the operation, such as sqs:SendMessage, sqs:ReceiveMessage, sqs:DeleteMessage, sqs:ListQueues, sqs:CreateQueue or sqs:GetQueueAttributes. Restrict queue-specific actions to the dedicated test queue. The form shows no sessionToken or profile field; confirm secure credential support before use. Never use root credentials.
 
-The content of the answer could not be checked in Fusion. Use the **Log** node to see it. A receive can return no message, even when the queue is not empty.
+### Operation-specific requirements
 
-<!-- /SECTION: inputs-outputs -->
+Send requires queueUrl and messageBody. Receive requires queueUrl; after successful processing, delete requires the same queue URL and latest receiptHandle. A MessageId is not a receipt handle. CreateQueue requires queueName. For getQueueAttributes, AWS returns empty results without AttributeNames; no such field is visible, so verify how the node selects attributes.
 
----
+ListQueues pagination, receive wait time, visibility timeout, FIFO group/deduplication settings and output mappings are unverified. Use a standard queue for the example.
 
-<!-- SECTION: examples -->
-## Examples
-
-### Example: Send a Message
-
-```json
-{
-  "region": "us-east-1",
-  "operation": "sendMessage",
-  "queueUrl": "https://sqs.us-east-1.amazonaws.com/123456789012/your-test-queue",
-  "messageBody": "Fusion Automation SQS test - SQS-001"
-}
-```
-
-### Example: Receive Messages
-
-```json
-{
-  "region": "us-east-1",
-  "operation": "receiveMessage",
-  "queueUrl": "https://sqs.us-east-1.amazonaws.com/123456789012/your-test-queue"
-}
-```
-
-<!-- /SECTION: examples -->
-
----
-
-<!-- SECTION: workflow-example -->
-## Workflow Integration
-
-### Example Workflow
+## 3. Example workflow
 
 ```fusion-workflow
 src: example.workflow.json
-title: Send and receive a message
 ```
 
-1. Open both **AWS SQS** nodes and fill in your keys.
-2. Replace `queueUrl` with your test queue.
-3. Save, start the workflow and fire the **Manual Trigger**.
-4. The **Log** node shows what was received.
+### Prerequisites
 
-<!-- /SECTION: workflow-example -->
+- Authorized AWS account with approved billing or eligible SQS Free Tier coverage.
+- An existing dedicated private standard queue in a known region with no production consumers.
+- Approved credentials with send and receive permissions and, if desired, delete permission for test messages.
 
----
+### Workflow — send, receive and acknowledge
 
-<!-- SECTION: troubleshooting -->
-## Troubleshooting
+Objective: enqueue a unique small message, retrieve and validate it, then optionally delete only that test message.
 
-### Common Issues
-
-#### Access is denied
-
-**Cause:** The keys are wrong or expired, or a permission is missing.
-
-**Solution:** Check the keys and the IAM policy.
-
-#### The resource is not found
-
-**Cause:** The name or the region is wrong.
-
-**Solution:** Use the region of the resource.
-
-#### Nothing is received
-
-**Cause:** The message is not visible yet, or another consumer took it.
-
-**Solution:** Run the receive again.
-
-#### A message cannot be deleted
-
-**Cause:** The receipt handle is old or wrong.
-
-**Solution:** Receive the message again and use the new handle.
-
-<!-- /SECTION: troubleshooting -->
-
----
-
-<!-- SECTION: related -->
-## Related
-
-- [AWS SNS](/docs/aws-sns) - Publish to topics
-- [If-Else](/docs/if-else) - Check the received message
-
-<!-- /SECTION: related -->
-
----
-
-<!-- SECTION: changelog -->
-## Changelog
-
-| Version | Date | Changes |
+| Manual Trigger | SQS — Send | SQS — Receive |
 |---|---|---|
-| 1.0.0 | 2026-12-28 | Initial release |
+| Start on demand. | Enqueue test message. | Read and verify message. |
 
-<!-- /SECTION: changelog -->
+### Baseline send configuration
+
+| Field | Value |
+|---|---|
+| label | SQS-Send-Test |
+| description | Enqueue one small test message. |
+| accessKeyId / secretAccessKey | Reference approved stored AWS credential pair. |
+| region | us-east-1 (match the test queue region) |
+| operation | sendMessage |
+| queueUrl | &lt;AUTHORIZED_STANDARD_QUEUE_URL&gt; |
+| messageBody | Fusion Automation SQS test — SQS-001 |
+| receiptHandle / queueName | Leave blank for send. |
+
+### Receive and optional delete
+
+Use a second SQS node or a separate manual run, label SQS-Receive-Test, operation = receiveMessage, and the same queue URL and credentials. Leave messageBody, receiptHandle and queueName blank.
+
+If the unique test message is returned, inspect its body and latest receipt handle. Only after validation and explicit cleanup approval, configure deleteMessage with the same queue URL and that exact handle. Do not guess the dynamic output path; select the actual receipt handle from the observed output. Never delete unrelated messages.
+
+### Other operation examples
+
+Use listQueues for approved inventory; getQueueAttributes with the test queue URL; and createQueue with an approved unique queueName only if creation is authorized. Confirm attribute mapping and defaults in the live node.
+
+## 4. Execution and validation
+
+### Execution steps — after prerequisites are met
+
+1. Connect Manual Trigger to SQS-Send-Test; replace the queue URL placeholder and use approved secret references. Execute once.
+2. Run the receive step and compare the message body to the unique test value. A short poll may return no messages; allow only a limited number of retries.
+3. If cleanup is authorized, delete the verified test message using its newest receipt handle before the visibility timeout expires. Record the actual output for each action.
+
+### Expected result
+
+AWS SendMessage returns a MessageId and body checksum. ReceiveMessage can return message records containing Body, MessageId and ReceiptHandle, or no messages. DeleteMessage should acknowledge deletion. Standard queues may deliver duplicates; consumers should account for this. The exact Fusion output format is not verified.
+
+### Validation and error handling
+
+| Scenario | Expected behavior (not tested) |
+|---|---|
+| Valid send and receive | Test message accepted and then retrieved. |
+| Invalid or expired credential | Authentication error. |
+| Insufficient queue permission | Authorization error. |
+| Wrong queue URL or region | Queue not found or provider error. |
+| Empty receive | No messages; limited repeat may be appropriate. |
+| Incorrect or stale receipt handle | Delete may fail or not remove the message. |
+| Missing attribute selection | Attribute response may be empty. |
+
+### Security and cost control
+
+Use a dedicated queue, non-sensitive messages and scoped credentials. Avoid unlimited polling or unnecessary retries, which can incur charges. Do not purge or delete a production queue. Remove only the approved test message; confirm any resource cleanup separately.
+
+### Completion status
+
+Done partiel — all displayed fields, six operation choices and a send/receive example documented. Live testing requires authorized AWS access, approved billing or eligible Free Tier coverage, and actual node output validation. No message was sent, received or deleted.

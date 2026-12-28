@@ -1,211 +1,161 @@
 ---
 node_id: "google-speech"
-title: "Google Speech-to-Text"
-description: "Turn spoken audio into text with Google Cloud Speech-to-Text."
+title: "Google Speech-to-Text node"
+description: "The Google Speech-to-Text node converts spoken audio into text through Google Cloud Speech-to-Text."
 category: "Generative AI & LLMs"
 subcategory: "Multimodal AI"
-version: "1.0.0"
 language: "en"
-last_updated: "2026-12-28"
-author: "Fusion Team"
-tags:
-  - google
-  - speech-to-text
-  - audio
-  - transcription
-  - ai
-related_nodes:
-  - google-translate-action
-  - google-gemini-image
-  - google-cloud-storage
 ---
 
-<!-- SECTION: header -->
-# Google Speech-to-Text
+# Google Speech-to-Text node
 
-> **Category:** Generative AI & LLMs | **Subcategory:** Multimodal AI | **Type:** Action Node
+Fusion Automation | Technical documentation and example workflow
 
-Turn spoken audio into text with Google Cloud Speech-to-Text.
+## 1. Overview
 
-> ⚠️ **This node was not tested.** Speech-to-Text needs a Google Cloud project with billing enabled, which we did not have. The settings below come from the node form, and no result from Fusion is shown.
+The Google Speech-to-Text node converts spoken audio into text through Google Cloud Speech-to-Text. It supports short synchronous transcription and asynchronous recognition of longer recordings, as well as retrieval of recognition operations.
 
-<!-- /SECTION: header -->
-
----
-
-<!-- SECTION: overview -->
-## Overview
-
-The **Google Speech-to-Text** node writes down what is said in a recording. Short recordings are answered at once; longer ones start an operation that you read later.
-
-### Use Cases
-
-- Transcribe a voice note
-- Turn a meeting recording into text
-- Prepare text for the next steps of a workflow
-
-<!-- /SECTION: overview -->
-
----
-
-<!-- SECTION: configuration -->
-## Configuration
-
-### Login
-
-| Parameter | Type | Required | Default | Description |
-|---|---|---|---|---|
-| `clientId` | `string` | ✅ Yes | — | OAuth 2.0 client ID |
-| `clientSecret` | `string` | ✅ Yes | — | OAuth 2.0 client secret |
-| `redirectUri` | `string` | ❌ No | `http://localhost` | Redirect address saved in your OAuth client |
-| `refreshToken` | `string` | ⚠️ Depends | — | Token used to get new access tokens |
-| `accessToken` | `string` | ⚠️ Depends | — | Token used to call the API |
-
-Fill in `refreshToken` or `accessToken`. To get them, follow [Google OAuth 2.0](https://developers.google.com/identity/protocols/oauth2/web-server) with an account that has the needed permissions.
-
-> ⚠️ Keep these values private. Remove them before you export or share the workflow.
-
-### Operation
-
-| Parameter | Type | Required | Default | Description |
-|---|---|---|---|---|
-| `operation` | `enum` | ❌ No | `recognize` | `recognize`, `longRunningRecognize`, `getOperation` or `listOperations` |
-| `audioData` | `string` | ⚠️ Depends | — | The audio to transcribe, probably as Base64 text (not verified) |
-| `recognizeConfig` | `object` | ❌ No | — | Settings of the recognition |
-
-### Recognition Settings
-
-| Field | Description |
+| Property | Value |
 |---|---|
-| `encoding` | Audio format, e.g. `LINEAR16` |
-| `sampleRateHertz` | Sample rate of the recording, e.g. `16000` |
-| `languageCode` | Main language, e.g. `en-US` |
-| `alternativeLanguageCodes` | Other possible languages |
-| `model` | Recognition model, e.g. `latest_short` |
-| `useEnhanced` | Use an enhanced model. Off by default |
+| Package | google |
+| Node ID | google-speech |
+| Documentation status | Partially complete — live execution pending |
 
-The settings must match the recording. See the [configuration reference](https://docs.cloud.google.com/speech-to-text/docs/reference/rest/v1/RecognitionConfig) and the [prices](https://cloud.google.com/speech-to-text/pricing).
+### Available operations
 
-### Prepare the Audio
+| Operation | Purpose |
+|---|---|
+| recognize | Transcribe short audio and return results after processing. |
+| longRunningRecognize | Submit an asynchronous recognition request and obtain an operation reference. |
+| getOperation | Retrieve the status or result of a long-running recognition operation. |
+| listOperations | List recognition operations accessible to the authorized account. |
 
-`recognize` accepts recordings of up to 60 seconds and 10 MB. On Windows, this command turns `test.wav` into Base64 text ([why Base64](https://docs.cloud.google.com/speech-to-text/docs/v1/base64-encoding)):
+Operation names are confirmed from the supplied selector and suggest the Speech-to-Text v1 interface. The actual API version and operation-specific parameters other than recognize require confirmation.
 
-```powershell
-[Convert]::ToBase64String([IO.File]::ReadAllBytes("./test.wav"))
-```
+### Billing prerequisite
 
-<!-- /SECTION: configuration -->
+Google requires billing to be enabled to use Cloud Speech-to-Text. The pricing page lists a monthly allowance of 60 minutes of eligible v1 standard recognition per account, with usage charges beyond the allowance. Charges vary by model, number of channels and API version. See [Speech-to-Text pricing](https://cloud.google.com/speech-to-text/pricing).
 
----
+### Audio requirements
 
-<!-- SECTION: inputs-outputs -->
-## Inputs & Outputs
+For v1 synchronous recognition, use a recording of no more than 60 seconds and 10 MB. REST requests with inline audio content require Base64-encoded bytes. Longer files should use the appropriate asynchronous workflow and Cloud Storage when required. See [Base64 audio encoding](https://docs.cloud.google.com/speech-to-text/docs/v1/base64-encoding).
 
-### Inputs
+### Use cases
 
-| Input | Type | Description |
+- Transcribe short voice notes or commands.
+- Convert authorized meeting recordings to text using asynchronous recognition.
+- Prepare speech transcripts for downstream text processing.
+
+## 2. Configuration
+
+The supplied form displays the recognize operation. The table describes the visible fields and displayed defaults.
+
+| Parameter | Required in UI | Description / displayed default |
 |---|---|---|
-| `input` | `any` | Starts the node. The settings can use its data with an expression |
+| label | Yes | Display name of the node. |
+| description | Yes | Description of the transcription task. |
+| clientId | Yes | OAuth 2.0 client identifier. |
+| clientSecret | Yes | OAuth 2.0 client secret. |
+| redirectUri | No | OAuth callback URI. Default: http://localhost. |
+| refreshToken | No | OAuth credential to obtain a new access token. |
+| accessToken | No | OAuth token for authorized requests. |
+| operation | Selector | Select the speech action. Displayed: recognize. |
+| audioData | No | Audio input for recognition. Confirm whether the node accepts raw Base64, a URI or another representation. |
+| recognizeConfig | No | Group of recognition settings. |
 
-### Outputs
+### Recognition settings
 
-| Output | Type | Description |
-|---|---|---|
-| `success` | `object` | The transcript, or the operation of a long recording |
-| `error` | `Error` | The request failed or a setting is wrong |
+| Nested parameter | Description |
+|---|---|
+| encoding | Audio encoding, e.g., LINEAR16 for 16-bit PCM. |
+| sampleRateHertz | Native recording sample rate in Hz, e.g., 16000. |
+| languageCode | Primary BCP-47 language code, e.g., en-US. |
+| alternativeLanguageCodes | Optional list of additional language codes; support varies. |
+| model | Recognition model, e.g., latest_short for short utterances. |
+| useEnhanced | Request an enhanced model when supported. Default: off. |
 
-The content of the answer could not be checked. Use the **Log** node to see it.
+See Google’s [RecognitionConfig reference](https://docs.cloud.google.com/speech-to-text/docs/reference/rest/v1/RecognitionConfig?hl=en) for valid values. The encoding and rate must match the actual recording. The node accepts expressions, but exact audio mapping and required runtime fields remain unverified.
 
-<!-- /SECTION: inputs-outputs -->
-
----
-
-<!-- SECTION: examples -->
-## Examples
-
-### Example: Short English Recording
-
-```json
-{
-  "operation": "recognize",
-  "audioData": "BASE64_AUDIO",
-  "recognizeConfig": {
-    "encoding": "LINEAR16",
-    "sampleRateHertz": 16000,
-    "languageCode": "en-US",
-    "model": "latest_short",
-    "useEnhanced": false
-  }
-}
-```
-
-<!-- /SECTION: examples -->
-
----
-
-<!-- SECTION: workflow-example -->
-## Workflow Integration
-
-### Example Workflow
+## 3. Example workflow
 
 ```fusion-workflow
 src: example.workflow.json
-title: Transcribe a short recording
 ```
 
-1. Enable the Speech-to-Text API in your project.
-2. Open the node and fill in `clientId`, `clientSecret` and `refreshToken` or `accessToken`.
-3. Replace `BASE64_AUDIO` in `audioData` with your recording.
-4. Save, start the workflow and fire the **Manual Trigger**.
-5. The **Log** node shows the answer.
+Objective: transcribe a short English test recording, “Hello, this is a Fusion Automation test.”
 
-<!-- /SECTION: workflow-example -->
+### Prerequisites
 
----
+- An approved Google Cloud project with billing enabled and Speech-to-Text API enabled.
+- Authorized OAuth credentials and access token with Speech-to-Text permissions.
+- A non-sensitive mono WAV recording with 16-bit PCM audio at 16000 Hz, shorter than one minute and 10 MB.
 
-<!-- SECTION: troubleshooting -->
-## Troubleshooting
+Reference: [Set up Cloud Speech-to-Text](https://docs.cloud.google.com/speech-to-text/docs/setup).
 
-### Common Issues
+### Prepare audio input
 
-#### The request is refused for authentication
+Save the test recording as test.wav. In PowerShell, run the following command to convert its bytes to Base64:
 
-**Cause:** A token is missing, expired or revoked, or the account lacks a permission.
+```text
+[Convert]::ToBase64String([IO.File]::ReadAllBytes("./test.wav"))
+```
 
-**Solution:** Create a new token and check the roles of the account.
+Use the resulting Base64 string as the proposed audioData value. Verify that the node expects this representation before running; the command itself does not call the cloud API.
 
-#### The text is wrong or empty
+| Manual Trigger | Google Speech-to-Text |
+|---|---|
+| Start execution on demand. | recognize — transcribe the test recording. |
 
-**Cause:** The settings do not match the recording.
+### Example configuration
 
-**Solution:** Check `encoding`, `sampleRateHertz` and `languageCode`.
+| Field | Value |
+|---|---|
+| label | Speech-Recognize-Test |
+| description | Transcribe an English sample. |
+| clientId / clientSecret | Authorized OAuth credentials; secure storage. |
+| redirectUri | Authorized OAuth redirect URI. |
+| refreshToken / accessToken | Authorized token(s), as applicable. |
+| operation | recognize |
+| audioData | Base64 string of test.wav (proposed input). |
+| recognizeConfig.encoding | LINEAR16 |
+| recognizeConfig.sampleRateHertz | 16000 |
+| recognizeConfig.languageCode | en-US |
+| recognizeConfig.alternativeLanguageCodes | Leave empty. |
+| recognizeConfig.model | latest_short |
+| recognizeConfig.useEnhanced | Off |
 
-#### The audio is too long
+## 4. Execution and validation
 
-**Cause:** `recognize` is limited to 60 seconds.
+### Execution steps
 
-**Solution:** Use `longRunningRecognize`.
+1. Connect a Manual Trigger to the Google Speech-to-Text node and select recognize.
+2. Configure approved OAuth credentials and audio settings, then provide the prepared audio data in the expected format.
+3. Save and execute once. Inspect returned transcript and compare it with the actual test recording.
 
-<!-- /SECTION: troubleshooting -->
+### Expected result
 
----
+A successful v1 synchronous request returns recognition results with text alternatives and may include confidence scores. The expected transcript should be close to the spoken test sentence; punctuation and capitalization may differ. See [recognize method](https://docs.cloud.google.com/speech-to-text/docs/reference/rest/v1/speech/recognize). No Fusion Automation execution output has been captured.
 
-<!-- SECTION: related -->
-## Related
+### Validation and error handling
 
-- [Google Translate](/docs/google-translate-action) - Translate the transcript
-- [Google Gemini: Generate Images](/docs/google-gemini-image) - Create images with Google
-- [Google Cloud Storage](/docs/google-cloud-storage) - Store long recordings
+| Scenario | Expected behavior (not tested) |
+|---|---|
+| Valid audio and credentials | Transcript returned; potentially confidence metadata. |
+| Invalid / expired credentials | Authentication rejected or authorized refresh. |
+| Invalid audio or mismatched encoding | Recognition may fail or return inaccurate results. |
+| Unsupported language or model | Provider may reject the configuration. |
+| Audio exceeds synchronous limits | Request rejected; use supported async path. |
+| Billing disabled or quota exhausted | Provider may reject the request. |
 
-<!-- /SECTION: related -->
+### Validation checklist
 
----
+| Test | Status |
+|---|---|
+| Short synchronous recognition | Not run |
+| Long-running recognition and job retrieval | Not run |
+| List operations | Not run |
+| Audio format, authentication and quota errors | Not run |
 
-<!-- SECTION: changelog -->
-## Changelog
+### Completion status
 
-| Version | Date | Changes |
-|---|---|---|
-| 1.0.0 | 2026-12-28 | Initial release |
-
-<!-- /SECTION: changelog -->
+Done partiel — documentation and proposed workflow prepared. Live validation requires billing enrollment and an authorized test project. Actual audioData format, API version and other operation-specific fields remain unverified. Process only recordings that you have permission to use.

@@ -1,205 +1,151 @@
 ---
 node_id: "google-places"
-title: "Google Places API"
-description: "Search places and read their details with Google Places."
+title: "Google Places API node"
+description: "The Google Places API node retrieves information about geographic places using Google Places services."
 category: "Web Search & Information"
 subcategory: "Search & Reference"
-version: "1.0.0"
 language: "en"
-last_updated: "2026-12-28"
-author: "Fusion Team"
-tags:
-  - google
-  - places
-  - maps
-  - search
-  - location
-related_nodes:
-  - tripadvisor-search
-  - open-street-map
-  - split-out
 ---
 
-<!-- SECTION: header -->
-# Google Places API
+# Google Places API node
 
-> **Category:** Web Search & Information | **Subcategory:** Search & Reference | **Type:** Action Node
+Fusion Automation | Technical documentation and example workflow
 
-Search places and read their details with Google Places.
+## 1. Overview
 
-> ⚠️ **This node was not tested.** The Places API needs a Google Cloud project with billing enabled, which we did not have. The settings below come from the node form, and no result from Fusion is shown.
+The Google Places API node retrieves information about geographic places using Google Places services. It supports text-based and nearby search, autocomplete suggestions, place details and place photos.
 
-<!-- /SECTION: header -->
-
----
-
-<!-- SECTION: overview -->
-## Overview
-
-The **Google Places API** node searches places by text or by area, suggests places while you type, and reads the details and photos of a place.
-
-### Use Cases
-
-- Find businesses of one type in a city
-- Complete an address list
-- Read the details of a place
-
-<!-- /SECTION: overview -->
-
----
-
-<!-- SECTION: configuration -->
-## Configuration
-
-### Login
-
-| Parameter | Type | Required | Default | Description |
-|---|---|---|---|---|
-| `clientId` | `string` | ✅ Yes | — | OAuth 2.0 client ID |
-| `clientSecret` | `string` | ✅ Yes | — | OAuth 2.0 client secret |
-| `redirectUri` | `string` | ❌ No | `http://localhost` | Redirect address saved in your OAuth client |
-| `refreshToken` | `string` | ⚠️ Depends | — | Token used to get new access tokens |
-| `accessToken` | `string` | ⚠️ Depends | — | Token used to call the API |
-
-Fill in `refreshToken` or `accessToken`. To get them, follow [Google OAuth 2.0](https://developers.google.com/identity/protocols/oauth2/web-server) with an account that has the needed permissions.
-
-> ⚠️ Keep these values private. Remove them before you export or share the workflow.
-
-### Operation
-
-| Parameter | Type | Required | Default | Description |
-|---|---|---|---|---|
-| `operation` | `enum` | ❌ No | `searchText` | `autocomplete`, `searchNearby`, `searchText`, `getPlace` or `getPhoto` |
-| `searchTextQuery` | `string` | ⚠️ Depends | — | What to search for. Needed by `searchText` |
-| `searchTextData` | `object` | ❌ No | — | Options of the search |
-
-### Search Options
-
-| Field | Description |
+| Property | Value |
 |---|---|
-| `locationBias` | Prefer an area |
-| `locationRestriction` | Keep only results inside an area. Do not use it with `locationBias` |
-| `includedType` | Type of place, e.g. `museum` |
-| `maxResultCount` | Maximum number of results. Google has replaced it with `pageSize` |
-| `languageCode` | Language of the answer, e.g. `en` |
-| `regionCode` | Region, e.g. `MA` |
-| `rankPreference` | `RELEVANCE` or `DISTANCE` |
+| Package | google |
+| Node ID | google-places |
+| Documentation status | Partially complete — live execution pending |
 
-See the [Text Search reference](https://developers.google.com/maps/documentation/places/web-service/text-search) and the [prices](https://developers.google.com/maps/documentation/places/web-service/usage-and-billing).
+### Available operations
 
-> ⚠️ Google requires a [field mask](https://developers.google.com/maps/documentation/places/web-service/choose-fields) for searches and details. The form has no field for it, and we could not check what the node sends.
+| Operation | Purpose |
+|---|---|
+| autocomplete | Return place predictions for partial search text. |
+| searchNearby | Find places within a specified geographic area. |
+| searchText | Find places matching a natural-language query. |
+| getPlace | Retrieve information about a specific place. |
+| getPhoto | Retrieve a photo associated with a place. |
 
-<!-- /SECTION: configuration -->
+The supplied form displays searchText. Other operation names are confirmed, but their additional fields and actual output formats remain unverified.
 
----
+### Billing and cost controls
 
-<!-- SECTION: inputs-outputs -->
-## Inputs & Outputs
+Google Maps Platform normally requires a billing-enabled project for Places API access. Pricing is usage-based and includes monthly no-cost caps for eligible SKUs. For Places API (New), returned fields can affect the applicable SKU. See [Places API usage and billing](https://developers.google.com/maps/documentation/places/web-service/usage-and-billing).
 
-### Inputs
+An API key or OAuth token can authorize supported Places (New) requests. The supplied Fusion Automation form uses OAuth credentials; no API-key input is visible. Google offers limited no-cost demo-key prototyping, but compatibility with this node is not established.
 
-| Input | Type | Description |
+### Field mask requirement
+
+Places API (New) requires a response field mask for Text Search, Nearby Search and Place Details. No field-mask control is visible in the supplied form. Confirm whether the backend sends an appropriate field mask; its contents can affect billing. See [Choose fields to return](https://developers.google.com/maps/documentation/places/web-service/choose-fields).
+
+## 2. Configuration
+
+The following fields are visible for searchText. Exact runtime argument mapping and requirements may differ from the UI.
+
+| Parameter | Required in UI | Description / displayed default |
 |---|---|---|
-| `input` | `any` | Starts the node. The settings can use its data with an expression |
+| label | Yes | Display name of the node. |
+| description | Yes | Description of the search task. |
+| clientId | Yes | OAuth 2.0 client identifier. |
+| clientSecret | Yes | OAuth 2.0 client secret. |
+| redirectUri | No | OAuth callback URI. Default: http://localhost. |
+| refreshToken | No | Credential used to obtain a new access token. |
+| accessToken | No | OAuth credential for authorized requests. |
+| operation | Selector | Choose the operation. Displayed: searchText. |
+| searchTextQuery | No | Natural-language query. Required by the underlying Text Search API. |
+| searchTextData | No | Optional group of search refinements. |
 
-### Outputs
+### Text search refinements
 
-| Output | Type | Description |
-|---|---|---|
-| `success` | `object` | The places found |
-| `error` | `Error` | The request failed or a setting is wrong |
+| Nested parameter | Description |
+|---|---|
+| locationBias | Prefer a geographical area; results may fall outside it. |
+| locationRestriction | Restrict results to a geographical area. Do not combine with locationBias. |
+| includedType | Prefer a supported place type, e.g., museum. |
+| maxResultCount | Requested result limit; Google has deprecated this in favor of pageSize. |
+| languageCode | Preferred response language, e.g., en. |
+| regionCode | Region code for response formatting and search bias, e.g., MA. |
+| rankPreference | Ranking preference: RELEVANCE or DISTANCE for categorical searches. |
 
-The content of the answer could not be checked. Use the **Log** node to see it.
+Parameter details: [Text Search (New) reference](https://developers.google.com/maps/documentation/places/web-service/text-search). The supplied fields support expressions; the node’s expected encoding for location objects and its pagination behavior require validation.
 
-<!-- /SECTION: inputs-outputs -->
-
----
-
-<!-- SECTION: examples -->
-## Examples
-
-### Example: Museums in Rabat
-
-```json
-{
-  "operation": "searchText",
-  "searchTextQuery": "Museums in Rabat, Morocco",
-  "searchTextData": {
-    "includedType": "museum",
-    "maxResultCount": 5,
-    "languageCode": "en",
-    "regionCode": "MA",
-    "rankPreference": "RELEVANCE"
-  }
-}
-```
-
-<!-- /SECTION: examples -->
-
----
-
-<!-- SECTION: workflow-example -->
-## Workflow Integration
-
-### Example Workflow
+## 3. Example workflow
 
 ```fusion-workflow
 src: example.workflow.json
-title: Search museums in Rabat
 ```
 
-1. Enable the Places API (New) in your project.
-2. Open the node and fill in `clientId`, `clientSecret` and `refreshToken` or `accessToken`.
-3. Save, start the workflow and fire the **Manual Trigger**.
-4. The **Log** node shows the answer.
+Objective: retrieve a small list of museums matching a text query in Rabat, Morocco.
 
-<!-- /SECTION: workflow-example -->
+### Prerequisites
 
----
+- A company-approved Google Cloud project with billing enabled and Places API enabled.
+- An authorized OAuth client and access token with the appropriate Places scope; refresh token where applicable.
+- Approved API quotas and usage budget. Confirm the node’s field mask before running.
 
-<!-- SECTION: troubleshooting -->
-## Troubleshooting
+Reference: [Set up Places API (New)](https://developers.google.com/maps/documentation/places/web-service/get-api-key).
 
-### Common Issues
+| Manual Trigger | Google Places API |
+|---|---|
+| Start execution on demand. | searchText — retrieve matching places. |
 
-#### The request is refused for authentication
+### Example configuration
 
-**Cause:** A token is missing, expired or revoked, or the account lacks a permission.
+| Field | Value |
+|---|---|
+| label | Places-Search-Museums |
+| description | Search for museums in Rabat. |
+| clientId / clientSecret | Authorized OAuth credentials; use secure storage. |
+| redirectUri | Authorized OAuth redirect URI. |
+| refreshToken / accessToken | Authorized token(s), as applicable. |
+| operation | searchText |
+| searchTextQuery | Museums in Rabat, Morocco |
+| searchTextData.includedType | museum |
+| searchTextData.maxResultCount | 5 (legacy field; confirm behavior) |
+| searchTextData.languageCode | en |
+| searchTextData.regionCode | MA |
+| searchTextData.rankPreference | RELEVANCE |
+| locationBias / locationRestriction | Leave both empty; city already specified in query. |
 
-**Solution:** Create a new token and check the roles of the account.
+### Execution steps
 
-#### The request is refused
+1. Connect a Manual Trigger to the node and select searchText.
+2. Configure the approved credentials, query and refinements. Confirm the backend’s field mask.
+3. Save and execute once, then inspect results and verify the response fields and result count.
 
-**Cause:** Billing or the API is not enabled, or the field mask is missing.
+## 4. Validation and error handling
 
-**Solution:** Check the project settings. See [Set up the Places API](https://developers.google.com/maps/documentation/places/web-service/get-api-key).
+### Expected result
 
-#### Quota error
+A successful Text Search (New) response may contain matching place records with identifiers, names or addresses, depending on the requested field mask. The actual Fusion Automation output schema, result counts and pagination have not been confirmed.
 
-**Cause:** You reached the limit of your project.
+| Scenario | Expected behavior (not tested) |
+|---|---|
+| Valid query and credentials | Matching place records or an empty result. |
+| Missing / invalid credentials | Authentication error or authorized refresh. |
+| Billing disabled / API not enabled | Provider may reject access. |
+| Invalid query, filters or missing field mask | Provider may reject the request. |
+| Quota exhausted | Rate-limit or quota error. |
 
-**Solution:** Wait, or raise the quota.
+### Validation checklist
 
-<!-- /SECTION: troubleshooting -->
+| Test | Status |
+|---|---|
+| Text search and count limit | Not run |
+| Nearby search and autocomplete | Not run |
+| Place details and photos | Not run |
+| Auth, billing and quota errors | Not run |
+| Field mask and pagination | Not verified |
 
----
+### Security and data handling
 
-<!-- SECTION: related -->
-## Related
+Keep OAuth secrets and tokens out of workflow documentation and logs. Use approved non-sensitive queries. Request only the necessary fields to control billing. Follow applicable Google Maps Platform terms for storage, display and attribution of returned place data and photos.
 
-- [Tripadvisor Search](/docs/tripadvisor-search) - Search places on Tripadvisor
-- [OpenStreetMap](/docs/open-street-map) - Open map data
-- [Split Out](/docs/split-out) - Handle the places one by one
+### Completion status
 
-<!-- /SECTION: related -->
-
----
-
-<!-- SECTION: changelog -->
-## Changelog
-
-| Version | Date | Changes |
-|---|---|---|
-| 1.0.0 | 2026-12-28 | Initial release |
-
-<!-- /SECTION: changelog -->
+Done partiel — node overview, visible configuration and proposed example workflow are documented. Live testing is pending on an approved billing-enabled project. Other operation-specific fields, response field masks and the maxResultCount compatibility remain unverified.

@@ -1,5 +1,5 @@
 {
-  "name": "Generate an image",
+  "name": "Generate-Test-Image",
   "variables": {},
   "secretNames": [],
   "nodes": [
@@ -52,10 +52,10 @@
       "id": "n3b667f47581b239343c581c",
       "type": "action",
       "data": {
-        "description": "Create an image from a text prompt.",
+        "description": "Generate a square robot illustration.",
         "showRunningStatus": true,
         "name": "google-gemini-image",
-        "label": "Generate Test Image",
+        "label": "Generate-Test-Image",
         "inputs": {
           "input": {
             "label": "Input"
@@ -73,47 +73,13 @@
         },
         "parameters": {
           "apiKey": "",
-          "prompt": "A small friendly blue robot on a white background, flat illustration, no text",
+          "prompt": "A small friendly blue robot on a white background, clean flat illustration, no text.",
           "model": "gemini-2.5-flash-image",
           "useImagen": false,
           "temperature": 0.9,
           "sampleCount": 1,
           "aspectRatio": "1:1"
         },
-        "defaultOutput": null
-      },
-      "inputs": null,
-      "outputs": null
-    },
-    {
-      "position": {
-        "x": 520,
-        "y": 128
-      },
-      "dragHandle": ".drag-handle__custom",
-      "measured": {
-        "width": 352,
-        "height": 87
-      },
-      "id": "n75323fb0bc10db77db3d61f",
-      "type": "display",
-      "data": {
-        "description": "Logs the input data to the console.",
-        "showRunningStatus": false,
-        "name": "log",
-        "label": "Log",
-        "inputs": {
-          "input": {
-            "label": "Input"
-          }
-        },
-        "outputs": {
-          "success": {
-            "label": "Success",
-            "isConnectable": false
-          }
-        },
-        "parameters": {},
         "defaultOutput": null
       },
       "inputs": null,
@@ -126,14 +92,6 @@
       "id": "xy-edge__n28182f5fbeb035fd617cedfsuccess-n3b667f47581b239343c581cinput",
       "source": "n28182f5fbeb035fd617cedf",
       "target": "n3b667f47581b239343c581c",
-      "sourceHandle": "success",
-      "targetHandle": "input"
-    },
-    {
-      "type": "directed",
-      "id": "xy-edge__n3b667f47581b239343c581csuccess-n75323fb0bc10db77db3d61finput",
-      "source": "n3b667f47581b239343c581c",
-      "target": "n75323fb0bc10db77db3d61f",
       "sourceHandle": "success",
       "targetHandle": "input"
     }

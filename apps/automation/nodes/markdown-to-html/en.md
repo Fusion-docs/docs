@@ -1,174 +1,99 @@
 ---
 node_id: "markdown-to-html"
 title: "Markdown to HTML Converter"
-description: "Convert Markdown text into HTML."
+description: "The Markdown to HTML Converter action transforms Markdown text into HTML for use in documents, web content, notifications or downstream workflow actions."
 category: "Data Transformation (ETL)"
 subcategory: "Text & Document Transform"
-version: "1.0.0"
 language: "en"
-last_updated: "2026-12-28"
-author: "Fusion Team"
-tags:
-  - markdown
-  - html
-  - converter
-  - text
-  - gfm
-related_nodes:
-  - aws-ses
-  - sendgrid
 ---
 
-<!-- SECTION: header -->
 # Markdown to HTML Converter
 
-> **Category:** Data Transformation (ETL) | **Subcategory:** Text & Document Transform | **Type:** Action Node
+Fusion Automation | Technical documentation and example workflow
 
-Convert Markdown text into HTML.
+## 1. Overview
 
-<!-- /SECTION: header -->
+The Markdown to HTML Converter action transforms Markdown text into HTML for use in documents, web content, notifications or downstream workflow actions. It supports GitHub Flavored Markdown (GFM), HTML sanitization and configurable line breaks.
 
----
+| Property | Value |
+|---|---|
+| Package | markdown |
+| Node ID | markdown-to-html |
+| Type | Action node |
 
-<!-- SECTION: overview -->
-## Overview
+### Configuration
 
-The **Markdown to HTML Converter** node turns a Markdown text into HTML. It supports GitHub Flavored Markdown (GFM), such as tables, and it can clean the HTML. It needs no account.
+The fields and displayed defaults below correspond to the node configuration interface.
 
-### Use Cases
+| Parameter | Type | Required / default | Description |
+|---|---|---|---|
+| label | String | Yes | Display name. |
+| description | String | Yes | Description of the conversion. |
+| markdown | String | Yes | Markdown content to convert; enter text or choose an expression. |
+| sanitize | Boolean | On | Enable HTML sanitization for generated output. |
+| gfm | Boolean | On | Enable GitHub Flavored Markdown, including tables. |
+| breaks | Boolean | Off | Convert ordinary line breaks to HTML line breaks when enabled. |
 
-- Prepare the body of an HTML email
-- Publish text written in Markdown on a web page
+### Inputs and outputs
 
-<!-- /SECTION: overview -->
+| Port | Description |
+|---|---|
+| Input | Receives the upstream workflow event. Markdown content is supplied through the configuration. |
+| Success | Returns the conversion result; see the example on page 2. |
+| Error | Receives failures from the action. |
 
----
+The basic example requires no external API key. Keep sanitization enabled for untrusted Markdown; apply appropriate output security controls where HTML is rendered.
 
-<!-- SECTION: configuration -->
-## Configuration
-
-### Parameters
-
-| Parameter | Type | Required | Default | Description |
-|---|---|---|---|---|
-| `markdown` | `string` | ✅ Yes | — | The Markdown text |
-| `sanitize` | `boolean` | ❌ No | `true` | Remove unsafe HTML |
-| `gfm` | `boolean` | ❌ No | `true` | GitHub Flavored Markdown, for example tables |
-| `breaks` | `boolean` | ❌ No | `false` | Turn simple line breaks into `<br>` |
-
-Keep `sanitize` on for a text that comes from other people.
-
-<!-- /SECTION: configuration -->
-
----
-
-<!-- SECTION: inputs-outputs -->
-## Inputs & Outputs
-
-### Inputs
-
-| Input | Type | Description |
-|---|---|---|
-| `input` | `any` | Starts the node. The settings can use its data with an expression |
-
-### Outputs
-
-| Output | Type | Description |
-|---|---|---|
-| `success` | `object` | `html`, the original `markdown`, and `length` |
-| `error` | `Error` | The request failed or a setting is wrong |
-
-<!-- /SECTION: inputs-outputs -->
-
----
-
-<!-- SECTION: examples -->
-## Examples
-
-### Example: Headings, List and Table
-
-```json
-{
-  "markdown": "# Fusion Automation\n\nThis is a **test document** with *italic text*.\n\n## Features\n\n- Node testing\n- Documentation\n- Workflow validation\n\n| Node | Status |\n| --- | --- |\n| JWT | Done |\n| Markdown | In progress |\n\n[Visit Fusion AI](https://cloud.fusion-ai.com)",
-  "sanitize": true,
-  "gfm": true,
-  "breaks": false
-}
-```
-
-**Output** (`markdown` left out, `html` shortened):
-
-```json
-{
-  "html": "<h1>Fusion Automation</h1>\n<p>This is a <strong>test document</strong> with <em>italic text</em>.</p>\n<h2>Features</h2>\n<ul>\n<li>Node testing</li>...",
-  "length": 448
-}
-```
-
-<!-- /SECTION: examples -->
-
----
-
-<!-- SECTION: workflow-example -->
-## Workflow Integration
-
-### Example Workflow
+## 2. Basic workflow example
 
 ```fusion-workflow
 src: example.workflow.json
-title: Convert Markdown to HTML
 ```
 
-1. Change the text in `markdown` if you want.
-2. Save, start the workflow and fire the **Manual Trigger**.
-3. The **Log** node shows the HTML.
+Manual Trigger → Markdown to HTML Converter
 
-<!-- /SECTION: workflow-example -->
+Connect the trigger’s Success port to the converter’s Input port. Paste the text below in Markdown, enable Sanitize and GitHub Flavored Markdown, and leave Line Breaks disabled. Run the workflow and inspect the converter’s Success output.
 
----
+### Markdown input
 
-<!-- SECTION: troubleshooting -->
-## Troubleshooting
+```text
+# Fusion Automation
 
-### Common Issues
+This is a **test document** with *italic text*.
 
-#### A table appears as plain text
+## Features
 
-**Cause:** `gfm` is off.
+- Node testing
+- Documentation
+- Workflow validation
 
-**Solution:** Turn `gfm` on.
+| Node | Status |
+| --- | --- |
+| JWT | Done |
+| Markdown | In progress |
 
-#### Line breaks disappear
+[Visit Fusion AI](https://cloud.fusion-ai.com)
+```
 
-**Cause:** `breaks` is off.
+### Observed result
 
-**Solution:** Turn `breaks` on, or leave an empty line between paragraphs.
+The execution returned html (converted text), markdown (the original text above) and length (reported value: 448). The HTML field is shown below with JSON escapes decoded and some line breaks condensed for readability.
 
-#### Some HTML is missing
+```text
+<h1>Fusion Automation</h1>
+<p>This is a <strong>test document</strong> with <em>italic text</em>.</p>
+<h2>Features</h2>
+<ul>
+<li>Node testing</li>
+<li>Documentation</li>
+<li>Workflow validation</li>
+</ul>
+<table>
+<thead><tr><th>Node</th><th>Status</th></tr></thead>
+<tbody><tr><td>JWT</td><td>Done</td></tr>
+<tr><td>Markdown</td><td>In progress</td></tr>
+</tbody></table>
+<p><a href="https://cloud.fusion-ai.com">Visit Fusion AI</a></p>
+```
 
-**Cause:** `sanitize` removed it.
-
-**Solution:** Keep it on unless you trust the text.
-
-<!-- /SECTION: troubleshooting -->
-
----
-
-<!-- SECTION: related -->
-## Related
-
-- [AWS SES v2: Send Email](/docs/aws-ses) - Send the HTML by email
-- [SendGrid](/docs/sendgrid) - Send the HTML by email
-
-<!-- /SECTION: related -->
-
----
-
-<!-- SECTION: changelog -->
-## Changelog
-
-| Version | Date | Changes |
-|---|---|---|
-| 1.0.0 | 2026-12-28 | Initial release |
-
-<!-- /SECTION: changelog -->
+The example demonstrates headings, emphasis, lists, a GFM table and a hyperlink. Other option combinations were not exercised.

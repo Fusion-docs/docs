@@ -1,5 +1,5 @@
 {
-  "name": "Transcribe a short recording",
+  "name": "Speech-Recognize-Test",
   "variables": {},
   "secretNames": [],
   "nodes": [
@@ -52,10 +52,10 @@
       "id": "n2eee73090e5658641d09c55",
       "type": "action",
       "data": {
-        "description": "Transcribe audio with Google Speech-to-Text.",
+        "description": "Transcribe an English sample.",
         "showRunningStatus": true,
         "name": "google-speech",
-        "label": "Speech Recognize",
+        "label": "Speech-Recognize-Test",
         "inputs": {
           "input": {
             "label": "Input"
@@ -74,53 +74,20 @@
         "parameters": {
           "clientId": "",
           "clientSecret": "",
-          "redirectUri": "http://localhost",
+          "redirectUri": "",
           "refreshToken": "",
           "accessToken": "",
           "operation": "recognize",
-          "audioData": "BASE64_AUDIO",
+          "audioData": "",
           "recognizeConfig": {
             "encoding": "LINEAR16",
             "sampleRateHertz": 16000,
             "languageCode": "en-US",
+            "alternativeLanguageCodes": [],
             "model": "latest_short",
             "useEnhanced": false
           }
         },
-        "defaultOutput": null
-      },
-      "inputs": null,
-      "outputs": null
-    },
-    {
-      "position": {
-        "x": 520,
-        "y": 128
-      },
-      "dragHandle": ".drag-handle__custom",
-      "measured": {
-        "width": 352,
-        "height": 87
-      },
-      "id": "n0eb20c841e4bd519528b1cc",
-      "type": "display",
-      "data": {
-        "description": "Logs the input data to the console.",
-        "showRunningStatus": false,
-        "name": "log",
-        "label": "Log",
-        "inputs": {
-          "input": {
-            "label": "Input"
-          }
-        },
-        "outputs": {
-          "success": {
-            "label": "Success",
-            "isConnectable": false
-          }
-        },
-        "parameters": {},
         "defaultOutput": null
       },
       "inputs": null,
@@ -133,14 +100,6 @@
       "id": "xy-edge__n6e9e8599cf8f317183ebd5esuccess-n2eee73090e5658641d09c55input",
       "source": "n6e9e8599cf8f317183ebd5e",
       "target": "n2eee73090e5658641d09c55",
-      "sourceHandle": "success",
-      "targetHandle": "input"
-    },
-    {
-      "type": "directed",
-      "id": "xy-edge__n2eee73090e5658641d09c55success-n0eb20c841e4bd519528b1ccinput",
-      "source": "n2eee73090e5658641d09c55",
-      "target": "n0eb20c841e4bd519528b1cc",
       "sourceHandle": "success",
       "targetHandle": "input"
     }

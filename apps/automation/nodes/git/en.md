@@ -1,173 +1,81 @@
 ---
 node_id: "git"
 title: "Git"
-description: "Work with Git repositories and GitHub from a workflow."
+description: "The Git action provides Git and GitHub integration."
 category: "DevOps & Cloud Management"
 subcategory: "Version Control"
-version: "1.0.0"
 language: "en"
-last_updated: "2026-12-28"
-author: "Fusion Team"
-tags:
-  - git
-  - github
-  - repository
-  - version-control
-  - devops
-related_nodes:
-  - if-else
-  - schedule-trigger
 ---
 
-<!-- SECTION: header -->
 # Git
 
-> **Category:** DevOps & Cloud Management | **Subcategory:** Version Control | **Type:** Action Node
+Fusion Automation | Technical documentation and example workflow
 
-Work with Git repositories and GitHub from a workflow.
+## 1. Overview
 
-> ⚠️ **This node was not tested.** Only its form was checked. With `Clone Repository` selected, the form has no field for the address of the repository.
+The Git action provides Git and GitHub integration. The resource selector exposes Auth, Repository, Branch, File, Commit, Remote, Tag, Stash, Log and Conflict. The available operation and configuration depend on the selected resource.
 
-<!-- /SECTION: header -->
-
----
-
-<!-- SECTION: overview -->
-## Overview
-
-The **Git** node runs Git actions. You first choose a `resource`: Auth, Repository, Branch, File, Commit, Remote, Tag, Stash, Log or Conflict. The other fields depend on it.
-
-### Use Cases
-
-- Read information about a repository
-- Prepare automated actions on a repository
-
-<!-- /SECTION: overview -->
-
----
-
-<!-- SECTION: configuration -->
-## Configuration
-
-### Repository Resource
-
-| Parameter | Type | Required | Default | Description |
-|---|---|---|---|---|
-| `resource` | `enum` | ✅ Yes | `Repository` | Part of Git to work on |
-| `repositoryOperation` | `enum` | ❌ No | `Get Repository Info` | Action on the repository |
-| `data.workingDir` | `string` | ❌ No | `./` | Folder of the repository on the server |
-
-| Operation | What it does |
+| Property | Value |
 |---|---|
-| `Init Repository` | Creates a new repository |
-| `Clone Repository` | Copies a remote repository. Not usable from the form, see Troubleshooting |
-| `Fork Repository (via API GitHub/GitLab)` | Copies a repository on the provider |
-| `Delete Repository (remote API)` | Deletes a remote repository |
-| `Get Repository Info` | Reads information about a repository |
+| Node ID | git |
+| Type | Action node |
 
-> ⚠️ `Delete Repository` removes the remote repository. Check the target before you run it.
+### Repository configuration
 
-The fields of the other resources were not checked.
+The following fields were visible in the supplied Repository configuration.
 
-<!-- /SECTION: configuration -->
+| Parameter | Type | Required / default | Description |
+|---|---|---|---|
+| label | String | Yes | Display name. |
+| description | String | Yes | Purpose of the action. |
+| resource | Enum | Repository | Selects the Git resource. |
+| repositoryOperation | Enum | Get Repository Info | Selects the repository operation. |
+| data.workingDir | String | ./ | Working directory used for repository operations. |
 
----
+### Repository operations
 
-<!-- SECTION: inputs-outputs -->
-## Inputs & Outputs
+| Operation | Purpose |
+|---|---|
+| Init Repository | Initialize a local Git repository. |
+| Clone Repository | Create a local copy of a remote repository. |
+| Fork Repository (via API GitHub/GitLab) | Create a fork using the remote provider API. |
+| Delete Repository (remote API) | Delete a remote repository; requires appropriate access. |
+| Get Repository Info | Retrieve information about an existing repository. |
 
-### Inputs
+Remote operations may require credentials, permissions and service-specific configuration. Additional operation-specific fields have not been confirmed.
 
-| Input | Type | Description |
-|---|---|---|
-| `input` | `any` | Starts the node. The settings can use its data with an expression |
+## 2. Basic workflow example
 
-### Outputs
+```fusion-workflow
+src: example.workflow.json
+```
 
-| Output | Type | Description |
-|---|---|---|
-| `success` | `object` | The result of the Git action |
-| `error` | `Error` | The request failed or a setting is wrong |
+Manual Trigger → Git (Clone Repository)
 
-The content of the answer was not observed.
+This example is intended to demonstrate cloning a public Git repository without credentials. Select Repository as the resource and Clone Repository as the operation. A repository URL and a writable destination are needed for a complete clone configuration.
 
-<!-- /SECTION: inputs-outputs -->
-
----
-
-<!-- SECTION: examples -->
-## Examples
-
-### Example: Repository Information
+### Visible example configuration
 
 ```json
 {
   "resource": "Repository",
-  "repositoryOperation": "Get Repository Info",
+  "repositoryOperation": "Clone Repository",
   "data": {
     "workingDir": "./"
   }
 }
 ```
 
-<!-- /SECTION: examples -->
+### Configuration limitation
 
----
+When Clone Repository was selected, the form continued to display only the Working Directory field in the Data section. No Repository URL field was visible, including after reopening the configuration. Consequently, the remote repository cannot be specified through the observed form. The example above records the visible parameters only and is not a complete executable clone configuration.
 
-<!-- SECTION: workflow-example -->
-## Workflow Integration
+To use this example, the node must expose the repository URL or document an alternative supported way to supply it. A writable destination is also required. No execution output is available for this example.
 
-### Example Workflow
+### Input and outputs
 
-```fusion-workflow
-src: example.workflow.json
-title: Read information about a repository
-```
-
-1. Set `data.workingDir` to a repository that the Fusion server can read.
-2. Save, start the workflow and fire the **Manual Trigger**.
-3. The **Log** node shows the answer.
-
-<!-- /SECTION: workflow-example -->
-
----
-
-<!-- SECTION: troubleshooting -->
-## Troubleshooting
-
-### Common Issues
-
-#### There is no field for the repository URL
-
-**Cause:** The `Clone Repository` form shows only `workingDir`.
-
-**Solution:** The node needs this field to be added by its developers.
-
-#### The folder is not a repository
-
-**Cause:** `workingDir` does not contain a Git repository.
-
-**Solution:** Point to a folder that contains one.
-
-<!-- /SECTION: troubleshooting -->
-
----
-
-<!-- SECTION: related -->
-## Related
-
-- [If-Else](/docs/if-else) - Check the result
-- [Schedule Trigger](/docs/schedule-trigger) - Run at regular times
-
-<!-- /SECTION: related -->
-
----
-
-<!-- SECTION: changelog -->
-## Changelog
-
-| Version | Date | Changes |
-|---|---|---|
-| 1.0.0 | 2026-12-28 | Initial release |
-
-<!-- /SECTION: changelog -->
+| Port | Description |
+|---|---|
+| Input | Receives a trigger event or upstream workflow data. |
+| Success | Designed to return the result of the selected Git operation; exact output fields have not been observed. |
+| Error | Designed to return failure information; no error output was captured for this configuration. |
