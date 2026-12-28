@@ -1,0 +1,154 @@
+{
+  "name": "List products from Shopify",
+  "variables": {},
+  "secretNames": [],
+  "nodes": [
+    {
+      "position": {
+        "x": 120,
+        "y": 120
+      },
+      "width": 72,
+      "height": 72,
+      "measured": {
+        "width": 72,
+        "height": 72
+      },
+      "id": "n1cd02e3fb4afbb064076221",
+      "type": "trigger",
+      "data": {
+        "description": "Triggers the workflow manually.",
+        "showRunningStatus": false,
+        "name": "manual-trigger",
+        "label": "Manual Trigger",
+        "inputs": {},
+        "outputs": {
+          "success": {
+            "label": "Success",
+            "isConnectable": null
+          },
+          "error": {
+            "label": "Error",
+            "isConnectable": null
+          }
+        },
+        "parameters": {},
+        "defaultOutput": null
+      },
+      "inputs": null,
+      "outputs": null
+    },
+    {
+      "position": {
+        "x": 320,
+        "y": 120
+      },
+      "width": 72,
+      "height": 72,
+      "measured": {
+        "width": 72,
+        "height": 72
+      },
+      "id": "n91fdbeb1f251a99f494b64c",
+      "type": "action",
+      "data": {
+        "description": "Manage Shopify products and orders with CRUD operations.",
+        "showRunningStatus": true,
+        "name": "shopify",
+        "label": "Shopify",
+        "inputs": {
+          "input": {
+            "label": "Input"
+          }
+        },
+        "outputs": {
+          "success": {
+            "label": "Success",
+            "isConnectable": null
+          },
+          "error": {
+            "label": "Error",
+            "isConnectable": null
+          }
+        },
+        "parameters": {
+          "shopDomain": "your-store.myshopify.com",
+          "accessToken": "",
+          "clientId": "",
+          "clientSecret": "",
+          "apiVersion": "2026-07",
+          "resource": "Product",
+          "productOperation": "Get All Products",
+          "orderOperation": "Get All Orders",
+          "product": {
+            "limit": 10,
+            "returnAll": false,
+            "maxPages": 100
+          },
+          "order": {
+            "status": "any",
+            "limit": 10,
+            "returnAll": false,
+            "maxPages": 100
+          }
+        },
+        "defaultOutput": null
+      },
+      "inputs": null,
+      "outputs": null
+    },
+    {
+      "position": {
+        "x": 520,
+        "y": 128
+      },
+      "dragHandle": ".drag-handle__custom",
+      "measured": {
+        "width": 352,
+        "height": 87
+      },
+      "id": "n4098694d72974d27ff844c6",
+      "type": "display",
+      "data": {
+        "description": "Logs the input data to the console.",
+        "showRunningStatus": false,
+        "name": "log",
+        "label": "Log",
+        "inputs": {
+          "input": {
+            "label": "Input"
+          }
+        },
+        "outputs": {
+          "success": {
+            "label": "Success",
+            "isConnectable": false
+          }
+        },
+        "parameters": {},
+        "defaultOutput": null
+      },
+      "inputs": null,
+      "outputs": null
+    }
+  ],
+  "connections": [
+    {
+      "type": "directed",
+      "id": "xy-edge__n1cd02e3fb4afbb064076221success-n91fdbeb1f251a99f494b64cinput",
+      "source": "n1cd02e3fb4afbb064076221",
+      "target": "n91fdbeb1f251a99f494b64c",
+      "sourceHandle": "success",
+      "targetHandle": "input"
+    },
+    {
+      "type": "directed",
+      "id": "xy-edge__n91fdbeb1f251a99f494b64csuccess-n4098694d72974d27ff844c6input",
+      "source": "n91fdbeb1f251a99f494b64c",
+      "target": "n4098694d72974d27ff844c6",
+      "sourceHandle": "success",
+      "targetHandle": "input"
+    }
+  ],
+  "tracingEnabled": true
+}
