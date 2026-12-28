@@ -65,3 +65,18 @@ Run shared-drive operations: `create`, `get`, `list`, `update`, `delete`, `listF
 | `delete`    | Google API delete response  |
 
 <!-- /SECTION: configuration -->
+
+---
+
+<!-- SECTION: workflow-example -->
+
+## Workflow Integration
+
+### Example Workflow
+
+```fusion-workflow
+src: example.workflow.json
+title: Manage the shared drives
+```
+
+<!-- /SECTION: workflow-example -->
