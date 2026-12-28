@@ -1,182 +1,123 @@
 ---
 node_id: "google-kms-inventory"
-title: "Google KMS Inventory"
-description: "List Cloud KMS keys and find the resources they protect."
+title: "Google KMS Inventory node"
+description: "The Google KMS Inventory node retrieves metadata about cryptographic keys managed by Google Cloud Key Management Service (Cloud KMS) and the resources they protect."
 category: "Web Search & Information"
 subcategory: "Search & Reference"
-version: "1.0.0"
 language: "en"
-last_updated: "2026-12-28"
-author: "Fusion Team"
-tags:
-  - google
-  - kms
-  - encryption-keys
-  - audit
-  - inventory
-related_nodes:
-  - google-cloud-storage
-  - schedule-trigger
 ---
 
-<!-- SECTION: header -->
-# Google KMS Inventory
+# Google KMS Inventory node
 
-> **Category:** Web Search & Information | **Subcategory:** Search & Reference | **Type:** Action Node
+Fusion Automation | Technical documentation and example workflow
 
-List Cloud KMS keys and find the resources they protect.
+## 1. Overview
 
-> ⚠️ **This node was not tested.** Cloud KMS needs billing enrollment, which we did not have. The settings below come from the node form, and no result from Fusion is shown.
+The Google KMS Inventory node retrieves metadata about cryptographic keys managed by Google Cloud Key Management Service (Cloud KMS) and the resources they protect. It supports key inventory, security auditing and dependency assessment without performing encryption or modifying keys.
 
-<!-- /SECTION: header -->
-
----
-
-<!-- SECTION: overview -->
-## Overview
-
-The **Google KMS Inventory** node reads information about the keys of Google Cloud Key Management Service and about the resources they protect. It does not encrypt anything and does not change keys.
-
-### Use Cases
-
-- Audit the keys of a project
-- See what depends on a key before you change it
-- Build a key report
-
-<!-- /SECTION: overview -->
-
----
-
-<!-- SECTION: configuration -->
-## Configuration
-
-### Login
-
-| Parameter | Type | Required | Default | Description |
-|---|---|---|---|---|
-| `clientId` | `string` | ✅ Yes | — | OAuth 2.0 client ID |
-| `clientSecret` | `string` | ✅ Yes | — | OAuth 2.0 client secret |
-| `redirectUri` | `string` | ❌ No | `http://localhost` | Redirect address saved in your OAuth client |
-| `refreshToken` | `string` | ⚠️ Depends | — | Token used to get new access tokens |
-| `accessToken` | `string` | ⚠️ Depends | — | Token used to call the API |
-
-Fill in `refreshToken` or `accessToken`. To get them, follow [Google OAuth 2.0](https://developers.google.com/identity/protocols/oauth2/web-server) with an account that has the needed permissions. The role **Cloud KMS Viewer** is enough to list keys.
-
-> ⚠️ Keep these values private. Remove them before you export or share the workflow.
-
-### Operation
-
-| Parameter | Type | Required | Default | Description |
-|---|---|---|---|---|
-| `operation` | `enum` | ❌ No | `listCryptoKeys` | What to read. See the list below |
-| `project` | `string` | ⚠️ Depends | — | Google Cloud project ID. Google needs it to list keys |
-
-| Operation | What it does |
+| Property | Value |
 |---|---|
-| `listCryptoKeys` | Lists the keys of a project |
-| `getProtectedResourcesSummary` | Counts the resources protected by one key |
-| `searchProtectedResources` | Finds the resources protected by one key |
+| Package | google |
+| Node ID | google-kms-inventory |
+| Documentation status | Partially complete — live execution pending |
 
-The fields of the last two operations were not checked. See the [KMS Inventory API](https://docs.cloud.google.com/kms/docs/reference/inventory/rest) and the [prices](https://cloud.google.com/kms/pricing).
+### Available operations
 
-<!-- /SECTION: configuration -->
+| Operation | Purpose |
+|---|---|
+| listCryptoKeys | List Cloud KMS cryptographic keys in a Google Cloud project. |
+| getProtectedResourcesSummary | Retrieve aggregate information about resources protected by a specified key. |
+| searchProtectedResources | Find metadata for resources protected by a specified key within an authorized project or organization. |
 
----
+Operations match the supplied selector and the [Google KMS Inventory API reference](https://docs.cloud.google.com/kms/docs/reference/inventory/rest). The summary and search fields are not visible in the supplied form; their node-level names and mapping require confirmation.
 
-<!-- SECTION: inputs-outputs -->
-## Inputs & Outputs
+### Billing and access requirements
 
-### Inputs
+Google requires Cloud KMS billing enrollment before use. Its pricing distinguishes active key versions, cryptographic operations and free administrative key operations. Creating or retaining test keys can incur charges, even if the inventory request itself does not perform cryptography. Use an existing approved project and keys to avoid unnecessary resources; consult [Cloud KMS pricing](https://cloud.google.com/kms/pricing).
 
-| Input | Type | Description |
+### Inventory use cases
+
+- Audit key inventory across project locations.
+- Review key dependencies before an authorized key lifecycle change.
+- Generate read-only key and protected-resource inventory reports.
+
+Key inventory responses contain metadata; the node is not intended to expose raw private key material. Treat project and resource identifiers as sensitive operational information.
+
+## 2. Configuration
+
+The supplied node form is configured for listCryptoKeys. The fields below reflect the visible interface, not inferred parameters for other operations.
+
+| Parameter | Required in UI | Description / displayed default |
 |---|---|---|
-| `input` | `any` | Starts the node. The settings can use its data with an expression |
+| label | Yes | Display name of the node. |
+| description | Yes | Description of the inventory task. |
+| clientId | Yes | OAuth 2.0 client identifier. |
+| clientSecret | Yes | OAuth 2.0 client secret. |
+| redirectUri | No | OAuth callback URI. Default: http://localhost. |
+| refreshToken | No | OAuth credential used to request a new access token. |
+| accessToken | No | OAuth access token for authorized API requests. |
+| operation | Selector | Select the inventory action. Displayed: listCryptoKeys. |
+| project | No | Target Google Cloud project identifier; required by the underlying list API. |
 
-### Outputs
+The node supports expression mode for parameters. The Google API expects a parent resource in projects/PROJECT_ID format; how the node transforms its project field must be verified.
 
-| Output | Type | Description |
-|---|---|---|
-| `success` | `object` | The keys or the protected resources |
-| `error` | `Error` | The request failed or a setting is wrong |
+### Prerequisites
 
-The content of the answer could not be checked. According to Google, inventory data can be a little out of date.
+- A company-approved Google Cloud project with KMS billing enrollment and an existing test key, if available.
+- Enable the Cloud KMS Inventory API in the appropriate project.
+- Use authorized OAuth credentials, an approved redirect URI, and appropriate access tokens.
+- Grant the read-only Cloud KMS Viewer role (roles/cloudkms.viewer), or a narrower role with the required cloudkms.cryptoKeys.list permission.
 
-<!-- /SECTION: inputs-outputs -->
+References: [View keys by project](https://docs.cloud.google.com/kms/docs/view-keys-by-project); [list method](https://docs.cloud.google.com/kms/docs/reference/inventory/rest/v1/projects.cryptoKeys/list).
 
----
+### Other operation requirements
 
-<!-- SECTION: examples -->
-## Examples
+The Google API requires a full CryptoKey resource name for the protected-resource summary, and a key plus a project or organization scope for protected-resource search. Check the node’s operation-specific form and required IAM permissions before configuring these actions.
 
-### Example: List Keys
+See [summary method](https://docs.cloud.google.com/kms/docs/reference/inventory/rest/v1/projects.locations.keyRings.cryptoKeys/getProtectedResourcesSummary) and [search method](https://docs.cloud.google.com/kms/docs/reference/inventory/rest/v1/projects.protectedResources/search).
 
-```json
-{
-  "operation": "listCryptoKeys",
-  "project": "your-project-id"
-}
-```
-
-<!-- /SECTION: examples -->
-
----
-
-<!-- SECTION: workflow-example -->
-## Workflow Integration
-
-### Example Workflow
+## 3. Example workflow and validation
 
 ```fusion-workflow
 src: example.workflow.json
-title: List the KMS keys of a project
 ```
 
-1. Enable the Cloud KMS Inventory API in your project.
-2. Open the node and fill in `clientId`, `clientSecret` and `refreshToken` or `accessToken`.
-3. Put your project ID in `project`.
-4. Save, start the workflow and fire the **Manual Trigger**.
-5. The **Log** node shows the answer.
+Objective: list existing keys in an authorized test project without creating, rotating, or deleting any keys.
 
-<!-- /SECTION: workflow-example -->
+| Manual Trigger | Google KMS Inventory |
+|---|---|
+| Start execution on demand. | listCryptoKeys — retrieve project key metadata. |
 
----
+### Example configuration
 
-<!-- SECTION: troubleshooting -->
-## Troubleshooting
+| Field | Value |
+|---|---|
+| Label | KMS-List-Crypto-Keys |
+| Description | Retrieve key inventory for a test project. |
+| clientId / clientSecret | Authorized OAuth credentials; secure storage. |
+| redirectUri | Authorized OAuth redirect URI. |
+| refreshToken / accessToken | Authorized token(s), as applicable. |
+| operation | listCryptoKeys |
+| project | PROJECT_ID — approved target project. |
 
-### Common Issues
+### Execution steps
 
-#### The request is refused for authentication
+1. Connect a Manual Trigger to the Google KMS Inventory node.
+2. Select listCryptoKeys, fill in the project and authorized credentials, and save the workflow.
+3. Execute the workflow and compare the returned inventory against the Google Cloud console. Capture the exact node response and any errors.
 
-**Cause:** A token is missing, expired or revoked, or the account lacks a permission.
+### Expected result
 
-**Solution:** Create a new token and check the roles of the account.
+An authorized API call returns a collection of CryptoKey metadata (possibly empty), with a continuation token if further results exist. Google notes that inventory data is based on snapshots and may be temporarily out of date. The Fusion Automation output schema and pagination behavior remain unverified.
 
-#### The API is refused
+### Validation and error handling
 
-**Cause:** The API is not enabled, or billing is missing.
+| Scenario | Expected behavior (not tested) |
+|---|---|
+| Valid project and authorization | Key metadata or empty collection. |
+| Invalid or expired credentials | Authentication rejected or refreshed. |
+| Missing IAM permission | Access denied. |
+| API disabled / billing prerequisite unmet | Provider may reject the request. |
+| Protected-resource operations | Pending: verify scope, key fields and permissions. |
 
-**Solution:** Enable the API and check the billing of the project.
-
-<!-- /SECTION: troubleshooting -->
-
----
-
-<!-- SECTION: related -->
-## Related
-
-- [Google Cloud Storage](/docs/google-cloud-storage) - Work with buckets and objects
-- [Schedule Trigger](/docs/schedule-trigger) - Run an inventory at regular times
-
-<!-- /SECTION: related -->
-
----
-
-<!-- SECTION: changelog -->
-## Changelog
-
-| Version | Date | Changes |
-|---|---|---|
-| 1.0.0 | 2026-12-28 | Initial release |
-
-<!-- /SECTION: changelog -->
+Done partiel — documentation and proposed workflow completed. Live validation is pending on an approved KMS-enabled project; billing enrollment and potentially billable key resources must be considered.

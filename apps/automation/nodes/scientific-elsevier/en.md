@@ -1,190 +1,150 @@
 ---
 node_id: "scientific-elsevier"
 title: "Elsevier Scopus / ScienceDirect"
-description: "Search scientific publications in Scopus and ScienceDirect."
+description: "The Elsevier Scopus / ScienceDirect node searches scholarly records using official Elsevier APIs."
 category: "Web Search & Information"
 subcategory: "Scientific Research"
-version: "1.0.0"
 language: "en"
-last_updated: "2026-12-28"
-author: "Fusion Team"
-tags:
-  - elsevier
-  - scopus
-  - sciencedirect
-  - publications
-  - research
-related_nodes:
-  - scientific-lens
-  - split-out
 ---
 
-<!-- SECTION: header -->
 # Elsevier Scopus / ScienceDirect
 
-> **Category:** Web Search & Information | **Subcategory:** Scientific Research | **Type:** Action Node
+Fusion Automation | Technical documentation and example workflow
 
-Search scientific publications in Scopus and ScienceDirect.
+## 1. Overview
 
-> ⚠️ **This node was not tested.** Elsevier needs an approved API access, which we did not have. The settings below come from the node form, and no result from Fusion is shown.
+The Elsevier Scopus / ScienceDirect node searches scholarly records using official Elsevier APIs. Scopus indexes research publications and citation metadata; ScienceDirect provides content and metadata from scientific, technical and medical publications. The node offers two search operations and an optional enrichment setting.
 
-<!-- /SECTION: header -->
+| Property | Value |
+|---|---|
+| Package | peer-only |
+| Folder | scientific-research |
+| Node ID | scientific-elsevier |
+| Documentation status | Partially complete — API entitlement and live validation pending |
 
----
+### Supported operations
 
-<!-- SECTION: overview -->
-## Overview
+| Operation | Purpose |
+|---|---|
+| scopusSearch | Search scholarly publication metadata indexed in Scopus. |
+| scienceDirectSearch | Search ScienceDirect publication metadata. |
 
-The **Elsevier Scopus / ScienceDirect** node searches publications with the official Elsevier APIs. A search result does not give access to the full text.
+Search results do not guarantee access to corresponding article full text. Available fields and data depend on account permissions.
 
-### Use Cases
+### Licensing and API access
 
-- Search literature on a topic
-- Collect references for a review
+Elsevier requires a verified entitlement or approval for API data access. An API key alone grants no product access. Commercial use requires an API license and subscription; eligible institutional users or approved partners may have access under their existing arrangements. See the [Elsevier Developer Portal](https://dev.elsevier.com/) and [ScienceDirect API access requirements](https://dev.elsevier.com/sd_apis.html).
 
-<!-- /SECTION: overview -->
+### Use cases
 
----
+- Search literature for a research topic or scientific review.
+- Collect bibliographic metadata for internal research workflows.
+- Compare authorized scholarly records across the two databases.
 
-<!-- SECTION: configuration -->
-## Configuration
+### Access limitation
 
-### Get Access
+No paid subscription or approved API credentials were provided for testing. The configuration and example are documented but neither operation has been executed.
 
-Register on the [Elsevier Developer Portal](https://dev.elsevier.com/). An API key alone does not open the products: see the [access requirements](https://dev.elsevier.com/sd_apis.html) and the [authentication guide](https://dev.elsevier.com/tecdoc_api_authentication.html).
+## 2. Configuration
 
-### Parameters
+The following field names, requirements and defaults are taken from the supplied Fusion Automation form. Runtime behavior is not independently verified.
 
-| Parameter | Type | Required | Default | Description |
-|---|---|---|---|---|
-| `operation` | `enum` | ❌ No | `scopusSearch` | `scopusSearch` or `scienceDirectSearch` |
-| `query` | `string` | ❌ No | — | Search expression |
-| `apiKey` | `string` | ✅ Yes | — | Elsevier API key |
-| `instToken` | `string` | ❌ No | — | Institution token, if Elsevier gave you one |
-| `limit` | `number` | ❌ No | `10` | Number of results asked for |
-| `enrichMissingFields` | `boolean` | ❌ No | `true` | Complete missing fields with a second service |
-| `semanticScholarApiKey` | `string` | ❌ No | — | Optional [Semantic Scholar](https://www.semanticscholar.org/product/api) key for this |
-| `retryAttempts` | `number` | ❌ No | `4` | Number of attempts |
-| `retryBaseDelayMs` | `number` | ❌ No | `3000` | First waiting time between attempts, in milliseconds |
-| `retryMaxDelayMs` | `number` | ❌ No | `30000` | Longest waiting time, in milliseconds |
-
-> **Note:** We could not check what `enrichMissingFields` sends to the other service. The example turns it off.
-
-<!-- /SECTION: configuration -->
-
----
-
-<!-- SECTION: inputs-outputs -->
-## Inputs & Outputs
-
-### Inputs
-
-| Input | Type | Description |
+| Parameter | Required in UI | Description / displayed default |
 |---|---|---|
-| `input` | `any` | Starts the node. The settings can use its data with an expression |
+| label | Yes | Display name of the node. |
+| description | Yes | Description of the search task. |
+| operation | Selector | scopusSearch or scienceDirectSearch. Default: scopusSearch. |
+| query | No | Search expression; populate for the example. |
+| apiKey | Yes | Authorized Elsevier API key. |
+| instToken | No | Elsevier-issued institutional token, when required. |
+| limit | No | Requested result count. Default: 10. |
+| enrichMissingFields | No | Optional enrichment toggle. Displayed default: enabled. |
+| semanticScholarApiKey | No | Optional Semantic Scholar key for enrichment. |
+| retryAttempts | No | Retry setting. Default: 4. |
+| retryBaseDelayMs | No | Initial retry delay in ms. Default: 3000. |
+| retryMaxDelayMs | No | Maximum retry delay in ms. Default: 30000. |
 
-### Outputs
+Expression mode is available for the parameters. Exact input fallback, limit enforcement and retry semantics require runtime confirmation.
 
-| Output | Type | Description |
-|---|---|---|
-| `success` | `object` | The publications found |
-| `error` | `Error` | The request failed or a setting is wrong |
+### Authentication
 
-The content of the answer could not be checked. Use the **Log** node to see it.
+The provider supports API-key authentication through X-ELS-APIKey. Institutional IP recognition or an authorized institutional token may also be necessary. If approved, the token is sent in X-ELS-Insttoken over HTTPS. See [Elsevier authentication guide](https://dev.elsevier.com/tecdoc_api_authentication.html). The automation backend must be authorized to use the credentials from its execution environment.
 
-<!-- /SECTION: inputs-outputs -->
+### Optional enrichment
 
----
+The enrichment switch and optional Semantic Scholar key suggest a secondary metadata lookup. The exact matching, fields filled, fallback and outbound data flow are unverified. The [Semantic Scholar API](https://www.semanticscholar.org/product/api) has separate access rules and throttling. Disable enrichment for the first baseline test.
 
-<!-- SECTION: examples -->
-## Examples
-
-### Example: Search Scopus
-
-```json
-{
-  "operation": "scopusSearch",
-  "query": "TITLE-ABS-KEY(\"renewable energy\")",
-  "limit": 10,
-  "enrichMissingFields": false
-}
-```
-
-### Example: Search ScienceDirect
-
-```json
-{
-  "operation": "scienceDirectSearch",
-  "query": "renewable energy",
-  "limit": 10,
-  "enrichMissingFields": false
-}
-```
-
-<!-- /SECTION: examples -->
-
----
-
-<!-- SECTION: workflow-example -->
-## Workflow Integration
-
-### Example Workflow
+## 3. Example workflow
 
 ```fusion-workflow
 src: example.workflow.json
-title: Search publications in Scopus
 ```
 
-1. Open the node and put your key in `apiKey`.
-2. Save, start the workflow and fire the **Manual Trigger**.
-3. The **Log** node shows the answer.
+### Prerequisites
 
-<!-- /SECTION: workflow-example -->
+- Elsevier API account and verified Scopus or ScienceDirect entitlement for the intended use.
+- An authorized API key; an institutional token only if issued and required.
+- Secure secret storage and approval for any secondary enrichment service.
 
----
+### Workflow — search scholarly publications
 
-<!-- SECTION: troubleshooting -->
-## Troubleshooting
+Objective: search for literature about renewable energy and request up to ten records without enrichment.
 
-### Common Issues
+| Manual Trigger | Elsevier Scopus / ScienceDirect |
+|---|---|
+| Start execution on demand. | Scopus search — retrieve matching publication records. |
 
-#### Authentication error
+### Example A — Scopus configuration
 
-**Cause:** The key is missing or wrong.
+| Field | Value |
+|---|---|
+| label | Elsevier-Scopus-Search |
+| description | Search scholarly publications on renewable energy. |
+| operation | scopusSearch |
+| query | TITLE-ABS-KEY("renewable energy") |
+| apiKey | Reference an authorized stored Elsevier API key. |
+| instToken | Reference issued token if required; otherwise leave blank. |
+| limit | 10 |
+| enrichMissingFields | false (disabled) |
+| semanticScholarApiKey | Leave blank for baseline test. |
+| retryAttempts / delays | Keep displayed defaults initially; verify retry behavior. |
 
-**Solution:** Check the key.
+Scopus exposes GET /content/search/scopus with query and count parameters. See its [search API specification](https://dev.elsevier.com/documentation/ScopusSearchAPI.wadl). The node’s internal request mapping is not verified.
 
-#### Access error
+### Example B — ScienceDirect configuration
 
-**Cause:** Your key has no right to this product, or a token is needed.
+Duplicate Example A, change the label to Elsevier-ScienceDirect-Search, choose scienceDirectSearch and set query to renewable energy. Use credentials entitled to ScienceDirect. Retain limit 10 and disable enrichment.
 
-**Solution:** Check your entitlement with Elsevier.
+The provider documents a [ScienceDirect search API](https://dev.elsevier.com/documentation/SCIDIRSearchAPI.wadl). Verify which endpoint/version and query syntax the node actually uses before interpreting the result.
 
-#### Too many requests
+## 4. Execution and validation
 
-**Cause:** You reached the quota.
+### Execution steps — after prerequisites are met
 
-**Solution:** Wait before you run again.
+1. Connect a Manual Trigger to the node and apply Example A. Use secret references for the credentials.
+2. Run once and inspect the result or error. Compare retrieved records with the authorized product.
+3. Repeat with Example B. Test enrichment separately only after the baseline succeeds and secondary access is approved.
 
-<!-- /SECTION: troubleshooting -->
+### Expected result
 
----
+A successful search should return matching publication metadata, or an empty result if nothing matches. Typical metadata may include a title, authors, publication identifier, DOI when present, source and publication date. Exact Fusion Automation output schema, normalization, pagination and limit handling have not been validated.
 
-<!-- SECTION: related -->
-## Related
+### Validation and error handling
 
-- [Lens Scholarly / Patent](/docs/scientific-lens) - Search scientific works and patents
-- [Split Out](/docs/split-out) - Handle the publications one by one
+| Scenario | Expected behavior (not tested) |
+|---|---|
+| Valid key, entitlement and query | Authorized matching records or empty result. |
+| Missing or invalid key | Authentication error. |
+| Insufficient entitlement or invalid token | Authorization or access error. |
+| Invalid query syntax | Provider validation error. |
+| Quota or rate limit exceeded | Provider throttling; inspect retry guidance. |
+| Enrichment unavailable | Verify whether baseline results are preserved. |
+| Temporary provider failure | Verify retry timing and error output. |
 
-<!-- /SECTION: related -->
+### Security and licensing
 
----
+Store API keys and institutional tokens securely. Never embed tokens in URLs or screenshots. Retrieve and reuse data only within the applicable product license. An open-access article does not automatically grant access to the ScienceDirect API. Before enabling enrichment, confirm permitted data sharing, matching and provider quotas.
 
-<!-- SECTION: changelog -->
-## Changelog
+### Completion status
 
-| Version | Date | Changes |
-|---|---|---|
-| 1.0.0 | 2026-12-28 | Initial release |
-
-<!-- /SECTION: changelog -->
+Done partiel — all displayed fields and both example operations documented. Live testing requires an authorized Elsevier API entitlement, including a commercial license and subscription where applicable. No actual Fusion Automation output or API response has been captured.

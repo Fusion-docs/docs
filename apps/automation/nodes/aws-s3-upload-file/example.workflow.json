@@ -1,5 +1,5 @@
 {
-  "name": "Upload a text file to S3",
+  "name": "S3-Upload-Test",
   "variables": {},
   "secretNames": [],
   "nodes": [
@@ -52,10 +52,10 @@
       "id": "n02d490c63bafacffecef4e4",
       "type": "action",
       "data": {
-        "description": "Upload a file to Amazon S3.",
+        "description": "Upload a small Fusion Automation test file.",
         "showRunningStatus": true,
         "name": "aws-s3-upload-file",
-        "label": "S3 Upload Test",
+        "label": "S3-Upload-Test",
         "inputs": {
           "input": {
             "label": "Input"
@@ -73,50 +73,16 @@
         },
         "parameters": {
           "profile": "",
+          "region": "<BUCKET_REGION>",
           "accessKeyId": "",
           "secretAccessKey": "",
           "sessionToken": "",
-          "filePath": "",
-          "region": "us-east-1",
-          "bucketName": "your-test-bucket",
-          "key": "fusion-tests/hello.txt",
+          "bucketName": "<YOUR_PRIVATE_TEST_BUCKET>",
+          "key": "fusion-tests/hello-s3-001.txt",
           "body": "Hello from Fusion Automation!",
+          "filePath": "",
           "contentType": "text/plain"
         },
-        "defaultOutput": null
-      },
-      "inputs": null,
-      "outputs": null
-    },
-    {
-      "position": {
-        "x": 520,
-        "y": 128
-      },
-      "dragHandle": ".drag-handle__custom",
-      "measured": {
-        "width": 352,
-        "height": 87
-      },
-      "id": "n088f24a123e9835dd3b3a7b",
-      "type": "display",
-      "data": {
-        "description": "Logs the input data to the console.",
-        "showRunningStatus": false,
-        "name": "log",
-        "label": "Log",
-        "inputs": {
-          "input": {
-            "label": "Input"
-          }
-        },
-        "outputs": {
-          "success": {
-            "label": "Success",
-            "isConnectable": false
-          }
-        },
-        "parameters": {},
         "defaultOutput": null
       },
       "inputs": null,
@@ -129,14 +95,6 @@
       "id": "xy-edge__nfc1c6e96e1c4e574696f9dbsuccess-n02d490c63bafacffecef4e4input",
       "source": "nfc1c6e96e1c4e574696f9db",
       "target": "n02d490c63bafacffecef4e4",
-      "sourceHandle": "success",
-      "targetHandle": "input"
-    },
-    {
-      "type": "directed",
-      "id": "xy-edge__n02d490c63bafacffecef4e4success-n088f24a123e9835dd3b3a7binput",
-      "source": "n02d490c63bafacffecef4e4",
-      "target": "n088f24a123e9835dd3b3a7b",
       "sourceHandle": "success",
       "targetHandle": "input"
     }

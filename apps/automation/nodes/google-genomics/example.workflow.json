@@ -1,5 +1,5 @@
 {
-  "name": "List pipeline operations (legacy API)",
+  "name": "Genomics-List-Operations",
   "variables": {},
   "secretNames": [],
   "nodes": [
@@ -52,10 +52,10 @@
       "id": "n6d4a764d7f74a4f92439e2e",
       "type": "action",
       "data": {
-        "description": "Manage Google Genomics pipeline operations.",
+        "description": "List pipeline operations for a test project.",
         "showRunningStatus": true,
         "name": "google-genomics",
-        "label": "Genomics List Operations",
+        "label": "Genomics-List-Operations",
         "inputs": {
           "input": {
             "label": "Input"
@@ -74,49 +74,17 @@
         "parameters": {
           "clientId": "",
           "clientSecret": "",
-          "redirectUri": "http://localhost",
+          "redirectUri": "",
           "refreshToken": "",
           "accessToken": "",
           "operation": "listOperations",
           "operationFilters": {
-            "name": "projects/your-project-id",
-            "pageSize": 10
+            "name": "projects/PROJECT_ID",
+            "filter": "",
+            "pageSize": 10,
+            "pageToken": ""
           }
         },
-        "defaultOutput": null
-      },
-      "inputs": null,
-      "outputs": null
-    },
-    {
-      "position": {
-        "x": 520,
-        "y": 128
-      },
-      "dragHandle": ".drag-handle__custom",
-      "measured": {
-        "width": 352,
-        "height": 87
-      },
-      "id": "nb4cea38a279dcf00b974545",
-      "type": "display",
-      "data": {
-        "description": "Logs the input data to the console.",
-        "showRunningStatus": false,
-        "name": "log",
-        "label": "Log",
-        "inputs": {
-          "input": {
-            "label": "Input"
-          }
-        },
-        "outputs": {
-          "success": {
-            "label": "Success",
-            "isConnectable": false
-          }
-        },
-        "parameters": {},
         "defaultOutput": null
       },
       "inputs": null,
@@ -129,14 +97,6 @@
       "id": "xy-edge__n1bde7aa2582ea089b507cf1success-n6d4a764d7f74a4f92439e2einput",
       "source": "n1bde7aa2582ea089b507cf1",
       "target": "n6d4a764d7f74a4f92439e2e",
-      "sourceHandle": "success",
-      "targetHandle": "input"
-    },
-    {
-      "type": "directed",
-      "id": "xy-edge__n6d4a764d7f74a4f92439e2esuccess-nb4cea38a279dcf00b974545input",
-      "source": "n6d4a764d7f74a4f92439e2e",
-      "target": "nb4cea38a279dcf00b974545",
       "sourceHandle": "success",
       "targetHandle": "input"
     }

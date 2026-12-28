@@ -1,5 +1,5 @@
 {
-  "name": "Search museums in Rabat",
+  "name": "Places-Search-Museums",
   "variables": {},
   "secretNames": [],
   "nodes": [
@@ -52,10 +52,10 @@
       "id": "n95d275bf8d4b7886cc73542",
       "type": "action",
       "data": {
-        "description": "Search places with Google Places.",
+        "description": "Search for museums in Rabat.",
         "showRunningStatus": true,
         "name": "google-places",
-        "label": "Search Museums",
+        "label": "Places-Search-Museums",
         "inputs": {
           "input": {
             "label": "Input"
@@ -74,7 +74,7 @@
         "parameters": {
           "clientId": "",
           "clientSecret": "",
-          "redirectUri": "http://localhost",
+          "redirectUri": "",
           "refreshToken": "",
           "accessToken": "",
           "operation": "searchText",
@@ -91,40 +91,6 @@
       },
       "inputs": null,
       "outputs": null
-    },
-    {
-      "position": {
-        "x": 520,
-        "y": 128
-      },
-      "dragHandle": ".drag-handle__custom",
-      "measured": {
-        "width": 352,
-        "height": 87
-      },
-      "id": "n0d3302a77d36ddde7f0ab72",
-      "type": "display",
-      "data": {
-        "description": "Logs the input data to the console.",
-        "showRunningStatus": false,
-        "name": "log",
-        "label": "Log",
-        "inputs": {
-          "input": {
-            "label": "Input"
-          }
-        },
-        "outputs": {
-          "success": {
-            "label": "Success",
-            "isConnectable": false
-          }
-        },
-        "parameters": {},
-        "defaultOutput": null
-      },
-      "inputs": null,
-      "outputs": null
     }
   ],
   "connections": [
@@ -133,14 +99,6 @@
       "id": "xy-edge__na066b98dbf67a0f1221a807success-n95d275bf8d4b7886cc73542input",
       "source": "na066b98dbf67a0f1221a807",
       "target": "n95d275bf8d4b7886cc73542",
-      "sourceHandle": "success",
-      "targetHandle": "input"
-    },
-    {
-      "type": "directed",
-      "id": "xy-edge__n95d275bf8d4b7886cc73542success-n0d3302a77d36ddde7f0ab72input",
-      "source": "n95d275bf8d4b7886cc73542",
-      "target": "n0d3302a77d36ddde7f0ab72",
       "sourceHandle": "success",
       "targetHandle": "input"
     }

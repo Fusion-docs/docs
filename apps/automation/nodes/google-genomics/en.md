@@ -1,184 +1,121 @@
 ---
 node_id: "google-genomics"
-title: "Google Genomics"
-description: "Run genomics pipelines with the legacy Google Genomics API."
+title: "Google Genomics node"
+description: "The Google Genomics node is intended to submit genomics processing pipelines and manage their long-running operations through the legacy Google Cloud Genomics API."
 category: "Web Search & Information"
 subcategory: "Search & Reference"
-version: "1.0.0"
 language: "en"
-last_updated: "2026-12-28"
-author: "Fusion Team"
-tags:
-  - google
-  - genomics
-  - pipelines
-  - legacy
-  - bioinformatics
-related_nodes:
-  - ncbi-gene
-  - google-cloud-storage
 ---
 
-<!-- SECTION: header -->
-# Google Genomics
+# Google Genomics node
 
-> **Category:** Web Search & Information | **Subcategory:** Search & Reference | **Type:** Action Node
+Fusion Automation | Technical documentation and example workflow
 
-Run genomics pipelines with the legacy Google Genomics API.
+## 1. Overview
 
-> ⚠️ **The service behind this node was closed.** Google Genomics became Cloud Life Sciences, which was [discontinued on 8 July 2025](https://docs.seqera.io/platform-enterprise/25.1/compute-envs/google-cloud-lifesciences). Its replacement is Google Cloud Batch. The node was not tested, and it may not work at all.
+The Google Genomics node is intended to submit genomics processing pipelines and manage their long-running operations through the legacy Google Cloud Genomics API.
 
-<!-- /SECTION: header -->
-
----
-
-<!-- SECTION: overview -->
-## Overview
-
-The **Google Genomics** node was made to start genomics pipelines and to follow their long-running operations.
-
-### Use Cases
-
-- Keep a record of how an older workflow was set up
-- Prepare the move to Google Cloud Batch
-
-<!-- /SECTION: overview -->
-
----
-
-<!-- SECTION: configuration -->
-## Configuration
-
-### Login
-
-| Parameter | Type | Required | Default | Description |
-|---|---|---|---|---|
-| `clientId` | `string` | ✅ Yes | — | OAuth 2.0 client ID |
-| `clientSecret` | `string` | ✅ Yes | — | OAuth 2.0 client secret |
-| `redirectUri` | `string` | ❌ No | `http://localhost` | Redirect address saved in your OAuth client |
-| `refreshToken` | `string` | ⚠️ Depends | — | Token used to get new access tokens |
-| `accessToken` | `string` | ⚠️ Depends | — | Token used to call the API |
-
-Fill in `refreshToken` or `accessToken`. To get them, follow [Google OAuth 2.0](https://developers.google.com/identity/protocols/oauth2/web-server) with an account that has the needed permissions.
-
-> ⚠️ Keep these values private. Remove them before you export or share the workflow.
-
-### Operation
-
-| Parameter | Type | Required | Default | Description |
-|---|---|---|---|---|
-| `operation` | `enum` | ❌ No | `listOperations` | `runPipeline`, `listOperations`, `getOperation` or `cancelOperation` |
-| `operationFilters` | `object` | ❌ No | — | Filters of `listOperations` |
-
-| Filter | Description |
+| Property | Value |
 |---|---|
-| `name` | Parent resource, e.g. `projects/your-project-id` |
-| `filter` | Filter expression |
-| `pageSize` | Number of results per page |
-| `pageToken` | Token of the next page |
+| Package | google |
+| Node ID | google-genomics |
+| Documentation status | Partially complete — service compatibility pending |
 
-The fields of the other operations were not checked.
+### Available operations
 
-<!-- /SECTION: configuration -->
+| Operation | Purpose |
+|---|---|
+| runPipeline | Submit a pipeline for remote execution. |
+| listOperations | List matching pipeline operations. |
+| getOperation | Retrieve the status and details of an operation. |
+| cancelOperation | Request cancellation of an existing operation. |
 
----
+Operation names are confirmed from the supplied selector. The underlying endpoint, API version and operation-specific fields other than listOperations have not been verified.
 
-<!-- SECTION: inputs-outputs -->
-## Inputs & Outputs
+### Service lifecycle and billing
 
-### Inputs
+Google Genomics was renamed Cloud Life Sciences (see [Google Cloud service summary](https://cloud.google.com/terms/services/index-20240312)). Cloud Life Sciences was discontinued on 8 July 2025; Google Cloud Batch is the replacement, as documented in the [Seqera service lifecycle notice](https://docs.seqera.io/platform-enterprise/25.1/compute-envs/google-cloud-lifesciences). The node’s advertised legacy API requires backend review before live testing.
 
-| Input | Type | Description |
+A supported replacement pipeline can consume billable compute, storage and networking resources. Batch itself has no additional service fee; see [Google Cloud Batch pricing](https://cloud.google.com/batch/pricing). Enabling billing alone will not restore an obsolete endpoint. The example below is read-only and is not evidence that the legacy API remains available.
+
+### Technical recommendation
+
+Confirm which API and version the node invokes. If it still uses the discontinued service, migrate or replace the integration with a supported Batch implementation, then update the node documentation and perform functional tests.
+
+## 2. Configuration
+
+The supplied node form is configured for listOperations. All visible fields are documented here; other operations may reveal additional fields.
+
+| Parameter | Required in UI | Description / displayed default |
 |---|---|---|
-| `input` | `any` | Starts the node. The settings can use its data with an expression |
+| label | Yes | Display name of the node. |
+| description | Yes | Description of the workflow task. |
+| clientId | Yes | OAuth 2.0 client identifier. |
+| clientSecret | Yes | OAuth 2.0 client secret. |
+| redirectUri | No | OAuth callback URI. Default: http://localhost. |
+| refreshToken | No | Credential used to request a new access token. |
+| accessToken | No | OAuth access token for authorized API calls. |
+| operation | Selector | Select the action. Displayed: listOperations. |
+| operationFilters | No | Group containing list filters and pagination. |
 
-### Outputs
+### Operation filters
 
-| Output | Type | Description |
-|---|---|---|
-| `success` | `object` | The answer of the API |
-| `error` | `Error` | The request failed or a setting is wrong |
+| Nested parameter | Purpose |
+|---|---|
+| name | Parent resource name. Historical v2alpha1 example: projects/PROJECT_ID. |
+| filter | Filter expression for selecting operations; syntax depends on the API version. |
+| pageSize | Maximum requested number of operations per page. |
+| pageToken | Continuation token from a previous list response. |
 
-No answer was received in Fusion.
+The list filter descriptions follow the historical [Google Genomics v2alpha1 client reference](https://googleapis.dev/ruby/google-api-client/v0.27.1/Google/Apis/GenomicsV2alpha1/GenomicsService.html). The form marks these fields optional; runtime requirements may differ. Expression mode is available for parameters.
 
-<!-- /SECTION: inputs-outputs -->
+### Prerequisites for future validation
 
----
+- A supported backend endpoint and a company-approved Google Cloud project.
+- Authorized OAuth credentials and the permissions required to list operations.
+- An approved billing-enabled project for pipeline execution that consumes cloud resources.
 
-<!-- SECTION: examples -->
-## Examples
-
-### Example: List Operations (legacy)
-
-```json
-{
-  "operation": "listOperations",
-  "operationFilters": {
-    "name": "projects/your-project-id",
-    "pageSize": 10
-  }
-}
-```
-
-<!-- /SECTION: examples -->
-
----
-
-<!-- SECTION: workflow-example -->
-## Workflow Integration
-
-### Example Workflow
+## 3. Example workflow and validation
 
 ```fusion-workflow
 src: example.workflow.json
-title: List pipeline operations (legacy API)
 ```
 
-1. Check first that the node calls an API that still exists.
-2. Open the node and fill in `clientId`, `clientSecret` and `refreshToken` or `accessToken`.
-3. Put your project in `operationFilters.name`.
-4. Save, start the workflow and fire the **Manual Trigger**.
+Objective: illustrate the historical read-only operation listing workflow. Do not execute it against the retired API; first confirm that a compatible endpoint is available.
 
-<!-- /SECTION: workflow-example -->
+| Manual Trigger | Google Genomics |
+|---|---|
+| Start execution on demand. | listOperations — retrieve operation records. |
 
----
+### Example configuration (legacy)
 
-<!-- SECTION: troubleshooting -->
-## Troubleshooting
+| Field | Value |
+|---|---|
+| Label | Genomics-List-Operations |
+| Description | List pipeline operations for a test project. |
+| clientId / clientSecret | Authorized OAuth credentials; use secure storage. |
+| redirectUri | Authorized OAuth redirect URI. |
+| refreshToken / accessToken | Authorized token(s), when applicable. |
+| operation | listOperations |
+| operationFilters.name | projects/PROJECT_ID (historical v2alpha1 format) |
+| operationFilters.filter | Leave empty initially. |
+| operationFilters.pageSize | 10 |
+| operationFilters.pageToken | Leave empty for the first page. |
 
-### Common Issues
+### Validation steps (after compatibility confirmation)
 
-#### The API is not found
+1. Connect a Manual Trigger to the node and select listOperations.
+2. Configure the approved credentials and parent resource appropriate to the actual backend.
+3. Run a read-only test, inspect returned records and pagination, and capture the exact Fusion Automation response.
 
-**Cause:** The legacy Genomics / Life Sciences API is closed.
+### Expected result and outstanding checks
 
-**Solution:** Use Google Cloud Batch. The node needs to be updated by its developers.
+Historically, a supported listing endpoint returned matching operations and optionally a pagination token. The node’s actual response is unknown; do not treat this as a successful execution.
 
-#### The request is refused for authentication
+| Test | Status |
+|---|---|
+| List operations; get operation | Not run — API compatibility pending |
+| Run and cancel pipeline | Not run — API compatibility and billing pending |
+| Auth and pagination errors | Not run |
 
-**Cause:** A token is missing, expired or revoked, or the account lacks a permission.
-
-**Solution:** Create a new token and check the roles of the account.
-
-<!-- /SECTION: troubleshooting -->
-
----
-
-<!-- SECTION: related -->
-## Related
-
-- [NCBI Gene](/docs/ncbi-gene) - Search genes at NCBI
-- [Google Cloud Storage](/docs/google-cloud-storage) - Store input and output files
-
-<!-- /SECTION: related -->
-
----
-
-<!-- SECTION: changelog -->
-## Changelog
-
-| Version | Date | Changes |
-|---|---|---|
-| 1.0.0 | 2026-12-28 | Initial release |
-
-<!-- /SECTION: changelog -->
+Done partiel — documentation and illustrative workflow completed. Live validation requires a supported backend and appropriate credentials; pipeline resources may require billing.

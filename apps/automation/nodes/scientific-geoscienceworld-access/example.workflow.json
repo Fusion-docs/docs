@@ -1,5 +1,5 @@
 {
-  "name": "Search geoscience literature",
+  "name": "GSW-Literature-Search",
   "variables": {},
   "secretNames": [],
   "nodes": [
@@ -52,10 +52,10 @@
       "id": "n247f6382e99ccd7be2ed1e0",
       "type": "action",
       "data": {
-        "description": "Call a GeoScienceWorld API.",
+        "description": "Search geoscience records on sedimentary basins.",
         "showRunningStatus": true,
         "name": "scientific-geoscienceworld-access",
-        "label": "GSW Literature Search",
+        "label": "GSW-Literature-Search",
         "inputs": {
           "input": {
             "label": "Input"
@@ -72,59 +72,19 @@
           }
         },
         "parameters": {
-          "apiBaseUrl": "https://api.example.com",
-          "endpointPath": "/search",
+          "apiBaseUrl": "<GSW_APPROVED_API_BASE_URL>",
+          "endpointPath": "<APPROVED_SEARCH_ENDPOINT>",
           "method": "GET",
-          "authType": "bearer",
-          "accessToken": "",
           "apiKey": "",
-          "authHeaderName": "Authorization",
-          "authQueryName": "api_key",
+          "accessToken": "",
           "query": "sedimentary basins",
+          "queryParamName": "<documented query parameter>",
           "limit": 10,
-          "queryParamName": "q",
-          "limitParamName": "limit",
+          "limitParamName": "<documented count parameter>",
           "additionalParamsJson": "",
           "bodyJson": "",
-          "resultsPath": "",
-          "retryAttempts": 4,
-          "retryBaseDelayMs": 3000,
-          "retryMaxDelayMs": 30000
+          "resultsPath": ""
         },
-        "defaultOutput": null
-      },
-      "inputs": null,
-      "outputs": null
-    },
-    {
-      "position": {
-        "x": 520,
-        "y": 128
-      },
-      "dragHandle": ".drag-handle__custom",
-      "measured": {
-        "width": 352,
-        "height": 87
-      },
-      "id": "n23fbb3206eea6570de07437",
-      "type": "display",
-      "data": {
-        "description": "Logs the input data to the console.",
-        "showRunningStatus": false,
-        "name": "log",
-        "label": "Log",
-        "inputs": {
-          "input": {
-            "label": "Input"
-          }
-        },
-        "outputs": {
-          "success": {
-            "label": "Success",
-            "isConnectable": false
-          }
-        },
-        "parameters": {},
         "defaultOutput": null
       },
       "inputs": null,
@@ -137,14 +97,6 @@
       "id": "xy-edge__n0e82312784de1387ced1b46success-n247f6382e99ccd7be2ed1e0input",
       "source": "n0e82312784de1387ced1b46",
       "target": "n247f6382e99ccd7be2ed1e0",
-      "sourceHandle": "success",
-      "targetHandle": "input"
-    },
-    {
-      "type": "directed",
-      "id": "xy-edge__n247f6382e99ccd7be2ed1e0success-n23fbb3206eea6570de07437input",
-      "source": "n247f6382e99ccd7be2ed1e0",
-      "target": "n23fbb3206eea6570de07437",
       "sourceHandle": "success",
       "targetHandle": "input"
     }

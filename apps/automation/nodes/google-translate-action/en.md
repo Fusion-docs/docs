@@ -1,176 +1,128 @@
 ---
 node_id: "google-translate-action"
-title: "Google Translate"
-description: "Translate text into another language with Google Cloud Translation."
+title: "Google Translate node"
+description: "The Google Translate node translates text into a selected target language through Google Cloud Translation."
 category: "Web Search & Information"
 subcategory: "Search & Reference"
-version: "1.0.0"
 language: "en"
-last_updated: "2026-12-28"
-author: "Fusion Team"
-tags:
-  - google
-  - translate
-  - language
-  - text
-  - multilingual
-related_nodes:
-  - google-speech
-  - if-else
 ---
 
-<!-- SECTION: header -->
-# Google Translate
+# Google Translate node
 
-> **Category:** Web Search & Information | **Subcategory:** Search & Reference | **Type:** Action Node
+Fusion Automation | Technical documentation and example workflow
 
-Translate text into another language with Google Cloud Translation.
+## 1. Overview
 
-> ⚠️ **This node was not tested.** The Cloud Translation API needs a Google Cloud project with billing enabled, which we did not have. The settings below come from the node form, and no result from Fusion is shown.
+The Google Translate node translates text into a selected target language through Google Cloud Translation. It is intended for multilingual automation, such as translating messages, notifications, or text received from another node.
 
-<!-- /SECTION: header -->
+| Property | Value |
+|---|---|
+| Package | google |
+| Node ID | google-translate-action |
+| Documentation status | Partially complete — live execution pending |
 
----
+### Available resource and operation
 
-<!-- SECTION: overview -->
-## Overview
-
-The **Google Translate** node translates a text into the language you choose. It has no field for the source language.
-
-### Use Cases
-
-- Translate customer messages
-- Send notifications in several languages
-- Translate the text of an earlier step
-
-<!-- /SECTION: overview -->
-
----
-
-<!-- SECTION: configuration -->
-## Configuration
-
-### Login
-
-| Parameter | Type | Required | Default | Description |
-|---|---|---|---|---|
-| `clientId` | `string` | ✅ Yes | — | OAuth 2.0 client ID |
-| `clientSecret` | `string` | ✅ Yes | — | OAuth 2.0 client secret |
-| `refreshToken` | `string` | ✅ Yes | — | OAuth refresh token |
-
-Follow [Google OAuth 2.0](https://developers.google.com/identity/protocols/oauth2/web-server) to get these values.
-
-> ⚠️ Keep these values private. Remove them before you export or share the workflow.
-
-### Parameters
-
-| Parameter | Type | Required | Default | Description |
-|---|---|---|---|---|
-| `resource` | `enum` | ❌ No | `Language` | Only `Language` |
-| `operation` | `enum` | ❌ No | `Translate` | Only `Translate` |
-| `text` | `string` | ❌ No | — | Text to translate |
-| `translateTo` | `string` | ✅ Yes | — | Code of the target language, e.g. `fr`, `ar`, `en` or `de` |
-
-See the [supported languages](https://cloud.google.com/translate/docs/languages) and the [prices](https://cloud.google.com/products/translate/pricing).
-
-<!-- /SECTION: configuration -->
-
----
-
-<!-- SECTION: inputs-outputs -->
-## Inputs & Outputs
-
-### Inputs
-
-| Input | Type | Description |
+| Resource | Operation | Purpose |
 |---|---|---|
-| `input` | `any` | Starts the node. The settings can use its data with an expression |
+| Language | Translate | Translate input text into the selected target language. |
 
-### Outputs
+The supplied selectors contain only Language and Translate. No separate language-detection, document-translation or language-listing operation is exposed in the provided form.
 
-| Output | Type | Description |
+### Billing prerequisite
+
+Google requires a billing-enabled Cloud project and an enabled Cloud Translation API. The standard Neural Machine Translation (NMT) pricing includes a monthly credit of up to USD 10, covering the first 500,000 eligible characters shared between Basic and Advanced editions. Usage beyond this allowance may incur charges. See [Cloud Translation pricing](https://cloud.google.com/products/translate/pricing?hl=en).
+
+### Input and output behavior
+
+The node exposes text and a target language but no explicit source-language field. Cloud Translation can detect the input language when the source is omitted. The node’s backend API edition and output schema have not been verified; see the [Cloud Translation text guide](https://docs.cloud.google.com/translate/docs/translate-text).
+
+### Common use cases
+
+- Translate customer messages for multilingual support.
+- Produce localized notifications or status messages.
+- Translate text from an upstream workflow step before further processing.
+
+## 2. Configuration
+
+All visible fields in the supplied node form are listed below. The Language resource and Translate operation are the only displayed selections.
+
+| Parameter | Required in UI | Description / displayed value |
 |---|---|---|
-| `success` | `object` | The translated text |
-| `error` | `Error` | The request failed or a setting is wrong |
+| label | Yes | Display name of the node. |
+| description | Yes | Description of the translation task. |
+| clientId | Yes | OAuth 2.0 client identifier. |
+| clientSecret | Yes | OAuth 2.0 client secret. |
+| refreshToken | Yes | OAuth refresh token used to obtain access tokens. |
+| resource | Selector | Language. |
+| operation | Selector | Translate. |
+| text | No | Source text to translate. Supply text for the example; the backend may accept upstream input. |
+| translateTo | Yes | Target language. Use a supported language code, e.g., fr, subject to node validation. |
 
-The content of the answer could not be checked. Use the **Log** node to see it.
+Expression mode is available for the supplied parameters. If text is obtained from a previous node, select the appropriate output field in the expression editor; exact expression syntax depends on the workflow.
 
-<!-- /SECTION: inputs-outputs -->
+### Prerequisites
 
----
+- An approved Google Cloud project with billing enabled and the Cloud Translation API enabled.
+- An authorized OAuth client ID, client secret, and refresh token with the required Cloud Translation permissions.
+- A supported target language and non-sensitive test text.
 
-<!-- SECTION: examples -->
-## Examples
+References: [Cloud Translation setup](https://docs.cloud.google.com/translate/docs/setup); [v2 translate method](https://docs.cloud.google.com/translate/docs/reference/rest/v2/translate).
 
-### Example: English to French
+### Example language codes
 
-```json
-{
-  "resource": "Language",
-  "operation": "Translate",
-  "text": "The workflow is ready.",
-  "translateTo": "fr"
-}
-```
+| Code | Target language |
+|---|---|
+| en | English |
+| fr | French |
+| ar | Arabic |
+| de | German |
 
-<!-- /SECTION: examples -->
+For additional languages, consult [Cloud Translation supported languages](https://cloud.google.com/translate/docs/languages). Do not hardcode secrets or OAuth tokens in exported workflows or documentation.
 
----
-
-<!-- SECTION: workflow-example -->
-## Workflow Integration
-
-### Example Workflow
+## 3. Example workflow and validation
 
 ```fusion-workflow
 src: example.workflow.json
-title: Translate a sentence into French
 ```
 
-1. Open the node and fill in `clientId`, `clientSecret` and `refreshToken`.
-2. Save, start the workflow and fire the **Manual Trigger**.
-3. The **Log** node shows the answer.
+Objective: translate a short English sentence into French using the displayed Translate operation.
 
-<!-- /SECTION: workflow-example -->
+| Manual Trigger | Google Translate |
+|---|---|
+| Start execution on demand. | Translate — convert the configured text into French. |
 
----
+### Example configuration
 
-<!-- SECTION: troubleshooting -->
-## Troubleshooting
+| Field | Value |
+|---|---|
+| label | Translate-English-To-French |
+| description | Translate a test sentence into French. |
+| clientId / clientSecret | Reference approved OAuth credentials. |
+| refreshToken | Reference an authorized stored refresh token. |
+| resource | Language |
+| operation | Translate |
+| text | The workflow is ready. |
+| translateTo | fr |
 
-### Common Issues
+### Execution steps
 
-#### Authentication fails
+1. Connect a Manual Trigger to the Google Translate node.
+2. Select Language and Translate, enter the text and target code, and configure authorized credentials. Save the workflow.
+3. Execute once and inspect the selected node’s response. Compare the meaning of the translation with the expected result.
 
-**Cause:** The refresh token is wrong or revoked.
+### Expected result
 
-**Solution:** Create a new refresh token.
+An illustrative French translation is “Le workflow est prêt.” Wording may differ while preserving the meaning. The actual translated text, response schema and detected-language metadata have not been captured from Fusion Automation.
 
-#### The language is refused
+### Validation and error handling
 
-**Cause:** `translateTo` is not a supported code.
+| Scenario | Expected behavior (not tested) |
+|---|---|
+| Valid credentials, text and target | Translated text returned. |
+| Invalid or revoked refresh token | Authentication fails. |
+| Empty or unsupported input | Validation or provider error, or empty output. |
+| Invalid target code | Validation or provider error. |
+| Billing disabled or quota exceeded | Provider may reject the request. |
 
-**Solution:** Use a code from the list of languages.
-
-<!-- /SECTION: troubleshooting -->
-
----
-
-<!-- SECTION: related -->
-## Related
-
-- [Google Speech-to-Text](/docs/google-speech) - Turn speech into text before you translate it
-- [If-Else](/docs/if-else) - Check the result
-
-<!-- /SECTION: related -->
-
----
-
-<!-- SECTION: changelog -->
-## Changelog
-
-| Version | Date | Changes |
-|---|---|---|
-| 1.0.0 | 2026-12-28 | Initial release |
-
-<!-- /SECTION: changelog -->
+Done partiel — documentation and proposed example workflow completed. Live testing is pending on a billing-enabled project, even if eligible translation usage is covered by the monthly credit. Actual input mapping and response schema remain unverified.

@@ -1,5 +1,5 @@
 {
-  "name": "Read information about a repository",
+  "name": "Git",
   "variables": {},
   "secretNames": [],
   "nodes": [
@@ -52,10 +52,10 @@
       "id": "na11da63e83434173ea69cef",
       "type": "action",
       "data": {
-        "description": "Git and GitHub integration.",
+        "description": "Clone a public Git repository without credentials.",
         "showRunningStatus": true,
         "name": "git",
-        "label": "Git Repository Info",
+        "label": "Git",
         "inputs": {
           "input": {
             "label": "Input"
@@ -73,45 +73,11 @@
         },
         "parameters": {
           "resource": "Repository",
-          "repositoryOperation": "Get Repository Info",
+          "repositoryOperation": "Clone Repository",
           "data": {
             "workingDir": "./"
           }
         },
-        "defaultOutput": null
-      },
-      "inputs": null,
-      "outputs": null
-    },
-    {
-      "position": {
-        "x": 520,
-        "y": 128
-      },
-      "dragHandle": ".drag-handle__custom",
-      "measured": {
-        "width": 352,
-        "height": 87
-      },
-      "id": "nf61950a866c45ea16ed2d01",
-      "type": "display",
-      "data": {
-        "description": "Logs the input data to the console.",
-        "showRunningStatus": false,
-        "name": "log",
-        "label": "Log",
-        "inputs": {
-          "input": {
-            "label": "Input"
-          }
-        },
-        "outputs": {
-          "success": {
-            "label": "Success",
-            "isConnectable": false
-          }
-        },
-        "parameters": {},
         "defaultOutput": null
       },
       "inputs": null,
@@ -124,14 +90,6 @@
       "id": "xy-edge__nb822fe592cc4f45f7a458e7success-na11da63e83434173ea69cefinput",
       "source": "nb822fe592cc4f45f7a458e7",
       "target": "na11da63e83434173ea69cef",
-      "sourceHandle": "success",
-      "targetHandle": "input"
-    },
-    {
-      "type": "directed",
-      "id": "xy-edge__na11da63e83434173ea69cefsuccess-nf61950a866c45ea16ed2d01input",
-      "source": "na11da63e83434173ea69cef",
-      "target": "nf61950a866c45ea16ed2d01",
       "sourceHandle": "success",
       "targetHandle": "input"
     }

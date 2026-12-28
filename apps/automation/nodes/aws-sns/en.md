@@ -1,192 +1,144 @@
 ---
 node_id: "aws-sns"
-title: "AWS SNS"
-description: "Publish notifications and manage topics with Amazon SNS."
+title: "AWS SNS node"
+description: "The AWS SNS node sends notifications and manages selected Amazon Simple Notification Service resources."
 category: "Communication & Messaging"
 subcategory: "Queues & Event Streams"
-version: "1.0.0"
 language: "en"
-last_updated: "2026-12-28"
-author: "Fusion Team"
-tags:
-  - aws
-  - sns
-  - notifications
-  - topics
-  - messaging
-related_nodes:
-  - aws-sqs
-  - aws-ses
 ---
 
-<!-- SECTION: header -->
-# AWS SNS
+# AWS SNS node
 
-> **Category:** Communication & Messaging | **Subcategory:** Queues & Event Streams | **Type:** Action Node
+Fusion Automation | Technical documentation and example workflow
 
-Publish notifications and manage topics with Amazon SNS.
+## 1. Overview
 
-> ⚠️ **This node was not tested.** We had no AWS account for this test. No message was sent. The settings below come from the node form, and no result from Fusion is shown.
+The AWS SNS node sends notifications and manages selected Amazon Simple Notification Service resources. SNS uses a publish-subscribe model: a publisher submits a message to a topic, and SNS distributes the notification to subscribed endpoints.
 
-<!-- /SECTION: header -->
-
----
-
-<!-- SECTION: overview -->
-## Overview
-
-The **AWS SNS** node uses Amazon Simple Notification Service: you publish a message to a **topic**, and SNS sends it to the **subscribers** of the topic.
-
-### Use Cases
-
-- Notify several subscribers at once
-- Send events to queues
-- List topics and subscriptions
-
-<!-- /SECTION: overview -->
-
----
-
-<!-- SECTION: configuration -->
-## Configuration
-
-### Login
-
-| Parameter | Type | Required | Default | Description |
-|---|---|---|---|---|
-| `accessKeyId` | `string` | ✅ Yes | — | AWS access key ID |
-| `secretAccessKey` | `string` | ✅ Yes | — | AWS secret access key |
-| `region` | `string` | ❌ No | `us-east-1` | Region of the topic |
-
-> ⚠️ Keep your keys private. Never use the keys of the root account, and remove them before you export or share the workflow.
-
-### Operation
-
-| Parameter | Type | Required | Default | Description |
-|---|---|---|---|---|
-| `operation` | `enum` | ❌ No | `publish` | What to do. See the list below |
-| `topicArn` | `string` | ⚠️ Depends | — | ARN of an existing topic |
-| `message` | `string` | ⚠️ Depends | — | Text to publish |
-| `subject` | `string` | ❌ No | — | Subject, used for email subscribers |
-| `protocol` | `string` | ⚠️ Depends | — | For `subscribe`, e.g. `email` or `sqs` |
-| `endpoint` | `string` | ⚠️ Depends | — | For `subscribe`, the destination |
-
-| Operation | What it does |
+| Property | Value |
 |---|---|
-| [`publish`](https://docs.aws.amazon.com/sns/latest/api/API_Publish.html) | Sends a message to a topic |
-| [`createTopic`](https://docs.aws.amazon.com/sns/latest/api/API_CreateTopic.html) | Creates a topic |
-| `listTopics` | Lists the topics of the region |
-| `subscribe` | Adds a subscriber to a topic |
-| `listSubscriptions` | Lists the subscriptions |
+| Package | aws |
+| Node ID | aws-sns |
+| Documentation status | Partially complete — AWS account access and live validation pending |
 
-> **Note:** AWS needs a topic name for `createTopic`, but the form showed no name field with `publish` selected. This operation was not checked. See the [prices](https://aws.amazon.com/sns/pricing/).
+### Supported operations
 
-<!-- /SECTION: configuration -->
+| Operation | Purpose |
+|---|---|
+| publish | Send a message to an existing topic. |
+| createTopic | Create a topic, or return the ARN of an existing same-named topic. |
+| listTopics | Retrieve the account’s topics in the selected region. |
+| subscribe | Register an endpoint to receive topic notifications. |
+| listSubscriptions | Retrieve subscriptions for the account in the selected region. |
 
----
+These selectors are shown in the provided form. For AWS-side behavior, see [Publish](https://docs.aws.amazon.com/sns/latest/api/API_Publish.html), [CreateTopic](https://docs.aws.amazon.com/sns/latest/api/API_CreateTopic.html), [Subscribe](https://docs.aws.amazon.com/sns/latest/api/API_Subscribe.html), [ListTopics](https://docs.aws.amazon.com/sns/latest/api/API_ListTopics.html) and [ListSubscriptions](https://docs.aws.amazon.com/sns/latest/api/API_ListSubscriptions.html).
 
-<!-- SECTION: inputs-outputs -->
-## Inputs & Outputs
+### Use cases
 
-### Inputs
+- Send an internal workflow completion notification.
+- Distribute events to approved subscribers or message queues.
+- Inspect available notification topics and subscriptions.
 
-| Input | Type | Description |
+### Billing and access
+
+SNS usage may be billed for API requests, notification deliveries, payload size, data transfer and related AWS services. Charges vary by topic type and delivery protocol; eligible Free Tier allowances or credits may cover some usage. See [AWS SNS pricing](https://aws.amazon.com/sns/pricing/). Live testing requires authorized AWS access and approved billing. No notification or topic was created during documentation.
+
+## 2. Configuration
+
+Fields listed below are taken from the supplied form with publish selected. Fields that may appear after switching operations were not supplied.
+
+| Parameter | Required in UI | Description / displayed default |
 |---|---|---|
-| `input` | `any` | Starts the node. The settings can use its data with an expression |
+| label | Yes | Display name of the node. |
+| description | Yes | Description of the notification task. |
+| accessKeyId | Yes | Approved AWS access key identifier. |
+| secretAccessKey | Yes | Matching AWS secret access key. |
+| region | No | AWS region. Displayed default: us-east-1. |
+| operation | Selector | publish (default), createTopic, listTopics, subscribe, listSubscriptions. |
+| topicArn | No | Amazon Resource Name of an existing topic. |
+| message | No | Text to publish; required for the AWS Publish API. |
+| subject | No | Optional notification subject, relevant to email delivery. |
+| protocol | No | Subscription delivery protocol, such as email or sqs. |
+| endpoint | No | Subscription destination appropriate to the protocol. |
 
-### Outputs
+### Authentication and authorization
 
-| Output | Type | Description |
-|---|---|---|
-| `success` | `object` | The answer of SNS |
-| `error` | `Error` | The request failed or a setting is wrong |
+Use an approved credential source and least-privilege permissions: sns:Publish, sns:CreateTopic, sns:ListTopics, sns:Subscribe or sns:ListSubscriptions as needed. Constrain publish and subscribe permissions to the test topic. The form has no visible sessionToken or profile field; confirm secure credential handling with the platform administrator before using credentials. Never use root keys.
 
-The content of the answer could not be checked in Fusion. Use the **Log** node to see it. `publish` gets a `MessageId` from AWS. This does not prove that subscribers received the message.
+### Operation-specific requirements
 
-<!-- /SECTION: inputs-outputs -->
+For publish use an existing topic ARN and a message. For subscribe use a topic ARN, valid protocol and destination. The AWS CreateTopic API requires a topic name, but no separate name field is visible in the supplied publish configuration. Switch operations and inspect the form before attempting creation; do not assume topicArn is a name field.
 
----
+ListTopics and ListSubscriptions are paginated AWS APIs; the supplied form does not show a NextToken input. Result pagination and exact output mapping remain unverified.
 
-<!-- SECTION: examples -->
-## Examples
-
-### Example: Publish a Message
-
-```json
-{
-  "region": "us-east-1",
-  "operation": "publish",
-  "topicArn": "arn:aws:sns:us-east-1:123456789012:your-test-topic",
-  "message": "Hello from Fusion Automation SNS!",
-  "subject": "Fusion Automation SNS test"
-}
-```
-
-<!-- /SECTION: examples -->
-
----
-
-<!-- SECTION: workflow-example -->
-## Workflow Integration
-
-### Example Workflow
+## 3. Example workflow
 
 ```fusion-workflow
 src: example.workflow.json
-title: Publish a notification
 ```
 
-1. Open the node and fill in your keys.
-2. Replace `topicArn` with your test topic and check its subscribers.
-3. Save, start the workflow and fire the **Manual Trigger**.
-4. The **Log** node shows the answer.
+### Prerequisites
 
-<!-- /SECTION: workflow-example -->
+- Authorized AWS account with SNS access and approved billing or eligible Free Tier coverage.
+- An existing private standard SNS test topic with a confirmed, controlled email subscription and no unintended subscribers.
+- Approved credentials with sns:Publish permission on the test topic.
 
----
+### Workflow — publish a test notification
 
-<!-- SECTION: troubleshooting -->
-## Troubleshooting
+Objective: publish one short message to the approved test topic and verify receipt at its controlled subscription.
 
-### Common Issues
+| Manual Trigger | AWS SNS |
+|---|---|
+| Start the workflow on demand. | Publish a test notification to an SNS topic. |
 
-#### Access is denied
+### Example configuration
 
-**Cause:** The keys are wrong or expired, or a permission is missing.
+| Field | Value |
+|---|---|
+| label | SNS-Publish-Test |
+| description | Publish a single internal test notification. |
+| accessKeyId | Reference approved stored AWS credential ID. |
+| secretAccessKey | Reference matching approved secret credential. |
+| region | us-east-1 (match the topic region) |
+| operation | publish |
+| topicArn | &lt;AUTHORIZED_STANDARD_TEST_TOPIC_ARN&gt; |
+| message | Hello from Fusion Automation SNS! |
+| subject | Fusion Automation SNS test |
+| protocol / endpoint | Leave blank for publish. |
 
-**Solution:** Check the keys and the IAM policy.
+Replace the topic placeholder with the ARN of your own authorized standard SNS topic. Verify every subscription before publishing. The example avoids FIFO topics because message group and deduplication settings are not visible in the supplied form.
 
-#### The resource is not found
+### Other operation examples — conditional
 
-**Cause:** The name or the region is wrong.
+Use listTopics or listSubscriptions for an authorized read-only inventory. For subscribe, use the test topic ARN, protocol = email and the controlled test address, then confirm the subscription from that mailbox. CreateTopic requires the topic-name mapping to be verified before execution. Do not create or subscribe resources without approval.
 
-**Solution:** Use the region of the resource.
+## 4. Execution and validation
 
-#### An email subscriber receives nothing
+### Execution steps — after prerequisites are met
 
-**Cause:** The subscription is not confirmed.
+1. Connect Manual Trigger to AWS SNS, select publish and enter the test settings with secure credential references.
+2. Verify the topic region and subscriptions, then execute once. Inspect the node success or error output.
+3. Validate delivery at the confirmed test endpoint. Record the actual result, message and subject. Do not repeat an uncertain publish automatically.
 
-**Solution:** Click the confirmation link in the email from AWS.
+### Expected result
 
-<!-- /SECTION: troubleshooting -->
+A successful AWS Publish request returns a MessageId identifying the accepted message. Subscriber delivery requires separate verification; a successful response alone does not prove receipt. See the [Publish API response reference](https://docs.aws.amazon.com/sns/latest/api/API_Publish.html). Exact Fusion Automation result schema and delivery timing remain unverified.
 
----
+### Validation and error handling
 
-<!-- SECTION: related -->
-## Related
+| Scenario | Expected behavior (not tested) |
+|---|---|
+| Valid topic, message and credential | SNS accepts message; verify subscriber delivery. |
+| Invalid or expired credentials | Authentication error. |
+| Missing permission or blocked topic policy | Authorization failure. |
+| Wrong region or unknown topic ARN | Provider rejects or cannot find the topic. |
+| Pending subscription confirmation | Recipient does not receive normal notifications yet. |
+| Invalid input or quota exceeded | Validation or throttling error. |
 
-- [AWS SQS](/docs/aws-sqs) - Send messages to a queue
-- [AWS SES v2: Send Email](/docs/aws-ses) - Send an email
+### Security and cost control
 
-<!-- /SECTION: related -->
+Use a private standard topic and confirm its subscribers. Avoid production topics, unapproved SMS destinations or sensitive data. Check the account’s pricing and credits before execution. Remove any dedicated test subscription or topic only if explicitly authorized.
 
----
+### Completion status
 
-<!-- SECTION: changelog -->
-## Changelog
-
-| Version | Date | Changes |
-|---|---|---|
-| 1.0.0 | 2026-12-28 | Initial release |
-
-<!-- /SECTION: changelog -->
+Done partiel — all displayed fields and five operation choices documented; example publish workflow prepared. Live testing requires authorized SNS access, approved billing or eligible Free Tier coverage, and verification of credential and createTopic field mapping. No message was sent.

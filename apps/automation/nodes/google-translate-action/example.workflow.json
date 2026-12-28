@@ -1,5 +1,5 @@
 {
-  "name": "Translate a sentence into French",
+  "name": "Translate-English-To-French",
   "variables": {},
   "secretNames": [],
   "nodes": [
@@ -52,10 +52,10 @@
       "id": "nc50074b268d0ac36aa37274",
       "type": "action",
       "data": {
-        "description": "Translate text with Google Cloud Translation.",
+        "description": "Translate a test sentence into French.",
         "showRunningStatus": true,
         "name": "google-translate-action",
-        "label": "Translate To French",
+        "label": "Translate-English-To-French",
         "inputs": {
           "input": {
             "label": "Input"
@@ -84,40 +84,6 @@
       },
       "inputs": null,
       "outputs": null
-    },
-    {
-      "position": {
-        "x": 520,
-        "y": 128
-      },
-      "dragHandle": ".drag-handle__custom",
-      "measured": {
-        "width": 352,
-        "height": 87
-      },
-      "id": "n69910cccc20b15e174db4c1",
-      "type": "display",
-      "data": {
-        "description": "Logs the input data to the console.",
-        "showRunningStatus": false,
-        "name": "log",
-        "label": "Log",
-        "inputs": {
-          "input": {
-            "label": "Input"
-          }
-        },
-        "outputs": {
-          "success": {
-            "label": "Success",
-            "isConnectable": false
-          }
-        },
-        "parameters": {},
-        "defaultOutput": null
-      },
-      "inputs": null,
-      "outputs": null
     }
   ],
   "connections": [
@@ -126,14 +92,6 @@
       "id": "xy-edge__n5e5c1cb81af7323642f4253success-nc50074b268d0ac36aa37274input",
       "source": "n5e5c1cb81af7323642f4253",
       "target": "nc50074b268d0ac36aa37274",
-      "sourceHandle": "success",
-      "targetHandle": "input"
-    },
-    {
-      "type": "directed",
-      "id": "xy-edge__nc50074b268d0ac36aa37274success-n69910cccc20b15e174db4c1input",
-      "source": "nc50074b268d0ac36aa37274",
-      "target": "n69910cccc20b15e174db4c1",
       "sourceHandle": "success",
       "targetHandle": "input"
     }

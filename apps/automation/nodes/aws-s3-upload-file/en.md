@@ -1,190 +1,146 @@
 ---
 node_id: "aws-s3-upload-file"
-title: "AWS S3 Upload File"
-description: "Upload a file or a text to an Amazon S3 bucket."
+title: "AWS S3 Upload File node"
+description: "The AWS S3 Upload File node uploads content to an Amazon Simple Storage Service (S3) bucket."
 category: "Storage & Files"
 subcategory: "S3 & Object Storage"
-version: "1.0.0"
 language: "en"
-last_updated: "2026-12-28"
-author: "Fusion Team"
-tags:
-  - aws
-  - s3
-  - upload
-  - files
-  - storage
-related_nodes:
-  - google-cloud-storage
-  - aws-textract
 ---
 
-<!-- SECTION: header -->
-# AWS S3 Upload File
+# AWS S3 Upload File node
 
-> **Category:** Storage & Files | **Subcategory:** S3 & Object Storage | **Type:** Action Node
+Fusion Automation | Technical documentation and example workflow
 
-Upload a file or a text to an Amazon S3 bucket.
+## 1. Overview
 
-> ⚠️ **This node was not tested.** We had no AWS account for this test. The settings below come from the node form, and no result from Fusion is shown.
+The AWS S3 Upload File node uploads content to an Amazon Simple Storage Service (S3) bucket. S3 stores data as objects identified by a bucket and object key. The node exposes AWS credentials, region, object destination, content body or file path, and content type.
 
-<!-- /SECTION: header -->
+| Property | Value |
+|---|---|
+| Package | aws |
+| Node ID | aws-s3-upload-file |
+| Documentation status | Partially complete — AWS account access and live validation pending |
 
----
+### Purpose
 
-<!-- SECTION: overview -->
-## Overview
+Store files or generated workflow content in a private S3 bucket for later retrieval or downstream processing. The underlying AWS upload permission for a general-purpose bucket is s3:PutObject. See the official [PutObject API reference](https://docs.aws.amazon.com/AmazonS3/latest/API/API_PutObject.html). The exact Fusion implementation and output are not confirmed.
 
-The **AWS S3 Upload File** node stores a content as an **object** in an S3 **bucket**. The object is identified by the bucket name and its `key` (path and file name).
+### Use cases
 
-### Use Cases
+- Upload generated reports or exported workflow data.
+- Store files received from an upstream workflow step.
+- Archive small test artifacts in a controlled storage prefix.
 
-- Save a report made by a workflow
-- Keep the files received by a workflow
+### Billing considerations
 
-<!-- /SECTION: overview -->
+S3 charges according to storage usage, request type and applicable transfer or related services. An upload can incur a PUT charge and ongoing storage costs; reading or listing to verify the object can also incur requests. AWS free-tier credits or allowances may cover eligible usage, depending on the account. See [Amazon S3 pricing](https://aws.amazon.com/s3/pricing/) and [S3 Free Tier](https://aws.amazon.com/free/storage/s3/). No cloud resource was created or charged while preparing this document.
 
----
+### Access and testing limitation
 
-<!-- SECTION: configuration -->
-## Configuration
+An authorized AWS account, a private existing bucket and a credential source with the required permissions are needed for live validation. The example uses a tiny text payload to avoid dependencies on a file-generating node.
 
-### Login
+## 2. Configuration
 
-| Parameter | Type | Required | Default | Description |
-|---|---|---|---|---|
-| `profile` | `string` | ❌ No | — | Named AWS profile, if the server has one |
-| `region` | `string` | ❌ No | — | Region of the bucket |
-| `accessKeyId` | `string` | ❌ No | — | AWS access key ID |
-| `secretAccessKey` | `string` | ❌ No | — | AWS secret access key |
-| `sessionToken` | `string` | ❌ No | — | Token of temporary credentials |
+The fields below are taken from the supplied Fusion Automation form. No values or defaults were displayed for the AWS parameters.
 
-The user or role needs the `s3:PutObject` permission.
-
-> ⚠️ Keep your keys private. Never use the keys of the root account, and remove them before you export or share the workflow.
-
-### File
-
-| Parameter | Type | Required | Default | Description |
-|---|---|---|---|---|
-| `bucketName` | `string` | ✅ Yes | — | Existing bucket |
-| `key` | `string` | ✅ Yes | — | Path and name of the object |
-| `body` | `string` | ⚠️ Depends | — | Content to upload |
-| `filePath` | `string` | ⚠️ Depends | — | Path of a file that the Fusion server can read, not a file of your computer |
-| `contentType` | `string` | ❌ No | — | Type of the content, e.g. `text/plain` |
-
-Fill in `body` or `filePath`.
-
-> ⚠️ If an object with the same `key` exists, it can be replaced.
-
-See [PutObject](https://docs.aws.amazon.com/AmazonS3/latest/API/API_PutObject.html) and [S3 pricing](https://aws.amazon.com/s3/pricing/).
-
-<!-- /SECTION: configuration -->
-
----
-
-<!-- SECTION: inputs-outputs -->
-## Inputs & Outputs
-
-### Inputs
-
-| Input | Type | Description |
+| Parameter | Required in UI | Description |
 |---|---|---|
-| `input` | `any` | Starts the node. The settings can use its data with an expression |
+| label | Yes | Display name of the node. |
+| description | Yes | Description of the upload task. |
+| profile | No | Named AWS credential profile, if available to the execution runtime. |
+| region | No | AWS region of the destination bucket. |
+| accessKeyId | No | AWS access key identifier. |
+| secretAccessKey | No | Corresponding AWS secret access key. |
+| sessionToken | No | Session token required with temporary credentials. |
+| bucketName | Yes | Name of the existing destination S3 bucket. |
+| key | Yes | Object key, including optional prefix and filename. |
+| body | No | Upload content supplied directly or by expression; accepted types unverified. |
+| filePath | No | Path to a file accessible to the execution runtime; path semantics unverified. |
+| contentType | No | MIME type of the object, e.g. text/plain. |
 
-### Outputs
+### Authentication
 
-| Output | Type | Description |
-|---|---|---|
-| `success` | `object` | The result of the upload |
-| `error` | `Error` | The request failed or a setting is wrong |
+Prefer short-lived AWS credentials or an approved runtime credential profile if supported. When supplying temporary credentials, provide the matching access key ID, secret access key and session token together. See [AWS short-term credential guidance](https://docs.aws.amazon.com/sdkref/latest/guide/access-temp-idc.html). A profile configured on a local laptop may not exist in the Fusion cloud executor. Credential precedence and automatic refresh are unverified.
 
-The content of the answer could not be checked in Fusion. Use the **Log** node to see it.
+### Input selection
 
-<!-- /SECTION: inputs-outputs -->
+For the baseline example, populate body and leave filePath blank. For a file-path test, leave body blank and use a file already available to the execution runtime. A laptop path is not necessarily accessible from Fusion Automation. Support for text, binary data, base64 and precedence when both fields are populated must be validated.
 
----
+### Destination and permissions
 
-<!-- SECTION: examples -->
-## Examples
+Use a dedicated test prefix in an existing private general-purpose bucket. Grant s3:PutObject only for that prefix. Separate verification or cleanup permissions, and KMS permissions for customer-managed encryption, may be required depending on the bucket configuration.
 
-### Example: Upload a Text
-
-```json
-{
-  "region": "us-east-1",
-  "bucketName": "your-test-bucket",
-  "key": "fusion-tests/hello.txt",
-  "body": "Hello from Fusion Automation!",
-  "contentType": "text/plain"
-}
-```
-
-<!-- /SECTION: examples -->
-
----
-
-<!-- SECTION: workflow-example -->
-## Workflow Integration
-
-### Example Workflow
+## 3. Example workflow
 
 ```fusion-workflow
 src: example.workflow.json
-title: Upload a text file to S3
 ```
 
-1. Open the node and fill in your keys, `region` and `bucketName`.
-2. Choose a `key` that is not used yet.
-3. Save, start the workflow and fire the **Manual Trigger**.
-4. The **Log** node shows the answer.
+### Prerequisites
 
-<!-- /SECTION: workflow-example -->
+- Authorized AWS account with approved billing or applicable Free Tier coverage.
+- An existing private S3 bucket in a known AWS region and an unused test object key.
+- Approved short-lived credentials with s3:PutObject for the test prefix.
 
----
+### Workflow — upload a small text file
 
-<!-- SECTION: troubleshooting -->
-## Troubleshooting
+Objective: write a simple UTF-8 text object to the private test bucket and verify its content.
 
-### Common Issues
+| Manual Trigger | AWS S3 Upload File |
+|---|---|
+| Start the workflow on demand. | Upload a text object to an S3 bucket. |
 
-#### Access is denied
+### Example configuration
 
-**Cause:** The keys are wrong or expired, or a permission is missing.
+| Field | Value |
+|---|---|
+| label | S3-Upload-Test |
+| description | Upload a small Fusion Automation test file. |
+| profile | Leave blank when supplying temporary credentials. |
+| region | &lt;BUCKET_REGION&gt; |
+| accessKeyId | Reference approved stored temporary access key ID. |
+| secretAccessKey | Reference approved stored temporary secret key. |
+| sessionToken | Reference matching stored session token. |
+| bucketName | &lt;YOUR_PRIVATE_TEST_BUCKET&gt; |
+| key | fusion-tests/hello-s3-001.txt (use an unused key) |
+| body | Hello from Fusion Automation! |
+| filePath | Leave blank. |
+| contentType | text/plain |
 
-**Solution:** Check the keys and the IAM policy.
+Replace angle-bracket placeholders with your own authorized bucket and region. Use the platform’s secret reference selector for credentials; never paste real keys into documentation or exported workflow JSON.
 
-#### The resource is not found
+### Alternative file-path example
 
-**Cause:** The name or the region is wrong.
+If filePath input is supported, prepare a small file in the Fusion execution environment, leave body blank and set filePath to its accessible path. Change key to a different unused destination. This variant is documented but not tested.
 
-**Solution:** Use the region of the resource.
+## 4. Execution and validation
 
-#### Nothing to upload
+### Execution steps — after prerequisites are met
 
-**Cause:** `body` is empty and `filePath` cannot be read.
+1. Connect Manual Trigger to AWS S3 Upload File. Enter the baseline configuration and confirm the bucket region and unused object key.
+2. Execute once. Inspect the success or error branch; do not automatically repeat a failed upload until the cause is understood.
+3. Use the authorized AWS console or an approved read method to verify that the object exists, has the expected content and MIME type. Record execution evidence.
+4. Remove only the approved test object when finished; if versioning is enabled, check for retained versions and cleanup policy.
 
-**Solution:** Fill in `body`.
+### Expected result
 
-<!-- /SECTION: troubleshooting -->
+A successful AWS PutObject request creates a complete object and may return an ETag and, for a versioned bucket, a version ID. See the [AWS API response specification](https://docs.aws.amazon.com/AmazonS3/latest/API/API_PutObject.html). The exact node success output is unverified; independently verify stored bytes rather than relying on an assumed JSON schema.
 
----
+### Validation and error handling
 
-<!-- SECTION: related -->
-## Related
+| Scenario | Expected behavior (not tested) |
+|---|---|
+| Valid credentials, bucket and content | Object stored at the specified key. |
+| Invalid or expired credentials | Authentication or expired-token error. |
+| Insufficient S3 or KMS permission | Access denied. |
+| Missing bucket or incorrect region | Bucket or region-related error. |
+| Missing body and inaccessible filePath | Node or upload failure; verify actual behavior. |
+| Duplicate object key | May replace existing content or create a new version. |
 
-- [Google Cloud Storage](/docs/google-cloud-storage) - Store files in Google Cloud
-- [AWS Textract](/docs/aws-textract) - Read the text of a document stored in S3
+### Security and cost control
 
-<!-- /SECTION: related -->
+Use least privilege, temporary credentials and a private bucket with public access blocked. Avoid overwrite by choosing a unique test key. Use a tiny payload, check approved budget and Free Tier eligibility, and clean up test versions as authorized.
 
----
+### Completion status
 
-<!-- SECTION: changelog -->
-## Changelog
-
-| Version | Date | Changes |
-|---|---|---|
-| 1.0.0 | 2026-12-28 | Initial release |
-
-<!-- /SECTION: changelog -->
+Done partiel — node fields and example workflow documented. Live execution is pending AWS account access, credentials and approved billing or eligible Free Tier usage. No upload, API response or charge was generated.

@@ -1,202 +1,142 @@
 ---
 node_id: "google-cloud-storage"
-title: "Google Cloud Storage"
-description: "Manage the buckets and objects of Google Cloud Storage."
+title: "Google Cloud Storage node"
+description: "The Google Cloud Storage node manages buckets and objects in Google Cloud Storage."
 category: "Storage & Files"
 subcategory: "Files & Documents"
-version: "1.0.0"
 language: "en"
-last_updated: "2026-12-28"
-author: "Fusion Team"
-tags:
-  - google
-  - cloud-storage
-  - gcs
-  - buckets
-  - files
-related_nodes:
-  - aws-s3-upload-file
-  - dropbox
-  - schedule-trigger
 ---
 
-<!-- SECTION: header -->
-# Google Cloud Storage
+# Google Cloud Storage node
 
-> **Category:** Storage & Files | **Subcategory:** Files & Documents | **Type:** Action Node
+Fusion Automation | Technical documentation and example workflow
 
-Manage the buckets and objects of Google Cloud Storage.
+## 1. Overview
 
-> ⚠️ **This node was not tested.** A new bucket needs a Google Cloud project with billing enabled, which we did not have. The settings below come from the node form, and no result from Fusion is shown.
+The Google Cloud Storage node manages buckets and objects in Google Cloud Storage. It enables automated file storage, retrieval and resource management.
 
-<!-- /SECTION: header -->
-
----
-
-<!-- SECTION: overview -->
-## Overview
-
-The **Google Cloud Storage** node manages **buckets** (containers) and **objects** (files) in Google Cloud Storage.
-
-### Use Cases
-
-- Store documents and backups
-- Move files between workflow steps and the cloud
-- List the buckets of a project
-
-<!-- /SECTION: overview -->
-
----
-
-<!-- SECTION: configuration -->
-## Configuration
-
-### Login
-
-| Parameter | Type | Required | Default | Description |
-|---|---|---|---|---|
-| `clientId` | `string` | ✅ Yes | — | OAuth 2.0 client ID |
-| `clientSecret` | `string` | ✅ Yes | — | OAuth 2.0 client secret |
-| `redirectUri` | `string` | ❌ No | `http://localhost` | Redirect address saved in your OAuth client |
-| `refreshToken` | `string` | ⚠️ Depends | — | Token used to get new access tokens |
-| `accessToken` | `string` | ⚠️ Depends | — | Token used to call the API |
-
-Fill in `refreshToken` or `accessToken`. To get them, follow [Google OAuth 2.0](https://developers.google.com/identity/protocols/oauth2/web-server) with an account that has the needed permissions.
-
-> ⚠️ Keep these values private. Remove them before you export or share the workflow.
-
-### Operation
-
-| Parameter | Type | Required | Default | Description |
-|---|---|---|---|---|
-| `operation` | `enum` | ❌ No | `listBuckets` | What to do. See the list below |
-| `project` | `string` | ⚠️ Depends | — | Google Cloud project ID. Needed to list the buckets |
-
-### Available Operations
-
-| Operation | What it does |
+| Property | Value |
 |---|---|
-| `listBuckets` | Lists the buckets of a project |
-| `getBucket` | Reads one bucket |
-| `createBucket` | Creates a bucket |
-| `updateBucket` | Changes the settings of a bucket |
-| `deleteBucket` | Deletes a bucket |
-| `listObjects` | Lists the objects of a bucket |
-| `getObject` | Reads the metadata of an object |
-| `uploadObject` | Uploads data as an object |
-| `downloadObject` | Reads the content of an object |
-| `deleteObject` | Deletes an object |
-| `copyObject` | Copies an object |
-| `updateObjectMetadata` | Changes the metadata of an object |
+| Package | google |
+| Node ID | google-cloud-storage |
+| Documentation status | Partially complete — live execution pending |
 
-Other operations show more fields. They are not listed here because they were not checked.
+### Supported operations
 
-See the [Cloud Storage pricing examples](https://cloud.google.com/storage/pricing-examples) before you create resources.
+| Operation | Purpose |
+|---|---|
+| listBuckets | List buckets in a Google Cloud project. |
+| getBucket | Retrieve bucket information. |
+| createBucket | Create a storage bucket. |
+| updateBucket | Modify bucket settings. |
+| deleteBucket | Delete a bucket. |
+| listObjects | List objects in a bucket. |
+| getObject | Retrieve object metadata. |
+| uploadObject | Upload data as an object. |
+| downloadObject | Retrieve object content. |
+| deleteObject | Delete an object. |
+| copyObject | Copy an object to a destination. |
+| updateObjectMetadata | Modify object metadata. |
 
-<!-- /SECTION: configuration -->
+Source: Fusion Automation node configuration supplied by the tester. Operation names are confirmed from the selector; operation-specific execution behavior has not been tested.
 
----
+### Billing prerequisite
 
-<!-- SECTION: inputs-outputs -->
-## Inputs & Outputs
+Creating and storing data in a new bucket requires a billing-enabled Google Cloud project. Existing authorized buckets may be used without personal billing. Charges depend on resource usage. See [Cloud Storage FAQ](https://docs.cloud.google.com/storage/docs/faq).
 
-### Inputs
+## 2. Configuration
 
-| Input | Type | Description |
+The supplied interface displays the following fields with listBuckets selected. Other operations may expose additional fields; their exact names are not yet confirmed.
+
+| Parameter | Required in UI | Description |
 |---|---|---|
-| `input` | `any` | Starts the node. The settings can use its data with an expression |
+| label | Yes | Display name of the node. |
+| description | Yes | Explanation of the node’s purpose. |
+| clientId | Yes | OAuth 2.0 client identifier. |
+| clientSecret | Yes | OAuth 2.0 client secret. |
+| redirectUri | No | OAuth callback URI; displayed default: http://localhost. |
+| refreshToken | No | OAuth credential used to obtain a new access token. |
+| accessToken | No | OAuth credential for authorized API requests. |
+| operation | Selector | Select the storage operation; displayed: listBuckets. |
+| project | No | Google Cloud project ID; supply it for listing project buckets. |
 
-### Outputs
+The interface supports expression mode for operation parameters, enabling references to earlier node outputs where appropriate.
 
-| Output | Type | Description |
-|---|---|---|
-| `success` | `object` | The answer from Cloud Storage |
-| `error` | `Error` | The request failed or a setting is wrong |
+### Prerequisites
 
-The content of the answer could not be checked. Use the **Log** node to see it.
+- Select a company-approved Google Cloud project with Cloud Storage access and billing enabled for new resources.
+- Ensure the Cloud Storage API is available in the target project.
+- Create or obtain approved OAuth client credentials and authorize an account with the appropriate Cloud Storage scope and IAM permissions.
+- Use an authorized redirect URI matching the OAuth client configuration; obtain a valid access token and, when needed, a refresh token through the authorized consent flow.
+- For listBuckets, grant the testing identity storage.buckets.list on the project. Use least-privilege permissions for subsequent operations.
 
-<!-- /SECTION: inputs-outputs -->
+References: [Google OAuth 2.0](https://developers.google.com/identity/protocols/oauth2/web-server); [List buckets permissions](https://docs.cloud.google.com/storage/docs/listing-buckets).
 
----
-
-<!-- SECTION: examples -->
-## Examples
-
-### Example: List Buckets
-
-```json
-{
-  "operation": "listBuckets",
-  "project": "your-project-id"
-}
-```
-
-<!-- /SECTION: examples -->
-
----
-
-<!-- SECTION: workflow-example -->
-## Workflow Integration
-
-### Example Workflow
+## 3. Example workflow
 
 ```fusion-workflow
 src: example.workflow.json
-title: List the buckets of a project
 ```
 
-1. Open the node and fill in `clientId`, `clientSecret` and `refreshToken` or `accessToken`.
-2. Put your project ID in `project`.
-3. Save, start the workflow and fire the **Manual Trigger**.
-4. The **Log** node shows the answer.
+Objective: list available buckets in a designated Google Cloud project without creating or deleting resources.
 
-<!-- /SECTION: workflow-example -->
+### Workflow
 
----
+| Manual Trigger | Google Cloud Storage |
+|---|---|
+| Start execution on demand. | listBuckets — retrieve authorized project buckets. |
 
-<!-- SECTION: troubleshooting -->
-## Troubleshooting
+### Example configuration
 
-### Common Issues
+| Parameter | Value |
+|---|---|
+| Label | GCS-List-Buckets |
+| Description | List available project buckets. |
+| clientId | &lt;OAuth client ID&gt; |
+| clientSecret | &lt;OAuth client secret&gt; |
+| redirectUri | Authorized OAuth redirect URI |
+| refreshToken | &lt;Authorized refresh token&gt;, when applicable |
+| accessToken | &lt;Valid access token&gt;, when applicable |
+| operation | listBuckets |
+| project | &lt;Google Cloud project ID&gt; |
 
-#### The request is refused for authentication
+### Execution steps
 
-**Cause:** A token is missing, expired or revoked, or the account lacks a permission.
+1. Add a Manual Trigger and connect it to the Google Cloud Storage node.
+2. Select listBuckets, configure the fields above using authorized credentials, then save the workflow.
+3. Execute the workflow and inspect its output. Compare the returned bucket names with the Google Cloud console for the same project.
 
-**Solution:** Create a new token and check the roles of the account.
+### Expected result
 
-#### Access is denied when listing buckets
+An authorized request returns the project’s bucket collection (which may be empty). Capture the actual Fusion Automation output before documenting its JSON schema. No execution output is available at this stage.
 
-**Cause:** The account does not have `storage.buckets.list`.
+## 4. Error handling and validation
 
-**Solution:** Add this permission. See [listing buckets](https://docs.cloud.google.com/storage/docs/listing-buckets).
+The following scenarios are planned checks based on Google Cloud API behavior. They are not observed Fusion Automation errors.
 
-#### A bucket cannot be created
+| Scenario | Expected behavior |
+|---|---|
+| Valid credentials and project | Bucket list is retrieved, or an empty collection is returned. |
+| Expired or invalid access token | Authentication fails or a valid refresh token is used; confirm connector behavior. |
+| Insufficient IAM permission | Access is denied. |
+| Incorrect project ID | Request fails or returns no authorized resources, depending on the API response. |
+| Billing unavailable for new resources | Creation or storage operations may be blocked. |
 
-**Cause:** Billing is not enabled on the project.
+### Validation checklist
 
-**Solution:** Enable billing, or use an existing bucket.
+| Test | Status |
+|---|---|
+| List project buckets | Not run |
+| Bucket create, read, update and delete | Not run |
+| Object upload, read, download, list, copy, metadata update and delete | Not run |
+| Authentication and permission error handling | Not run |
 
-<!-- /SECTION: troubleshooting -->
+### Use cases and security
 
----
+Use this node for document storage, automated backups, file transfer and cloud resource inventory. Use approved test projects, synthetic files and restricted IAM permissions. Keep credentials out of documentation, workflow exports and execution logs. Do not run update or delete operations on production resources. Review costs and clean up test objects when authorized.
 
-<!-- SECTION: related -->
-## Related
+For cost planning, see [Cloud Storage pricing examples](https://cloud.google.com/storage/pricing-examples).
 
-- [AWS S3 Upload File](/docs/aws-s3-upload-file) - Upload a file to Amazon S3
-- [Dropbox](/docs/dropbox) - Work with files in Dropbox
-- [Schedule Trigger](/docs/schedule-trigger) - Run the workflow at regular times
+### Completion status
 
-<!-- /SECTION: related -->
-
----
-
-<!-- SECTION: changelog -->
-## Changelog
-
-| Version | Date | Changes |
-|---|---|---|
-| 1.0.0 | 2026-12-28 | Initial release |
-
-<!-- /SECTION: changelog -->
+Done partiel. Node overview, visible configuration, available operations and a proposed example workflow are documented. Live validation and actual output/error capture remain pending because a billing-enabled testing environment is required for the full storage lifecycle.

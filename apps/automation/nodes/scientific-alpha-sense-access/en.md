@@ -1,210 +1,157 @@
 ---
 node_id: "scientific-alpha-sense-access"
-title: "AlphaSense Access"
-description: "Send requests to the AlphaSense API with your own account."
+title: "AlphaSense Access node"
+description: "The AlphaSense Access node connects to AlphaSense enterprise APIs using the final user’s own authorized account."
 category: "Web Search & Information"
 subcategory: "Scientific Research"
-version: "1.0.0"
 language: "en"
-last_updated: "2026-12-28"
-author: "Fusion Team"
-tags:
-  - alphasense
-  - market-research
-  - graphql
-  - research
-  - enterprise
-related_nodes:
-  - scientific-google-patents-access
-  - split-out
 ---
 
-<!-- SECTION: header -->
-# AlphaSense Access
+# AlphaSense Access node
 
-> **Category:** Web Search & Information | **Subcategory:** Scientific Research | **Type:** Action Node
+Fusion Automation | Technical documentation and example workflow
 
-Send requests to the AlphaSense API with your own account.
+## 1. Overview
 
-> ⚠️ **This node was not tested.** AlphaSense needs an enterprise subscription with API access, which we did not have. The settings below come from the node form, and no result from Fusion is shown. The public AlphaSense example sends three headers (bearer token, `x-api-key` and `clientid`), but the node can send only one credential.
+The AlphaSense Access node connects to AlphaSense enterprise APIs using the final user’s own authorized account. The supplied node provides configurable HTTP requests, authentication, request parameters and result extraction. It does not provide or grant an AlphaSense subscription.
 
-<!-- /SECTION: header -->
-
----
-
-<!-- SECTION: overview -->
-## Overview
-
-The **AlphaSense Access** node sends an HTTP request to the AlphaSense API. You choose the address, the method and the body. The node does not give you a subscription.
-
-### Use Cases
-
-- Read the metadata of research documents
-- Connect an approved AlphaSense endpoint to a workflow
-
-<!-- /SECTION: overview -->
-
----
-
-<!-- SECTION: configuration -->
-## Configuration
-
-### Get Access
-
-Ask your AlphaSense account team to enable the API. See [API getting started](https://developer.alpha-sense.com/api/getting-started) and [pricing](https://www.alpha-sense.com/pricing/).
-
-### Request
-
-| Parameter | Type | Required | Default | Description |
-|---|---|---|---|---|
-| `apiBaseUrl` | `string` | ✅ Yes | — | Address of the AlphaSense API |
-| `endpointPath` | `string` | ❌ No | — | Path of the request |
-| `method` | `enum` | ❌ No | `GET` | `GET` or `POST` |
-| `query` | `string` | ❌ No | — | Words to search for |
-| `limit` | `number` | ❌ No | `10` | Number of results asked for |
-| `queryParamName` | `string` | ❌ No | `q` | Name of the search parameter |
-| `limitParamName` | `string` | ❌ No | `limit` | Name of the limit parameter |
-| `additionalParamsJson` | `string` | ❌ No | — | Other parameters, as JSON |
-| `bodyJson` | `string` | ❌ No | — | Body of a `POST`, as JSON |
-| `resultsPath` | `string` | ❌ No | — | Place of the results in the answer |
-
-### Authentication
-
-| Parameter | Type | Required | Default | Description |
-|---|---|---|---|---|
-| `authType` | `enum` | ❌ No | `bearer` | How to send the credential, see below |
-| `accessToken` | `string` | ❌ No | — | Access token |
-| `apiKey` | `string` | ❌ No | — | API key |
-| `authHeaderName` | `string` | ❌ No | `Authorization` | Name of the header |
-| `authQueryName` | `string` | ❌ No | `api_key` | Name of the address parameter |
-
-| authType | What it does |
+| Property | Value |
 |---|---|
-| `none` | Sends no credential |
-| `bearer` | Sends a bearer token |
-| `apiKeyHeader` | Sends the key in a header |
-| `apiKeyQuery` | Sends the key in the address |
-| `customHeader` | Sends it in a header with your own name |
+| Package | peer-only |
+| Folder | scientific-research |
+| Node ID | scientific-alpha-sense-access |
+| Documentation status | Partially complete — enterprise access and live validation pending |
 
-> ⚠️ Keep your credentials private, and send them only to addresses given by your provider.
+### Request methods
 
-### Retries
+| Method | Purpose |
+|---|---|
+| GET | Read data from an authorized REST endpoint, if supported. |
+| POST | Submit structured requests such as GraphQL queries to a permitted endpoint. |
 
-| Parameter | Type | Required | Default | Description |
-|---|---|---|---|---|
-| `retryAttempts` | `number` | ❌ No | `4` | Number of attempts |
-| `retryBaseDelayMs` | `number` | ❌ No | `3000` | First waiting time between attempts, in milliseconds |
-| `retryMaxDelayMs` | `number` | ❌ No | `30000` | Longest waiting time, in milliseconds |
+No fixed business-operation selector is visible. The endpoint, method and payload determine the action.
 
-<!-- /SECTION: configuration -->
+### Subscription and API access
 
----
+AlphaSense offers commercial subscription plans tailored to organizations. Enterprise API access must be enabled for the account and intended product. AlphaSense directs users without API entitlement to their account management team. See [AlphaSense API getting started](https://developer.alpha-sense.com/api/getting-started) and [subscription pricing](https://www.alpha-sense.com/pricing/).
 
-<!-- SECTION: inputs-outputs -->
-## Inputs & Outputs
+### Authentication compatibility
 
-### Inputs
+The public AlphaSense GraphQL example sends a bearer token, an x-api-key header and a clientid header together. Some enterprise deployments have different endpoint and credential requirements. The node exposes one authentication mode and no separate arbitrary headers field in the supplied form. Verify whether the backend supports every required header before testing. Do not send credentials to non-approved URLs.
 
-| Input | Type | Description |
+### Use cases
+
+- Retrieve authorized research-document metadata for an internal workflow.
+- Filter and organize licensed search results for further processing.
+- Connect an enterprise-approved AlphaSense API endpoint to an automation.
+
+## 2. Configuration
+
+The following parameter names, selector choices and defaults are taken from the supplied form. Runtime behavior is not independently verified.
+
+| Parameter | Required in UI | Description / displayed default |
 |---|---|---|
-| `input` | `any` | Starts the node. The settings can use its data with an expression |
+| label | Yes | Display name of the node. |
+| description | Yes | Description of the connection task. |
+| apiBaseUrl | Yes | Approved AlphaSense API base URL. |
+| endpointPath | No | Relative endpoint path. Default: empty. |
+| method | Selector | GET or POST. Default: GET. |
+| authType | Selector | Credential delivery mode. Default: bearer. |
+| accessToken | No | Authorized access token. |
+| apiKey | No | Authorized API key or custom credential, as applicable. |
+| authHeaderName | No | Authentication header name. Default: Authorization. |
+| authQueryName | No | Query credential name. Default: api_key. |
+| query | No | Search term or request query value, where applicable. |
+| limit | No | Requested result count. Default: 10. |
+| queryParamName | No | Query parameter name. Default: q. |
+| limitParamName | No | Limit parameter name. Default: limit. |
+| additionalParamsJson | No | Additional request parameters, expected JSON. |
+| bodyJson | No | Request body, expected JSON; used for POST as applicable. |
+| resultsPath | No | Selection path for extracting results; syntax unverified. |
+| retryAttempts | No | Retry setting. Default: 4. |
+| retryBaseDelayMs | No | Initial retry delay in ms. Default: 3000. |
+| retryMaxDelayMs | No | Maximum retry delay in ms. Default: 30000. |
 
-### Outputs
+Expression mode is available for the parameters. JSON parsing, empty-field handling, merge precedence, path syntax and retry semantics require runtime confirmation.
 
-| Output | Type | Description |
-|---|---|---|
-| `success` | `object` | The answer of the API |
-| `error` | `Error` | The request failed or a setting is wrong |
-
-The content of the answer could not be checked. Use the **Log** node to see it. A GraphQL API can return errors inside a successful answer.
-
-<!-- /SECTION: inputs-outputs -->
-
----
-
-<!-- SECTION: examples -->
-## Examples
-
-### Example: Read One Document ID
-
-Replace `TEST_DOCUMENT_ID` with a document you have access to. See the [query reference](https://developer.alpha-sense.com/api/graphql/graph-ql-types/queries/search-by-doc-id).
-
-```json
-{
-  "apiBaseUrl": "https://api.alpha-sense.com",
-  "endpointPath": "/gql",
-  "method": "POST",
-  "authType": "bearer",
-  "bodyJson": "{\"query\": \"query { searchByDocId(id: \\\"TEST_DOCUMENT_ID\\\") { id } }\"}"
-}
-```
-
-<!-- /SECTION: examples -->
-
----
-
-<!-- SECTION: workflow-example -->
-## Workflow Integration
-
-### Example Workflow
+## 3. Authentication and example workflow
 
 ```fusion-workflow
 src: example.workflow.json
-title: Look up one AlphaSense document
 ```
 
-1. Check the address and the required headers with your provider.
-2. Open the node and enter your credential in `apiKey` or `accessToken`.
-3. Replace `TEST_DOCUMENT_ID` in `bodyJson`.
-4. Save, start the workflow and fire the **Manual Trigger**.
-5. The **Log** node shows the answer.
+### Authentication modes
 
-<!-- /SECTION: workflow-example -->
+| authType | Intended credential delivery |
+|---|---|
+| none | No credentials; only for an explicitly approved endpoint that does not require authentication. |
+| bearer | Bearer token, normally sent in Authorization. |
+| apiKeyHeader | API key in an authorized request header. |
+| apiKeyQuery | API key in a query parameter, only if provider explicitly requires it. |
+| customHeader | Custom credential header; confirm which field supplies its value. |
 
----
+### Prerequisites
 
-<!-- SECTION: troubleshooting -->
-## Troubleshooting
+- The final user’s own authorized enterprise API entitlement, account-approved endpoint and current credentials.
+- An approved test document identifier and permission to retrieve its metadata.
+- Confirmation that the node can send all required authentication headers and a JSON POST body.
 
-### Common Issues
+### Example workflow — conditional document lookup
 
-#### Access is refused
+Objective: retrieve the identifier of one known, licensed test document using AlphaSense’s documented searchByDocId GraphQL query only after the authentication mapping is confirmed.
 
-**Cause:** The key or token is wrong, or your account has no API access.
+| Manual Trigger | AlphaSense Access |
+|---|---|
+| Start execution on demand. | POST an authorized GraphQL document lookup. |
 
-**Solution:** Check the credential and ask your provider about your access.
+| Field | Value |
+|---|---|
+| label | AlphaSense-Document-Lookup |
+| description | Retrieve authorized test document metadata. |
+| apiBaseUrl | https://api.alpha-sense.com (SaaS example; verify account endpoint) |
+| endpointPath | /gql (SaaS GraphQL path) |
+| method | POST |
+| authType | bearer (only if all required headers are supported) |
+| accessToken | Authorized token from the account; use secrets. |
+| authHeaderName | Authorization |
+| query / limit | Leave query blank; avoid unintended default URL parameters. |
+| bodyJson | See the illustrative JSON payload on page 4. |
+| resultsPath | Leave blank to inspect the full response first. |
 
-#### Headers are missing
+Use account-specific endpoint and approved authentication settings. The SaaS documentation also requires x-api-key and clientid headers; the above values alone are not a complete authentication configuration.
 
-**Cause:** Your AlphaSense API needs several headers.
+## 4. Payload, execution and validation
 
-**Solution:** The node sends only one credential. Ask its developers for more headers.
+### Illustrative JSON body
 
-#### The results are empty or not where you expect
+Replace TEST_DOCUMENT_ID with an authorized document ID. This example requests only the identifier, not full licensed content.
 
-**Cause:** `resultsPath` or a parameter name does not match the API.
+```json
+{"query":"query { searchByDocId(id: \"TEST_DOCUMENT_ID\") { id } }"}
+```
 
-**Solution:** Leave `resultsPath` empty, read the full answer in the **Log** node, then set it.
+Source: [searchByDocId GraphQL query reference](https://developer.alpha-sense.com/api/graphql/graph-ql-types/queries/search-by-doc-id). Verify the account-specific schema and request headers first.
 
-<!-- /SECTION: troubleshooting -->
+### Execution steps — after prerequisites are met
 
----
+1. Connect a Manual Trigger to AlphaSense Access. Configure the authorized endpoint, method and request body.
+2. Store credentials securely and confirm the provider-required headers, JSON content type, and retry policy. Do not execute if the node cannot satisfy the authentication requirements.
+3. Execute one read-only lookup and inspect both GraphQL data and errors. Confirm that the returned ID matches the authorized test document.
 
-<!-- SECTION: related -->
-## Related
+### Expected result
 
-- [Google Patents Access](/docs/scientific-google-patents-access) - Search patents
-- [Split Out](/docs/split-out) - Handle the results one by one
+A successful GraphQL request may return the requested identifier under data.searchByDocId. GraphQL can also return errors even with a successful HTTP status. The actual Fusion Automation response shape and resultsPath extraction have not been tested.
 
-<!-- /SECTION: related -->
+### Validation and error handling
 
----
+| Scenario | Expected behavior (not tested) |
+|---|---|
+| Authorized document and valid credentials | Requested identifier returned. |
+| Expired token / missing API headers | Authorization failure or provider error. |
+| Unavailable or unlicensed document | Null result or access-related error. |
+| Malformed body or unsupported endpoint | Request or GraphQL validation error. |
+| Rate limit / temporary service error | Provider may reject temporarily; verify retry handling. |
 
-<!-- SECTION: changelog -->
-## Changelog
+### Completion status
 
-| Version | Date | Changes |
-|---|---|---|
-| 1.0.0 | 2026-12-28 | Initial release |
-
-<!-- /SECTION: changelog -->
+Done partiel — documentation and conditional example workflow prepared. Live testing requires the final user’s licensed enterprise API access, approved sample data and confirmation of multi-header authentication support. No actual execution output has been captured.

@@ -1,5 +1,5 @@
 {
-  "name": "Send and receive a message",
+  "name": "SQS-Send-Test",
   "variables": {},
   "secretNames": [],
   "nodes": [
@@ -52,10 +52,10 @@
       "id": "n9b888cdc665d4a02edc513b",
       "type": "action",
       "data": {
-        "description": "Send a message to an SQS queue.",
+        "description": "Enqueue one small test message.",
         "showRunningStatus": true,
         "name": "aws-sqs",
-        "label": "SQS Send",
+        "label": "SQS-Send-Test",
         "inputs": {
           "input": {
             "label": "Input"
@@ -76,8 +76,8 @@
           "secretAccessKey": "",
           "region": "us-east-1",
           "operation": "sendMessage",
-          "queueUrl": "https://sqs.us-east-1.amazonaws.com/123456789012/your-test-queue",
-          "messageBody": "Fusion Automation SQS test - SQS-001",
+          "queueUrl": "<AUTHORIZED_STANDARD_QUEUE_URL>",
+          "messageBody": "Fusion Automation SQS test — SQS-001",
           "receiptHandle": "",
           "queueName": ""
         },
@@ -100,10 +100,10 @@
       "id": "n997597c12a5e99ef5d19012",
       "type": "action",
       "data": {
-        "description": "Receive messages from an SQS queue.",
+        "description": "Read and verify message.",
         "showRunningStatus": true,
         "name": "aws-sqs",
-        "label": "SQS Receive",
+        "label": "SQS-Receive-Test",
         "inputs": {
           "input": {
             "label": "Input"
@@ -124,42 +124,11 @@
           "secretAccessKey": "",
           "region": "us-east-1",
           "operation": "receiveMessage",
-          "queueUrl": "https://sqs.us-east-1.amazonaws.com/123456789012/your-test-queue"
+          "queueUrl": "<AUTHORIZED_STANDARD_QUEUE_URL>",
+          "messageBody": "",
+          "receiptHandle": "",
+          "queueName": ""
         },
-        "defaultOutput": null
-      },
-      "inputs": null,
-      "outputs": null
-    },
-    {
-      "position": {
-        "x": 720,
-        "y": 128
-      },
-      "dragHandle": ".drag-handle__custom",
-      "measured": {
-        "width": 352,
-        "height": 87
-      },
-      "id": "n3cf3165a2714c6bbd168c67",
-      "type": "display",
-      "data": {
-        "description": "Logs the input data to the console.",
-        "showRunningStatus": false,
-        "name": "log",
-        "label": "Log",
-        "inputs": {
-          "input": {
-            "label": "Input"
-          }
-        },
-        "outputs": {
-          "success": {
-            "label": "Success",
-            "isConnectable": false
-          }
-        },
-        "parameters": {},
         "defaultOutput": null
       },
       "inputs": null,
@@ -180,14 +149,6 @@
       "id": "xy-edge__n9b888cdc665d4a02edc513bsuccess-n997597c12a5e99ef5d19012input",
       "source": "n9b888cdc665d4a02edc513b",
       "target": "n997597c12a5e99ef5d19012",
-      "sourceHandle": "success",
-      "targetHandle": "input"
-    },
-    {
-      "type": "directed",
-      "id": "xy-edge__n997597c12a5e99ef5d19012success-n3cf3165a2714c6bbd168c67input",
-      "source": "n997597c12a5e99ef5d19012",
-      "target": "n3cf3165a2714c6bbd168c67",
       "sourceHandle": "success",
       "targetHandle": "input"
     }
