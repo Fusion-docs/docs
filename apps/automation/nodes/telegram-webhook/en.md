@@ -6,7 +6,7 @@ category: "integrations"
 subcategory: "messaging"
 version: "1.0.0"
 language: "en"
-last_updated: "2026-12-25"
+last_updated: "2026-12-28"
 author: "Fusion Team"
 tags:
   - telegram
@@ -239,6 +239,6 @@ title: Answer Telegram messages
 
 | Version | Date | Changes |
 |---------|------|---------|
-| 1.0.0 | 2026-12-25 | Initial documentation |
+| 1.0.0 | 2026-12-28 | Initial documentation |
 
 <!-- /SECTION: changelog -->

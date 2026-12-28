@@ -6,7 +6,7 @@ category: "integrations"
 subcategory: "project-management"
 version: "1.0.0"
 language: "en"
-last_updated: "2026-12-25"
+last_updated: "2026-12-28"
 author: "Fusion Team"
 tags:
   - todoist
@@ -243,6 +243,6 @@ title: Comment on a Todoist task
 
 | Version | Date | Changes |
 |---------|------|---------|
-| 1.0.0 | 2026-12-25 | Initial documentation |
+| 1.0.0 | 2026-12-28 | Initial documentation |
 
 <!-- /SECTION: changelog -->
