@@ -6,7 +6,7 @@ category: "data"
 subcategory: "databases"
 version: "1.0.0"
 language: "en"
-last_updated: "2026-03-10"
+last_updated: "2026-12-28"
 author: "Fusion Team"
 tags:
   - baserow
@@ -358,6 +358,17 @@ Remove a record by ID.
 
 <!-- SECTION: workflow-example -->
 ## Workflow Integration
+
+Once starts the example. Baserow lists the columns in the selected table, and Log shows the field definitions, including their names and types. This example only reads table structure.
+
+1. Create a Baserow database token with read access to your test table. Save it as `BASEROW_TEST` in **Fusion Access → Secrets**, then import it in the workflow settings.
+2. In the Baserow node, set **Base URL** to `https://api.baserow.io` for Baserow Cloud. Set **Token** to the `secrets.BASEROW_TEST` expression.
+3. Select **List Fields** and enter the numeric **Table ID** of your test table. Start the draft and check the field definitions in Log. Stop the draft after the check.
+
+```fusion-workflow
+src: example.workflow.json
+title: List the fields in a Baserow table
+```
 
 ### Sample Workflow: Webhook to Baserow
 
