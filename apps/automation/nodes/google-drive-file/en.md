@@ -62,3 +62,18 @@ Run file operations in Drive: `upload`, `download`, `delete`, and `update`.
 | `update`   | `{ file }`                 |
 
 <!-- /SECTION: configuration -->
+
+---
+
+<!-- SECTION: workflow-example -->
+
+## Workflow Integration
+
+### Example Workflow
+
+```fusion-workflow
+src: example.workflow.json
+title: Work with a file in Google Drive
+```
+
+<!-- /SECTION: workflow-example -->
