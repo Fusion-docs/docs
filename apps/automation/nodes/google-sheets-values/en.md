@@ -79,3 +79,18 @@ selection. For example, `metadata.pdf.driveUrl` reads the nested Drive URL.
 | `get` (with `rowId`) | `{ row, rowIndex }`             |
 
 <!-- /SECTION: configuration -->
+
+---
+
+<!-- SECTION: workflow-example -->
+
+## Workflow Integration
+
+### Example Workflow
+
+```fusion-workflow
+src: example.workflow.json
+title: Read or write the values of a sheet
+```
+
+<!-- /SECTION: workflow-example -->
