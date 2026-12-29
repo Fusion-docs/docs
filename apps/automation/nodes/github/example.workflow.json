@@ -1,0 +1,104 @@
+{
+  "name": "GitHub Advanced example",
+  "nodes": [
+    {
+      "position": {
+        "x": 1738,
+        "y": 627
+      },
+      "width": 72,
+      "height": 72,
+      "measured": {
+        "width": 72,
+        "height": 72
+      },
+      "selected": false,
+      "id": "f23220d10e424b0ca6c89f9c",
+      "type": "trigger",
+      "data": {
+        "description": "Triggers the workflow manually.",
+        "showRunningStatus": false,
+        "name": "manual-trigger",
+        "label": "Manual Trigger",
+        "inputs": {},
+        "outputs": {
+          "success": {
+            "label": "Success",
+            "isConnectable": null
+          },
+          "error": {
+            "label": "Error",
+            "isConnectable": null
+          }
+        },
+        "parameters": {},
+        "defaultOutput": null
+      },
+      "inputs": null,
+      "outputs": null
+    },
+    {
+      "position": {
+        "x": 1986,
+        "y": 627
+      },
+      "width": 72,
+      "height": 72,
+      "measured": {
+        "width": 72,
+        "height": 72
+      },
+      "selected": false,
+      "id": "wzvdxptk66oy1d2pjsrd203a",
+      "type": "action",
+      "data": {
+        "description": "Comprehensive GitHub automation for files, issues, releases, repositories, reviews, users, workflows, and organizations.",
+        "showRunningStatus": true,
+        "name": "github",
+        "label": "GitHub Advanced",
+        "inputs": {
+          "input": {
+            "label": "Input"
+          }
+        },
+        "outputs": {
+          "success": {
+            "label": "Success",
+            "isConnectable": null
+          },
+          "error": {
+            "label": "Error",
+            "isConnectable": null
+          }
+        },
+        "parameters": {
+          "authMode": "Token",
+          "apiBaseUrl": "https://api.github.com",
+          "resource": "Repository",
+          "repositoryOperation": "Get Repository",
+          "data": {
+            "repository": {
+              "owner": "octocat",
+              "repo": "Hello-World"
+            }
+          },
+          "token": ""
+        },
+        "defaultOutput": null
+      },
+      "inputs": null,
+      "outputs": null
+    }
+  ],
+  "connections": [
+    {
+      "type": "directed",
+      "id": "xy-edge__f23220d10e424b0ca6c89f9csuccess-wzvdxptk66oy1d2pjsrd203ainput",
+      "source": "f23220d10e424b0ca6c89f9c",
+      "target": "wzvdxptk66oy1d2pjsrd203a",
+      "sourceHandle": "success",
+      "targetHandle": "input"
+    }
+  ],
+  "tracingEnabled": true
+}
