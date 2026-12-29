@@ -1,0 +1,63 @@
+{
+  "name": "FTP/SFTP Watch Folder",
+  "nodes": [
+    {
+      "id": "ftp-sftp-watch-folder",
+      "position": {
+        "x": 100,
+        "y": 160
+      },
+      "type": "trigger",
+      "data": {
+        "name": "ftp-sftp-watch-folder",
+        "label": "FTP/SFTP Watch Folder",
+        "description": "Watches a folder on FTP/SFTP server for new files and returns file path and content when detected",
+        "inputs": {},
+        "outputs": {
+          "success": {
+            "label": "Success"
+          },
+          "error": {
+            "label": "Error"
+          }
+        },
+        "parameters": {}
+      }
+    },
+    {
+      "id": "log",
+      "position": {
+        "x": 740,
+        "y": 160
+      },
+      "type": "display",
+      "data": {
+        "name": "log",
+        "label": "Log",
+        "description": "Inspect the result.",
+        "inputs": {
+          "input": {
+            "label": "Input"
+          }
+        },
+        "outputs": {
+          "success": {
+            "label": "Success",
+            "isConnectable": false
+          }
+        },
+        "parameters": {}
+      }
+    }
+  ],
+  "connections": [
+    {
+      "id": "ftp-sftp-watch-folder-log",
+      "type": "custom",
+      "source": "ftp-sftp-watch-folder",
+      "sourceHandle": "success",
+      "target": "log",
+      "targetHandle": "input"
+    }
+  ]
+}
