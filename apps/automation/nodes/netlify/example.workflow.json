@@ -1,0 +1,105 @@
+{
+  "name": "Netlify example",
+  "nodes": [
+    {
+      "position": {
+        "x": 1794,
+        "y": 683
+      },
+      "width": 72,
+      "height": 72,
+      "measured": {
+        "width": 72,
+        "height": 72
+      },
+      "selected": false,
+      "id": "17a5f98f51e74dd6ae5b77ca",
+      "type": "trigger",
+      "data": {
+        "description": "Triggers the workflow manually.",
+        "showRunningStatus": false,
+        "name": "manual-trigger",
+        "label": "Manual Trigger",
+        "inputs": {},
+        "outputs": {
+          "success": {
+            "label": "Success",
+            "isConnectable": null
+          },
+          "error": {
+            "label": "Error",
+            "isConnectable": null
+          }
+        },
+        "parameters": {},
+        "defaultOutput": null
+      },
+      "inputs": null,
+      "outputs": null
+    },
+    {
+      "position": {
+        "x": 2042,
+        "y": 683
+      },
+      "width": 72,
+      "height": 72,
+      "measured": {
+        "width": 72,
+        "height": 72
+      },
+      "selected": false,
+      "id": "al8fh8kq3lzpxxj1se0b950t",
+      "type": "action",
+      "data": {
+        "description": "Manage Netlify sites, deployments, and builds.",
+        "showRunningStatus": true,
+        "name": "netlify",
+        "label": "Netlify",
+        "inputs": {
+          "input": {
+            "label": "Input"
+          }
+        },
+        "outputs": {
+          "success": {
+            "label": "Success",
+            "isConnectable": null
+          },
+          "error": {
+            "label": "Error",
+            "isConnectable": null
+          }
+        },
+        "parameters": {
+          "resource": "Site",
+          "siteOperation": "Get all sites",
+          "data": {
+            "site": {
+              "page": 1,
+              "perPage": 1
+            }
+          },
+          "accessToken": ""
+        },
+        "defaultOutput": null
+      },
+      "inputs": null,
+      "outputs": null
+    }
+  ],
+  "connections": [
+    {
+      "type": "directed",
+      "id": "xy-edge__17a5f98f51e74dd6ae5b77casuccess-al8fh8kq3lzpxxj1se0b950tinput",
+      "source": "17a5f98f51e74dd6ae5b77ca",
+      "target": "al8fh8kq3lzpxxj1se0b950t",
+      "sourceHandle": "success",
+      "targetHandle": "input",
+      "data": {
+        "isAnimated": false
+      }
+    }
+  ],
+  "tracingEnabled": true
+}
