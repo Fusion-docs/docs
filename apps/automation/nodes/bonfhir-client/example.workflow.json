@@ -1,0 +1,98 @@
+{
+  "name": "bonFHIR Client",
+  "nodes": [
+    {
+      "id": "once",
+      "position": {
+        "x": 100,
+        "y": 160
+      },
+      "type": "trigger",
+      "data": {
+        "name": "once",
+        "label": "Once",
+        "description": "Start the workflow once.",
+        "inputs": {},
+        "outputs": {
+          "success": {
+            "label": "Success"
+          },
+          "error": {
+            "label": "Error"
+          }
+        },
+        "parameters": {}
+      }
+    },
+    {
+      "id": "bonfhir-client",
+      "position": {
+        "x": 420,
+        "y": 160
+      },
+      "type": "action",
+      "data": {
+        "name": "bonfhir-client",
+        "label": "bonFHIR Client",
+        "description": "Connect to a FHIR Server using bonFHIR core client.",
+        "inputs": {
+          "input": {
+            "label": "Input"
+          }
+        },
+        "outputs": {
+          "success": {
+            "label": "Success"
+          },
+          "error": {
+            "label": "Error"
+          }
+        },
+        "parameters": {}
+      }
+    },
+    {
+      "id": "log",
+      "position": {
+        "x": 740,
+        "y": 160
+      },
+      "type": "display",
+      "data": {
+        "name": "log",
+        "label": "Log",
+        "description": "Inspect the result.",
+        "inputs": {
+          "input": {
+            "label": "Input"
+          }
+        },
+        "outputs": {
+          "success": {
+            "label": "Success",
+            "isConnectable": false
+          }
+        },
+        "parameters": {}
+      }
+    }
+  ],
+  "connections": [
+    {
+      "id": "once-bonfhir-client",
+      "type": "custom",
+      "source": "once",
+      "sourceHandle": "success",
+      "target": "bonfhir-client",
+      "targetHandle": "input"
+    },
+    {
+      "id": "bonfhir-client-log",
+      "type": "custom",
+      "source": "bonfhir-client",
+      "sourceHandle": "success",
+      "target": "log",
+      "targetHandle": "input"
+    }
+  ]
+}
