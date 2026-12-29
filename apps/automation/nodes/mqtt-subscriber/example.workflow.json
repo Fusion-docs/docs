@@ -1,0 +1,63 @@
+{
+  "name": "MQTT Subscriber",
+  "nodes": [
+    {
+      "id": "8d06e523-2df1-4245-ba0e-2999a9f82d4f",
+      "type": "trigger",
+      "position": {
+        "x": 0,
+        "y": 100
+      },
+      "data": {
+        "name": "mqtt-subscriber",
+        "label": "MQTT Subscriber",
+        "inputs": {},
+        "outputs": {
+          "success": {
+            "label": "Success",
+            "isConnectable": null
+          },
+          "error": {
+            "label": "Error",
+            "isConnectable": null
+          }
+        },
+        "parameters": {}
+      }
+    },
+    {
+      "id": "d1c46b47-8cd6-4b93-bc47-6788f8c42649",
+      "type": "display",
+      "position": {
+        "x": 245,
+        "y": 100
+      },
+      "data": {
+        "name": "log",
+        "label": "Log result",
+        "inputs": {
+          "input": {
+            "label": "Input"
+          }
+        },
+        "outputs": {
+          "success": {
+            "label": "Success",
+            "isConnectable": false
+          }
+        },
+        "parameters": {}
+      }
+    }
+  ],
+  "connections": [
+    {
+      "id": "2ddc0c9d-9741-4ed0-843d-89cffaf32f35",
+      "type": "directed",
+      "source": "8d06e523-2df1-4245-ba0e-2999a9f82d4f",
+      "target": "d1c46b47-8cd6-4b93-bc47-6788f8c42649",
+      "sourceHandle": "success",
+      "targetHandle": "input"
+    }
+  ]
+}
