@@ -1,0 +1,103 @@
+{
+  "name": "arXiv Research example",
+  "nodes": [
+    {
+      "position": {
+        "x": 1178,
+        "y": 459
+      },
+      "width": 72,
+      "height": 72,
+      "measured": {
+        "width": 72,
+        "height": 72
+      },
+      "selected": false,
+      "id": "arxivmanualtrigger01",
+      "type": "trigger",
+      "data": {
+        "description": "Triggers the workflow manually.",
+        "showRunningStatus": false,
+        "name": "manual-trigger",
+        "label": "Manual Trigger",
+        "inputs": {},
+        "outputs": {
+          "success": {
+            "label": "Success",
+            "isConnectable": null
+          },
+          "error": {
+            "label": "Error",
+            "isConnectable": null
+          }
+        },
+        "parameters": {},
+        "defaultOutput": null
+      },
+      "inputs": null,
+      "outputs": null
+    },
+    {
+      "position": {
+        "x": 1418,
+        "y": 459
+      },
+      "width": 72,
+      "height": 72,
+      "measured": {
+        "width": 72,
+        "height": 72
+      },
+      "selected": false,
+      "id": "dizsbkg89566rnk3pzlv4ynm",
+      "type": "action",
+      "data": {
+        "description": "Search arXiv preprints and return normalized records with abstracts, authors, categories, and PDF links.",
+        "showRunningStatus": true,
+        "name": "scientific-arxiv",
+        "label": "arXiv Research",
+        "inputs": {
+          "input": {
+            "label": "Input"
+          }
+        },
+        "outputs": {
+          "success": {
+            "label": "Success",
+            "isConnectable": null
+          },
+          "error": {
+            "label": "Error",
+            "isConnectable": null
+          }
+        },
+        "parameters": {
+          "retryAttempts": 4,
+          "retryBaseDelayMs": 3000,
+          "retryMaxDelayMs": 30000,
+          "query": "all:robotics",
+          "limit": 1,
+          "offset": 0,
+          "sortBy": "relevance",
+          "sortOrder": "descending",
+          "enrichMissingFields": false,
+          "semanticScholarApiKey": ""
+        },
+        "defaultOutput": null
+      },
+      "inputs": null,
+      "outputs": null
+    }
+  ],
+  "connections": [
+    {
+      "type": "directed",
+      "id": "xy-edge__arxivmanualtrigger01success-dizsbkg89566rnk3pzlv4ynminput",
+      "source": "arxivmanualtrigger01",
+      "target": "dizsbkg89566rnk3pzlv4ynm",
+      "sourceHandle": "success",
+      "targetHandle": "input"
+    }
+  ],
+  "tracingEnabled": true
+}
