@@ -44,10 +44,6 @@ Manual Trigger → JWT-Encrypt → JWT-Decrypt
 
 The above is the recommended connected configuration for the positive examples.
 
-![Workflow canvas](workflow-canvas.png)
-
-Figure 1. Workflow canvas captured during testing (isolated Verify branch).
-
 ## 2. Sign
 
 Generate a digitally signed JWT. Signing does not encrypt the payload.
