@@ -28,3 +28,18 @@ Sets In-Reply-To and appends the original Message-ID to References. The outgoing
 Output includes success, messageId, response, accepted and rejected, matching SMTP: Send Email.
 
 [Message configuration](https://nodemailer.com/message)
+
+---
+
+<!-- SECTION: workflow-example -->
+## Workflow Example
+
+```fusion-workflow
+src: example.workflow.json
+title: Reply to a synthetic message in a test sink
+```
+
+Use a private SMTP mail catcher and a synthetic email. Supply the original Message-ID and references, enter the reply text, and bind the mailbox credentials in Fusion Secrets.
+
+The mail catcher shows the reply and its threading headers. The example is intended for a test inbox, not a real recipient.
+<!-- /SECTION: workflow-example -->
