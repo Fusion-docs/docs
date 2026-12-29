@@ -1,0 +1,88 @@
+{
+  "name": "Google Chat - New Message Trigger example",
+  "nodes": [
+    {
+      "position": {
+        "x": 80,
+        "y": 160
+      },
+      "width": 72,
+      "height": 72,
+      "measured": {
+        "width": 72,
+        "height": 72
+      },
+      "id": "cify8649pnuyai6s9bbj0gw4",
+      "type": "trigger",
+      "data": {
+        "description": "Emit when a new message appears in a Google Chat space (polling).",
+        "showRunningStatus": true,
+        "name": "google-chat-message-trigger",
+        "label": "Google Chat - New Message Trigger",
+        "inputs": {},
+        "outputs": {
+          "success": {
+            "label": "Success",
+            "isConnectable": null
+          },
+          "error": {
+            "label": "Error",
+            "isConnectable": null
+          }
+        },
+        "parameters": {
+          "clientId": "",
+          "clientSecret": "",
+          "refreshToken": "",
+          "accessToken": "",
+          "serviceAccountKey": "",
+          "parent": "",
+          "intervalMs": 3000,
+          "pageSize": 50,
+          "emitOnStart": true
+        },
+        "defaultOutput": null
+      },
+      "inputs": null,
+      "outputs": null,
+      "selected": false
+    },
+    {
+      "id": "inspect-result",
+      "type": "display",
+      "position": {
+        "x": 310,
+        "y": 160
+      },
+      "width": 256,
+      "height": 100,
+      "data": {
+        "name": "log",
+        "label": "Log",
+        "inputs": {
+          "input": {
+            "label": "Input"
+          }
+        },
+        "outputs": {
+          "success": {
+            "label": "Success"
+          }
+        },
+        "parameters": {}
+      },
+      "selected": false
+    }
+  ],
+  "connections": [
+    {
+      "id": "xy-edge__cify8649pnuyai6s9bbj0gw4success-inspect-resultinput",
+      "type": "directed",
+      "source": "cify8649pnuyai6s9bbj0gw4",
+      "target": "inspect-result",
+      "sourceHandle": "success",
+      "targetHandle": "input"
+    }
+  ],
+  "tracingEnabled": true
+}

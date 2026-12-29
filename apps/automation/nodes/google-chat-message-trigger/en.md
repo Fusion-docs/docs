@@ -59,3 +59,15 @@ Polls a space for new messages and emits unseen items.
 `output` emits an array of message objects.
 
 <!-- /SECTION: configuration -->
+
+---
+
+<!-- SECTION: workflow-example -->
+## Example Workflow
+
+```fusion-workflow
+src: example.workflow.json
+title: Start a workflow on new Google Chat messages
+```
+<!-- /SECTION: workflow-example -->
+
