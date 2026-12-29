@@ -1,0 +1,135 @@
+{
+  "name": "Google Chat - Member example",
+  "nodes": [
+    {
+      "position": {
+        "x": 80,
+        "y": 160
+      },
+      "width": 72,
+      "height": 72,
+      "measured": {
+        "width": 72,
+        "height": 72
+      },
+      "id": "a1bf890b-62da-49ff-918a-b0ceaf258fbc",
+      "type": "trigger",
+      "data": {
+        "description": "Triggers the workflow manually.",
+        "showRunningStatus": false,
+        "name": "manual-trigger",
+        "label": "Manual Trigger",
+        "inputs": {},
+        "outputs": {
+          "success": {
+            "label": "Success",
+            "isConnectable": null
+          },
+          "error": {
+            "label": "Error",
+            "isConnectable": null
+          }
+        },
+        "defaultOutput": null,
+        "parameters": {}
+      },
+      "inputs": null,
+      "outputs": null,
+      "selected": false
+    },
+    {
+      "position": {
+        "x": 310,
+        "y": 160
+      },
+      "width": 72,
+      "height": 72,
+      "measured": {
+        "width": 72,
+        "height": 72
+      },
+      "id": "o81je85juu4wkimudzvftsph",
+      "type": "action",
+      "data": {
+        "description": "Member operations (get/list/add/remove)",
+        "showRunningStatus": true,
+        "name": "google-chat-member",
+        "label": "Google Chat - Member",
+        "inputs": {
+          "input": {
+            "label": "Input"
+          }
+        },
+        "outputs": {
+          "success": {
+            "label": "Success",
+            "isConnectable": null
+          },
+          "error": {
+            "label": "Error",
+            "isConnectable": null
+          }
+        },
+        "defaultOutput": null,
+        "parameters": {
+          "clientId": "",
+          "clientSecret": "",
+          "refreshToken": "",
+          "accessToken": "",
+          "serviceAccountKey": "",
+          "operation": "list",
+          "space": "",
+          "pageSize": 1
+        }
+      },
+      "inputs": null,
+      "outputs": null,
+      "selected": false
+    },
+    {
+      "id": "inspect-result",
+      "type": "display",
+      "position": {
+        "x": 540,
+        "y": 160
+      },
+      "width": 256,
+      "height": 100,
+      "data": {
+        "name": "log",
+        "label": "Log",
+        "inputs": {
+          "input": {
+            "label": "Input"
+          }
+        },
+        "outputs": {
+          "success": {
+            "label": "Success"
+          }
+        },
+        "parameters": {}
+      },
+      "selected": false
+    }
+  ],
+  "connections": [
+    {
+      "type": "directed",
+      "id": "xy-edge__a1bf890b-62da-49ff-918a-b0ceaf258fbcsuccess-o81je85juu4wkimudzvftsphinput",
+      "source": "a1bf890b-62da-49ff-918a-b0ceaf258fbc",
+      "target": "o81je85juu4wkimudzvftsph",
+      "sourceHandle": "success",
+      "targetHandle": "input"
+    },
+    {
+      "id": "xy-edge__o81je85juu4wkimudzvftsphsuccess-inspect-resultinput",
+      "type": "directed",
+      "source": "o81je85juu4wkimudzvftsph",
+      "target": "inspect-result",
+      "sourceHandle": "success",
+      "targetHandle": "input"
+    }
+  ],
+  "tracingEnabled": true
+}
