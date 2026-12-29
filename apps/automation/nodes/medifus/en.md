@@ -447,3 +447,18 @@ Every Monday, pull overview statistics and store them in PostgreSQL.
 | 1.0.0 | 2026-03-10 | Initial release |
 
 <!-- /SECTION: changelog -->
+
+---
+
+<!-- SECTION: workflow-example -->
+## Workflow Example
+
+```fusion-workflow
+src: example.workflow.json
+title: Read an overview with sample records
+```
+
+Use an approved Visiostation test tenant containing synthetic data. Bind its scoped login and password, set Base URL, and choose Get Overview Statistics for a sample date range.
+
+Log shows the overview returned for the selected period.
+<!-- /SECTION: workflow-example -->
