@@ -6,7 +6,7 @@ category: "integrations"
 subcategory: "storage"
 version: "1.0.0"
 language: "en"
-last_updated: "2026-03-11"
+last_updated: "2026-12-28"
 author: "Fusion Team"
 tags:
   - integration
@@ -87,17 +87,9 @@ The **S3 Compatible - Bucket** node works with providers such as MinIO, Wasabi, 
 
 ## Examples
 
-### List MinIO buckets
+### List buckets
 
-```json
-{
-  "endpoint": "http://localhost:9000",
-  "forcePathStyle": true,
-  "accessKeyId": "minioadmin",
-  "secretAccessKey": "minioadmin",
-  "operation": "list"
-}
-```
+Select **List**, set your S3 endpoint and Region, then bind an access key and secret with permission to list bucket names.
 
 ### Search buckets
 
@@ -109,3 +101,22 @@ The **S3 Compatible - Bucket** node works with providers such as MinIO, Wasabi, 
 ```
 
 <!-- /SECTION: examples -->
+
+---
+
+<!-- SECTION: workflow-example -->
+## Workflow Example
+
+Once starts the **List** operation. Log shows the bucket names returned for the test credentials. This example does not create or delete a bucket.
+
+1. In the node, choose **List** and set your provider’s **Endpoint**, **Region**, and **Force Path Style**. Backblaze B2 EU Central (cluster 003) uses `https://s3.eu-central-003.backblazeb2.com` and `eu-central-003`, with **Force Path Style** on.
+2. In Fusion Secrets, store your test access key ID as `S3_BUCKET_TEST_ACCESS_KEY_ID` and its secret as `S3_BUCKET_TEST_SECRET_ACCESS_KEY`. Import both and use the corresponding secret expressions in **Access Key ID** and **Secret Access Key**. The key needs permission to list bucket names, not to create or delete buckets.
+3. Start the unpublished draft, check the `buckets` array in Log, and stop the draft.
+
+```fusion-workflow
+src: example.workflow.json
+title: List buckets in a test account
+```
+<!-- /SECTION: workflow-example -->
+
+---

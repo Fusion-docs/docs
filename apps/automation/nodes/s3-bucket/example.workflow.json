@@ -1,0 +1,118 @@
+{
+  "name": "S3 Compatible - Bucket",
+  "nodes": [
+    {
+      "id": "start",
+      "type": "trigger",
+      "position": {
+        "x": 0,
+        "y": 20
+      },
+      "data": {
+        "name": "once",
+        "label": "Once",
+        "parameters": {},
+        "inputs": {},
+        "outputs": {
+          "success": {
+            "label": "Success"
+          },
+          "error": {
+            "label": "Error"
+          }
+        },
+        "description": "Starts the workflow once."
+      }
+    },
+    {
+      "id": "action0",
+      "type": "action",
+      "position": {
+        "x": 175,
+        "y": 0
+      },
+      "data": {
+        "name": "s3-bucket",
+        "label": "List test buckets",
+        "description": "Runs the list operation against dedicated S3 test storage.",
+        "inputs": {
+          "input": {
+            "label": "Input"
+          }
+        },
+        "outputs": {
+          "success": {
+            "label": "Success"
+          },
+          "error": {
+            "label": "Error"
+          }
+        },
+        "parameters": {}
+      }
+    },
+    {
+      "id": "result0",
+      "type": "display",
+      "position": {
+        "x": 355,
+        "y": 0
+      },
+      "data": {
+        "name": "log",
+        "label": "List test buckets result",
+        "parameters": {},
+        "inputs": {
+          "input": {
+            "label": "Input"
+          }
+        },
+        "outputs": {
+          "success": {
+            "label": "Success"
+          },
+          "error": {
+            "label": "Error"
+          }
+        },
+        "description": "Shows the storage key and returned bytes."
+      }
+    }
+  ],
+  "connections": [
+    {
+      "type": "directed",
+      "id": "e0",
+      "source": "start",
+      "target": "action0",
+      "sourceHandle": "success",
+      "targetHandle": "input",
+      "data": {
+        "isAnimated": false
+      }
+    },
+    {
+      "type": "directed",
+      "id": "e1",
+      "source": "action0",
+      "target": "result0",
+      "sourceHandle": "success",
+      "targetHandle": "input",
+      "data": {
+        "isAnimated": false
+      }
+    },
+    {
+      "type": "directed",
+      "id": "e2",
+      "source": "action0",
+      "target": "result0",
+      "sourceHandle": "error",
+      "targetHandle": "input",
+      "data": {
+        "isAnimated": false
+      }
+    }
+  ],
+  "tracingEnabled": false
+}
