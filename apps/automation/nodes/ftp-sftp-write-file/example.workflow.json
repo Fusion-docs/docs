@@ -1,0 +1,133 @@
+{
+  "name": "FTP/SFTP Write File",
+  "nodes": [
+    {
+      "id": "once",
+      "position": {
+        "x": 100,
+        "y": 160
+      },
+      "type": "trigger",
+      "data": {
+        "name": "once",
+        "label": "Once",
+        "description": "Start the workflow once.",
+        "inputs": {},
+        "outputs": {
+          "success": {
+            "label": "Success"
+          },
+          "error": {
+            "label": "Error"
+          }
+        },
+        "parameters": {}
+      }
+    },
+    {
+      "id": "function",
+      "position": {
+        "x": 310,
+        "y": 160
+      },
+      "type": "action",
+      "data": {
+        "name": "function",
+        "label": "Build sample file",
+        "description": "Provide the sample filename and content.",
+        "inputs": {
+          "input": {
+            "label": "Input"
+          }
+        },
+        "outputs": {
+          "success": {
+            "label": "Success"
+          },
+          "error": {
+            "label": "Error"
+          }
+        },
+        "parameters": {}
+      }
+    },
+    {
+      "id": "ftp-sftp-write-file",
+      "position": {
+        "x": 550,
+        "y": 160
+      },
+      "type": "action",
+      "data": {
+        "name": "ftp-sftp-write-file",
+        "label": "FTP/SFTP Write File",
+        "description": "Creates a file with specified content and filename in a folder on FTP/SFTP server",
+        "inputs": {
+          "input": {
+            "label": "Input"
+          }
+        },
+        "outputs": {
+          "success": {
+            "label": "Success"
+          },
+          "error": {
+            "label": "Error"
+          }
+        },
+        "parameters": {}
+      }
+    },
+    {
+      "id": "log",
+      "position": {
+        "x": 790,
+        "y": 160
+      },
+      "type": "display",
+      "data": {
+        "name": "log",
+        "label": "Log",
+        "description": "Inspect the result.",
+        "inputs": {
+          "input": {
+            "label": "Input"
+          }
+        },
+        "outputs": {
+          "success": {
+            "label": "Success",
+            "isConnectable": false
+          }
+        },
+        "parameters": {}
+      }
+    }
+  ],
+  "connections": [
+    {
+      "id": "once-function",
+      "type": "custom",
+      "source": "once",
+      "sourceHandle": "success",
+      "target": "function",
+      "targetHandle": "input"
+    },
+    {
+      "id": "function-ftp-sftp-write-file",
+      "type": "custom",
+      "source": "function",
+      "sourceHandle": "success",
+      "target": "ftp-sftp-write-file",
+      "targetHandle": "input"
+    },
+    {
+      "id": "ftp-sftp-write-file-log",
+      "type": "custom",
+      "source": "ftp-sftp-write-file",
+      "sourceHandle": "success",
+      "target": "log",
+      "targetHandle": "input"
+    }
+  ]
+}
