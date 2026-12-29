@@ -1,0 +1,96 @@
+{
+  "name": "IP Geolocation example",
+  "nodes": [
+    {
+      "position": {
+        "x": 1582,
+        "y": 571
+      },
+      "width": 72,
+      "height": 72,
+      "measured": {
+        "width": 72,
+        "height": 72
+      },
+      "selected": false,
+      "id": "406dba9953fe403ba91e30af",
+      "type": "trigger",
+      "data": {
+        "description": "Triggers the workflow manually.",
+        "showRunningStatus": false,
+        "name": "manual-trigger",
+        "label": "Manual Trigger",
+        "inputs": {},
+        "outputs": {
+          "success": {
+            "label": "Success",
+            "isConnectable": null
+          },
+          "error": {
+            "label": "Error",
+            "isConnectable": null
+          }
+        },
+        "parameters": {},
+        "defaultOutput": null
+      },
+      "inputs": null,
+      "outputs": null
+    },
+    {
+      "position": {
+        "x": 1830,
+        "y": 571
+      },
+      "width": 72,
+      "height": 72,
+      "measured": {
+        "width": 72,
+        "height": 72
+      },
+      "selected": false,
+      "id": "nrqcb22bf8ubkfi5t5xjfq6w",
+      "type": "action",
+      "data": {
+        "description": "Gets geolocation information for an IP address using IPinfo.io API or geoip-lite local database.",
+        "showRunningStatus": true,
+        "name": "ip-geolocation",
+        "label": "IP Geolocation",
+        "inputs": {
+          "input": {
+            "label": "Input"
+          }
+        },
+        "outputs": {
+          "success": {
+            "label": "Success",
+            "isConnectable": null
+          },
+          "error": {
+            "label": "Error",
+            "isConnectable": null
+          }
+        },
+        "parameters": {
+          "ip": "8.8.8.8",
+          "provider": "geoip-lite",
+          "apiKey": ""
+        },
+        "defaultOutput": null
+      },
+      "inputs": null,
+      "outputs": null
+    }
+  ],
+  "connections": [
+    {
+      "type": "directed",
+      "id": "xy-edge__406dba9953fe403ba91e30afsuccess-nrqcb22bf8ubkfi5t5xjfq6winput",
+      "source": "406dba9953fe403ba91e30af",
+      "target": "nrqcb22bf8ubkfi5t5xjfq6w",
+      "sourceHandle": "success",
+      "targetHandle": "input"
+    }
+  ],
+  "tracingEnabled": true
+}
