@@ -1,0 +1,63 @@
+{
+  "name": "MQTT Trigger",
+  "nodes": [
+    {
+      "id": "97556522-6d8a-4c04-96b2-15107328fbb9",
+      "type": "trigger",
+      "position": {
+        "x": 0,
+        "y": 100
+      },
+      "data": {
+        "name": "mqtt-trigger",
+        "label": "MQTT Trigger",
+        "inputs": {},
+        "outputs": {
+          "success": {
+            "label": "Success",
+            "isConnectable": null
+          },
+          "error": {
+            "label": "Error",
+            "isConnectable": null
+          }
+        },
+        "parameters": {}
+      }
+    },
+    {
+      "id": "35a58ade-02dc-43af-94c9-775a53cfbea3",
+      "type": "display",
+      "position": {
+        "x": 245,
+        "y": 100
+      },
+      "data": {
+        "name": "log",
+        "label": "Log result",
+        "inputs": {
+          "input": {
+            "label": "Input"
+          }
+        },
+        "outputs": {
+          "success": {
+            "label": "Success",
+            "isConnectable": false
+          }
+        },
+        "parameters": {}
+      }
+    }
+  ],
+  "connections": [
+    {
+      "id": "023189da-d76e-4fca-9def-cb7ff359e0ba",
+      "type": "directed",
+      "source": "97556522-6d8a-4c04-96b2-15107328fbb9",
+      "target": "35a58ade-02dc-43af-94c9-775a53cfbea3",
+      "sourceHandle": "success",
+      "targetHandle": "input"
+    }
+  ]
+}
