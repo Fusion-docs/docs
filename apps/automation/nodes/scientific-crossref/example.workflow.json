@@ -1,0 +1,104 @@
+{
+  "name": "Crossref Research example",
+  "nodes": [
+    {
+      "position": {
+        "x": 1306,
+        "y": 487
+      },
+      "width": 72,
+      "height": 72,
+      "measured": {
+        "width": 72,
+        "height": 72
+      },
+      "selected": false,
+      "id": "crossrefmanualtrigger01",
+      "type": "trigger",
+      "data": {
+        "description": "Triggers the workflow manually.",
+        "showRunningStatus": false,
+        "name": "manual-trigger",
+        "label": "Manual Trigger",
+        "inputs": {},
+        "outputs": {
+          "success": {
+            "label": "Success",
+            "isConnectable": null
+          },
+          "error": {
+            "label": "Error",
+            "isConnectable": null
+          }
+        },
+        "parameters": {},
+        "defaultOutput": null
+      },
+      "inputs": null,
+      "outputs": null
+    },
+    {
+      "position": {
+        "x": 1546,
+        "y": 487
+      },
+      "width": 72,
+      "height": 72,
+      "measured": {
+        "width": 72,
+        "height": 72
+      },
+      "selected": false,
+      "id": "upgoftjz6jgpke6vvyadgdf4",
+      "type": "action",
+      "data": {
+        "description": "Search Crossref DOI metadata and return normalized article records.",
+        "showRunningStatus": true,
+        "name": "scientific-crossref",
+        "label": "Crossref Research",
+        "inputs": {
+          "input": {
+            "label": "Input"
+          }
+        },
+        "outputs": {
+          "success": {
+            "label": "Success",
+            "isConnectable": null
+          },
+          "error": {
+            "label": "Error",
+            "isConnectable": null
+          }
+        },
+        "parameters": {
+          "retryAttempts": 4,
+          "retryBaseDelayMs": 3000,
+          "retryMaxDelayMs": 30000,
+          "operation": "search",
+          "query": "robotics",
+          "limit": 1,
+          "offset": 0,
+          "sortBy": "relevance",
+          "sortOrder": "desc",
+          "enrichMissingFields": false,
+          "semanticScholarApiKey": ""
+        },
+        "defaultOutput": null
+      },
+      "inputs": null,
+      "outputs": null
+    }
+  ],
+  "connections": [
+    {
+      "type": "directed",
+      "id": "xy-edge__crossrefmanualtrigger01success-upgoftjz6jgpke6vvyadgdf4input",
+      "source": "crossrefmanualtrigger01",
+      "target": "upgoftjz6jgpke6vvyadgdf4",
+      "sourceHandle": "success",
+      "targetHandle": "input"
+    }
+  ],
+  "tracingEnabled": true
+}
