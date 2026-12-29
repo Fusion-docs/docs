@@ -1,59 +1,39 @@
 {
   "name": "MCP Client",
-  "variables": {},
-  "secretNames": [],
   "nodes": [
     {
+      "id": "n1",
+      "type": "trigger",
       "position": {
-        "x": 475.5,
-        "y": 419
+        "x": 0,
+        "y": 0
       },
       "width": 72,
       "height": 72,
-      "measured": {
-        "width": 72,
-        "height": 72
-      },
-      "id": "e1ymjvfu3qas4pjbukqcr12e",
-      "type": "trigger",
       "data": {
-        "description": "Starts the workflow exactly once, then stops.",
-        "showRunningStatus": true,
         "name": "once",
         "label": "Once",
         "inputs": {},
         "outputs": {
           "success": {
-            "label": "Success",
-            "isConnectable": null
+            "label": "Success"
           },
           "error": {
-            "label": "Error",
-            "isConnectable": null
+            "label": "Error"
           }
-        },
-        "parameters": {},
-        "defaultOutput": null
-      },
-      "inputs": null,
-      "outputs": null
+        }
+      }
     },
     {
+      "id": "n2",
+      "type": "action",
       "position": {
-        "x": 632.5,
-        "y": 419
+        "x": 150,
+        "y": 0
       },
       "width": 72,
       "height": 72,
-      "measured": {
-        "width": 72,
-        "height": 72
-      },
-      "id": "u95a4cc7jxittaozyvj9u2id",
-      "type": "action",
       "data": {
-        "description": "Connects to an MCP server via HTTP, SSE, or WebSocket, lists available tools, and executes them with parameters.",
-        "showRunningStatus": true,
         "name": "mcp-client",
         "label": "MCP Client",
         "inputs": {
@@ -63,39 +43,24 @@
         },
         "outputs": {
           "success": {
-            "label": "Success",
-            "isConnectable": null
+            "label": "Success"
           },
           "error": {
-            "label": "Error",
-            "isConnectable": null
+            "label": "Error"
           }
-        },
-        "parameters": {
-          "transportType": "http",
-          "url": "https://learn.microsoft.com/api/mcp",
-          "listToolsOnly": true
-        },
-        "defaultOutput": null
-      },
-      "inputs": null,
-      "outputs": null
+        }
+      }
     },
     {
-      "position": {
-        "x": 789.5,
-        "y": 443
-      },
-      "dragHandle": ".drag-handle__custom",
-      "measured": {
-        "width": 352,
-        "height": 87
-      },
-      "id": "dnpu1pmcbxvw6cl3q1nxvakf",
+      "id": "n3",
       "type": "display",
+      "position": {
+        "x": 300,
+        "y": 0
+      },
+      "width": 72,
+      "height": 72,
       "data": {
-        "description": "Logs the input data to the console.",
-        "showRunningStatus": false,
         "name": "log",
         "label": "Log",
         "inputs": {
@@ -105,40 +70,28 @@
         },
         "outputs": {
           "success": {
-            "label": "Success",
-            "isConnectable": false
+            "label": "Success"
           }
-        },
-        "parameters": {},
-        "defaultOutput": null
-      },
-      "inputs": null,
-      "outputs": null
+        }
+      }
     }
   ],
   "connections": [
     {
+      "id": "edge-1",
       "type": "directed",
-      "id": "xy-edge__e1ymjvfu3qas4pjbukqcr12esuccess-u95a4cc7jxittaozyvj9u2idinput",
-      "data": {
-        "isAnimated": false
-      },
-      "source": "e1ymjvfu3qas4pjbukqcr12e",
-      "target": "u95a4cc7jxittaozyvj9u2id",
+      "source": "n1",
+      "target": "n2",
       "sourceHandle": "success",
       "targetHandle": "input"
     },
     {
+      "id": "edge-2",
       "type": "directed",
-      "id": "xy-edge__u95a4cc7jxittaozyvj9u2idsuccess-dnpu1pmcbxvw6cl3q1nxvakfinput",
-      "data": {
-        "isAnimated": false
-      },
-      "source": "u95a4cc7jxittaozyvj9u2id",
-      "target": "dnpu1pmcbxvw6cl3q1nxvakf",
+      "source": "n2",
+      "target": "n3",
       "sourceHandle": "success",
       "targetHandle": "input"
     }
-  ],
-  "tracingEnabled": false
+  ]
 }
