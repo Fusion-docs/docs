@@ -50,3 +50,18 @@ Output message fields include:
 - `deadLetterSource`, `subject`
 
 Errors are emitted to `error` output.
+
+---
+
+<!-- SECTION: workflow-example -->
+## Workflow Example
+
+```fusion-workflow
+src: example.workflow.json
+title: Receive a synthetic Azure Service Bus message
+```
+
+Use a test queue and a connection string with Listen permission. Select Queue, enter the entity name and use Peek Lock. Start the workflow and send one synthetic message to the queue.
+
+Log shows the message received from that queue. Use Standard or Premium for topic subscriptions.
+<!-- /SECTION: workflow-example -->
