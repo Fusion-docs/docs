@@ -36,3 +36,18 @@ Consumes lifecycle events and emits `connected`/`disconnected` status.
 
 Output includes: `deviceId`, `status`, `enqueuedTime`, `body`, `properties`.
 Errors go to `error` output.
+
+---
+
+<!-- SECTION: workflow-example -->
+## Workflow Example
+
+```fusion-workflow
+src: example.workflow.json
+title: Watch a sample device connect or disconnect
+```
+
+Use an Azure test IoT Hub and its Event Hubs-compatible connection string and name. Set a consumer group and the event type, then connect or disconnect a synthetic device.
+
+Log shows the selected test-device lifecycle event.
+<!-- /SECTION: workflow-example -->
