@@ -1,0 +1,97 @@
+{
+  "name": "HTTP Header Fingerprint example",
+  "nodes": [
+    {
+      "position": {
+        "x": 1454,
+        "y": 543
+      },
+      "width": 72,
+      "height": 72,
+      "measured": {
+        "width": 72,
+        "height": 72
+      },
+      "selected": false,
+      "id": "c566e8e6c3b34b36899b3ad7",
+      "type": "trigger",
+      "data": {
+        "description": "Triggers the workflow manually.",
+        "showRunningStatus": false,
+        "name": "manual-trigger",
+        "label": "Manual Trigger",
+        "inputs": {},
+        "outputs": {
+          "success": {
+            "label": "Success",
+            "isConnectable": null
+          },
+          "error": {
+            "label": "Error",
+            "isConnectable": null
+          }
+        },
+        "parameters": {},
+        "defaultOutput": null
+      },
+      "inputs": null,
+      "outputs": null
+    },
+    {
+      "position": {
+        "x": 1702,
+        "y": 543
+      },
+      "width": 72,
+      "height": 72,
+      "measured": {
+        "width": 72,
+        "height": 72
+      },
+      "selected": false,
+      "id": "tu95ha6l5xbuep8cquk70ffw",
+      "type": "action",
+      "data": {
+        "description": "Detects technology stack by analyzing HTTP response headers. Lightweight method that inspects Server, X-Powered-By, Set-Cookie headers and more.",
+        "showRunningStatus": true,
+        "name": "http-fingerprint",
+        "label": "HTTP Header Fingerprint",
+        "inputs": {
+          "input": {
+            "label": "Input"
+          }
+        },
+        "outputs": {
+          "success": {
+            "label": "Success",
+            "isConnectable": null
+          },
+          "error": {
+            "label": "Error",
+            "isConnectable": null
+          }
+        },
+        "parameters": {
+          "url": "https://example.com",
+          "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36",
+          "timeout": 10000,
+          "followRedirects": true
+        },
+        "defaultOutput": null
+      },
+      "inputs": null,
+      "outputs": null
+    }
+  ],
+  "connections": [
+    {
+      "type": "directed",
+      "id": "xy-edge__c566e8e6c3b34b36899b3ad7success-tu95ha6l5xbuep8cquk70ffwinput",
+      "source": "c566e8e6c3b34b36899b3ad7",
+      "target": "tu95ha6l5xbuep8cquk70ffw",
+      "sourceHandle": "success",
+      "targetHandle": "input"
+    }
+  ],
+  "tracingEnabled": true
+}
