@@ -41,3 +41,18 @@ Output:
 - `POST`: created queue details
 - `PATCH`: updated queue details
 - `DELETE`: delete response
+
+---
+
+<!-- SECTION: workflow-example -->
+## Workflow Example
+
+```fusion-workflow
+src: example.workflow.json
+title: List queues in an Azure Service Bus test namespace
+```
+
+Use a test namespace with permission to list queue metadata. Bind the connection string securely, choose GET, and leave Queue blank for a list request.
+
+Log shows the queues visible in the namespace. No queues are created or changed.
+<!-- /SECTION: workflow-example -->
