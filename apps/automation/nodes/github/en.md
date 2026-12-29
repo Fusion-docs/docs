@@ -359,6 +359,13 @@ All list operations support pagination via `per_page` and `page`. Responses are 
 <!-- SECTION: workflow-example -->
 ## Workflow Integration
 
+### Example Workflow
+
+```fusion-workflow
+src: example.workflow.json
+title: Get a GitHub repository
+```
+
 ### Sample Workflow: Jira → GitHub → Discord
 
 When a Jira issue is moved to "In Review", create a GitHub branch, open a PR, and notify Discord.
