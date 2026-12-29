@@ -1,0 +1,98 @@
+{
+  "name": "IMAP Fetch",
+  "nodes": [
+    {
+      "id": "once",
+      "position": {
+        "x": 100,
+        "y": 160
+      },
+      "type": "trigger",
+      "data": {
+        "name": "once",
+        "label": "Once",
+        "description": "Start the workflow once.",
+        "inputs": {},
+        "outputs": {
+          "success": {
+            "label": "Success"
+          },
+          "error": {
+            "label": "Error"
+          }
+        },
+        "parameters": {}
+      }
+    },
+    {
+      "id": "imap-fetch",
+      "position": {
+        "x": 420,
+        "y": 160
+      },
+      "type": "action",
+      "data": {
+        "name": "imap-fetch",
+        "label": "IMAP Fetch",
+        "description": "Retrieve and parse emails from an IMAP mailbox.",
+        "inputs": {
+          "input": {
+            "label": "Input"
+          }
+        },
+        "outputs": {
+          "success": {
+            "label": "Success"
+          },
+          "error": {
+            "label": "Error"
+          }
+        },
+        "parameters": {}
+      }
+    },
+    {
+      "id": "log",
+      "position": {
+        "x": 740,
+        "y": 160
+      },
+      "type": "display",
+      "data": {
+        "name": "log",
+        "label": "Log",
+        "description": "Inspect the result.",
+        "inputs": {
+          "input": {
+            "label": "Input"
+          }
+        },
+        "outputs": {
+          "success": {
+            "label": "Success",
+            "isConnectable": false
+          }
+        },
+        "parameters": {}
+      }
+    }
+  ],
+  "connections": [
+    {
+      "id": "once-imap-fetch",
+      "type": "custom",
+      "source": "once",
+      "sourceHandle": "success",
+      "target": "imap-fetch",
+      "targetHandle": "input"
+    },
+    {
+      "id": "imap-fetch-log",
+      "type": "custom",
+      "source": "imap-fetch",
+      "sourceHandle": "success",
+      "target": "log",
+      "targetHandle": "input"
+    }
+  ]
+}
