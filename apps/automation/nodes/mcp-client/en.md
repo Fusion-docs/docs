@@ -1,12 +1,12 @@
 ---
 node_id: "mcp-client"
 title: "MCP Client"
-description: "Connects to an MCP server to list or call its tools."
+description: "Connect to a Model Context Protocol (MCP) server to list its tools or call one."
 category: "Security & Networking"
 subcategory: "APIs & Protocols"
 version: "1.0.0"
 language: "en"
-last_updated: "2026-12-25"
+last_updated: "2026-12-29"
 author: "Fusion Team"
 ---
 
@@ -15,42 +15,43 @@ author: "Fusion Team"
 
 > **Category:** Security & Networking | **Subcategory:** APIs & Protocols | **Type:** Action Node
 
-Connects to a server that provides tools through the Model Context Protocol (MCP). The node can list those tools or call one.
-<!-- /SECTION: header -->
+Connect to a Model Context Protocol (MCP) server to list its tools or call one.
 
----
+<!-- /SECTION: header -->
 
 <!-- SECTION: configuration -->
 ## Configuration
 
-| Setting | Example |
+| Setting | Description |
 | --- | --- |
-| URL | `https://learn.microsoft.com/api/mcp` |
-| Transport Type | HTTP |
-| List Tools Only | On |
-<!-- /SECTION: configuration -->
+| URL | Enter the MCP server endpoint. |
+| Transport Type | Choose HTTP, Server-Sent Events (SSE), or WebSocket to match the server. |
+| List Tools Only | Turn on to list tools without calling one. |
+| Tool name and arguments | To call a tool, turn off List Tools Only, select the tool by name, and supply a JSON object matching its input schema. |
 
----
+<!-- /SECTION: configuration -->
 
 <!-- SECTION: inputs-outputs -->
 ## Inputs & Outputs
 
 | Port | Description |
 | --- | --- |
-| Input | Starts the example with the settings shown above. |
-| Success | Returns the list of available tools when List Tools Only is on, or the tool response when a tool is called. |
-| Error | Receives failures such as an unavailable service. |
-<!-- /SECTION: inputs-outputs -->
+| Input | Starts the operation with the configured settings. |
+| Success | Returns the advertised tools or the selected tool’s result. |
+| Error | Reports invalid settings or a request failure. |
 
----
+<!-- /SECTION: inputs-outputs -->
 
 <!-- SECTION: workflow-example -->
 ## Workflow Integration
 
 ```fusion-workflow
 src: example.workflow.json
-title: MCP Client
+title: List tools from Microsoft Learn
 ```
 
-Once starts the workflow. The MCP Client connects to Microsoft Learn’s public server without an API key. Log lists the tools available at the time of the run, including “microsoft_docs_search”. The example does not invoke a tool.
+1. In MCP Client, choose **HTTP** and enter `https://learn.microsoft.com/api/mcp`.
+2. Turn on **List Tools Only**. This public endpoint does not require a key for listing.
+3. Start the workflow. Log displays the available tools without invoking one.
+
 <!-- /SECTION: workflow-example -->
