@@ -294,3 +294,18 @@ Send a Slack message every time a new order event is published to Redis.
 | 1.0.0 | 2026-03-10 | Initial release |
 
 <!-- /SECTION: changelog -->
+
+---
+
+<!-- SECTION: workflow-example -->
+## Workflow Example
+
+```fusion-workflow
+src: example.workflow.json
+title: Receive a message from a test Redis channel
+```
+
+Use a reachable private Redis instance. Configure the connection and subscribe to `example-events`. Start the workflow and publish `hello` from a test client.
+
+Log shows the channel name and message.
+<!-- /SECTION: workflow-example -->
