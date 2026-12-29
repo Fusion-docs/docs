@@ -1,0 +1,97 @@
+{
+  "name": "AWS Transcribe",
+  "nodes": [
+    {
+      "id": "once",
+      "type": "trigger",
+      "position": {
+        "x": 100,
+        "y": 160
+      },
+      "data": {
+        "label": "Once",
+        "name": "once",
+        "inputs": {},
+        "outputs": {
+          "success": {
+            "label": "Success"
+          },
+          "error": {
+            "label": "Error"
+          }
+        },
+        "parameters": {}
+      }
+    },
+    {
+      "id": "aws-transcribe",
+      "type": "action",
+      "position": {
+        "x": 400,
+        "y": 160
+      },
+      "data": {
+        "label": "AWS Transcribe",
+        "name": "aws-transcribe",
+        "description": "Speech-to-text with AWS Transcribe",
+        "inputs": {
+          "input": {
+            "label": "Input"
+          }
+        },
+        "outputs": {
+          "success": {
+            "label": "Success",
+            "isConnectable": null
+          },
+          "error": {
+            "label": "Error",
+            "isConnectable": null
+          }
+        },
+        "parameters": {}
+      }
+    },
+    {
+      "id": "log",
+      "type": "display",
+      "position": {
+        "x": 700,
+        "y": 160
+      },
+      "data": {
+        "label": "Log",
+        "name": "log",
+        "inputs": {
+          "input": {
+            "label": "Input"
+          }
+        },
+        "outputs": {
+          "success": {
+            "label": "Success"
+          }
+        },
+        "parameters": {}
+      }
+    }
+  ],
+  "connections": [
+    {
+      "id": "once-aws-transcribe",
+      "type": "custom",
+      "source": "once",
+      "sourceHandle": "success",
+      "target": "aws-transcribe",
+      "targetHandle": "input"
+    },
+    {
+      "id": "aws-transcribe-log",
+      "type": "custom",
+      "source": "aws-transcribe",
+      "sourceHandle": "success",
+      "target": "log",
+      "targetHandle": "input"
+    }
+  ]
+}
