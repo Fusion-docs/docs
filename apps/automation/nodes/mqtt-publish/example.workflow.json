@@ -1,0 +1,99 @@
+{
+  "name": "MQTT Publish",
+  "nodes": [
+    {
+      "id": "9fba2e08-f155-4c2a-b45e-9d9ebdc05548",
+      "type": "trigger",
+      "position": {
+        "x": 0,
+        "y": 100
+      },
+      "data": {
+        "name": "once",
+        "label": "Once",
+        "inputs": {},
+        "outputs": {
+          "success": {
+            "label": "Success",
+            "isConnectable": null
+          },
+          "error": {
+            "label": "Error",
+            "isConnectable": null
+          }
+        },
+        "parameters": {}
+      }
+    },
+    {
+      "id": "948e4d09-af84-471b-8c90-8532c8579065",
+      "type": "action",
+      "position": {
+        "x": 245,
+        "y": 100
+      },
+      "data": {
+        "name": "mqtt-publish",
+        "label": "MQTT Publish",
+        "inputs": {
+          "input": {
+            "label": "Input"
+          }
+        },
+        "outputs": {
+          "success": {
+            "label": "Success",
+            "isConnectable": null
+          },
+          "error": {
+            "label": "Error",
+            "isConnectable": null
+          }
+        },
+        "parameters": {}
+      }
+    },
+    {
+      "id": "45a23c95-fb82-468d-b633-66af6165ceaf",
+      "type": "display",
+      "position": {
+        "x": 490,
+        "y": 100
+      },
+      "data": {
+        "name": "log",
+        "label": "Log result",
+        "inputs": {
+          "input": {
+            "label": "Input"
+          }
+        },
+        "outputs": {
+          "success": {
+            "label": "Success",
+            "isConnectable": false
+          }
+        },
+        "parameters": {}
+      }
+    }
+  ],
+  "connections": [
+    {
+      "id": "6cc7cf1c-05f8-4584-a3ea-1db0bf0f2103",
+      "type": "directed",
+      "source": "9fba2e08-f155-4c2a-b45e-9d9ebdc05548",
+      "target": "948e4d09-af84-471b-8c90-8532c8579065",
+      "sourceHandle": "success",
+      "targetHandle": "input"
+    },
+    {
+      "id": "6c22cbe0-7749-4bfc-abd0-3cf16e37d328",
+      "type": "directed",
+      "source": "948e4d09-af84-471b-8c90-8532c8579065",
+      "target": "45a23c95-fb82-468d-b633-66af6165ceaf",
+      "sourceHandle": "success",
+      "targetHandle": "input"
+    }
+  ]
+}
