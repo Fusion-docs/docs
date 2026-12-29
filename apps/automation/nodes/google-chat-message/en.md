@@ -63,3 +63,15 @@ Message operations: `create`, `get`, `delete`, `update`, `sendAndWait`.
 | `sendAndWait` | Reply messages array, or `{ timeout: true, sent }` |
 
 <!-- /SECTION: configuration -->
+
+---
+
+<!-- SECTION: workflow-example -->
+## Example Workflow
+
+```fusion-workflow
+src: example.workflow.json
+title: Create a Google Chat message
+```
+<!-- /SECTION: workflow-example -->
+
