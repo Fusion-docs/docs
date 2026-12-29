@@ -1,0 +1,116 @@
+{
+  "name": "Sub-workflow",
+  "nodes": [
+    {
+      "id": "a9897e4a-6548-4123-89b2-7018ef5187dd",
+      "type": "trigger",
+      "position": {
+        "x": 200,
+        "y": 300
+      },
+      "data": {
+        "name": "once",
+        "label": "Once",
+        "description": "Starts the workflow exactly once, then stops.",
+        "inputs": {},
+        "outputs": {
+          "success": {
+            "label": "Success",
+            "isConnectable": null
+          },
+          "error": {
+            "label": "Error",
+            "isConnectable": null
+          }
+        },
+        "defaultOutput": null,
+        "showRunningStatus": true,
+        "parameters": {}
+      }
+    },
+    {
+      "id": "e5wsuk26fnclpmcm657op23w",
+      "type": "action",
+      "position": {
+        "x": 644,
+        "y": 345
+      },
+      "data": {
+        "name": "sub-workflow",
+        "label": "verify_tool_input_output",
+        "description": "Returns a synthetic inventory label for this test.",
+        "inputs": {
+          "input": {
+            "label": "Input"
+          }
+        },
+        "outputs": {
+          "success": {
+            "label": "Success",
+            "isConnectable": null
+          },
+          "error": {
+            "label": "Error",
+            "isConnectable": null
+          }
+        },
+        "defaultOutput": null,
+        "showRunningStatus": true,
+        "parameters": {}
+      }
+    },
+    {
+      "id": "a66e582e-4642-4b0c-9a41-d901fabd0489",
+      "type": "display",
+      "position": {
+        "x": 760,
+        "y": 325
+      },
+      "data": {
+        "name": "log",
+        "label": "Log",
+        "description": "Logs the input data to the console.",
+        "inputs": {
+          "input": {
+            "label": "Input"
+          }
+        },
+        "outputs": {
+          "success": {
+            "label": "Success",
+            "isConnectable": false
+          }
+        },
+        "defaultOutput": null,
+        "showRunningStatus": false,
+        "parameters": {}
+      }
+    }
+  ],
+  "connections": [
+    {
+      "id": "a9897e4a-6548-4123-89b2-7018ef5187dd-success-e5wsuk26fnclpmcm657op23w",
+      "type": "directed",
+      "source": "a9897e4a-6548-4123-89b2-7018ef5187dd",
+      "target": "e5wsuk26fnclpmcm657op23w",
+      "sourceHandle": "success",
+      "targetHandle": "input"
+    },
+    {
+      "id": "e5wsuk26fnclpmcm657op23w-success-a66e582e-4642-4b0c-9a41-d901fabd0489",
+      "type": "directed",
+      "source": "e5wsuk26fnclpmcm657op23w",
+      "target": "a66e582e-4642-4b0c-9a41-d901fabd0489",
+      "sourceHandle": "success",
+      "targetHandle": "input"
+    },
+    {
+      "id": "e5wsuk26fnclpmcm657op23w-error-a66e582e-4642-4b0c-9a41-d901fabd0489",
+      "type": "directed",
+      "source": "e5wsuk26fnclpmcm657op23w",
+      "target": "a66e582e-4642-4b0c-9a41-d901fabd0489",
+      "sourceHandle": "error",
+      "targetHandle": "input"
+    }
+  ]
+}
