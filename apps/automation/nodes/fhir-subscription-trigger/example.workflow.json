@@ -1,0 +1,63 @@
+{
+  "name": "FHIR Subscription (Webhook)",
+  "nodes": [
+    {
+      "id": "fhir-subscription-trigger",
+      "position": {
+        "x": 100,
+        "y": 160
+      },
+      "type": "trigger",
+      "data": {
+        "name": "fhir-subscription-trigger",
+        "label": "FHIR Subscription (Webhook)",
+        "description": "Receives and validates FHIR rest-hook subscription payloads.",
+        "inputs": {},
+        "outputs": {
+          "success": {
+            "label": "Success"
+          },
+          "error": {
+            "label": "Error"
+          }
+        },
+        "parameters": {}
+      }
+    },
+    {
+      "id": "log",
+      "position": {
+        "x": 740,
+        "y": 160
+      },
+      "type": "display",
+      "data": {
+        "name": "log",
+        "label": "Log",
+        "description": "Inspect the result.",
+        "inputs": {
+          "input": {
+            "label": "Input"
+          }
+        },
+        "outputs": {
+          "success": {
+            "label": "Success",
+            "isConnectable": false
+          }
+        },
+        "parameters": {}
+      }
+    }
+  ],
+  "connections": [
+    {
+      "id": "fhir-subscription-trigger-log",
+      "type": "custom",
+      "source": "fhir-subscription-trigger",
+      "sourceHandle": "success",
+      "target": "log",
+      "targetHandle": "input"
+    }
+  ]
+}
