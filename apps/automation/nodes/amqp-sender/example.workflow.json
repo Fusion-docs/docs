@@ -1,0 +1,124 @@
+{
+  "name": "AMQP Sender example",
+  "nodes": [
+    {
+      "position": {
+        "x": 80,
+        "y": 160
+      },
+      "width": 72,
+      "height": 72,
+      "id": "7407049688e24a9aa56ba3a8",
+      "type": "trigger",
+      "data": {
+        "description": "Triggers the workflow manually.",
+        "showRunningStatus": false,
+        "name": "manual-trigger",
+        "label": "Manual Trigger",
+        "inputs": {},
+        "outputs": {
+          "success": {
+            "label": "Success",
+            "isConnectable": null
+          },
+          "error": {
+            "label": "Error",
+            "isConnectable": null
+          }
+        },
+        "defaultOutput": null,
+        "parameters": {}
+      },
+      "selected": false
+    },
+    {
+      "position": {
+        "x": 310,
+        "y": 160
+      },
+      "width": 72,
+      "height": 72,
+      "id": "qjrzr8x0drlizmk0pkc55tzd",
+      "type": "action",
+      "data": {
+        "description": "Sends a message to an AMQP 1.0 broker (ActiveMQ, Azure Service Bus, Solace, Qpid...).",
+        "showRunningStatus": true,
+        "name": "amqp-sender",
+        "label": "AMQP Sender",
+        "inputs": {
+          "input": {
+            "label": "Input"
+          }
+        },
+        "outputs": {
+          "success": {
+            "label": "Success",
+            "isConnectable": null
+          },
+          "error": {
+            "label": "Error",
+            "isConnectable": null
+          }
+        },
+        "defaultOutput": null,
+        "parameters": {
+          "username": "",
+          "password": "",
+          "host": "",
+          "port": 5672,
+          "address": "fusion-example",
+          "message": "Hello from Fusion Automation!"
+        }
+      },
+      "selected": false
+    },
+    {
+      "id": "inspect-output",
+      "type": "display",
+      "position": {
+        "x": 540,
+        "y": 160
+      },
+      "width": 256,
+      "height": 100,
+      "data": {
+        "name": "log",
+        "label": "Log",
+        "inputs": {
+          "input": {
+            "label": "Input"
+          }
+        },
+        "outputs": {
+          "success": {
+            "label": "Success"
+          }
+        },
+        "parameters": {}
+      },
+      "selected": false
+    }
+  ],
+  "connections": [
+    {
+      "type": "directed",
+      "id": "xy-edge__7407049688e24a9aa56ba3a8success-qjrzr8x0drlizmk0pkc55tzdinput",
+      "source": "7407049688e24a9aa56ba3a8",
+      "target": "qjrzr8x0drlizmk0pkc55tzd",
+      "sourceHandle": "success",
+      "targetHandle": "input",
+      "data": {
+        "isAnimated": false
+      }
+    },
+    {
+      "id": "xy-edge__qjrzr8x0drlizmk0pkc55tzdsuccess-inspect-outputinput",
+      "type": "directed",
+      "source": "qjrzr8x0drlizmk0pkc55tzd",
+      "target": "inspect-output",
+      "sourceHandle": "success",
+      "targetHandle": "input"
+    }
+  ],
+  "tracingEnabled": true
+}
