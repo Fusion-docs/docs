@@ -61,3 +61,15 @@ Space operations: `list`, `get`, `create`, `delete`, `update`.
 | `update`  | Updated space object |
 
 <!-- /SECTION: configuration -->
+
+---
+
+<!-- SECTION: workflow-example -->
+## Example Workflow
+
+```fusion-workflow
+src: example.workflow.json
+title: List Google Chat spaces
+```
+<!-- /SECTION: workflow-example -->
+
