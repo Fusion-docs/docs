@@ -47,3 +47,18 @@ Notes:
 
 - SAS keys must be valid 32-byte base64 for device auth.
 - `updateTwin` applies patch under reported properties.
+
+---
+
+<!-- SECTION: workflow-example -->
+## Workflow Example
+
+```fusion-workflow
+src: example.workflow.json
+title: List devices in an Azure IoT Hub test instance
+```
+
+Use a non-production Azure IoT Hub and a connection string with permission to read the device registry. Bind it in Fusion Secrets and select `listDevices`.
+
+Log shows the test device identities visible to the connection.
+<!-- /SECTION: workflow-example -->
