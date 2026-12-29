@@ -1,0 +1,78 @@
+{
+  "name": "SCADA Trigger example",
+  "nodes": [
+    {
+      "position": {
+        "x": 80,
+        "y": 160
+      },
+      "width": 72,
+      "height": 72,
+      "id": "k8d2kjtugyfg9vid6qf3nk4n",
+      "type": "trigger",
+      "data": {
+        "description": "Monitors SCADA data points and triggers workflows on value changes or at intervals. Supports multiple industrial protocols.",
+        "showRunningStatus": true,
+        "name": "scada-trigger",
+        "label": "SCADA Trigger",
+        "inputs": {},
+        "outputs": {
+          "success": {
+            "label": "Success",
+            "isConnectable": null
+          },
+          "error": {
+            "label": "Error",
+            "isConnectable": null
+          }
+        },
+        "defaultOutput": null,
+        "parameters": {
+          "protocol": "Modbus",
+          "connectionString": "",
+          "pointAddress": "0",
+          "pollInterval": 1000,
+          "dataType": "integer"
+        }
+      },
+      "selected": false
+    },
+    {
+      "id": "inspect-output",
+      "type": "display",
+      "position": {
+        "x": 310,
+        "y": 160
+      },
+      "width": 256,
+      "height": 100,
+      "data": {
+        "name": "log",
+        "label": "Log",
+        "inputs": {
+          "input": {
+            "label": "Input"
+          }
+        },
+        "outputs": {
+          "success": {
+            "label": "Success"
+          }
+        },
+        "parameters": {}
+      },
+      "selected": false
+    }
+  ],
+  "connections": [
+    {
+      "id": "xy-edge__k8d2kjtugyfg9vid6qf3nk4nsuccess-inspect-outputinput",
+      "type": "directed",
+      "source": "k8d2kjtugyfg9vid6qf3nk4n",
+      "target": "inspect-output",
+      "sourceHandle": "success",
+      "targetHandle": "input"
+    }
+  ],
+  "tracingEnabled": true
+}
