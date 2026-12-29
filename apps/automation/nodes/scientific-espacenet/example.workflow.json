@@ -1,0 +1,138 @@
+{
+  "name": "Espacenet OPS Patents example",
+  "nodes": [
+    {
+      "position": {
+        "x": 80,
+        "y": 160
+      },
+      "width": 72,
+      "height": 72,
+      "measured": {
+        "width": 72,
+        "height": 72
+      },
+      "id": "93a5993c-a1e8-470a-922c-1b62583ce9e5",
+      "type": "trigger",
+      "data": {
+        "description": "Triggers the workflow manually.",
+        "showRunningStatus": false,
+        "name": "manual-trigger",
+        "label": "Manual Trigger",
+        "inputs": {},
+        "outputs": {
+          "success": {
+            "label": "Success",
+            "isConnectable": null
+          },
+          "error": {
+            "label": "Error",
+            "isConnectable": null
+          }
+        },
+        "defaultOutput": null,
+        "parameters": {}
+      },
+      "inputs": null,
+      "outputs": null,
+      "selected": false
+    },
+    {
+      "position": {
+        "x": 310,
+        "y": 160
+      },
+      "width": 72,
+      "height": 72,
+      "measured": {
+        "width": 72,
+        "height": 72
+      },
+      "id": "q6k7cgnxxjrijcmwa1pe0z33",
+      "type": "action",
+      "data": {
+        "description": "Search EPO Open Patent Services published patent data. Requires OPS consumer key and secret.",
+        "showRunningStatus": true,
+        "name": "scientific-espacenet",
+        "label": "Espacenet OPS Patents",
+        "inputs": {
+          "input": {
+            "label": "Input"
+          }
+        },
+        "outputs": {
+          "success": {
+            "label": "Success",
+            "isConnectable": null
+          },
+          "error": {
+            "label": "Error",
+            "isConnectable": null
+          }
+        },
+        "defaultOutput": null,
+        "parameters": {
+          "consumerKey": "",
+          "consumerSecret": "",
+          "retryAttempts": 4,
+          "retryBaseDelayMs": 3000,
+          "retryMaxDelayMs": 30000,
+          "query": "ti=robot",
+          "limit": 1
+        }
+      },
+      "inputs": null,
+      "outputs": null,
+      "selected": false
+    },
+    {
+      "id": "rwewdr9q8mh2c6d2cavk6ziv",
+      "position": {
+        "x": 540,
+        "y": 160
+      },
+      "type": "display",
+      "width": 256,
+      "height": 100,
+      "dragHandle": ".drag-handle__custom",
+      "data": {
+        "name": "log",
+        "label": "Log",
+        "inputs": {
+          "input": {
+            "label": "Input"
+          }
+        },
+        "outputs": {
+          "success": {
+            "label": "Success",
+            "isConnectable": false
+          }
+        },
+        "description": "Logs the input data to the console.",
+        "showRunningStatus": false,
+        "parameters": {}
+      },
+      "selected": false
+    }
+  ],
+  "connections": [
+    {
+      "id": "xy-edge__93a5993c-a1e8-470a-922c-1b62583ce9e5success-q6k7cgnxxjrijcmwa1pe0z33input",
+      "type": "directed",
+      "source": "93a5993c-a1e8-470a-922c-1b62583ce9e5",
+      "target": "q6k7cgnxxjrijcmwa1pe0z33",
+      "sourceHandle": "success",
+      "targetHandle": "input"
+    },
+    {
+      "id": "xy-edge__q6k7cgnxxjrijcmwa1pe0z33success-rwewdr9q8mh2c6d2cavk6zivinput",
+      "type": "directed",
+      "source": "q6k7cgnxxjrijcmwa1pe0z33",
+      "target": "rwewdr9q8mh2c6d2cavk6ziv",
+      "sourceHandle": "success",
+      "targetHandle": "input"
+    }
+  ],
+  "tracingEnabled": true
+}
