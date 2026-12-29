@@ -1,0 +1,101 @@
+{
+  "name": "Europe PMC Research example",
+  "nodes": [
+    {
+      "position": {
+        "x": 1426,
+        "y": 515
+      },
+      "width": 72,
+      "height": 72,
+      "measured": {
+        "width": 72,
+        "height": 72
+      },
+      "selected": false,
+      "id": "fd3d31adfb344d2c88577567",
+      "type": "trigger",
+      "data": {
+        "description": "Triggers the workflow manually.",
+        "showRunningStatus": false,
+        "name": "manual-trigger",
+        "label": "Manual Trigger",
+        "inputs": {},
+        "outputs": {
+          "success": {
+            "label": "Success",
+            "isConnectable": null
+          },
+          "error": {
+            "label": "Error",
+            "isConnectable": null
+          }
+        },
+        "parameters": {},
+        "defaultOutput": null
+      },
+      "inputs": null,
+      "outputs": null
+    },
+    {
+      "position": {
+        "x": 1674,
+        "y": 515
+      },
+      "width": 72,
+      "height": 72,
+      "measured": {
+        "width": 72,
+        "height": 72
+      },
+      "selected": false,
+      "id": "xttl1wfp5rczjlcjjdnhx6gx",
+      "type": "action",
+      "data": {
+        "description": "Search Europe PMC biomedical literature and return normalized records with abstracts and full-text links.",
+        "showRunningStatus": true,
+        "name": "scientific-europe-pmc",
+        "label": "Europe PMC Research",
+        "inputs": {
+          "input": {
+            "label": "Input"
+          }
+        },
+        "outputs": {
+          "success": {
+            "label": "Success",
+            "isConnectable": null
+          },
+          "error": {
+            "label": "Error",
+            "isConnectable": null
+          }
+        },
+        "parameters": {
+          "retryAttempts": 4,
+          "retryBaseDelayMs": 3000,
+          "retryMaxDelayMs": 30000,
+          "query": "malaria vaccine",
+          "limit": 1,
+          "resultType": "core",
+          "enrichMissingFields": false,
+          "semanticScholarApiKey": ""
+        },
+        "defaultOutput": null
+      },
+      "inputs": null,
+      "outputs": null
+    }
+  ],
+  "connections": [
+    {
+      "type": "directed",
+      "id": "xy-edge__fd3d31adfb344d2c88577567success-xttl1wfp5rczjlcjjdnhx6gxinput",
+      "source": "fd3d31adfb344d2c88577567",
+      "target": "xttl1wfp5rczjlcjjdnhx6gx",
+      "sourceHandle": "success",
+      "targetHandle": "input"
+    }
+  ],
+  "tracingEnabled": true
+}
