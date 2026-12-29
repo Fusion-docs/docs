@@ -3019,6 +3019,19 @@
     }
   },
   {
+    "id": "espocrm",
+    "name": "EspoCRM",
+    "type": "tool",
+    "description": "Read, create, update and delete EspoCRM records of any entity, manage relationships, post to streams and read metadata.",
+    "slogan": "espocrm",
+    "icon": "icons/espocrm.svg",
+    "integrations": {
+      "automation": [
+        "espocrm"
+      ]
+    }
+  },
+  {
     "id": "ethernet-ip",
     "name": "EtherNet/IP",
     "type": "tool",
