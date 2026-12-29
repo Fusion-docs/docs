@@ -6279,6 +6279,19 @@
     }
   },
   {
+    "id": "twenty",
+    "name": "Twenty",
+    "type": "tool",
+    "description": "Manage Twenty CRM people, companies, opportunities, notes, tasks and custom object records.",
+    "slogan": "twenty",
+    "icon": "icons/twenty.svg",
+    "integrations": {
+      "automation": [
+        "twenty"
+      ]
+    }
+  },
+  {
     "id": "twist",
     "name": "Twist",
     "type": "tool",
