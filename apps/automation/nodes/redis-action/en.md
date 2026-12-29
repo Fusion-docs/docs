@@ -441,3 +441,18 @@ Check the cache before calling an external API. Store the result if it was a cac
 | 1.0.0 | 2026-03-10 | Initial release |
 
 <!-- /SECTION: changelog -->
+
+---
+
+<!-- SECTION: workflow-example -->
+## Workflow Example
+
+```fusion-workflow
+src: example.workflow.json
+title: Check a Redis test connection
+```
+
+Use a dedicated Redis instance reachable by the Fusion worker. Configure host, port, database and credentials as applicable, then select `ping`.
+
+Log shows the Redis response without creating or changing any keys.
+<!-- /SECTION: workflow-example -->

@@ -1,0 +1,98 @@
+{
+  "name": "Redis Action",
+  "nodes": [
+    {
+      "id": "once",
+      "position": {
+        "x": 100,
+        "y": 160
+      },
+      "type": "trigger",
+      "data": {
+        "name": "once",
+        "label": "Once",
+        "description": "Start the workflow once.",
+        "inputs": {},
+        "outputs": {
+          "success": {
+            "label": "Success"
+          },
+          "error": {
+            "label": "Error"
+          }
+        },
+        "parameters": {}
+      }
+    },
+    {
+      "id": "redis-action",
+      "position": {
+        "x": 420,
+        "y": 160
+      },
+      "type": "action",
+      "data": {
+        "name": "redis-action",
+        "label": "Redis Action",
+        "description": "Perform Redis operations (keys, counters, server info)",
+        "inputs": {
+          "input": {
+            "label": "Input"
+          }
+        },
+        "outputs": {
+          "success": {
+            "label": "Success"
+          },
+          "error": {
+            "label": "Error"
+          }
+        },
+        "parameters": {}
+      }
+    },
+    {
+      "id": "log",
+      "position": {
+        "x": 740,
+        "y": 160
+      },
+      "type": "display",
+      "data": {
+        "name": "log",
+        "label": "Log",
+        "description": "Inspect the result.",
+        "inputs": {
+          "input": {
+            "label": "Input"
+          }
+        },
+        "outputs": {
+          "success": {
+            "label": "Success",
+            "isConnectable": false
+          }
+        },
+        "parameters": {}
+      }
+    }
+  ],
+  "connections": [
+    {
+      "id": "once-redis-action",
+      "type": "custom",
+      "source": "once",
+      "sourceHandle": "success",
+      "target": "redis-action",
+      "targetHandle": "input"
+    },
+    {
+      "id": "redis-action-log",
+      "type": "custom",
+      "source": "redis-action",
+      "sourceHandle": "success",
+      "target": "log",
+      "targetHandle": "input"
+    }
+  ]
+}
