@@ -60,3 +60,15 @@ Member operations: `get`, `list`, `add`, `remove`.
 | `remove`  | `{ ok: true }`            |
 
 <!-- /SECTION: configuration -->
+
+---
+
+<!-- SECTION: workflow-example -->
+## Example Workflow
+
+```fusion-workflow
+src: example.workflow.json
+title: List the members of a Google Chat space
+```
+<!-- /SECTION: workflow-example -->
+
