@@ -401,6 +401,13 @@ Project-scoped operations use a URL-encoded `owner/project` path as the project 
 <!-- SECTION: workflow-example -->
 ## Workflow Integration
 
+### Example Workflow
+
+```fusion-workflow
+src: example.workflow.json
+title: List GitLab projects
+```
+
 ### Sample Workflow: Jira Transition → GitLab Branch + MR + Discord
 
 When a Jira issue moves to "In Review", create a GitLab branch, open an MR, and notify Discord.
