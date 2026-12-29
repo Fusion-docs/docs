@@ -479,3 +479,18 @@ When a Jira issue transitions to "Ready for Deploy", trigger a Jenkins build and
 | 1.0.0 | 2026-03-10 | Initial release |
 
 <!-- /SECTION: changelog -->
+
+---
+
+<!-- SECTION: workflow-example -->
+## Workflow Example
+
+```fusion-workflow
+src: example.workflow.json
+title: List Jenkins jobs
+```
+
+Use a Jenkins test controller and an API token allowed to read jobs. Set Base URL, Username, and API Token, then select List Jobs.
+
+Log shows the jobs visible to that identity. This example does not start builds or change jobs.
+<!-- /SECTION: workflow-example -->
