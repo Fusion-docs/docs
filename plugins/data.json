@@ -7030,14 +7030,15 @@
   },
   {
     "id": "zoho-crm",
-    "name": "Zoho CRM",
+    "name": "Zoho",
     "type": "tool",
-    "description": "Connect Zoho CRM records to sales workflows through the included CRM connector.",
+    "description": "Connect Zoho CRM records to sales workflows, and start a workflow on every new Zoho Forms entry.",
     "slogan": "zoho-crm",
     "icon": "icons/zoho-crm.svg",
     "integrations": {
       "automation": [
-        "zoho-crm"
+        "zoho-crm",
+        "zoho-forms-trigger"
       ]
     }
   },

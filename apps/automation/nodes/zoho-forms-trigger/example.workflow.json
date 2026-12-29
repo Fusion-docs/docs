@@ -1,0 +1,68 @@
+{
+  "name": "Email the team on each new Zoho Forms entry",
+  "nodes": [
+    {
+      "id": "trigger",
+      "type": "trigger",
+      "position": { "x": 80, "y": 160 },
+      "data": {
+        "name": "zoho-forms-trigger",
+        "label": "Zoho Forms Trigger",
+        "inputs": {},
+        "outputs": {
+          "success": { "label": "Success" },
+          "error": { "label": "Error" }
+        }
+      }
+    },
+    {
+      "id": "email",
+      "type": "action",
+      "position": { "x": 320, "y": 160 },
+      "data": {
+        "name": "gmail",
+        "label": "Gmail",
+        "inputs": {
+          "input": { "label": "Input" }
+        },
+        "outputs": {
+          "success": { "label": "Success" },
+          "error": { "label": "Error" }
+        }
+      }
+    },
+    {
+      "id": "output",
+      "type": "display",
+      "position": { "x": 560, "y": 160 },
+      "data": {
+        "name": "log",
+        "label": "Result",
+        "inputs": {
+          "input": { "label": "Input" }
+        },
+        "outputs": {
+          "success": { "label": "Success" }
+        }
+      }
+    }
+  ],
+  "connections": [
+    {
+      "id": "trigger-email",
+      "type": "directed",
+      "source": "trigger",
+      "target": "email",
+      "sourceHandle": "success",
+      "targetHandle": "input"
+    },
+    {
+      "id": "email-output",
+      "type": "directed",
+      "source": "email",
+      "target": "output",
+      "sourceHandle": "success",
+      "targetHandle": "input"
+    }
+  ]
+}
