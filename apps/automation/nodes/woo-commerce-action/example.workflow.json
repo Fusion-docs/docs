@@ -1,0 +1,168 @@
+{
+  "name": "List products from WooCommerce",
+  "variables": {},
+  "secretNames": [],
+  "nodes": [
+    {
+      "position": {
+        "x": 120,
+        "y": 120
+      },
+      "width": 72,
+      "height": 72,
+      "measured": {
+        "width": 72,
+        "height": 72
+      },
+      "id": "n3b9e4020d88b5c2ede514c1",
+      "type": "trigger",
+      "data": {
+        "description": "Triggers the workflow manually.",
+        "showRunningStatus": false,
+        "name": "manual-trigger",
+        "label": "Manual Trigger",
+        "inputs": {},
+        "outputs": {
+          "success": {
+            "label": "Success",
+            "isConnectable": null
+          },
+          "error": {
+            "label": "Error",
+            "isConnectable": null
+          }
+        },
+        "parameters": {},
+        "defaultOutput": null
+      },
+      "inputs": null,
+      "outputs": null
+    },
+    {
+      "position": {
+        "x": 320,
+        "y": 120
+      },
+      "width": 72,
+      "height": 72,
+      "measured": {
+        "width": 72,
+        "height": 72
+      },
+      "id": "n01df893abe8a33d3cf074cb",
+      "type": "action",
+      "data": {
+        "description": "Manage products, orders, customers, and categories in WooCommerce.",
+        "showRunningStatus": true,
+        "name": "woo-commerce-action",
+        "label": "WooCommerce",
+        "inputs": {
+          "input": {
+            "label": "Input"
+          }
+        },
+        "outputs": {
+          "success": {
+            "label": "Success",
+            "isConnectable": null
+          },
+          "error": {
+            "label": "Error",
+            "isConnectable": null
+          }
+        },
+        "parameters": {
+          "siteUrl": "https://your-store.example.com",
+          "consumerKey": "",
+          "consumerSecret": "",
+          "resource": "Product",
+          "productOperation": "Get All Products",
+          "orderOperation": "Get All Orders",
+          "customerOperation": "Get All Customers",
+          "data": {
+            "product": {
+              "force": false,
+              "context": "view",
+              "page": 1,
+              "per_page": 10,
+              "order": "desc",
+              "orderby": "date"
+            },
+            "order": {
+              "force": false,
+              "context": "view",
+              "page": 1,
+              "per_page": 10,
+              "order": "desc",
+              "orderby": "date"
+            },
+            "customer": {
+              "force": false,
+              "context": "view",
+              "page": 1,
+              "per_page": 10,
+              "order": "asc",
+              "orderby": "name"
+            }
+          }
+        },
+        "defaultOutput": null
+      },
+      "inputs": null,
+      "outputs": null
+    },
+    {
+      "position": {
+        "x": 520,
+        "y": 128
+      },
+      "dragHandle": ".drag-handle__custom",
+      "measured": {
+        "width": 352,
+        "height": 87
+      },
+      "id": "n30ace67907b6617ce562128",
+      "type": "display",
+      "data": {
+        "description": "Logs the input data to the console.",
+        "showRunningStatus": false,
+        "name": "log",
+        "label": "Log",
+        "inputs": {
+          "input": {
+            "label": "Input"
+          }
+        },
+        "outputs": {
+          "success": {
+            "label": "Success",
+            "isConnectable": false
+          }
+        },
+        "parameters": {},
+        "defaultOutput": null
+      },
+      "inputs": null,
+      "outputs": null
+    }
+  ],
+  "connections": [
+    {
+      "type": "directed",
+      "id": "xy-edge__n3b9e4020d88b5c2ede514c1success-n01df893abe8a33d3cf074cbinput",
+      "source": "n3b9e4020d88b5c2ede514c1",
+      "target": "n01df893abe8a33d3cf074cb",
+      "sourceHandle": "success",
+      "targetHandle": "input"
+    },
+    {
+      "type": "directed",
+      "id": "xy-edge__n01df893abe8a33d3cf074cbsuccess-n30ace67907b6617ce562128input",
+      "source": "n01df893abe8a33d3cf074cb",
+      "target": "n30ace67907b6617ce562128",
+      "sourceHandle": "success",
+      "targetHandle": "input"
+    }
+  ],
+  "tracingEnabled": true
+}
