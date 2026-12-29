@@ -912,6 +912,7 @@
           "supabase-storage-upload",
           "convert-to-file",
           "generate-base64-file",
+          "word-templates",
           "blob-storage",
           "google-business-profile",
           "google-cloud-storage",

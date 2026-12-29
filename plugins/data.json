@@ -3,7 +3,7 @@
     "id": "file-tools",
     "name": "File & Document Utilities",
     "type": "action",
-    "description": "Generate files from workflow data, export XLSX, CSV, HTML, JSON, or TXT as Base64, convert Markdown to HTML and HTML to PDF, and extract PDF content.",
+    "description": "Generate files from workflow data, export XLSX, CSV, HTML, JSON, or TXT as Base64, convert Markdown to HTML and HTML to PDF, extract PDF content, and fill Word (.docx) templates.",
     "slogan": "Generate files and convert document content",
     "icon": "icons/create-file.svg",
     "integrations": {
@@ -12,7 +12,8 @@
         "convert-to-file",
         "html-to-pdf",
         "pdf-extractor",
-        "markdown-to-html"
+        "markdown-to-html",
+        "word-templates"
       ]
     }
   },
