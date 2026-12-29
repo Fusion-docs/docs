@@ -1,0 +1,98 @@
+{
+  "name": "SMTP: Reply Email",
+  "nodes": [
+    {
+      "id": "once",
+      "position": {
+        "x": 100,
+        "y": 160
+      },
+      "type": "trigger",
+      "data": {
+        "name": "once",
+        "label": "Once",
+        "description": "Start the workflow once.",
+        "inputs": {},
+        "outputs": {
+          "success": {
+            "label": "Success"
+          },
+          "error": {
+            "label": "Error"
+          }
+        },
+        "parameters": {}
+      }
+    },
+    {
+      "id": "smtp-reply",
+      "position": {
+        "x": 420,
+        "y": 160
+      },
+      "type": "action",
+      "data": {
+        "name": "smtp-reply",
+        "label": "SMTP: Reply Email",
+        "description": "Reply to an email with SMTP and preserve the message thread.",
+        "inputs": {
+          "input": {
+            "label": "Input"
+          }
+        },
+        "outputs": {
+          "success": {
+            "label": "Success"
+          },
+          "error": {
+            "label": "Error"
+          }
+        },
+        "parameters": {}
+      }
+    },
+    {
+      "id": "log",
+      "position": {
+        "x": 740,
+        "y": 160
+      },
+      "type": "display",
+      "data": {
+        "name": "log",
+        "label": "Log",
+        "description": "Inspect the result.",
+        "inputs": {
+          "input": {
+            "label": "Input"
+          }
+        },
+        "outputs": {
+          "success": {
+            "label": "Success",
+            "isConnectable": false
+          }
+        },
+        "parameters": {}
+      }
+    }
+  ],
+  "connections": [
+    {
+      "id": "once-smtp-reply",
+      "type": "custom",
+      "source": "once",
+      "sourceHandle": "success",
+      "target": "smtp-reply",
+      "targetHandle": "input"
+    },
+    {
+      "id": "smtp-reply-log",
+      "type": "custom",
+      "source": "smtp-reply",
+      "sourceHandle": "success",
+      "target": "log",
+      "targetHandle": "input"
+    }
+  ]
+}
