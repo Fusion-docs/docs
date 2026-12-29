@@ -1,0 +1,137 @@
+{
+  "name": "Snyk CVE Lookup example",
+  "nodes": [
+    {
+      "position": {
+        "x": 1950,
+        "y": 739
+      },
+      "width": 72,
+      "height": 72,
+      "measured": {
+        "width": 72,
+        "height": 72
+      },
+      "selected": false,
+      "id": "c17f5b0e7f394fa99a43db58",
+      "type": "trigger",
+      "data": {
+        "description": "Triggers the workflow manually.",
+        "showRunningStatus": false,
+        "name": "manual-trigger",
+        "label": "Manual Trigger",
+        "inputs": {},
+        "outputs": {
+          "success": {
+            "label": "Success",
+            "isConnectable": null
+          },
+          "error": {
+            "label": "Error",
+            "isConnectable": null
+          }
+        },
+        "parameters": {},
+        "defaultOutput": null
+      },
+      "inputs": null,
+      "outputs": null
+    },
+    {
+      "position": {
+        "x": 2198,
+        "y": 739
+      },
+      "width": 72,
+      "height": 72,
+      "measured": {
+        "width": 72,
+        "height": 72
+      },
+      "selected": false,
+      "id": "jtvd6zx9j1oek7v1ajo4azwx",
+      "type": "action",
+      "data": {
+        "description": "Checks if a specific package version has known CVEs (Common Vulnerabilities and Exposures).",
+        "showRunningStatus": true,
+        "name": "snyk",
+        "label": "Snyk CVE Lookup",
+        "inputs": {
+          "input": {
+            "label": "Input"
+          }
+        },
+        "outputs": {
+          "success": {
+            "label": "Success",
+            "isConnectable": null
+          },
+          "error": {
+            "label": "Error",
+            "isConnectable": null
+          }
+        },
+        "parameters": {
+          "packageName": "lodash",
+          "packageManager": "npm",
+          "version": "4.17.21",
+          "apiKey": ""
+        },
+        "defaultOutput": null
+      },
+      "inputs": null,
+      "outputs": null
+    },
+    {
+      "id": "ca065a13-9282-4433-b390-d9f65a03ee06",
+      "position": {
+        "x": 2448,
+        "y": 739
+      },
+      "type": "display",
+      "width": 256,
+      "height": 100,
+      "dragHandle": ".drag-handle__custom",
+      "data": {
+        "name": "log",
+        "label": "Log",
+        "inputs": {
+          "input": {
+            "label": "Input"
+          }
+        },
+        "outputs": {
+          "success": {
+            "label": "Success",
+            "isConnectable": false
+          }
+        },
+        "description": "Logs the input data to the console.",
+        "showRunningStatus": false,
+        "parameters": {}
+      }
+    }
+  ],
+  "connections": [
+    {
+      "type": "directed",
+      "id": "xy-edge__c17f5b0e7f394fa99a43db58success-jtvd6zx9j1oek7v1ajo4azwxinput",
+      "source": "c17f5b0e7f394fa99a43db58",
+      "target": "jtvd6zx9j1oek7v1ajo4azwx",
+      "sourceHandle": "success",
+      "targetHandle": "input",
+      "data": {
+        "isAnimated": false
+      }
+    },
+    {
+      "id": "xy-edge__jtvd6zx9j1oek7v1ajo4azwxsuccess-ca065a13-9282-4433-b390-d9f65a03ee06input",
+      "type": "directed",
+      "source": "jtvd6zx9j1oek7v1ajo4azwx",
+      "target": "ca065a13-9282-4433-b390-d9f65a03ee06",
+      "sourceHandle": "success",
+      "targetHandle": "input"
+    }
+  ],
+  "tracingEnabled": true
+}
