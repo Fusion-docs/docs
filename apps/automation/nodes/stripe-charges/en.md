@@ -1,12 +1,12 @@
 ---
 node_id: "stripe-charges"
 title: "Stripe Charges"
-description: "Looks up charges for payments in Stripe."
+description: "List, retrieve, create, or refund Stripe charges with the Stripe action."
 category: "Business & Commerce"
 subcategory: "Payments"
 version: "1.0.0"
 language: "en"
-last_updated: "2026-12-25"
+last_updated: "2026-12-29"
 author: "Fusion Team"
 ---
 
@@ -15,18 +15,21 @@ author: "Fusion Team"
 
 > **Category:** Business & Commerce | **Subcategory:** Payments | **Type:** Action Node
 
-Stripe's charge operations read charge records linked to Stripe payments. This example uses the List Charges operation in the Stripe node.
+List, retrieve, create, or refund Stripe charges with the Stripe action.
+
 <!-- /SECTION: header -->
 
 <!-- SECTION: configuration -->
 ## Configuration
 
-| Setting | Value in this example |
+| Setting | Description |
 | --- | --- |
-| Operation | List Charges (`listCharges`) |
-| Secret Key | A Stripe sandbox key with read access to charges, stored in Fusion Secrets as `STRIPE_TEST`. This example imports that secret. |
-| Payment Intent ID | The `pi_…` ID of a completed payment in your Stripe sandbox. The file contains a placeholder for that ID. |
-| Limit | 1 charge |
+| Secret Key | Select a Stripe API key saved in Fusion Secrets. For the example, save a sandbox key with read access to charges as `STRIPE_TEST`. |
+| List Charges | Set the result limit and optionally provide a Payment Intent ID (`pi_…`). |
+| Retrieve Charge | Enter the Stripe charge ID (`ch_…`). |
+| Create Charge | Provide the amount in the smallest currency unit, the currency, and a Stripe payment source. |
+| Create Refund | Identify the payment to refund and enter an amount if issuing a partial refund. |
+
 <!-- /SECTION: configuration -->
 
 <!-- SECTION: inputs-outputs -->
@@ -34,20 +37,22 @@ Stripe's charge operations read charge records linked to Stripe payments. This e
 
 | Port | Description |
 | --- | --- |
-| Input | Starts the lookup using the Payment Intent ID in the node settings. |
-| Success | Returns a list of charges for the payment. |
-| Error | Receives errors such as an invalid Stripe key or an inaccessible payment. |
+| Input | Starts the operation with the configured settings. |
+| Success | Returns the charge list, charge record, or refund record for the selected operation. |
+| Error | Reports invalid settings or a request failure. |
+
 <!-- /SECTION: inputs-outputs -->
 
 <!-- SECTION: workflow-example -->
 ## Workflow Integration
 
-The example uses your Stripe sandbox key with read access to charges, saved in Fusion Secrets as `STRIPE_TEST`. The workflow imports that secret for Secret Key. The Payment Intent ID field uses the `pi_…` ID of one of your completed sandbox payments in place of the placeholder.
-
 ```fusion-workflow
 src: example.workflow.json
-title: List charges for a Stripe test payment
+title: List a Stripe sandbox charge
 ```
 
-Once starts the workflow. Stripe looks up the charge for the completed test payment, and Log shows its amount, currency, and payment status. The example reads a charge; it does not create, capture, or refund a payment.
+1. In Stripe, select **List Charges** and choose the `STRIPE_TEST` secret.
+2. Set **Limit** to `1`. Use a sandbox that already has a test charge. Leave **Payment Intent ID** blank.
+3. Start the workflow. Log shows a sandbox charge with its amount and currency. No payment is created or refunded.
+
 <!-- /SECTION: workflow-example -->
