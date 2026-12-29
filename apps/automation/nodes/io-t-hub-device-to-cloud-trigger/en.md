@@ -37,3 +37,18 @@ Subscribes to IoT telemetry events via Event Hubs-compatible endpoint.
 
 Output includes: `body`, `properties`, `systemProperties`, `enqueuedTime`, `deviceId`.
 Errors go to `error`.
+
+---
+
+<!-- SECTION: workflow-example -->
+## Workflow Example
+
+```fusion-workflow
+src: example.workflow.json
+title: Receive one telemetry message from a test device
+```
+
+Use an Azure test IoT Hub. Set the Event Hubs-compatible connection string, hub name and consumer group. Choose Latest and start the workflow before sending a synthetic telemetry event.
+
+Log shows the event read from the test device.
+<!-- /SECTION: workflow-example -->

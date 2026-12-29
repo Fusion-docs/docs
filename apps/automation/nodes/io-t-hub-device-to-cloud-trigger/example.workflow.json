@@ -1,0 +1,63 @@
+{
+  "name": "Device-to-Cloud",
+  "nodes": [
+    {
+      "id": "io-t-hub-device-to-cloud-trigger",
+      "position": {
+        "x": 100,
+        "y": 160
+      },
+      "type": "trigger",
+      "data": {
+        "name": "io-t-hub-device-to-cloud-trigger",
+        "label": "Device-to-Cloud",
+        "description": "Receives device telemetry from an Event Hubs-compatible IoT Hub endpoint.",
+        "inputs": {},
+        "outputs": {
+          "success": {
+            "label": "Success"
+          },
+          "error": {
+            "label": "Error"
+          }
+        },
+        "parameters": {}
+      }
+    },
+    {
+      "id": "log",
+      "position": {
+        "x": 740,
+        "y": 160
+      },
+      "type": "display",
+      "data": {
+        "name": "log",
+        "label": "Log",
+        "description": "Inspect the result.",
+        "inputs": {
+          "input": {
+            "label": "Input"
+          }
+        },
+        "outputs": {
+          "success": {
+            "label": "Success",
+            "isConnectable": false
+          }
+        },
+        "parameters": {}
+      }
+    }
+  ],
+  "connections": [
+    {
+      "id": "io-t-hub-device-to-cloud-trigger-log",
+      "type": "custom",
+      "source": "io-t-hub-device-to-cloud-trigger",
+      "sourceHandle": "success",
+      "target": "log",
+      "targetHandle": "input"
+    }
+  ]
+}
