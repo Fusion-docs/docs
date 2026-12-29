@@ -1,0 +1,100 @@
+{
+  "name": "GitLab Action example",
+  "nodes": [
+    {
+      "position": {
+        "x": 1766,
+        "y": 655
+      },
+      "width": 72,
+      "height": 72,
+      "measured": {
+        "width": 72,
+        "height": 72
+      },
+      "selected": false,
+      "id": "6b83eadc-51da-4653-8ca0-c1d3130835c4",
+      "type": "trigger",
+      "data": {
+        "description": "Triggers the workflow manually.",
+        "showRunningStatus": false,
+        "name": "manual-trigger",
+        "label": "Manual Trigger",
+        "inputs": {},
+        "outputs": {
+          "success": {
+            "label": "Success",
+            "isConnectable": null
+          },
+          "error": {
+            "label": "Error",
+            "isConnectable": null
+          }
+        },
+        "parameters": {},
+        "defaultOutput": null
+      },
+      "inputs": null,
+      "outputs": null
+    },
+    {
+      "position": {
+        "x": 2014,
+        "y": 655
+      },
+      "width": 72,
+      "height": 72,
+      "measured": {
+        "width": 72,
+        "height": 72
+      },
+      "selected": false,
+      "id": "208881c6-08c8-4762-8d60-de727f2d9a19",
+      "type": "action",
+      "data": {
+        "description": "Perform GitLab operations (issues, MRs, branches, pipelines)",
+        "showRunningStatus": true,
+        "name": "gitlab",
+        "label": "GitLab Action",
+        "inputs": {
+          "input": {
+            "label": "Input"
+          }
+        },
+        "outputs": {
+          "success": {
+            "label": "Success",
+            "isConnectable": null
+          },
+          "error": {
+            "label": "Error",
+            "isConnectable": null
+          }
+        },
+        "parameters": {
+          "operation": "listProjects",
+          "page": 1,
+          "per_page": 1,
+          "token": ""
+        },
+        "defaultOutput": null
+      },
+      "inputs": null,
+      "outputs": null
+    }
+  ],
+  "connections": [
+    {
+      "type": "directed",
+      "id": "xy-edge__6b83eadc-51da-4653-8ca0-c1d3130835c4success-208881c6-08c8-4762-8d60-de727f2d9a19input",
+      "source": "6b83eadc-51da-4653-8ca0-c1d3130835c4",
+      "target": "208881c6-08c8-4762-8d60-de727f2d9a19",
+      "sourceHandle": "success",
+      "targetHandle": "input",
+      "data": {
+        "isAnimated": false
+      }
+    }
+  ],
+  "tracingEnabled": true
+}
