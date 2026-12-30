@@ -867,6 +867,7 @@
           "teams-update-channel",
           "currents",
           "customer-messenger",
+          "facebook-messenger",
           "discourse",
           "disqus",
           "gotify",
@@ -1468,6 +1469,7 @@
           "bluesky-trigger",
           "bluesky",
           "reddit-api",
+          "instagram-for-business",
           "x-twitter"
         ],
         "subgroups": []
@@ -2101,6 +2103,9 @@
         "name": "CRM & Marketing",
         "nodes": [
           "hub-spot",
+          "facebook-lead-ads",
+          "facebook-conversions",
+          "facebook-custom-audiences",
           "salesforce-account",
           "salesforce-attachment",
           "salesforce-case",

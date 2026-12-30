@@ -7428,15 +7428,20 @@
     }
   },
   {
-    "id": "facebook-graph",
-    "name": "Facebook Graph API",
+    "id": "meta",
+    "name": "Meta",
     "type": "tool",
-    "description": "Send authenticated GET, POST, and DELETE requests to Facebook Graph API nodes and edges.",
-    "slogan": "facebook-graph",
-    "icon": "icons/facebook-graph.svg",
+    "description": "Retrieve Facebook leads, send conversion events, manage custom audiences, reply on Messenger, publish Instagram photos and call the Facebook Graph API.",
+    "slogan": "meta",
+    "icon": "icons/meta.svg",
     "integrations": {
       "automation": [
-        "facebook-graph"
+        "facebook-graph",
+        "facebook-lead-ads",
+        "facebook-conversions",
+        "facebook-custom-audiences",
+        "facebook-messenger",
+        "instagram-for-business"
       ]
     }
   },
