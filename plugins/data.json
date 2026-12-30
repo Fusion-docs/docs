@@ -8431,5 +8431,19 @@
         "zerobounce"
       ]
     }
+  },
+  {
+    "id": "creatomate",
+    "name": "Creatomate",
+    "type": "tool",
+    "description": "Render videos, images and GIFs from Creatomate templates or JSON, and start workflows when a render is done.",
+    "slogan": "creatomate",
+    "icon": "icons/creatomate.svg",
+    "integrations": {
+      "automation": [
+        "creatomate",
+        "creatomate-trigger"
+      ]
+    }
   }
 ]

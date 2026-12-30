@@ -1,0 +1,83 @@
+{
+  "name": "Render a video and go on when it is ready",
+  "nodes": [
+    {
+      "id": "trigger",
+      "type": "trigger",
+      "position": { "x": 80, "y": 120 },
+      "data": {
+        "name": "manual-trigger",
+        "label": "Manual Trigger",
+        "inputs": {},
+        "outputs": {
+          "success": { "label": "Success" },
+          "error": { "label": "Error" }
+        }
+      }
+    },
+    {
+      "id": "creatomate",
+      "type": "action",
+      "position": { "x": 320, "y": 120 },
+      "data": {
+        "name": "creatomate",
+        "label": "Creatomate",
+        "inputs": {
+          "input": { "label": "Input" }
+        },
+        "outputs": {
+          "success": { "label": "Success" },
+          "error": { "label": "Error" }
+        }
+      }
+    },
+    {
+      "id": "creatomate-trigger",
+      "type": "trigger",
+      "position": { "x": 80, "y": 320 },
+      "data": {
+        "name": "creatomate-trigger",
+        "label": "Creatomate Trigger",
+        "inputs": {},
+        "outputs": {
+          "success": { "label": "Success" },
+          "error": { "label": "Error" }
+        }
+      }
+    },
+    {
+      "id": "log",
+      "type": "action",
+      "position": { "x": 320, "y": 320 },
+      "data": {
+        "name": "log",
+        "label": "Log",
+        "inputs": {
+          "input": { "label": "Input" }
+        },
+        "outputs": {
+          "success": { "label": "Success" },
+          "error": { "label": "Error" }
+        }
+      }
+    }
+  ],
+  "connections": [
+    {
+      "id": "xy-edge__triggersuccess-creatomateinput",
+      "type": "directed",
+      "source": "trigger",
+      "target": "creatomate",
+      "sourceHandle": "success",
+      "targetHandle": "input"
+    },
+    {
+      "id": "xy-edge__creatomate-triggersuccess-loginput",
+      "type": "directed",
+      "source": "creatomate-trigger",
+      "target": "log",
+      "sourceHandle": "success",
+      "targetHandle": "input"
+    }
+  ]
+}

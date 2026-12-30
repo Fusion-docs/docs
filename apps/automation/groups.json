@@ -79,7 +79,8 @@
           "linear-trigger",
           "paypal-webhook-trigger",
           "teams-on-new-channel-message-trigger",
-          "trigger-node"
+          "trigger-node",
+          "creatomate-trigger"
         ],
         "subgroups": []
       },
@@ -915,6 +916,7 @@
           "convert-to-file",
           "generate-base64-file",
           "word-templates",
+          "creatomate",
           "blob-storage",
           "google-business-profile",
           "google-cloud-storage",
