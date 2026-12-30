@@ -77,7 +77,7 @@ The sandbox only sends to the number that requested the key (about 25 messages),
 | `rows` | `string` | sendList | Up to 10 rows: `Pizza, Pasta`, or JSON `[{"section": "Food", "id": "pizza", "title": "Pizza", "description": "12 EUR"}]`. |
 | `templateName` | `string` | sendTemplate | Approved template name (required). |
 | `language` | `string` | sendTemplate | Language code, default `en`. |
-| `bodyParams` | `string` | sendTemplate | Body variables in order, comma-separated (`Yassine, #1042`), or named in JSON (`{"name": "Yassine"}`). |
+| `bodyParams` | `string` | sendTemplate | Body variables in order, comma-separated (`John, #1042`), or named in JSON (`{"name": "John"}`). |
 | `componentsJson` | `string` | sendTemplate | Full `components` array (header, buttons…), used instead of `bodyParams`. |
 | `messageId` | `string` | markAsRead | ID of the inbound message (`wamid...`). |
 | `typingIndicator` | `boolean` | markAsRead | Also show "typing…" (max 25 seconds). |

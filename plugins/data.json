@@ -5634,6 +5634,19 @@
     }
   },
   {
+    "id": "verificaremails",
+    "name": "VerificarEmails",
+    "type": "tool",
+    "description": "Validate emails, phone numbers (HLR, MNP, syntax), names and postal addresses with VerificarEmails.",
+    "slogan": "verificaremails",
+    "icon": "icons/verificaremails.svg",
+    "integrations": {
+      "automation": [
+        "verificaremails"
+      ]
+    }
+  },
+  {
     "id": "vessel-finder",
     "name": "Vessel Finder",
     "type": "tool",
