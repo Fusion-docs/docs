@@ -7160,6 +7160,19 @@
     }
   },
   {
+    "id": "formbricks",
+    "name": "Formbricks",
+    "type": "tool",
+    "description": "Read and manage Formbricks survey responses, surveys, contacts, actions and attributes with the Management API.",
+    "slogan": "formbricks",
+    "icon": "icons/formbricks.svg",
+    "integrations": {
+      "automation": [
+        "formbricks"
+      ]
+    }
+  },
+  {
     "id": "formio",
     "name": "Form.io",
     "type": "tool",
