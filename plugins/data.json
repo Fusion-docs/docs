@@ -6591,6 +6591,20 @@
     }
   },
   {
+    "id": "fathom",
+    "name": "Fathom",
+    "type": "tool",
+    "description": "List Fathom meetings with their transcript, summary and action items, download recordings, list teams and users, and start a workflow when a new meeting is ready.",
+    "slogan": "fathom",
+    "icon": "icons/fathom.svg",
+    "integrations": {
+      "automation": [
+        "fathom-trigger",
+        "fathom"
+      ]
+    }
+  },
+  {
     "id": "fillout",
     "name": "Fillout",
     "type": "tool",

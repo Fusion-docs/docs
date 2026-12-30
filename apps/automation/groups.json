@@ -2219,6 +2219,14 @@
         "subgroups": []
       },
       {
+        "name": "AI Meeting Transcription",
+        "nodes": [
+          "fathom-trigger",
+          "fathom"
+        ],
+        "subgroups": []
+      },
+      {
         "name": "CMS & Publishing",
         "nodes": [
           "wordpress",
