@@ -6309,6 +6309,62 @@
     }
   },
   {
+    "id": "beehiiv",
+    "name": "beehiiv",
+    "type": "tool",
+    "description": "List publications and find or create newsletter subscriptions.",
+    "slogan": "beehiiv",
+    "icon": "icons/beehiiv.svg",
+    "integrations": {
+      "automation": [
+        "beehiiv-publications",
+        "beehiiv-subscriptions"
+      ]
+    }
+  },
+  {
+    "id": "constant-contact",
+    "name": "Constant Contact",
+    "type": "tool",
+    "description": "Find and create contacts or browse contact lists.",
+    "slogan": "constant-contact",
+    "icon": "icons/constant-contact.svg",
+    "integrations": {
+      "automation": [
+        "constant-contact-contacts",
+        "constant-contact-lists"
+      ]
+    }
+  },
+  {
+    "id": "flodesk",
+    "name": "Flodesk",
+    "type": "tool",
+    "description": "Find or update subscribers and add them to segments.",
+    "slogan": "flodesk",
+    "icon": "icons/flodesk.svg",
+    "integrations": {
+      "automation": [
+        "flodesk-subscribers",
+        "flodesk-segments"
+      ]
+    }
+  },
+  {
+    "id": "klaviyo",
+    "name": "Klaviyo",
+    "type": "tool",
+    "description": "Find or update profiles and add them to lists.",
+    "slogan": "klaviyo",
+    "icon": "icons/klaviyo.svg",
+    "integrations": {
+      "automation": [
+        "klaviyo-profiles",
+        "klaviyo-lists"
+      ]
+    }
+  },
+  {
     "id": "mailerlite",
     "name": "MailerLite",
     "type": "tool",
