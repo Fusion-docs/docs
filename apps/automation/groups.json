@@ -80,7 +80,8 @@
           "paypal-webhook-trigger",
           "teams-on-new-channel-message-trigger",
           "trigger-node",
-          "creatomate-trigger"
+          "creatomate-trigger",
+          "pdfmonkey-trigger"
         ],
         "subgroups": []
       },
@@ -919,6 +920,7 @@
           "generate-base64-file",
           "word-templates",
           "creatomate",
+          "pdfmonkey",
           "blob-storage",
           "google-business-profile",
           "google-cloud-storage",

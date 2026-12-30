@@ -8471,5 +8471,19 @@
         "creatomate-trigger"
       ]
     }
+  },
+  {
+    "id": "pdfmonkey",
+    "name": "PDFMonkey",
+    "type": "tool",
+    "description": "Generate PDFs and images from PDFMonkey templates, and start workflows when a document is ready.",
+    "slogan": "pdfmonkey",
+    "icon": "icons/pdfmonkey.svg",
+    "integrations": {
+      "automation": [
+        "pdfmonkey",
+        "pdfmonkey-trigger"
+      ]
+    }
   }
 ]
