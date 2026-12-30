@@ -421,6 +421,19 @@
     }
   },
   {
+    "id": "360dialog",
+    "name": "360dialog",
+    "type": "tool",
+    "description": "Send WhatsApp Business messages through 360dialog: text, media, buttons, lists and templates, mark as read, download media and check the number.",
+    "slogan": "360dialog",
+    "icon": "icons/360dialog.svg",
+    "integrations": {
+      "automation": [
+        "360dialog"
+      ]
+    }
+  },
+  {
     "id": "aws",
     "name": "AWS",
     "type": "tool",

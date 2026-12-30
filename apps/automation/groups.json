@@ -880,6 +880,7 @@
           "azure-communication-send-chat-message",
           "whatsapp",
           "avisaapi",
+          "360dialog",
           "messagebird",
           "mocean",
           "msg91",
