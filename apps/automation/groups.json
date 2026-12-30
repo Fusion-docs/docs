@@ -2209,7 +2209,9 @@
           "tally-form",
           "tally-submission",
           "typeform-trigger",
-          "typeform"
+          "typeform",
+          "fillout-trigger",
+          "fillout"
         ],
         "subgroups": []
       },

@@ -6565,6 +6565,20 @@
     }
   },
   {
+    "id": "fillout",
+    "name": "Fillout",
+    "type": "tool",
+    "description": "List and read Fillout forms and submissions, create or delete submissions, and start a workflow on every new form submission.",
+    "slogan": "fillout",
+    "icon": "icons/fillout.svg",
+    "integrations": {
+      "automation": [
+        "fillout-trigger",
+        "fillout"
+      ]
+    }
+  },
+  {
     "id": "flow-crm",
     "name": "Flow",
     "type": "tool",
