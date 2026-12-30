@@ -749,6 +749,7 @@
         "name": "Email",
         "nodes": [
           "validate-email",
+          "zerobounce",
           "imap-fetch",
           "mailchimp-marketing",
           "mailchimp-transactional",

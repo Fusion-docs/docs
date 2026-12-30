@@ -8322,5 +8322,18 @@
         "supadata"
       ]
     }
+  },
+  {
+    "id": "zerobounce",
+    "name": "ZeroBounce",
+    "type": "tool",
+    "description": "Check if an email address is valid, and see your credits and API usage.",
+    "slogan": "zerobounce",
+    "icon": "icons/zerobounce.svg",
+    "integrations": {
+      "automation": [
+        "zerobounce"
+      ]
+    }
   }
 ]
