@@ -3413,6 +3413,19 @@
     }
   },
   {
+    "id": "hotmart",
+    "name": "Hotmart",
+    "type": "tool",
+    "description": "Read Hotmart sales, commissions, subscriptions, products, coupons, members-area students and event participants, and manage subscriptions, coupons and refunds.",
+    "slogan": "hotmart",
+    "icon": "icons/hotmart.svg",
+    "integrations": {
+      "automation": [
+        "hotmart"
+      ]
+    }
+  },
+  {
     "id": "hubspot",
     "name": "Hubspot",
     "type": "tool",
