@@ -408,6 +408,19 @@
     }
   },
   {
+    "id": "avisaapi",
+    "name": "Avisa API",
+    "type": "tool",
+    "description": "Send WhatsApp messages, media and link previews through Avisa API, check numbers, write to groups and check the connection.",
+    "slogan": "avisaapi",
+    "icon": "icons/avisaapi.svg",
+    "integrations": {
+      "automation": [
+        "avisaapi"
+      ]
+    }
+  },
+  {
     "id": "aws",
     "name": "AWS",
     "type": "tool",

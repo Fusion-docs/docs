@@ -878,6 +878,7 @@
           "azure-communication-create-thread",
           "azure-communication-send-chat-message",
           "whatsapp",
+          "avisaapi",
           "messagebird",
           "mocean",
           "msg91",
