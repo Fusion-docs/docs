@@ -2222,7 +2222,9 @@
         "name": "AI Meeting Transcription",
         "nodes": [
           "fathom-trigger",
-          "fathom"
+          "fathom",
+          "fireflies-trigger",
+          "fireflies"
         ],
         "subgroups": []
       },

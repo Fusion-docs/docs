@@ -6619,6 +6619,20 @@
     }
   },
   {
+    "id": "fireflies",
+    "name": "Fireflies",
+    "type": "tool",
+    "description": "List, search and read Fireflies.ai meetings with their summary and transcript, send files to transcribe, and start a workflow when a new transcript is ready.",
+    "slogan": "fireflies",
+    "icon": "icons/fireflies.svg",
+    "integrations": {
+      "automation": [
+        "fireflies-trigger",
+        "fireflies"
+      ]
+    }
+  },
+  {
     "id": "flow-crm",
     "name": "Flow",
     "type": "tool",
