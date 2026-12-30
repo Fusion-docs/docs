@@ -7319,11 +7319,12 @@
     "id": "typeform",
     "name": "Typeform",
     "type": "tool",
-    "description": "Manage Typeform forms, responses, workspaces, and webhooks.",
+    "description": "List, read and delete Typeform forms and responses, list workspaces, and start a workflow on every new form response.",
     "slogan": "typeform",
     "icon": "icons/typeform.svg",
     "integrations": {
       "automation": [
+        "typeform-trigger",
         "typeform"
       ]
     }

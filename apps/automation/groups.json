@@ -2207,7 +2207,9 @@
         "nodes": [
           "tally-trigger",
           "tally-form",
-          "tally-submission"
+          "tally-submission",
+          "typeform-trigger",
+          "typeform"
         ],
         "subgroups": []
       },
