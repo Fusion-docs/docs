@@ -1284,7 +1284,8 @@
           "dailymotion-get-video",
           "vimeo-get-thumbnails",
           "vimeo-get-transcript",
-          "vimeo-get-video"
+          "vimeo-get-video",
+          "supadata"
         ],
         "subgroups": []
       },

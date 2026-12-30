@@ -8309,5 +8309,18 @@
         "tailscale-user-invites"
       ]
     }
+  },
+  {
+    "id": "supadata",
+    "name": "Supadata",
+    "type": "tool",
+    "description": "Get the transcript or the details of a YouTube, TikTok, Instagram or X video.",
+    "slogan": "supadata",
+    "icon": "icons/supadata.svg",
+    "integrations": {
+      "automation": [
+        "supadata"
+      ]
+    }
   }
 ]
