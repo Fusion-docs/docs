@@ -81,7 +81,8 @@
           "teams-on-new-channel-message-trigger",
           "trigger-node",
           "creatomate-trigger",
-          "pdfmonkey-trigger"
+          "pdfmonkey-trigger",
+          "zapsign-trigger"
         ],
         "subgroups": []
       },
@@ -921,6 +922,7 @@
           "word-templates",
           "creatomate",
           "pdfmonkey",
+          "zapsign",
           "blob-storage",
           "google-business-profile",
           "google-cloud-storage",

@@ -8485,5 +8485,19 @@
         "pdfmonkey-trigger"
       ]
     }
+  },
+  {
+    "id": "zapsign",
+    "name": "ZapSign",
+    "type": "tool",
+    "description": "Send documents for electronic signature with ZapSign, and start workflows when they are created, signed, deleted or refused.",
+    "slogan": "zapsign",
+    "icon": "icons/zapsign.svg",
+    "integrations": {
+      "automation": [
+        "zapsign",
+        "zapsign-trigger"
+      ]
+    }
   }
 ]
