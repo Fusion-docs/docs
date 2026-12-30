@@ -1,0 +1,61 @@
+{
+  "name": "PayPal Webhook Trigger",
+  "nodes": [
+    {
+      "id": "paypal-webhook-trigger",
+      "position": {
+        "x": 100,
+        "y": 160
+      },
+      "type": "trigger",
+      "data": {
+        "name": "paypal-webhook-trigger",
+        "label": "PayPal Webhook Trigger",
+        "description": "Triggers workflow on PayPal webhook events",
+        "inputs": {},
+        "outputs": {
+          "success": {
+            "label": "Success"
+          },
+          "error": {
+            "label": "Error"
+          }
+        }
+      }
+    },
+    {
+      "id": "log",
+      "position": {
+        "x": 740,
+        "y": 160
+      },
+      "type": "display",
+      "data": {
+        "name": "log",
+        "label": "Log",
+        "description": "Inspect the result.",
+        "inputs": {
+          "input": {
+            "label": "Input"
+          }
+        },
+        "outputs": {
+          "success": {
+            "label": "Success",
+            "isConnectable": false
+          }
+        }
+      }
+    }
+  ],
+  "connections": [
+    {
+      "id": "paypal-webhook-trigger-log",
+      "type": "custom",
+      "source": "paypal-webhook-trigger",
+      "sourceHandle": "success",
+      "target": "log",
+      "targetHandle": "input"
+    }
+  ]
+}
