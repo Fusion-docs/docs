@@ -2397,6 +2397,7 @@
       {
         "name": "General Utilities",
         "nodes": [
+          "langfuse",
           "performance-prompt",
           "log",
           "numbers-api",

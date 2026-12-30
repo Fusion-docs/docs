@@ -3634,6 +3634,19 @@
     }
   },
   {
+    "id": "langfuse",
+    "name": "Langfuse",
+    "type": "tool",
+    "description": "Send traces, read observations, score runs, and manage prompts and datasets in Langfuse.",
+    "slogan": "langfuse",
+    "icon": "icons/langfuse.svg",
+    "integrations": {
+      "automation": [
+        "langfuse"
+      ]
+    }
+  },
+  {
     "id": "languagetool",
     "name": "Languagetool",
     "type": "tool",
