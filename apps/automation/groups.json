@@ -2211,7 +2211,9 @@
           "typeform-trigger",
           "typeform",
           "fillout-trigger",
-          "fillout"
+          "fillout",
+          "wufoo-trigger",
+          "wufoo"
         ],
         "subgroups": []
       },

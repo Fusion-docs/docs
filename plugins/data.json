@@ -7360,11 +7360,12 @@
     "id": "wufoo",
     "name": "Wufoo",
     "type": "tool",
-    "description": "Manage Wufoo forms, entries, reports, and webhooks.",
+    "description": "List Wufoo forms, fields, entries, reports and comments, count and submit entries, and start a workflow on every new form entry.",
     "slogan": "wufoo",
     "icon": "icons/wufoo.svg",
     "integrations": {
       "automation": [
+        "wufoo-trigger",
         "wufoo"
       ]
     }
