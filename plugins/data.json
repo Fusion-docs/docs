@@ -8259,6 +8259,19 @@
     }
   },
   {
+    "id": "browserless",
+    "name": "Browserless",
+    "type": "tool",
+    "description": "Render pages, scrape selectors, take screenshots and PDFs, run Puppeteer code and get past bot detection with a Browserless headless browser.",
+    "slogan": "browserless",
+    "icon": "icons/browserless.svg",
+    "integrations": {
+      "automation": [
+        "browserless"
+      ]
+    }
+  },
+  {
     "id": "contentful",
     "name": "Contentful",
     "type": "tool",

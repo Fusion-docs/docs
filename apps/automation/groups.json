@@ -1460,6 +1460,7 @@
           "serp-api",
           "tavily",
           "playwright-browser",
+          "browserless",
           "chamber-scraper"
         ],
         "subgroups": []
