@@ -82,7 +82,8 @@
           "trigger-node",
           "creatomate-trigger",
           "pdfmonkey-trigger",
-          "zapsign-trigger"
+          "zapsign-trigger",
+          "apify-trigger"
         ],
         "subgroups": []
       },
@@ -1470,6 +1471,7 @@
           "tavily",
           "playwright-browser",
           "browserless",
+          "apify",
           "chamber-scraper"
         ],
         "subgroups": []

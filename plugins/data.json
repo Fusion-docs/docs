@@ -8512,5 +8512,19 @@
         "zapsign-trigger"
       ]
     }
+  },
+  {
+    "id": "apify",
+    "name": "Apify",
+    "type": "tool",
+    "description": "Run Apify Actors and tasks, read their results, fetch web pages for AI, and start workflows when a run ends.",
+    "slogan": "apify",
+    "icon": "icons/apify.svg",
+    "integrations": {
+      "automation": [
+        "apify",
+        "apify-trigger"
+      ]
+    }
   }
 ]

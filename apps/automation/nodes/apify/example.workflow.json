@@ -1,0 +1,100 @@
+{
+  "name": "Fetch a web page as markdown",
+  "nodes": [
+    {
+      "id": "trigger",
+      "type": "trigger",
+      "position": {
+        "x": 80,
+        "y": 160
+      },
+      "width": 64,
+      "height": 64,
+      "data": {
+        "name": "manual-trigger",
+        "label": "Manual Trigger",
+        "inputs": {},
+        "outputs": {
+          "success": {
+            "label": "Success"
+          },
+          "error": {
+            "label": "Error"
+          }
+        }
+      }
+    },
+    {
+      "id": "apify",
+      "type": "action",
+      "position": {
+        "x": 260,
+        "y": 160
+      },
+      "width": 64,
+      "height": 64,
+      "data": {
+        "name": "apify",
+        "label": "Apify",
+        "inputs": {
+          "input": {
+            "label": "Input"
+          }
+        },
+        "outputs": {
+          "success": {
+            "label": "Success"
+          },
+          "error": {
+            "label": "Error"
+          }
+        }
+      }
+    },
+    {
+      "id": "log",
+      "type": "action",
+      "position": {
+        "x": 440,
+        "y": 160
+      },
+      "width": 64,
+      "height": 64,
+      "data": {
+        "name": "log",
+        "label": "Log",
+        "inputs": {
+          "input": {
+            "label": "Input"
+          }
+        },
+        "outputs": {
+          "success": {
+            "label": "Success"
+          },
+          "error": {
+            "label": "Error"
+          }
+        }
+      }
+    }
+  ],
+  "connections": [
+    {
+      "id": "xy-edge__triggersuccess-apifyinput",
+      "type": "directed",
+      "source": "trigger",
+      "target": "apify",
+      "sourceHandle": "success",
+      "targetHandle": "input"
+    },
+    {
+      "id": "xy-edge__apifysuccess-loginput",
+      "type": "directed",
+      "source": "apify",
+      "target": "log",
+      "sourceHandle": "success",
+      "targetHandle": "input"
+    }
+  ]
+}
