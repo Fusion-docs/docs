@@ -2246,6 +2246,7 @@
           "wordpress",
           "webflow",
           "contentful",
+          "directus",
           "ghost",
           "storyblok",
           "storyblok-action"

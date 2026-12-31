@@ -5979,6 +5979,19 @@
     }
   },
   {
+    "id": "directus",
+    "name": "Directus",
+    "type": "tool",
+    "description": "Read and write Directus items, files, users, roles and collections.",
+    "slogan": "directus",
+    "icon": "icons/directus.svg",
+    "integrations": {
+      "automation": [
+        "directus"
+      ]
+    }
+  },
+  {
     "id": "discourse",
     "name": "Discourse",
     "type": "tool",
