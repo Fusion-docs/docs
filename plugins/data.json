@@ -200,6 +200,47 @@
     }
   },
   {
+    "id": "circle",
+    "name": "Circle",
+    "type": "tool",
+    "description": "Manage community members and browse spaces in Circle.",
+    "slogan": "Circle",
+    "icon": "icons/circle.svg",
+    "integrations": {
+      "automation": [
+        "circle-members",
+        "circle-spaces"
+      ]
+    }
+  },
+  {
+    "id": "mighty-networks",
+    "name": "Mighty Networks",
+    "type": "tool",
+    "description": "Find members and manage space access in Mighty Networks.",
+    "slogan": "Mighty Networks",
+    "icon": "icons/mighty-networks.svg",
+    "integrations": {
+      "automation": [
+        "mighty-networks-members",
+        "mighty-networks-spaces"
+      ]
+    }
+  },
+  {
+    "id": "skool",
+    "name": "Skool",
+    "type": "tool",
+    "description": "Request member invitations and course unlocks through Zapier.",
+    "slogan": "Skool",
+    "icon": "icons/skool.svg",
+    "integrations": {
+      "automation": [
+        "skool-members"
+      ]
+    }
+  },
+  {
     "id": "discord",
     "name": "Discord",
     "type": "tool",

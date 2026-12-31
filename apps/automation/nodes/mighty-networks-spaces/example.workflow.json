@@ -1,0 +1,129 @@
+{
+  "name": "List Mighty Networks Spaces",
+  "nodes": [
+    {
+      "id": "trigger",
+      "type": "trigger",
+      "position": {
+        "x": 80,
+        "y": 160
+      },
+      "width": 64,
+      "height": 64,
+      "data": {
+        "name": "manual-trigger",
+        "label": "Manual Trigger",
+        "inputs": {},
+        "outputs": {
+          "success": {
+            "label": "Success"
+          },
+          "error": {
+            "label": "Error"
+          }
+        }
+      }
+    },
+    {
+      "id": "action",
+      "type": "action",
+      "position": {
+        "x": 280,
+        "y": 160
+      },
+      "width": 64,
+      "height": 64,
+      "data": {
+        "name": "mighty-networks-spaces",
+        "label": "Mighty Networks Spaces",
+        "inputs": {
+          "input": {
+            "label": "Input"
+          }
+        },
+        "outputs": {
+          "success": {
+            "label": "Success"
+          },
+          "error": {
+            "label": "Error"
+          }
+        }
+      }
+    },
+    {
+      "id": "out",
+      "type": "display",
+      "position": {
+        "x": 480,
+        "y": 160
+      },
+      "width": 64,
+      "height": 64,
+      "data": {
+        "name": "log",
+        "label": "Success",
+        "inputs": {
+          "input": {
+            "label": "Input"
+          }
+        },
+        "outputs": {
+          "success": {
+            "label": "Success"
+          }
+        }
+      }
+    },
+    {
+      "id": "error",
+      "type": "display",
+      "position": {
+        "x": 480,
+        "y": 350
+      },
+      "width": 64,
+      "height": 64,
+      "data": {
+        "name": "log",
+        "label": "Error",
+        "inputs": {
+          "input": {
+            "label": "Input"
+          }
+        },
+        "outputs": {
+          "success": {
+            "label": "Success"
+          }
+        }
+      }
+    }
+  ],
+  "connections": [
+    {
+      "id": "trigger-action",
+      "type": "directed",
+      "source": "trigger",
+      "target": "action",
+      "sourceHandle": "success",
+      "targetHandle": "input"
+    },
+    {
+      "id": "action-out",
+      "type": "directed",
+      "source": "action",
+      "target": "out",
+      "sourceHandle": "success",
+      "targetHandle": "input"
+    },
+    {
+      "id": "action-error",
+      "type": "directed",
+      "source": "action",
+      "target": "error",
+      "sourceHandle": "error",
+      "targetHandle": "input"
+    }
+  ]
+}

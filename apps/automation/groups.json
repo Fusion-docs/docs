@@ -834,6 +834,11 @@
         "name": "Chat & Collaboration",
         "nodes": [
           "zoom-eye",
+          "circle-members",
+          "circle-spaces",
+          "mighty-networks-members",
+          "mighty-networks-spaces",
+          "skool-members",
           "discord-api",
           "pusher-action",
           "websocket-send",
