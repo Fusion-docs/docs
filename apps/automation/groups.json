@@ -667,6 +667,8 @@
           "google-big-query-job",
           "google-big-query-query",
           "seatable",
+          "workiom-trigger",
+          "workiom",
           "rymo-aggregate",
           "rymo-auth",
           "rymo-count",

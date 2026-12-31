@@ -5860,6 +5860,20 @@
     }
   },
   {
+    "id": "workiom",
+    "name": "Workiom",
+    "type": "tool",
+    "description": "Work with Workiom apps and lists: read fields, list, create and update records, and start a workflow when a record is created or updated.",
+    "slogan": "workiom",
+    "icon": "icons/workiom.svg",
+    "integrations": {
+      "automation": [
+        "workiom-trigger",
+        "workiom"
+      ]
+    }
+  },
+  {
     "id": "world-bank-api",
     "name": "World Bank API",
     "type": "tool",
