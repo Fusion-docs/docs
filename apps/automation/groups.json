@@ -2110,6 +2110,12 @@
       {
         "name": "CRM & Marketing",
         "nodes": [
+          "follow-up-boss-people",
+          "follow-up-boss-notes",
+          "kvcore-contacts",
+          "kvcore-notes",
+          "lofty-leads",
+          "lofty-notes",
           "hub-spot",
           "facebook-lead-ads",
           "facebook-conversions",

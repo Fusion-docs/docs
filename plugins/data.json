@@ -124,6 +124,7 @@
       ]
     }
   },
+  
   {
     "id": "google-drive",
     "name": "Google Drive",
@@ -3528,6 +3529,48 @@
     "integrations": {
       "automation": [
         "hotmart"
+      ]
+    }
+  },
+  {
+    "id": "follow-up-boss",
+    "name": "Follow Up Boss",
+    "type": "tool",
+    "description": "Manage people and notes in Follow Up Boss.",
+    "slogan": "follow-up-boss",
+    "icon": "icons/follow-up-boss.svg",
+    "integrations": {
+      "automation": [
+        "follow-up-boss-people",
+        "follow-up-boss-notes"
+      ]
+    }
+  },
+  {
+    "id": "kvcore",
+    "name": "kvCORE",
+    "type": "tool",
+    "description": "Manage contacts and notes in kvCORE.",
+    "slogan": "kvcore",
+    "icon": "icons/kvcore.svg",
+    "integrations": {
+      "automation": [
+        "kvcore-contacts",
+        "kvcore-notes"
+      ]
+    }
+  },
+  {
+    "id": "lofty",
+    "name": "Lofty",
+    "type": "tool",
+    "description": "Manage leads and notes in Lofty.",
+    "slogan": "lofty",
+    "icon": "icons/lofty.svg",
+    "integrations": {
+      "automation": [
+        "lofty-leads",
+        "lofty-notes"
       ]
     }
   },
