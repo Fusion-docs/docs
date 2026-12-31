@@ -4071,6 +4071,19 @@
     }
   },
   {
+    "id": "mindlytics",
+    "name": "Mindlytics",
+    "type": "tool",
+    "description": "Manage WhatsApp contacts, templates, conversations and campaigns with Mindlytics.",
+    "slogan": "mindlytics",
+    "icon": "icons/mindlytics.svg",
+    "integrations": {
+      "automation": [
+        "mindlytics"
+      ]
+    }
+  },
+  {
     "id": "modbus",
     "name": "Modbus",
     "type": "tool",
