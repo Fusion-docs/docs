@@ -2217,6 +2217,8 @@
           "notion-users",
           "calendly",
           "coda",
+          "confluence-trigger",
+          "confluence",
           "formbricks",
           "formio",
           "formstack",

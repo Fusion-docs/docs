@@ -8445,6 +8445,20 @@
     }
   },
   {
+    "id": "confluence",
+    "name": "Confluence",
+    "type": "tool",
+    "description": "Create, update and search Confluence pages and blog posts, add comments, labels and attachments, and start a workflow when a page or blog post is published or updated, or a comment is added.",
+    "slogan": "confluence",
+    "icon": "icons/confluence.svg",
+    "integrations": {
+      "automation": [
+        "confluence-trigger",
+        "confluence"
+      ]
+    }
+  },
+  {
     "id": "contentful",
     "name": "Contentful",
     "type": "tool",
