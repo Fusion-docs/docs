@@ -704,6 +704,7 @@
           "google-big-query",
           "grist",
           "metabase",
+          "powerbi",
           "quickbase",
           "stackby"
         ],

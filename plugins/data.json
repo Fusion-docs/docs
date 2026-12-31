@@ -4736,6 +4736,19 @@
     }
   },
   {
+    "id": "powerbi",
+    "name": "Power BI",
+    "type": "tool",
+    "description": "Query datasets with DAX, push rows, refresh data, and read or export reports and dashboards in Microsoft Power BI.",
+    "slogan": "powerbi",
+    "icon": "icons/powerbi.svg",
+    "integrations": {
+      "automation": [
+        "powerbi"
+      ]
+    }
+  },
+  {
     "id": "printing",
     "name": "Printing",
     "type": "tool",
