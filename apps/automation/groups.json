@@ -85,6 +85,7 @@
           "placid-trigger",
           "zapsign-trigger",
           "docuseal-trigger",
+          "autentique-trigger",
           "apify-trigger"
         ],
         "subgroups": []
@@ -938,6 +939,7 @@
           "placid",
           "zapsign",
           "docuseal",
+          "autentique",
           "blob-storage",
           "google-business-profile",
           "google-cloud-storage",

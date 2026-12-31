@@ -421,6 +421,20 @@
     }
   },
   {
+    "id": "autentique",
+    "name": "Autentique",
+    "type": "tool",
+    "description": "Send documents for electronic signature with Autentique, follow and remind signers, make signing links and organize folders, and start a workflow when a document is completed, signed, refused, viewed or created.",
+    "slogan": "autentique",
+    "icon": "icons/autentique.svg",
+    "integrations": {
+      "automation": [
+        "autentique-trigger",
+        "autentique"
+      ]
+    }
+  },
+  {
     "id": "autype",
     "name": "Autype",
     "type": "tool",
