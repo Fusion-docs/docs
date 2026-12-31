@@ -5985,6 +5985,19 @@
     }
   },
   {
+    "id": "whatsable",
+    "name": "WhatsAble",
+    "type": "tool",
+    "description": "Send and schedule WhatsApp messages, and manage the contacts, labels, conversations, templates and broadcasts of WhatsAble.",
+    "slogan": "whatsable",
+    "icon": "icons/whatsable.svg",
+    "integrations": {
+      "automation": [
+        "whatsable"
+      ]
+    }
+  },
+  {
     "id": "whatsapp",
     "name": "WhatsApp",
     "type": "tool",
