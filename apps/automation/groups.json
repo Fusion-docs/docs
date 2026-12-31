@@ -2213,7 +2213,9 @@
           "kobotoolbox-file",
           "kobotoolbox-hook",
           "microsoft-todo",
-          "ms-todo"
+          "ms-todo",
+          "pandadoc-trigger",
+          "pandadoc"
         ],
         "subgroups": []
       },

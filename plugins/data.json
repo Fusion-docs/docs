@@ -4514,6 +4514,20 @@
     }
   },
   {
+    "id": "pandadoc",
+    "name": "PandaDoc",
+    "type": "tool",
+    "description": "Create PandaDoc documents from a template or a PDF, send them for e-signature, track their status, download the signed PDF, and start a workflow on document events.",
+    "slogan": "pandadoc",
+    "icon": "icons/pandadoc.svg",
+    "integrations": {
+      "automation": [
+        "pandadoc-trigger",
+        "pandadoc"
+      ]
+    }
+  },
+  {
     "id": "parlement-maroc",
     "name": "Parlement Maroc",
     "type": "tool",
