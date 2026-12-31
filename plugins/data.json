@@ -8940,5 +8940,18 @@
         "firecrawl"
       ]
     }
+  },
+  {
+    "id": "reduck",
+    "name": "Reduck",
+    "type": "tool",
+    "description": "Run Reduck browser scripts on sites with no API, in a cloud browser or in your own signed-in browser.",
+    "slogan": "reduck",
+    "icon": "icons/reduck.svg",
+    "integrations": {
+      "automation": [
+        "reduck"
+      ]
+    }
   }
 ]

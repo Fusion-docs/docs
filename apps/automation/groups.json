@@ -1506,6 +1506,7 @@
           "browserless",
           "apify",
           "firecrawl",
+          "reduck",
           "chamber-scraper"
         ],
         "subgroups": []
