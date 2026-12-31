@@ -4,9 +4,9 @@ title: "Fillout Trigger"
 description: "Start a workflow on every new submission of a Fillout form, through a Fillout webhook that the node creates and removes itself."
 category: "triggers"
 subcategory: "Fillout"
-version: "1.0.0"
+version: "1.0.1"
 language: "en"
-last_updated: "2026-12-29"
+last_updated: "2026-12-31"
 author: "Fusion Team"
 tags:
   - fillout
@@ -36,8 +36,9 @@ Start a workflow **each time a Fillout form receives a new submission**. You onl
 ### How it works
 
 1. **Workflow starts:** The node opens a webhook address that ends with a random secret, new for each run, and creates a Fillout webhook on the form with that address.
-2. **Someone submits the form:** Fillout sends the submission to that address.
-3. **The node reads the submission again** through the Fillout API with your key. Only this answer starts the workflow: the content of the request is never used.
+2. **Someone submits the form:** Fillout calls that address with the submission.
+3. **The node reads the submission again** through the Fillout API with your key, using the submission ID of the request. Only this answer starts the workflow: the answers in the request are never used.
+   - If the request arrives without a readable ID (for example with an empty body), the node lists the newest submissions made since the workflow started and runs each one it has not run yet, oldest first.
 4. **The workflow runs** with the answers of the submission.
 5. **Workflow stops:** The node deletes the Fillout webhook and closes its address.
 
@@ -83,7 +84,7 @@ This node has no input: it starts the workflow.
 | Output | Type | Description |
 |--------|------|-------------|
 | `success` | `object` | One event per new submission (see below). |
-| `error` | `object` | A problem that happened while the workflow was running, as `{ name, message, status }`, e.g. the submission could not be read again (`status` is the HTTP status from Fillout, when there is one). |
+| `error` | `object` | A problem that happened while the workflow was running, as `{ name, message, status }`, e.g. the submission or the list of new submissions could not be read (`status` is the HTTP status from Fillout, when there is one). |
 
 Problems when the workflow starts (bad key, wrong region, unknown form, address not public HTTPS) are shown as a start error of the workflow.
 
@@ -168,7 +169,7 @@ Use the answers in the next node with expressions, e.g. `{{ input.answers.Email 
 Fillout does not sign its webhooks. The node protects the workflow in two ways instead:
 
 - **Secret address:** the webhook address ends with a random 64-character secret, new each time the workflow starts. Requests to any other address never reach the node.
-- **Re-read:** the node reads each submission again through the Fillout API with your key and only uses that answer. Even someone who learned the address could not inject data: an ID that does not exist on the form starts nothing.
+- **Re-read:** the node reads each submission again through the Fillout API with your key and only uses that answer. Even someone who learned the address could not inject data: an ID that does not exist on the form starts nothing, and a request without an ID only makes the node read the form's own submissions.
 
 Also:
 - The key gives access to the whole Fillout organization: keep it to the workflows that need it.
@@ -204,8 +205,12 @@ Also:
 - **Cause:** Fillout refused the delete (key regenerated, network problem). The address is closed anyway.
 - **Solution:** Remove the leftover webhook in the form's webhook integration settings in Fillout. Its deliveries fail harmlessly until then.
 
+#### `Fillout Trigger: Could not read submission <id>: ...` or `Could not read the new submissions: ...`
+- **Cause:** Fillout refused the read (key regenerated, Fillout unavailable, rate limit).
+- **Solution:** Check the key and the region. The submission stays in Fillout: send it again with **Retry integration** once the problem is fixed.
+
 #### No event after a submission
-- **Cause:** The workflow is not running, is paused, or the submission is on another form.
+- **Cause:** The workflow is not running, is paused, or the submission is on another form. Submissions made before the workflow started never run it.
 - **Solution:** Start the workflow and check the form ID. **Fillout does not resend failed deliveries by itself:** a submission made while the workflow was paused or stopped is shown as failed in Fillout, and can be sent again with **Retry integration** once the workflow runs.
 
 #### The same submission arrives twice
@@ -221,6 +226,7 @@ Also:
 
 | Version | Date | Changes |
 |---------|------|---------|
+| 1.0.1 | 2026-12-31 | The ID is read where Fillout sends it (`submission.submissionId`); a request without a readable ID makes the node read the new submissions |
 | 1.0.0 | 2026-12-29 | Initial documentation |
 
 <!-- /SECTION: changelog -->
