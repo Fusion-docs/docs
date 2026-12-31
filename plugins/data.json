@@ -2319,6 +2319,19 @@
     }
   },
   {
+    "id": "bitsnap",
+    "name": "Bitsnap",
+    "type": "tool",
+    "description": "Manage the products, payment links, orders and coupons of a Bitsnap shop, and read its sales.",
+    "slogan": "bitsnap",
+    "icon": "icons/bitsnap.svg",
+    "integrations": {
+      "automation": [
+        "bitsnap"
+      ]
+    }
+  },
+  {
     "id": "blob-storage",
     "name": "Blob Storage",
     "type": "tool",
