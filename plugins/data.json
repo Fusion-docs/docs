@@ -4580,6 +4580,19 @@
     }
   },
   {
+    "id": "palatine-speech",
+    "name": "Palatine Speech",
+    "type": "tool",
+    "description": "Transcribe and summarize recordings, tell who speaks, read a text aloud and use the AI model of Palatine Speech.",
+    "slogan": "palatine-speech",
+    "icon": "icons/palatine-speech.svg",
+    "integrations": {
+      "automation": [
+        "palatine-speech"
+      ]
+    }
+  },
+  {
     "id": "pandadoc",
     "name": "PandaDoc",
     "type": "tool",
