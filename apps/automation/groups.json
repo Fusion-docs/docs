@@ -582,7 +582,8 @@
           "azure-document-intelligence",
           "google-document-ai",
           "mindee",
-          "stemsplit"
+          "stemsplit",
+          "pdf-vector"
         ],
         "subgroups": []
       },

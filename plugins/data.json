@@ -8979,5 +8979,18 @@
         "stemsplit"
       ]
     }
+  },
+  {
+    "id": "pdf-vector",
+    "name": "PDF Vector",
+    "type": "tool",
+    "description": "Turn documents into text, ask questions and extract data with AI, read invoices, IDs and bank statements, and search academic papers.",
+    "slogan": "pdf-vector",
+    "icon": "icons/pdf-vector.svg",
+    "integrations": {
+      "automation": [
+        "pdf-vector"
+      ]
+    }
   }
 ]
