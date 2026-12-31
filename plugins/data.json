@@ -62,6 +62,19 @@
     }
   },
   {
+    "id": "agent-nexus",
+    "name": "Agent Nexus",
+    "type": "tool",
+    "description": "Find health-checked APIs, MCP servers and CLIs for a need, and read their contracts and reliability.",
+    "slogan": "agent-nexus",
+    "icon": "icons/agent-nexus.svg",
+    "integrations": {
+      "automation": [
+        "agent-nexus"
+      ]
+    }
+  },
+  {
     "id": "http-nodes",
     "name": "HTTP & API Tools",
     "type": "tool",

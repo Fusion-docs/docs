@@ -445,6 +445,7 @@
           "agentic-flow",
           "agent",
           "agent-v2",
+          "agent-nexus",
           "ai-chat-anthropic",
           "ai-chat-cohere",
           "ai-chat-deepseek",
