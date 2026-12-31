@@ -6526,6 +6526,19 @@
     }
   },
   {
+    "id": "chatwoot",
+    "name": "Chatwoot",
+    "type": "tool",
+    "description": "Send messages and manage conversations, contacts, agents, teams and labels in Chatwoot.",
+    "slogan": "chatwoot",
+    "icon": "icons/chatwoot.svg",
+    "integrations": {
+      "automation": [
+        "chatwoot"
+      ]
+    }
+  },
+  {
     "id": "clearbit",
     "name": "Clearbit",
     "type": "tool",
