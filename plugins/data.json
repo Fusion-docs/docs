@@ -2358,6 +2358,20 @@
     }
   },
   {
+    "id": "bluesky",
+    "name": "Bluesky",
+    "type": "tool",
+    "description": "Post on Bluesky with images, link cards, quotes and replies, like, repost and follow, read feeds and searches, and start a workflow on new posts, mentions, replies, follows, likes and reposts.",
+    "slogan": "bluesky",
+    "icon": "icons/bluesky.svg",
+    "integrations": {
+      "automation": [
+        "bluesky-trigger",
+        "bluesky"
+      ]
+    }
+  },
+  {
     "id": "bom-utils",
     "name": "Bom Utils",
     "type": "tool",
