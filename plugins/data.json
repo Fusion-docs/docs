@@ -6986,6 +6986,20 @@
     }
   },
   {
+    "id": "fluentboards",
+    "name": "FluentBoards",
+    "type": "tool",
+    "description": "Manage FluentBoards boards, stages, tasks, assignees, comments and labels on your WordPress site, and start a workflow when a task is added, updated, moved or completed, or a board is created.",
+    "slogan": "fluentboards",
+    "icon": "icons/fluentboards.svg",
+    "integrations": {
+      "automation": [
+        "fluentboards-trigger",
+        "fluentboards"
+      ]
+    }
+  },
+  {
     "id": "flow-crm",
     "name": "Flow",
     "type": "tool",
