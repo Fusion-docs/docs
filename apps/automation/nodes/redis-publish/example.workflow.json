@@ -1,0 +1,95 @@
+{
+  "name": "Redis Publish",
+  "nodes": [
+    {
+      "id": "once",
+      "position": {
+        "x": 100,
+        "y": 160
+      },
+      "type": "trigger",
+      "data": {
+        "name": "once",
+        "label": "Once",
+        "description": "Start the workflow once.",
+        "inputs": {},
+        "outputs": {
+          "success": {
+            "label": "Success"
+          },
+          "error": {
+            "label": "Error"
+          }
+        }
+      }
+    },
+    {
+      "id": "redis-publish",
+      "position": {
+        "x": 420,
+        "y": 160
+      },
+      "type": "action",
+      "data": {
+        "name": "redis-publish",
+        "label": "Redis Publish",
+        "description": "Publish a message to a Redis pub/sub channel",
+        "inputs": {
+          "input": {
+            "label": "Input"
+          }
+        },
+        "outputs": {
+          "success": {
+            "label": "Success"
+          },
+          "error": {
+            "label": "Error"
+          }
+        }
+      }
+    },
+    {
+      "id": "log",
+      "position": {
+        "x": 740,
+        "y": 160
+      },
+      "type": "display",
+      "data": {
+        "name": "log",
+        "label": "Log",
+        "description": "Inspect the result.",
+        "inputs": {
+          "input": {
+            "label": "Input"
+          }
+        },
+        "outputs": {
+          "success": {
+            "label": "Success",
+            "isConnectable": false
+          }
+        }
+      }
+    }
+  ],
+  "connections": [
+    {
+      "id": "once-redis-publish",
+      "type": "custom",
+      "source": "once",
+      "sourceHandle": "success",
+      "target": "redis-publish",
+      "targetHandle": "input"
+    },
+    {
+      "id": "redis-publish-log",
+      "type": "custom",
+      "source": "redis-publish",
+      "sourceHandle": "success",
+      "target": "log",
+      "targetHandle": "input"
+    }
+  ]
+}
