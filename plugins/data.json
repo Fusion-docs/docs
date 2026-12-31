@@ -8567,6 +8567,20 @@
     }
   },
   {
+    "id": "placid",
+    "name": "Placid",
+    "type": "tool",
+    "description": "Make images, PDFs and videos from Placid templates, and start workflows when a file is ready.",
+    "slogan": "placid",
+    "icon": "icons/placid.svg",
+    "integrations": {
+      "automation": [
+        "placid",
+        "placid-trigger"
+      ]
+    }
+  },
+  {
     "id": "zapsign",
     "name": "ZapSign",
     "type": "tool",
