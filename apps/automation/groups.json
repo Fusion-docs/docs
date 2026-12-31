@@ -1472,6 +1472,7 @@
           "playwright-browser",
           "browserless",
           "apify",
+          "firecrawl",
           "chamber-scraper"
         ],
         "subgroups": []

@@ -8539,5 +8539,18 @@
         "apify-trigger"
       ]
     }
+  },
+  {
+    "id": "firecrawl",
+    "name": "Firecrawl",
+    "type": "tool",
+    "description": "Scrape, crawl, map and search websites, and extract data from pages with AI.",
+    "slogan": "firecrawl",
+    "icon": "icons/firecrawl.svg",
+    "integrations": {
+      "automation": [
+        "firecrawl"
+      ]
+    }
   }
 ]
