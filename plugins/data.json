@@ -408,6 +408,19 @@
     }
   },
   {
+    "id": "autype",
+    "name": "Autype",
+    "type": "tool",
+    "description": "Create PDF, DOCX and ODT documents from Markdown or JSON, and edit or merge PDF files with Autype.",
+    "slogan": "autype",
+    "icon": "icons/autype.svg",
+    "integrations": {
+      "automation": [
+        "autype"
+      ]
+    }
+  },
+  {
     "id": "avisaapi",
     "name": "Avisa API",
     "type": "tool",
