@@ -8607,6 +8607,20 @@
     }
   },
   {
+    "id": "docuseal",
+    "name": "DocuSeal",
+    "type": "tool",
+    "description": "Send documents for e-signature with DocuSeal, and start workflows when they are signed, declined or completed.",
+    "slogan": "docuseal",
+    "icon": "icons/docuseal.svg",
+    "integrations": {
+      "automation": [
+        "docuseal",
+        "docuseal-trigger"
+      ]
+    }
+  },
+  {
     "id": "zapsign",
     "name": "ZapSign",
     "type": "tool",

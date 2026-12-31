@@ -84,6 +84,7 @@
           "pdfmonkey-trigger",
           "placid-trigger",
           "zapsign-trigger",
+          "docuseal-trigger",
           "apify-trigger"
         ],
         "subgroups": []
@@ -931,6 +932,7 @@
           "autype",
           "placid",
           "zapsign",
+          "docuseal",
           "blob-storage",
           "google-business-profile",
           "google-cloud-storage",
