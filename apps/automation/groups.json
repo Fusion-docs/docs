@@ -581,7 +581,8 @@
           "aws-transcribe",
           "azure-document-intelligence",
           "google-document-ai",
-          "mindee"
+          "mindee",
+          "stemsplit"
         ],
         "subgroups": []
       },

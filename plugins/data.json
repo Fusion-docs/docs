@@ -8966,5 +8966,18 @@
         "middle-network"
       ]
     }
+  },
+  {
+    "id": "stemsplit",
+    "name": "StemSplit",
+    "type": "tool",
+    "description": "Split songs into vocals, instrumental, drums, bass and more, from a file, YouTube or SoundCloud, and remove noise from recordings.",
+    "slogan": "stemsplit",
+    "icon": "icons/stemsplit.svg",
+    "integrations": {
+      "automation": [
+        "stemsplit"
+      ]
+    }
   }
 ]
