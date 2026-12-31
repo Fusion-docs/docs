@@ -2202,6 +2202,7 @@
           "trello",
           "jira",
           "clickup",
+          "runrunit",
           "asana",
           "todoist-project-action",
           "todoist-task-action",
