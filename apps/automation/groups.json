@@ -788,6 +788,8 @@
           "mailgun",
           "mailjet",
           "postmark",
+          "resend-trigger",
+          "resend",
           "sendy",
           "vero"
         ],

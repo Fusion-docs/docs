@@ -5000,6 +5000,20 @@
     }
   },
   {
+    "id": "resend",
+    "name": "Resend",
+    "type": "tool",
+    "description": "Send emails with Resend (single, batch, scheduled or from a template), manage contacts, segments, broadcasts and domains, and start a workflow on email, contact or domain events.",
+    "slogan": "resend",
+    "icon": "icons/resend.svg",
+    "integrations": {
+      "automation": [
+        "resend-trigger",
+        "resend"
+      ]
+    }
+  },
+  {
     "id": "rest-countries",
     "name": "Rest Countries",
     "type": "tool",
