@@ -1,0 +1,65 @@
+{
+  "name": "Tool Output",
+  "nodes": [
+    {
+      "id": "ccc02ca9-e944-4c72-a91b-7f222866d792",
+      "type": "trigger",
+      "position": {
+        "x": 0,
+        "y": 0
+      },
+      "data": {
+        "name": "tool-input",
+        "label": "Tool Input",
+        "description": "Receives a call (from an AI client over MCP or another workflow) and starts the workflow with its arguments.",
+        "inputs": {},
+        "outputs": {
+          "success": {
+            "label": "Success",
+            "isConnectable": null
+          },
+          "error": {
+            "label": "Error",
+            "isConnectable": null
+          }
+        },
+        "defaultOutput": null
+      }
+    },
+    {
+      "id": "7315de90-9456-49b8-9838-405e02b90e6a",
+      "type": "action",
+      "position": {
+        "x": 480,
+        "y": 0
+      },
+      "data": {
+        "name": "tool-output",
+        "label": "Tool Output",
+        "description": "Returns a result to whatever called this tool.",
+        "inputs": {
+          "input": {
+            "label": "Input"
+          }
+        },
+        "outputs": {
+          "success": {
+            "label": "Success",
+            "isConnectable": false
+          }
+        },
+        "defaultOutput": null
+      }
+    }
+  ],
+  "connections": [
+    {
+      "id": "xy-edge__ccc02ca9-e944-4c72-a91b-7f222866d792success-7315de90-9456-49b8-9838-405e02b90e6ainput",
+      "type": "directed",
+      "source": "ccc02ca9-e944-4c72-a91b-7f222866d792",
+      "target": "7315de90-9456-49b8-9838-405e02b90e6a",
+      "sourceHandle": "success",
+      "targetHandle": "input"
+    }
+  ]
+}
