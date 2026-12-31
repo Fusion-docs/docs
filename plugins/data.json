@@ -8992,5 +8992,18 @@
         "pdf-vector"
       ]
     }
+  },
+  {
+    "id": "shoplist",
+    "name": "Shoplist",
+    "type": "tool",
+    "description": "Find Shopify stores by country, category, traffic and the apps they run, enrich domains, look up apps, read saved lists and export CSV files.",
+    "slogan": "shoplist",
+    "icon": "icons/shoplist.svg",
+    "integrations": {
+      "automation": [
+        "shoplist"
+      ]
+    }
   }
 ]
