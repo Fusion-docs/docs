@@ -108,7 +108,7 @@ PDF Vector is paid in credits. The free plan gives 100 credits a month. What a c
 | Model | `model` | `string` | — | `auto` | `auto` (PDF Vector picks), `nano` (cheapest, plain text), `mini` (tables), `pro` (scans, images, handwriting) or `max` (best). `parseDocument` of an invoice, ID or bank statement takes `auto`, `pro` or `max` |
 | Include Pages | `includePages` | `boolean` | — | `false` | Also returns the text page by page in `pages` |
 | Document ID | `documentId` | `string` | — | — | Your own id for the file. It comes back in the answer and in your usage page |
-| Callback URL | `callbackUrl` | `string` | — | — | An `https://` address. When set, the node returns `{"status": "processing"}` at once, and PDF Vector sends the result to this address when it is ready |
+| Callback URL | `callbackUrl` | `string` | — | — | An `https://` address. When set, the node returns `{"status": "processing"}` at once, and PDF Vector sends the result to this address when it is ready, as a `POST` with the same JSON as the `success` output |
 | Query | `query` | `string` | With `searchPapers` and `searchGrants` | — | Words to search for |
 | Databases | `paperProviders` | `string` | — | `semantic-scholar` | Comma-separated: `semantic-scholar`, `pubmed`, `arxiv`, `google-scholar`, `eric`, `europe-pmc`, `openalex`, `crossref` |
 | Grant Databases | `grantProviders` | `string` | — | all | Comma-separated: `grants-gov`, `nih-reporter`, `cordis`, `ukri` |
@@ -379,13 +379,13 @@ Save, start the workflow, then click the **Manual Trigger**. After a few seconds
 
 **Cause:** The credits of the month are used.
 
-**Solution:** The error says when the credits come back. You can also upgrade at [app.pdfvector.com](https://app.pdfvector.com/overview). Use `nano` and short files to spend less.
+**Solution:** The error says when the credits come back. You can also upgrade at [app.pdfvector.com/plan](https://app.pdfvector.com/plan). Use `nano` and short files to spend less. The usage page can take a few minutes to show the last calls, so the credits left there may be higher than the real number.
 
 #### The node returns `{"status": "processing"}`
 
 **Cause:** **Callback URL** is set. The result goes to that address, not to the `success` output.
 
-**Solution:** Clear **Callback URL** to get the result in the workflow, or receive it with a Webhook node.
+**Solution:** Clear **Callback URL** to get the result in the workflow, or receive it with a Webhook node: PDF Vector sends a `POST` with the same JSON as the `success` output, such as `{"data": {…}, "credits": 6, "documentId": "…"}`. Set **Document ID** to know which file each result is for.
 
 ### Error Reference
 
@@ -407,7 +407,9 @@ Save, start the workflow, then click the **Manual Trigger**. After a few seconds
 | `'yearFrom' is after 'yearTo'.` | The years are swapped | Swap them |
 | `'deadlineFrom' must be a date such as 2026-12-31.` | The date is in another format | Write the date as `YYYY-MM-DD` |
 | `PDF Vector API Error: 404 Paper not found: Publication not found [NOT_FOUND]` | The paper id is wrong | Check the id, or search the paper first |
-| `PDF Vector API Error: 402 … [CREDITS_EXHAUSTED] Credits come back on …` | No credits left | See [No credits left](#no-credits-left) |
+| `PDF Vector API Error: 402 Your workspace has used all 100 monthly credits. Credits reset on … [CREDITS_EXHAUSTED]` | No credits left | See [No credits left](#no-credits-left) |
+| `PDF Vector network error: no answer in 5 minutes. …` | The file is long, or the model is slow | Set **Callback URL**, or choose `nano` |
+| `PDF Vector API Error: 500 PDF Vector had a server problem. …` | A problem at PDF Vector | Try again in a few minutes |
 | `'path' must be a path under https://global.pdfvector.com/api, …` | **Path** points to another site | Give a path such as `/academic/search` |
 
 <!-- /SECTION: troubleshooting -->
