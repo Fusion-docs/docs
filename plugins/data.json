@@ -3373,6 +3373,19 @@
     }
   },
   {
+    "id": "gptmaker",
+    "name": "GPT Maker",
+    "type": "tool",
+    "description": "Talk to GPT Maker AI agents and manage agents, chats, trainings, intentions, channels and workspaces.",
+    "slogan": "gptmaker",
+    "icon": "icons/gptmaker.svg",
+    "integrations": {
+      "automation": [
+        "gptmaker"
+      ]
+    }
+  },
+  {
     "id": "graphhopper-route",
     "name": "Graphhopper Route",
     "type": "tool",

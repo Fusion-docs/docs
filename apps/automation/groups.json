@@ -454,6 +454,7 @@
           "ai-chat-ollama",
           "ai-chat-openai-like",
           "ai-chat-openai",
+          "gptmaker",
           "ai-chat-openrouter",
           "ai-chat-perplexity",
           "ai-chat-together",
