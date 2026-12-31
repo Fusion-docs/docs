@@ -8953,5 +8953,18 @@
         "reduck"
       ]
     }
+  },
+  {
+    "id": "middle-network",
+    "name": "middle.network",
+    "type": "tool",
+    "description": "Check the DNS, email setup, certificates, websites and network of any domain or IP address.",
+    "slogan": "middle-network",
+    "icon": "icons/middle-network.svg",
+    "integrations": {
+      "automation": [
+        "middle-network"
+      ]
+    }
   }
 ]
