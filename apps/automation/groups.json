@@ -86,7 +86,8 @@
           "zapsign-trigger",
           "docuseal-trigger",
           "autentique-trigger",
-          "apify-trigger"
+          "apify-trigger",
+          "cloudinary-trigger"
         ],
         "subgroups": []
       },
@@ -1008,7 +1009,8 @@
           "box",
           "ms-sharepoint",
           "raindrop",
-          "sharepoint"
+          "sharepoint",
+          "cloudinary"
         ],
         "subgroups": []
       },

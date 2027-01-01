@@ -9005,5 +9005,19 @@
         "shoplist"
       ]
     }
+  },
+  {
+    "id": "cloudinary",
+    "name": "Cloudinary",
+    "type": "tool",
+    "description": "Upload images, videos and files, search, tag and delete assets, build transform links, embed videos, generate images with AI, and start workflows on new or tagged assets.",
+    "slogan": "cloudinary",
+    "icon": "icons/cloudinary.svg",
+    "integrations": {
+      "automation": [
+        "cloudinary-trigger",
+        "cloudinary"
+      ]
+    }
   }
 ]
